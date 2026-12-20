@@ -16,6 +16,7 @@ Phase 1 — Product planning
 - Added a draft success-measurement framework for all six required capability areas in `docs/PRD.md`; numeric targets await first-release scope and baseline data.
 - Recorded known cost categories and unresolved operating constraints in `docs/PRD.md`; spending cap and offline expectations remain open.
 - Owner confirmed desktop/web v0.1, the later mobile/watch/gadget direction, and Gmail, Google Calendar, WhatsApp, Instagram, and X as future service targets.
+- Drafted the v0.1 software requirements, including functional checks and explicit exclusions, in `docs/SRS.md`.
 
 ## In progress
 
