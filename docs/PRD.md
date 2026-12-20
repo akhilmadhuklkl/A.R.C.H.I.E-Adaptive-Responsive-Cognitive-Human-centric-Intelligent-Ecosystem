@@ -31,11 +31,11 @@ The following are draft goals for the full project direction:
 7. Grow toward a consistent experience across selected laptop, phone, and wearable devices.
 8. Protect personal data through clear permissions, data minimization, retention controls, and deletion paths.
 
-The owner wants all six candidate capability areas from the planning discussion included in the long-term direction. Their sequence and inclusion in the first useful release remain open. They will be introduced in phases as their value, technical feasibility, and privacy implications are confirmed.
+All six capability areas below are required parts of A.R.C.H.I.E.’s overall product scope. None is optional or out of scope. They will be delivered in phases, and their delivery order and inclusion in the first useful release remain to be planned. Implementation details must still be checked for value, technical feasibility, and privacy implications without removing any of the six required areas from the product scope.
 
-## Candidate problem areas
+## Required capability areas and problems to solve
 
-| Area | Candidate problem to investigate | Example assistance |
+| Required area | Problem to solve | Example assistance |
 |---|---|---|
 | Everyday questions and context | Context may be repeated across separate conversations and tools. | Answer questions using only context the owner has provided or approved. |
 | Productivity | Calendar items, tasks, reminders, and daily plans may be managed separately. | Summarize the day, find conflicts, and help prepare a plan. |
@@ -44,7 +44,7 @@ The owner wants all six candidate capability areas from the planning discussion 
 | Email and messages | Finding, summarizing, or preparing communication can be repetitive. | Search or summarize allowed content and draft messages for review. |
 | Development and GitHub | Development context and repository work may be spread across tools. | Explain project status, help with code tasks, and support repository workflows. |
 
-These are candidate problems, not evidence that each is painful for the owner or a commitment to a feature design.
+The six areas are required product scope. The examples describe intended outcomes, while specific workflows and designs will be refined during planning.
 
 ## Product principles
 
@@ -67,7 +67,7 @@ These are candidate problems, not evidence that each is painful for the owner or
 
 ## First release
 
-The first useful release has not been selected. The owner wants the six candidate areas above represented in the overall project direction. Phase 1 must still identify a narrow first release that can be built and validated before later capabilities are scheduled.
+The first useful release has not been selected. It must fit within a phased plan that delivers all six required areas. Phase 1 will define a practical first slice and a sequence for completing the remaining required capabilities without dropping any of them.
 
 ## Success measures to define
 
@@ -82,7 +82,8 @@ Agree on a small set of observable measures after choosing the first use cases. 
 
 ## Open questions
 
-- Which three day-to-day problems should shape the first useful release?
+- Which required capability area should be implemented first, and what useful end-to-end workflow should anchor it?
+- What delivery sequence should cover all six required capability areas?
 - Which device should be the first supported client?
 - Which specific calendar, task, email, messaging, and GitHub services are in scope?
 - Which data can be processed by a hosted provider, and which should stay local?

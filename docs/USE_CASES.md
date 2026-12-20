@@ -2,7 +2,7 @@
 
 ## Status
 
-These are candidate use cases based on the owner’s requested long-term capability areas. They are for discussion and prioritization. They do not define approved integrations or first-release commitments.
+These use cases describe the six capability areas the owner has made mandatory parts of A.R.C.H.I.E.’s product scope. Their detailed flows will be refined during planning. Delivery can happen in phases, but no area is optional or removed from the overall scope.
 
 ## UC-001 — Ask a question using personal context
 
@@ -66,4 +66,4 @@ These are candidate use cases based on the owner’s requested long-term capabil
 
 ## Prioritization
 
-The owner has asked for all six areas to remain in the long-term project direction. The first-release use cases and their order still need to be chosen before implementation scope is committed.
+All six areas are required in the overall product scope. The first-release use cases and delivery order still need to be chosen. Sequencing determines when an area is built, not whether it belongs in A.R.C.H.I.E.
