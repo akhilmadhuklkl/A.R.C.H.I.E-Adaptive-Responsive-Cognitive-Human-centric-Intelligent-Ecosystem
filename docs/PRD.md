@@ -67,7 +67,24 @@ The six areas are required product scope. The examples describe intended outcome
 
 ## First release
 
-The first useful release has not been selected. It must fit within a phased plan that delivers all six required areas. Phase 1 will define a practical first slice and a sequence for completing the remaining required capabilities without dropping any of them.
+### Proposed first useful release
+
+The proposed first useful release is a desktop or web chat assistant for everyday questions that can use information the owner provides in the current conversation. It should make uncertainty clear, let the owner stop or correct the interaction, and avoid taking external actions. Persistent personal memory, service integrations, voice, and cross-device synchronization would follow after their requirements and privacy controls are designed.
+
+This is a planning proposal based on the current Windows development context. The owner has not yet confirmed the first client or approved the exact release boundary.
+
+### Proposed delivery sequence
+
+| Increment | Required area | Initial boundary | Main prerequisite |
+|---|---|---|---|
+| v0.1 | Everyday questions and context | Conversational assistant using context supplied in the active conversation. | Core assistant and an initial desktop or web interface. |
+| v0.2 | Software development and GitHub | Project and repository assistance, beginning with read and explain workflows. | Tool permissions, repository access, and reviewable change reporting. |
+| v0.3 | Productivity | Calendar, tasks, reminders, and daily overview, beginning with read-only assistance. | Specific services selected, permission scopes agreed, and time handling defined. |
+| v0.4 | Email and messaging | Search, summarize, and draft messages. Sending requires a review and confirmation flow. | Specific services, content access rules, recipient checks, and confirmation behavior. |
+| v0.5 | Safe automation and approved tools | Combine stable, individually approved workflows with previews and audit history. | Existing integrations have reliable permissions, failure handling, and user controls. |
+| v0.6 | Voice across supported devices | Add voice to the primary client, then extend to selected phone and wearable experiences. | Voice privacy controls and platform feasibility validated for each device. |
+
+All six areas remain required in the overall scope. The increment order is a proposal, not a delivery-date commitment. Each increment should be reviewed against user value, platform feasibility, cost, privacy, and security before implementation.
 
 ## Success measures to define
 
