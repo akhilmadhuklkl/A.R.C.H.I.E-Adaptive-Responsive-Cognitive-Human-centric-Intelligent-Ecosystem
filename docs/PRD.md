@@ -152,7 +152,7 @@ The owner confirmed desktop/web first, followed by mobile, Galaxy Watch 7, and o
 
 ## Owner-confirmed future service targets
 
-The owner identified Gmail, Google Calendar, WhatsApp, Instagram, and X (Twitter) as services to consider in later phases. Other social media services may be discussed later. Specific workflows, permission scopes, and write actions remain to be defined. These services are outside v0.1.
+The owner identified Gmail, Google Calendar, WhatsApp, Instagram, and X (Twitter) as services they use. They also frequently use Spotify, Strava, Zomato, and BookMyShow. These apps can be discussed and added to planning at any stage. Specific workflows, technical feasibility, permission scopes, and write actions remain to be defined. All are outside v0.1.
 
 ## Open questions
 

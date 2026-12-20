@@ -32,5 +32,5 @@ Record decisions here with context, options considered, outcome, and date. Use a
 ## 2026-12-20 — Future service targets
 
 - **Status:** Accepted as future targets
-- **Decision:** Include Gmail, Google Calendar, WhatsApp, Instagram, and X (Twitter) in later integration planning. Discuss other social media services later.
-- **Boundary:** Specific workflows, API feasibility, permissions, and write actions remain to be defined. These targets are outside the v0.1 scope.
+- **Decision:** Record Gmail, Google Calendar, WhatsApp, Instagram, and X (Twitter) as services the owner uses. Also record Spotify, Strava, Zomato, and BookMyShow as frequently used apps for later workflow discussions. Other social media services can be added later.
+- **Boundary:** Specific workflows, API feasibility, permissions, and write actions remain to be defined. These services are outside the v0.1 scope and may be added to planning at any stage.

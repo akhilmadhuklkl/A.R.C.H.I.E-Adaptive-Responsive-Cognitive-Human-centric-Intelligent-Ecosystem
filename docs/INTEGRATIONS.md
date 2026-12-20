@@ -19,14 +19,20 @@ This map separates tools and devices already present in the project context from
 
 | Service or provider | Possible role | Current status | Key validation needed |
 |---|---|---|---|
-| Google Calendar | Calendar summaries, scheduling, reminders. | Owner-confirmed future target. | Define workflow, read/write needs, permissions, and time-zone behavior. |
-| Gmail | Search, summarize, and draft email. | Owner-confirmed future target. | Define workflow, minimum scopes, retention limits, and send confirmation behavior. |
-| WhatsApp | Messaging assistance. | Owner-confirmed future target. | Define use cases and check supported interfaces and permissions. |
-| Instagram | Social media assistance to be discussed later. | Owner-confirmed future target. | Define allowed workflows and check supported interfaces and permissions. |
-| X (Twitter) | Social media assistance to be discussed later. | Owner-confirmed future target. | Define allowed workflows and check supported interfaces and permissions. |
-| Other social media services | Possible later social workflows. | Deferred for future discussion. | Identify the service and user need before adding it to the integration plan. |
+| Google Calendar | Calendar summaries, scheduling, reminders. | Owner-confirmed current service. | Define workflow, read/write needs, permissions, and time-zone behavior. |
+| Gmail | Search, summarize, and draft email. | Owner-confirmed current service. | Define workflow, minimum scopes, retention limits, and send confirmation behavior. |
+| WhatsApp | Messaging assistance. | Owner-confirmed current service. | Discuss use cases later and check supported interfaces and permissions. |
+| Instagram | Social media assistance. | Owner-confirmed current service. | Discuss use cases later and check supported interfaces and permissions. |
+| X (Twitter) | Social media assistance. | Owner-confirmed current service. | Discuss use cases later and check supported interfaces and permissions. |
+| Spotify | Music and listening-related assistance. | Owner-confirmed frequently used app. | Discuss desired workflow and supported interfaces later. |
+| Strava | Activity-related assistance. | Owner-confirmed frequently used app. | Discuss desired workflow, data boundaries, and supported interfaces later. |
+| Zomato | Restaurant and food-related assistance. | Owner-confirmed frequently used app. | Discuss desired workflow and any ordering or payment confirmation boundaries later. |
+| BookMyShow | Movie and event-related assistance. | Owner-confirmed frequently used app. | Discuss discovery and booking workflows later. Any purchase action would need separate explicit handling. |
+| Other social media services | Possible later social workflows. | Deferred for future discussion. | The list can be expanded at any stage after the service and desired workflow are discussed. |
 | OpenAI | Possible primary model provider. | Candidate, not selected. | Compare capability, privacy settings, cost, latency, and terms for the chosen use cases. |
 | Claude and Gemini | Possible additional model providers. | Optional candidates, not selected. | Add only if they solve a defined need and can be operated safely. |
+
+Apps named by the owner are inputs for later planning. Their inclusion here does not select an API, approve data access, or add them to v0.1.
 
 ## Workflow currently known
 
@@ -55,3 +61,4 @@ These are hypotheses based on the requested capabilities, not confirmed reports 
 - Which tools or actions must remain local or require your approval?
 - Should GitHub assistance start with reading and explaining, or include proposing code changes?
 - Which workflows should Gmail, Google Calendar, WhatsApp, Instagram, and X support in later phases?
+- Which workflows should Spotify, Strava, Zomato, or BookMyShow support if they are added later?
