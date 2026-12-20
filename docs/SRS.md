@@ -29,6 +29,8 @@ This is the draft specification for the owner-confirmed v0.1 desktop or web assi
 | QR-006 | Response-time and availability targets are measured before numeric limits are selected. | Numeric targets open |
 | QR-007 | The supported browsers or desktop runtime are stated before release. | Open pending client choice |
 
+Active context lifecycle, route isolation, reset, and overflow behavior are designed in [`CONVERSATION_CONTEXT.md`](CONVERSATION_CONTEXT.md).
+
 ## Data requirements
 
 - The application may use the current conversation content to answer within the active session.

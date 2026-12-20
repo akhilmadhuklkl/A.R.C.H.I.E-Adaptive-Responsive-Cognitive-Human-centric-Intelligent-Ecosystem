@@ -43,6 +43,7 @@ This checklist records what product planning has produced and what the next arch
 | Define deny-by-default authorization and delegated-agent boundaries. | Exit | See `docs/AUTHORIZATION_MODEL.md`; enforce checks at trusted API/tool boundaries. |
 | Define future tool execution and explicit approval flow. | Exit | See `docs/TOOL_EXECUTION_APPROVAL.md`; test confirmation binding, revocation, and duplicate-action handling. |
 | Define a provider-neutral inference contract for local and hosted routes. | Exit | See `docs/INFERENCE_PROVIDER_ABSTRACTION.md`; adapters pass contract tests without exposing provider SDK types. |
+| Define active conversation context lifecycle and session isolation. | Exit | See `docs/CONVERSATION_CONTEXT.md`; reset, route, and cross-session cases pass. |
 | Define explicit online/offline request routing and fallback behavior. | Exit | See `docs/REQUEST_ROUTING.md`; verify no silent local-to-hosted route changes. |
 | Compare client and server responsibility boundaries. | Before selection | See `docs/CLIENT_SERVER_BOUNDARIES.md`; choose only after the owner defines offline needs and client preference. |
 | Show how v0.1 acceptance checks can be tested. | Exit | Test strategy maps each acceptance area to a feasible test method and evidence. |
