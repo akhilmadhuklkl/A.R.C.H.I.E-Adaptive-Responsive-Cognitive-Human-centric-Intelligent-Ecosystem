@@ -105,9 +105,23 @@ This is a planning proposal based on the current Windows development context. Th
 
 All six areas remain required in the overall scope. The increment order is a proposal, not a delivery-date commitment. Each increment should be reviewed against user value, platform feasibility, cost, privacy, and security before implementation.
 
-## Success measures to define
+## Draft success measures
 
-Agree on a small set of observable measures after choosing the first use cases. Possible measures include task completion, usefulness ratings, time saved on a defined workflow, reliability, response time, and successful completion of user-approved actions. No targets have been approved yet.
+The measures below provide a way to evaluate the six required capability areas. Choose targets only after the first release and representative workflows are confirmed and a baseline can be measured.
+
+| Measure | How to evaluate it | Applies to |
+|---|---|---|
+| Workflow completion | Count representative requests that reach the expected outcome, including cases requiring clarification or recovery. | All areas |
+| Owner-rated usefulness | Ask the owner whether the result helped and what correction was needed. | All areas |
+| Correctness and grounding | Check whether answers and summaries match the available sources and clearly show uncertainty. | Questions, productivity, email and messages, development |
+| Permission and action safety | Confirm that tool actions follow granted permissions, consequential actions are previewed, and required approvals are recorded. The target for unapproved external actions is zero. | Automation, productivity, email and messages, development |
+| Reliability and recovery | Record completion, timeout, retry, cancellation, partial failure, and duplicate-action outcomes. | All areas |
+| Response time | Measure median and 95th percentile time for an agreed workflow without including unrelated waiting time. | All areas |
+| Voice usability | Test recognition, response timing, cancellation, recording-state visibility, and text alternatives on each supported device. | Voice and devices |
+| Accessibility | Complete representative flows using keyboard-only access and a screen reader, and check display scaling and non-color status cues. | All interfaces |
+| Operating cost | Measure model and service usage per completed workflow. | All areas using hosted services |
+
+Avoid collecting the contents of personal messages, calendar events, or conversations in measurement records unless there is a separately approved need. Prefer counts and operational metadata that do not reveal personal content. Numeric targets, sample sizes, and feedback frequency remain open until the first release scope and privacy requirements are reviewed.
 
 ## Constraints and assumptions
 
