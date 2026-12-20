@@ -30,6 +30,7 @@ Phase 2 — System architecture
 - Owner confirmed the listed daily/frequently used app inventory. Individual task sequences and desired assistant actions remain for later workflow planning.
 - Owner confirmed that A.R.C.H.I.E. must support online and offline operation and that no monthly spending limit is set for now.
 - Began Phase 2 with a local, hosted, hybrid, and native-client architecture options assessment in `docs/ARCHITECTURE_OPTIONS.md`; no final design or paid provider was selected.
+- Drafted a technology-neutral system context and trust-boundary model for online/offline paths in `docs/SYSTEM_CONTEXT.md`.
 
 ## In progress
 

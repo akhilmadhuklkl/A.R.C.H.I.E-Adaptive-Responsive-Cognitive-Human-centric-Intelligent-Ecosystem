@@ -38,7 +38,7 @@ This checklist records what product planning has produced and what the next arch
 | Compare local, hosted, and hybrid deployment approaches against the confirmed online/offline requirement. | Before selection | See `docs/ARCHITECTURE_OPTIONS.md`; obtain the owner's offline workflow preference before final selection. |
 | Use the implementation references and open questions as comparison inputs. | Before selection | See `docs/IMPLEMENTATION_NOTES.md`; record the chosen path and evidence in an architecture decision record. |
 | Compare provider/deployment approaches without sending real personal data during evaluation. | Before selection | Data-flow, cost, retention, credential, and access-control comparison. |
-| Define client/server boundaries, secret handling, error handling, and content-free operational logging. | Exit | Architecture diagram and interface notes trace these concerns. |
+| Define system context and trust boundaries for online and offline paths. | Exit | See `docs/SYSTEM_CONTEXT.md`; verify data-flow assumptions against the selected deployment before implementation. |
 | Show how v0.1 acceptance checks can be tested. | Exit | Test strategy maps each acceptance area to a feasible test method and evidence. |
 | Record unresolved owner decisions and their impact. | Exit | Updated decision register with no silent assumptions. |
 
