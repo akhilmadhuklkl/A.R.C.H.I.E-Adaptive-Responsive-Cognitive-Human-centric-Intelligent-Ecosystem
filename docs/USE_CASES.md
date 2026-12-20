@@ -4,6 +4,10 @@
 
 These use cases describe the six capability areas the owner has made mandatory parts of A.R.C.H.I.E.’s product scope. Their detailed flows will be refined during planning. Delivery can happen in phases, but no area is optional or removed from the overall scope.
 
+## Primary user context
+
+The initial user is the project owner. The planned device context includes a Windows computer, Android phone, and Samsung Galaxy Watch 7, subject to platform validation. The owner has not specified personal accessibility requirements, so the initial product baseline should include keyboard support, screen-reader semantics, readable scaling, non-color-only status cues, and text alternatives for voice.
+
 ## UC-001 — Ask a question using personal context
 
 - **Primary actor:** Project owner

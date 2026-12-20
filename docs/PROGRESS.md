@@ -10,6 +10,7 @@ Phase 1 — Product planning
 - Drafted the product vision, problem hypothesis, initial user, and six candidate problem areas in `docs/PRD.md`.
 - Captured six required capability workflows in `docs/USE_CASES.md`.
 - Drafted a phased delivery sequence for all six required capability areas and a proposed v0.1 boundary in `docs/PRD.md` and `docs/ROADMAP.md`.
+- Recorded a primary user profile and inclusive accessibility baseline in `docs/PRD.md` and `docs/USE_CASES.md`.
 
 ## In progress
 

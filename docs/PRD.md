@@ -18,6 +18,12 @@ The working hypothesis is that personal work is spread across conversations, pro
 
 The first intended user is the project owner, Akhil. The product will be planned around a single person’s workflows and devices first. Support for other users, teams, or commercial customers is outside the current definition.
 
+### Primary user profile
+
+The initial user is one person who wants a personal assistant to help across a Windows computer, an Android phone, and a Samsung Galaxy Watch 7. The project owner is also using ChatGPT for planning and Codex for implementation. The product should make it easy to understand what ARCHIE knows, what tool it is using, and what it is about to do, especially when a request crosses from conversation into an external action.
+
+The device list comes from the project vision and should be confirmed before device-specific work begins. The owner has not stated individual accessibility requirements. Until they do, the product should use inclusive defaults such as keyboard support, clear focus order, screen-reader labels, readable display scaling, status indicators that do not rely only on color, and text alternatives for voice interactions.
+
 ## Product goals
 
 The following are draft goals for the full project direction:
