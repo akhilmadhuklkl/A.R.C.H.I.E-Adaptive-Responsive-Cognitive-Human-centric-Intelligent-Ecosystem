@@ -14,6 +14,7 @@ Phase 1 — Product planning
 - Started the current tools and workflow map in `docs/INTEGRATIONS.md`, with confirmed context separated from integration candidates and unvalidated pain hypotheses.
 - Drafted privacy and user-control expectations in `docs/PRD.md` and `docs/SECURITY.md`.
 - Added a draft success-measurement framework for all six required capability areas in `docs/PRD.md`; numeric targets await first-release scope and baseline data.
+- Recorded known cost categories and unresolved operating constraints in `docs/PRD.md`; spending cap and offline expectations remain open.
 
 ## In progress
 

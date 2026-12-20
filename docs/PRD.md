@@ -130,6 +130,18 @@ Avoid collecting the contents of personal messages, calendar events, or conversa
 - Provider cost, platform rules, permissions, and API access may constrain implementation.
 - Personal data handling must be defined before integrating real accounts or storing personal memory.
 
+## Budget and operating constraints
+
+- No monthly development or operating budget has been set.
+- Model API usage may have charges separate from ChatGPT Plus or other consumer subscriptions. Confirm the current billing arrangements for any selected provider before implementation.
+- Costs to account for include model and speech APIs, hosting, database and backup storage, monitoring, mobile distribution, and any required domains or certificates.
+- The first user is one project owner. A multi-user scale target is not defined.
+- Availability, offline operation, and response-time targets have not been agreed.
+- Do not add optional providers or infrastructure until a required workflow justifies their cost and maintenance burden.
+- Cost limits, usage alerts, and per-feature usage visibility should be considered before connecting paid services.
+
+The project should not commit to a provider or deployment model until the owner sets an acceptable budget and chooses the first useful workflows.
+
 ## Open questions
 
 - Which required capability area should be implemented first, and what useful end-to-end workflow should anchor it?
