@@ -11,10 +11,12 @@ Phase 1 — Product planning
 - Captured six required capability workflows in `docs/USE_CASES.md`.
 - Drafted a phased delivery sequence for all six required capability areas and a proposed v0.1 boundary in `docs/PRD.md` and `docs/ROADMAP.md`.
 - Recorded a primary user profile and inclusive accessibility baseline in `docs/PRD.md` and `docs/USE_CASES.md`.
+- Started the current tools and workflow map in `docs/INTEGRATIONS.md`, with confirmed context separated from integration candidates and unvalidated pain hypotheses.
 
 ## In progress
 
 - Review the proposed first client, v0.1 boundary, and delivery order with the project owner.
+- Validate current daily tools and pain points with the project owner.
 
 ## Next
 

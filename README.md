@@ -28,6 +28,7 @@ The long-term vision may include conversational assistance, personal memory, pro
 - [Software requirements](docs/SRS.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Use cases](docs/USE_CASES.md)
+- [Current tools and integration map](docs/INTEGRATIONS.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Security and privacy](docs/SECURITY.md)
 - [Decisions](docs/DECISIONS.md)
