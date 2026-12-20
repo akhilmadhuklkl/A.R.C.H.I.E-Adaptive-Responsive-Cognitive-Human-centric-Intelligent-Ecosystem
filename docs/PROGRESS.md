@@ -12,6 +12,7 @@ Phase 1 — Product planning
 - Drafted a phased delivery sequence for all six required capability areas and a proposed v0.1 boundary in `docs/PRD.md` and `docs/ROADMAP.md`.
 - Recorded a primary user profile and inclusive accessibility baseline in `docs/PRD.md` and `docs/USE_CASES.md`.
 - Started the current tools and workflow map in `docs/INTEGRATIONS.md`, with confirmed context separated from integration candidates and unvalidated pain hypotheses.
+- Drafted privacy and user-control expectations in `docs/PRD.md` and `docs/SECURITY.md`.
 
 ## In progress
 

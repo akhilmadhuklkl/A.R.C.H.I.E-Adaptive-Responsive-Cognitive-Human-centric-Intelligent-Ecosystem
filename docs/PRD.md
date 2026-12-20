@@ -62,6 +62,19 @@ The six areas are required product scope. The examples describe intended outcome
 - Deliver small, useful capabilities before broadening scope.
 - Design for accessibility, reliability, and maintainability.
 
+## Draft privacy and user-control expectations
+
+- Explain which account or data source a capability will access before the owner connects it.
+- Request the smallest permission set that supports the approved workflow, and separate read access from write access where the service allows it.
+- Let the owner disconnect an integration and revoke its access.
+- Do not store persistent personal memory without a clear, owner-controlled policy. The owner should be able to inspect, correct, and delete stored memories.
+- Define retention and deletion behavior for conversations, logs, voice transcripts, and backups before collecting real personal data.
+- Treat messages, documents, and other external content as untrusted input when it could affect a tool action.
+- Show the intended target and changes before consequential actions, and require an appropriate confirmation before sending messages or making external changes.
+- Do not place credentials, provider keys, or private personal data in source control.
+
+The first release proposal has no integration access and no persistent personal memory. Whether later processing runs locally, through hosted providers, or through a mix remains an open architecture decision.
+
 ## Draft non-goals and boundaries
 
 - Recreating fictional movie capabilities or implying human-level judgment.
