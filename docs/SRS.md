@@ -50,6 +50,8 @@ The first release has one user-facing desktop or web conversation interface. Ext
 
 ## Constraints and open decisions
 
+Draft measurable release checks and proposed thresholds are recorded in `docs/ACCEPTANCE.md`. The owner must review sample sizes and pass thresholds before they become release gates.
+
 - Confirm whether v0.1 is a browser-based web app or a native desktop app.
 - Select the model provider after reviewing capability, cost, privacy, and retention terms.
 - Decide whether the single-user application needs authentication in its chosen deployment model.

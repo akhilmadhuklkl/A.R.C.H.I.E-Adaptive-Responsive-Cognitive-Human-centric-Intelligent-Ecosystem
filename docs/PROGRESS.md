@@ -18,6 +18,7 @@ Phase 1 — Product planning
 - Owner confirmed desktop/web v0.1, the later mobile/watch/gadget direction, and Gmail, Google Calendar, WhatsApp, Instagram, and X as future service targets.
 - Owner identified Spotify, Strava, Zomato, and BookMyShow as frequently used apps for later workflow discussions.
 - Drafted the v0.1 software requirements, including functional checks and explicit exclusions, in `docs/SRS.md`.
+- Drafted measurable v0.1 release checks, test evidence expectations, and proposed thresholds in `docs/ACCEPTANCE.md`; owner review remains open.
 
 ## In progress
 
