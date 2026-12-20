@@ -40,6 +40,39 @@ Security and privacy requirements must be designed into each phase. This file is
 
 The phrase “no persistent memory” means the A.R.C.H.I.E. application does not retain conversation history as personal memory across sessions. It does not mean that text is never processed or retained by a selected model provider, nor does it automatically prevent operating-system, browser, network, or provider records. Those boundaries must be explained and reviewed before the app handles real personal context. Until then, use synthetic or non-sensitive test data.
 
+## v0.1 security threats and trust boundaries
+
+**Status:** Draft threat review for planning. This is not a code audit or penetration test. Revisit after selecting the app architecture, provider, and deployment model.
+
+### Trust boundaries
+
+1. The owner and their browser or desktop client provide prompts and receive responses.
+2. The A.R.C.H.I.E. application, if implemented with a server component, handles requests and provider credentials.
+3. A model provider may receive conversation text and return generated content.
+4. Build dependencies, hosting, and operational tooling may affect the application and its data.
+
+There are no service connectors, action tools, persistent memory stores, or automation paths in the v0.1 scope. Any such capability changes this review and needs a new permission and threat assessment.
+
+### Threats and planned mitigations
+
+| Threat | v0.1 impact | Planned mitigation and verification |
+|---|---|---|
+| Provider credential exposed in browser bundle, repository, or logs | Unauthorized provider use, cost, or account abuse. | Keep credentials server-side or in an approved secret store, redact errors, scan changes for secrets, and verify built client assets contain no key. |
+| Cross-site scripting or unsafe rendering of model output | Malicious content could execute in the client or mislead the owner. | Render responses as text or through a safe renderer, escape untrusted content, avoid unsafe HTML execution, and test with hostile markup examples. |
+| Prompt injection or deceptive instructions in conversation content | Could manipulate responses or future tools. | Treat conversation text as untrusted input, preserve explicit scope constraints, and expose no external action tools in v0.1. Test representative adversarial prompts. |
+| Unauthenticated access to a remotely hosted instance | Another person could use the assistant or consume provider quota. | Decide deployment exposure and authentication before remote deployment. Do not publish a personal instance until access control is defined and tested. |
+| Sensitive content retained in logs, crash reports, browser storage, or provider systems | Privacy loss beyond the active session. | Apply content-free logging, avoid app-side persistence, test reset/restart behavior, and review provider and telemetry retention before real personal data. |
+| Request flooding or unusually large prompts | Cost spikes, degraded service, or denial of use. | Set request and input-size limits appropriate to the chosen architecture, add usage monitoring, and establish a spending limit before production use. |
+| Vulnerable or compromised dependencies/build pipeline | Malicious code or data exposure. | Use maintained dependencies, review lockfile changes, run available dependency and secret checks, and restrict build/deploy credentials. Final controls depend on the selected stack. |
+| Network or provider failure reported as a successful answer | User may rely on an incomplete or fabricated result. | Show clear errors, preserve retry behavior, and ensure failures cannot be mistaken for a completed response. |
+
+### Residual risks and release gates
+
+- Provider-side data handling cannot be controlled solely by the A.R.C.H.I.E. client. Review and disclose it before sending real personal context.
+- A web application cannot guarantee deletion of browser, operating-system, network, or provider records. State the boundary accurately.
+- Authentication, rate limiting, secure headers, dependency scanning, deployment secrets, and monitoring depend on architecture decisions that are still open.
+- Before release, inspect the actual implementation, run security and dependency checks supported by the chosen stack, test the reset and failure cases, and resolve all critical or high-severity findings.
+
 ## Decisions still needed
 
 - Which data can be sent to model or speech providers?
@@ -48,6 +81,8 @@ The phrase “no persistent memory” means the A.R.C.H.I.E. application does no
 - Which actions require confirmation, and what evidence should be kept after execution?
 - What export and deletion behavior is required for account data and backups?
 - Which model-provider processing and retention terms are acceptable for active conversation text?
+
+## Ongoing security controls
 
 - Never commit credentials, API keys, tokens, or private user data.
 - Request only the permissions needed for an approved capability.
