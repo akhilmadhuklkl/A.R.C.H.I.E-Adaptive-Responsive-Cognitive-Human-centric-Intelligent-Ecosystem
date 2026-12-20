@@ -34,6 +34,12 @@ The product direction and v0.1 boundary have owner confirmation. The items below
 - **Decision:** The project owner reviewed and confirmed the current Product Requirements Document (`docs/PRD.md`). Retain the documented product direction, required capability areas, proposed delivery sequence, v0.1 boundary, and recorded assumptions as the approved planning baseline.
 - **Boundary:** This confirmation does not close separately listed decisions about a specific v0.1 workflow, client type, provider, budget, operating limits, supported environment, or later service workflows. Future changes to the PRD should be recorded as a new dated decision or revision.
 
+## 2026-12-20 — Daily tool inventory confirmation
+
+- **Status:** Confirmed by owner for planning
+- **Decision:** Treat Gmail, Google Calendar, WhatsApp, Instagram, X (Twitter), Spotify, Strava, Zomato, and BookMyShow as part of the owner's current daily or frequently used tool inventory.
+- **Boundary:** This confirms the tool inventory only. It does not grant account access or choose specific workflows, permissions, write actions, or release timing. Those details may be discussed in the relevant later increment.
+
 ## 2026-12-20 — Required product capability scope
 
 - **Status:** Accepted

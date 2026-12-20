@@ -17,6 +17,8 @@ This map separates tools and devices already present in the project context from
 
 ## Possible service integrations
 
+The owner confirms the listed tools and apps as part of the current daily/frequently used tool set. This validates the inventory for planning. It does not define a concrete task sequence, approve account access, or select an integration. Workflow details can be discussed and recorded when the relevant product increment is planned.
+
 | Service or provider | Possible role | Current status | Key validation needed |
 |---|---|---|---|
 | Google Calendar | Calendar summaries, scheduling, reminders. | Owner-confirmed current service. | Define workflow, read/write needs, permissions, and time-zone behavior. |
@@ -53,7 +55,7 @@ The owner confirmed desktop or web first, then mobile, Galaxy Watch 7, and other
 | Finding and preparing messages may be repetitive. | Search and drafting could reduce effort while the owner retains control over sending. | Confirm which messaging services are used and which communication tasks are safe to assist with. |
 | Development work may need repository context and status checks. | A project-aware assistant could reduce manual lookup across issues, code, and documentation. | Identify the GitHub workflows that matter first and which actions should remain read-only. |
 
-These are hypotheses based on the requested capabilities, not confirmed reports of daily pain.
+These are hypotheses based on the requested capabilities, not confirmed reports of daily pain. The owner has confirmed the current tool inventory. Specific repeated tasks, pain points, and desired assistant actions remain to be documented as individual workflows in later planning.
 
 ## Owner input needed
 

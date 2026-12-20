@@ -27,6 +27,7 @@ Phase 1 — Product planning
 - Documented v0.1 request failure, timeout, retry, cancellation, reset, and privacy-safe diagnostics in `docs/FAILURE_RECOVERY.md`.
 - Recorded Phase 1 evidence, lessons, and remaining dependencies in `docs/PHASE1_REVIEW.md`; Phase 1 remains in progress pending owner workflow validation and open decisions.
 - Owner reviewed and confirmed the current PRD. Product direction and documented v0.1 boundary are the approved planning baseline; separate open decisions remain tracked.
+- Owner confirmed the listed daily/frequently used app inventory. Individual task sequences and desired assistant actions remain for later workflow planning.
 
 ## In progress
 
