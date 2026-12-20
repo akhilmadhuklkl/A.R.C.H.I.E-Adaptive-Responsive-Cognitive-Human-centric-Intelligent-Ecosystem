@@ -25,6 +25,7 @@ Phase 1 — Product planning
 - Reviewed Phase 1 outputs and documented Phase 2 architecture entry/exit checks and dependencies in `docs/PHASE_GATES.md`.
 - Added implementation constraints and official platform, accessibility, and security references in `docs/IMPLEMENTATION_NOTES.md`; no client or stack was selected.
 - Documented v0.1 request failure, timeout, retry, cancellation, reset, and privacy-safe diagnostics in `docs/FAILURE_RECOVERY.md`.
+- Recorded Phase 1 evidence, lessons, and remaining dependencies in `docs/PHASE1_REVIEW.md`; Phase 1 remains in progress pending owner workflow validation and open decisions.
 
 ## In progress
 
@@ -33,6 +34,7 @@ Phase 1 — Product planning
 
 ## Next
 
-- Confirm measurable acceptance criteria for the v0.1 desktop or web workflow.
-- Refine the product and software requirements documents.
-- Select architecture options based on those requirements.
+- Validate the specific v0.1 workflow and current daily pain points with the project owner.
+- Compare browser-based web and native desktop options, then record a recommendation for owner review.
+- Review proposed acceptance thresholds and supported environment assumptions with the project owner.
+- Resolve provider, data handling, cost, and access-control decisions before implementation or remote deployment.
