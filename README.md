@@ -6,7 +6,9 @@ A.R.C.H.I.E. is a personal AI assistant project inspired by fictional assistants
 
 ## Project status
 
-This repository is at the product planning stage. Product scope, architecture, technology choices, integrations, and delivery dates remain to be defined and validated.
+🚧 **Work in progress — please wait for the first stable release before using or relying on A.R.C.H.I.E.**
+
+Development is underway, beginning with product planning. Features, architecture, integrations, and timelines are still being defined and may change. A stable release will be announced here when the project is ready.
 
 ## Guiding principles
 
