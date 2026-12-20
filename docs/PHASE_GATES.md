@@ -1,0 +1,51 @@
+# Phase Gates and Dependencies
+
+## Purpose
+
+This checklist records what product planning has produced and what the next architecture phase may safely explore. It does not authorize implementation, select a technology, or close owner decisions that remain open.
+
+## Phase 1 product-planning review
+
+### Outputs available
+
+- Owner-confirmed overall scope includes all six required capability areas.
+- Owner-confirmed first direction is a desktop or web conversation using active-conversation context, without persistent memory or external actions.
+- Product goals, use-case drafts, proposed release sequence, SRS, and draft v0.1 acceptance checks are recorded.
+- Current and frequently used apps are recorded for later workflow discussions. No app integration is selected for v0.1.
+- Privacy data flow and draft security threats are recorded, including known provider and deployment boundaries.
+- Open decisions identify who decides and when each decision must be closed.
+
+### Remaining owner inputs
+
+- Choose a useful end-to-end v0.1 workflow and confirm browser-based web or native desktop direction before committing the client design.
+- Review proposed acceptance sample sizes and thresholds. Response-time and spending limits can wait until a baseline and provider costs are known.
+- State specific accessibility needs and supported browser/OS preferences before finalizing release test coverage.
+- Review provider data handling before real personal conversation content is sent.
+
+### Phase 1 exit assessment
+
+**Assessment:** Product planning is sufficiently documented to begin architecture option analysis. It is not yet sufficient to lock a v0.1 implementation architecture or release plan. This assessment is a planning checkpoint and does not mark Phase 1 fully approved by the owner.
+
+## Phase 2 architecture entry and exit checks
+
+| Check | Entry or exit | Evidence required |
+|---|---|---|
+| Keep the six required capability areas in the product scope. | Entry | Architecture options preserve a path for each area, even if v0.1 implements only conversation. |
+| Maintain the v0.1 boundary of active-conversation context with no app-managed persistent memory or external actions. | Entry | Data-flow and component diagrams show no memory store or integration/action connector for v0.1. |
+| Compare browser web and native desktop options against owner workflow, accessibility, privacy, cost, and maintenance. | Before selection | Written comparison with trade-offs and supported environment assumptions. |
+| Compare provider/deployment approaches without sending real personal data during evaluation. | Before selection | Data-flow, cost, retention, credential, and access-control comparison. |
+| Define client/server boundaries, secret handling, error handling, and content-free operational logging. | Exit | Architecture diagram and interface notes trace these concerns. |
+| Show how v0.1 acceptance checks can be tested. | Exit | Test strategy maps each acceptance area to a feasible test method and evidence. |
+| Record unresolved owner decisions and their impact. | Exit | Updated decision register with no silent assumptions. |
+
+## Dependencies and current blockers
+
+- Architecture exploration can proceed using options and documented assumptions.
+- Selecting a final client architecture depends on the initial workflow and client preference.
+- Connecting a provider or sending personal content depends on provider review, data-handling decision, and credential design.
+- Public or remote deployment depends on an access-control decision and corresponding threat review.
+- Release sign-off depends on owner review of acceptance limits and results from the selected implementation.
+
+## Review rule
+
+Update this checklist when scope, data flow, deployment exposure, integrations, or device targets change. A phase gate records evidence and unresolved dependencies. It does not imply that a future phase is implemented or released.

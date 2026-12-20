@@ -32,3 +32,5 @@ The proposed v0.1 client uses the current Windows development context as a start
 15. Production readiness — complete security, privacy, reliability, operations, and release work.
 
 Security, privacy, and quality work should continue throughout development. No timeline is committed.
+
+Phase transition evidence and the distinction between architecture exploration and implementation approval are recorded in `docs/PHASE_GATES.md`.

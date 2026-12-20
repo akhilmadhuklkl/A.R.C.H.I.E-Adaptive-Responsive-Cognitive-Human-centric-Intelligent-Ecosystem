@@ -22,6 +22,7 @@ Phase 1 — Product planning
 - Completed a draft v0.1 privacy impact review in `docs/SECURITY.md`, including active-session data flow, provider retention boundary, logging controls, and release gates.
 - Reviewed open product decisions and documented their decision owners and closure points in `docs/DECISIONS.md`.
 - Completed a draft v0.1 threat and trust-boundary review in `docs/SECURITY.md`; implementation testing remains a later release gate.
+- Reviewed Phase 1 outputs and documented Phase 2 architecture entry/exit checks and dependencies in `docs/PHASE_GATES.md`.
 
 ## In progress
 
