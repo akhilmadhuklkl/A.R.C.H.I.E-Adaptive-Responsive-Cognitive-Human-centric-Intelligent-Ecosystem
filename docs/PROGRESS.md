@@ -7,13 +7,15 @@ Phase 1 — Product planning
 ## Completed
 
 - Established project identity and initial repository documentation scaffold.
+- Drafted the product vision, problem hypothesis, initial user, and six candidate problem areas in `docs/PRD.md`.
+- Captured six candidate workflows in `docs/USE_CASES.md`.
 
 ## In progress
 
-- Define first release goals, use cases, and constraints with the project owner.
+- Select and prioritize first-release use cases with the project owner.
 
 ## Next
 
-- Prioritize the first capabilities and agree on measurable acceptance criteria.
+- Confirm a narrow first-release scope and measurable acceptance criteria.
 - Refine the product and software requirements documents.
 - Select architecture options based on those requirements.

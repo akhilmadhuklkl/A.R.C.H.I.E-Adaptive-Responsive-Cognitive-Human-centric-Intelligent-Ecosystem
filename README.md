@@ -2,7 +2,7 @@
 
 **Adaptive Responsive Cognitive Human-centric Intelligent Ecosystem**
 
-A.R.C.H.I.E. is a personal AI assistant project inspired by fictional assistants such as J.A.R.V.I.S. and F.R.I.D.A.Y. The goal is to build a useful, human-centered assistant that can understand requests, work with approved tools, and grow across devices over time.
+A.R.C.H.I.E. is a personal AI assistant project inspired by J.A.R.V.I.S. and F.R.I.D.A.Y. The long-term direction includes everyday questions and context, productivity, voice across supported devices, safe automation, email and messaging help, and software development workflows. These areas will be introduced in phases, with the first release still to be prioritized.
 
 ## Project status
 

@@ -1,44 +1,90 @@
 # Product Requirements Document
 
-## Summary
+## Product identity
 
-A.R.C.H.I.E. (Adaptive Responsive Cognitive Human-centric Intelligent Ecosystem) is a planned personal AI assistant. Its product direction is inspired by fictional assistants J.A.R.V.I.S. and F.R.I.D.A.Y., with practical capabilities to be selected and delivered incrementally.
+**A.R.C.H.I.E.** means **Adaptive Responsive Cognitive Human-centric Intelligent Ecosystem**. It is a personal AI assistant project inspired by the fictional assistants J.A.R.V.I.S. and F.R.I.D.A.Y. in the *Iron Man* films.
 
-## Problem and opportunity
+## Product vision
 
-Define the everyday problems the assistant should solve, who it serves, and why existing tools do not meet those needs.
+Build a capable, approachable personal assistant that helps its owner understand and use personal context, organize everyday work, interact through natural conversation and voice, and safely use approved tools across selected devices. The assistant should feel coherent as it grows, while keeping the owner informed and in control of personal data and consequential actions.
+
+This vision describes the intended direction. It does not promise movie-level abilities or a specific implementation.
+
+## Problem hypothesis
+
+The working hypothesis is that personal work is spread across conversations, productivity services, devices, and development tools. The owner may need to repeat context, switch between separate tools, and manually coordinate tasks that could be assisted by one user-controlled interface. This hypothesis should be validated against the owner’s actual daily workflows before the first release is selected.
+
+## Initial user
+
+The first intended user is the project owner, Akhil. The product will be planned around a single person’s workflows and devices first. Support for other users, teams, or commercial customers is outside the current definition.
 
 ## Product goals
 
-To be defined with the project owner.
+The following are draft goals for the full project direction:
 
-## Non-goals
+1. Help the owner get useful answers using relevant context they choose to provide.
+2. Support calendar, task, reminder, and daily planning workflows.
+3. Provide voice interaction where the chosen platforms support it.
+4. Use approved tools and automate workflows with clear user controls.
+5. Assist with email and messaging workflows while making external actions reviewable.
+6. Support software development and GitHub workflows.
+7. Grow toward a consistent experience across selected laptop, phone, and wearable devices.
+8. Protect personal data through clear permissions, data minimization, retention controls, and deletion paths.
 
-To be defined with the project owner.
+The owner wants all six candidate capability areas from the planning discussion included in the long-term direction. Their sequence and inclusion in the first useful release remain open. They will be introduced in phases as their value, technical feasibility, and privacy implications are confirmed.
 
-## Users and context
+## Candidate problem areas
 
-Initial user: the project owner. Broader audiences and supported contexts are undecided.
+| Area | Candidate problem to investigate | Example assistance |
+|---|---|---|
+| Everyday questions and context | Context may be repeated across separate conversations and tools. | Answer questions using only context the owner has provided or approved. |
+| Productivity | Calendar items, tasks, reminders, and daily plans may be managed separately. | Summarize the day, find conflicts, and help prepare a plan. |
+| Voice and devices | Switching to a screen may be inconvenient for quick requests. | Offer voice input and concise responses on supported devices. |
+| Automation and tools | Repeating a workflow across tools can take time and create mistakes. | Prepare or execute approved steps with previews and confirmations. |
+| Email and messages | Finding, summarizing, or preparing communication can be repetitive. | Search or summarize allowed content and draft messages for review. |
+| Development and GitHub | Development context and repository work may be spread across tools. | Explain project status, help with code tasks, and support repository workflows. |
 
-## Candidate capabilities
+These are candidate problems, not evidence that each is painful for the owner or a commitment to a feature design.
 
-- Conversational assistance and context handling
-- User-controlled personal memory
-- Productivity and service integrations
-- Automation with appropriate confirmation and auditability
-- Voice interaction
-- Experiences across selected devices
+## Product principles
 
-These are candidates for prioritization, not approved requirements.
+- Keep the owner in control of consequential actions.
+- Ask for the least access needed for each approved capability.
+- Make tool activity, data access, and outcomes understandable.
+- Allow the owner to inspect and manage stored personal context.
+- Treat external content as untrusted when it can influence tools or actions.
+- Deliver small, useful capabilities before broadening scope.
+- Design for accessibility, reliability, and maintainability.
 
-## Requirements and acceptance criteria
+## Draft non-goals and boundaries
 
-To be defined after prioritizing initial use cases.
+- Recreating fictional movie capabilities or implying human-level judgment.
+- Taking consequential external actions without appropriate user control.
+- Collecting or retaining personal data without a defined purpose and policy.
+- Choosing every device, service, or model provider before validating the first use cases.
+- Treating the initial planning backlog as a promise of delivery dates or features.
+- Building a multi-user commercial service before the personal assistant is validated.
+
+## First release
+
+The first useful release has not been selected. The owner wants the six candidate areas above represented in the overall project direction. Phase 1 must still identify a narrow first release that can be built and validated before later capabilities are scheduled.
+
+## Success measures to define
+
+Agree on a small set of observable measures after choosing the first use cases. Possible measures include task completion, usefulness ratings, time saved on a defined workflow, reliability, response time, and successful completion of user-approved actions. No targets have been approved yet.
+
+## Constraints and assumptions
+
+- No technology stack, model provider, deployment model, or integration has been selected.
+- Supported devices and operating systems are still to be confirmed.
+- Provider cost, platform rules, permissions, and API access may constrain implementation.
+- Personal data handling must be defined before integrating real accounts or storing personal memory.
 
 ## Open questions
 
-- What are the first three problems A.R.C.H.I.E. should solve?
-- Which operating systems and devices are in the first release?
-- Which data sources and integrations are in scope?
-- What should run locally and what may use cloud services?
-- What privacy, budget, and offline-use constraints apply?
+- Which three day-to-day problems should shape the first useful release?
+- Which device should be the first supported client?
+- Which specific calendar, task, email, messaging, and GitHub services are in scope?
+- Which data can be processed by a hosted provider, and which should stay local?
+- What budget, offline-use, and availability limits should guide architecture?
+- What measurable result would make the first release useful to the owner?
