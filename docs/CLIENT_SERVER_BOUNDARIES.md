@@ -37,6 +37,10 @@ Phase 2 design comparison. The first client is desktop/web-first, but browser we
 - Exclude conversation content from routine logs and diagnostics.
 - Show connection, timeout, cancellation, and incomplete-response states accurately.
 
-## Selection status
+## Owner-confirmed direction
 
-No option is selected. Selection depends on the owner’s minimum useful offline workflow, web versus native client preference, device resource tolerance, and later mobile/watch plans. A desktop client/server split can be finalized after these inputs and provider/deployment constraints are reviewed.
+The first client is a browser-based web app. Native Windows is not needed for the initial client. The owner requires all assistant functionality to work online and offline. This feature-parity requirement is recorded, while the design still needs to define local models/data, required device resources, and how network-dependent third-party services behave when disconnected.
+
+For the initial web client, the browser owns UI and active-session interaction. Offline inference must execute locally in the browser or through a local component available to the browser. Online inference may use a separately selected service/provider only with explicit routing and reviewed data handling. Do not silently send a request online when the local route is unavailable. A PWA can cache the app shell, but that alone does not provide model inference or live service data offline.
+
+Native Windows apps are installed Windows programs that can access Windows-specific APIs and follow Windows packaging/update paths. They can be useful when deeper OS integration is needed, but bring Windows-specific implementation and maintenance. They are not inherently offline and are not needed for the browser-first v0.1 direction.

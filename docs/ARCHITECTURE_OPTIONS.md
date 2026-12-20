@@ -19,12 +19,22 @@ The online/offline requirement cannot be satisfied by an online-only model endpo
 
 No option is recommended as final until the owner defines the minimum useful offline workflow and confirms the first client preference. The project has no monthly spending limit set for now, so this assessment does not authorize paid infrastructure or provider usage.
 
+## Owner-confirmed direction
+
+The owner selected a browser-based web app as the first client, followed by later consideration of mobile, tablet, watch, and other platforms. The owner also requires all assistant functionality to work both online and offline. A native Windows app is not needed for the initial client.
+
+Feature parity across online and offline modes is recorded as a requirement. Meeting it will require local equivalents for capabilities that currently depend on network services, plus local access to any required data. Live third-party information and actions cannot be assumed available without connectivity. Each feature will need an explicit offline implementation and test.
+
+## Native Windows app explanation
+
+A native Windows app is installed and runs as a Windows program, typically with a Windows-specific framework such as WinUI 3 and the Windows App SDK. Compared with a browser-based client, it can integrate more directly with Windows windowing, notifications, packaging, and device APIs. It also needs its own Windows packaging, installation, update, compatibility, and maintenance work. It can still use web services and is not automatically offline-capable. A browser-based PWA can also be installable and support selected offline behaviors, so “installed” does not require choosing a native Windows app.
+
 ## Decision inputs needed
 
 - Which tasks must A.R.C.H.I.E. complete without internet, and which can show a clear “online connection required” message?
 - Is a smaller local model acceptable offline if online answers can use a stronger hosted model?
 - What device resources and local disk use are acceptable on the first Windows computer?
-- Should the client be browser-based web or native desktop for the initial release?
+- What local model/data and device-resource limits are acceptable to deliver feature parity offline?
 - Before any paid option is enabled, what spending cap or explicit approval approach should apply?
 
 ## References

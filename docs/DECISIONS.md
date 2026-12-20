@@ -65,3 +65,10 @@ The product direction and v0.1 boundary have owner confirmation. The items below
 - **Status:** Accepted as future targets
 - **Decision:** Record Gmail, Google Calendar, WhatsApp, Instagram, and X (Twitter) as services the owner uses. Also record Spotify, Strava, Zomato, and BookMyShow as frequently used apps for later workflow discussions. Other social media services can be added later.
 - **Boundary:** Specific workflows, API feasibility, permissions, and write actions remain to be defined. These services are outside the v0.1 scope and may be added to planning at any stage.
+
+
+## 2026-12-20 — Browser-first client and online/offline feature parity
+
+- **Status:** Confirmed by owner for product direction
+- **Decision:** Build the first client as a browser-based web app. Consider mobile, tablet, watch, and other platforms later. The owner requires all assistant functionality to work both online and offline. A native Windows app is not needed for the initial client.
+- **Boundary:** Feature parity is a requirement, not yet a validated implementation design. Local models, local data needs, device resource limits, and the behavior of live third-party services without connectivity must be designed and tested. No external account integration or paid service is selected by this decision.

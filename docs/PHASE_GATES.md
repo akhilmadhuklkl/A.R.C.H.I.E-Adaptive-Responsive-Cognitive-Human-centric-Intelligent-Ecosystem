@@ -21,7 +21,7 @@ This checklist records what product planning has produced and what the next arch
 - Review proposed acceptance sample sizes and thresholds. Response-time and availability limits can be set after a baseline.
 - State specific accessibility needs and supported browser/OS preferences before finalizing release test coverage.
 - Review provider data handling before real personal conversation content is sent.
-- Define offline v0.1 behavior during architecture analysis. The owner confirmed both online and offline operation as an overall requirement.
+- Define offline v0.1 behavior during architecture analysis. The owner requires all assistant functionality to work in both modes. The local model/data design and third-party live-service behavior still need validation.
 - Discuss a spending limit before enabling paid providers or infrastructure. No monthly limit is set for now.
 
 ### Phase 1 exit assessment
