@@ -24,6 +24,7 @@ Phase 1 — Product planning
 - Completed a draft v0.1 threat and trust-boundary review in `docs/SECURITY.md`; implementation testing remains a later release gate.
 - Reviewed Phase 1 outputs and documented Phase 2 architecture entry/exit checks and dependencies in `docs/PHASE_GATES.md`.
 - Added implementation constraints and official platform, accessibility, and security references in `docs/IMPLEMENTATION_NOTES.md`; no client or stack was selected.
+- Documented v0.1 request failure, timeout, retry, cancellation, reset, and privacy-safe diagnostics in `docs/FAILURE_RECOVERY.md`.
 
 ## In progress
 

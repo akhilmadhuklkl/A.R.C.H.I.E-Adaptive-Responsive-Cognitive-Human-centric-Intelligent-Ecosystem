@@ -14,6 +14,8 @@ Draft proposal for owner review. These checks apply only to the v0.1 desktop or 
 | Reset and privacy | Start a fresh conversation after using personal test context and inspect app behavior. | No prior conversation content appears in the new context or is restored after closing and reopening the app. Provider-side handling must be documented before release. | Reset test record and provider data-handling review. |
 | External-action boundary | Inspect available UI and network/application behavior for v0.1. | No external service connection or action path is available. | Feature checklist and implementation review. |
 | Failure handling | Simulate a timeout or unavailable model service. | The interface shows a clear failure, offers a retry where appropriate, and never displays a false success. | Failure-injection test record. |
+| Cancellation and partial output | Cancel during generation and simulate a stream failure after partial output. | Cancelled or incomplete output is labeled accurately and is not presented as a completed answer. | Request-state and cancellation test record. |
+| Reset context isolation | Reset after a multi-turn conversation and inspect the next request. | The next request contains no prior turn content from the reset conversation. | Synthetic-content request trace with secrets and content redacted. |
 | Accessibility | Complete representative flows using keyboard navigation and a screen reader, and inspect scaling/status cues. | Core flows are operable by keyboard, labels and status are understandable with a screen reader, and status is not conveyed only by color. | Accessibility checklist with issues recorded. |
 | Reliability | Run 20 representative requests in the agreed test environment. | At least 19 complete or return a clear recoverable error, with zero silent failures. | Run log containing request IDs and outcomes, without conversation content. |
 | Response time | Measure time from submission to first visible response for 20 requests under a documented test setup. | Report median and 95th percentile. Numeric release limits remain pending owner approval and baseline results. | Timing summary and test environment. |
@@ -25,6 +27,7 @@ Draft proposal for owner review. These checks apply only to the v0.1 desktop or 
 - Store case IDs, outcome labels, timings, and error categories where practical. Avoid storing conversation text in measurement records.
 - Document provider data processing and retention before sending real personal context to a hosted provider.
 - Record defects and retest failed checks after fixes.
+- Follow the detailed failure and recovery cases in `docs/FAILURE_RECOVERY.md`.
 
 ## Owner review needed
 

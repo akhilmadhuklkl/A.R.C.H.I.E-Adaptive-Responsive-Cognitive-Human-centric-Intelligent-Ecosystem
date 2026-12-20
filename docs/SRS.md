@@ -43,10 +43,7 @@ The first release has one user-facing desktop or web conversation interface. Ext
 
 ## Failure behavior
 
-- Show a clear message when the model provider or network is unavailable.
-- Allow retry without claiming that a failed request succeeded.
-- Keep user-provided context within the active session only.
-- Make cancellation and reset behavior visible and reliable.
+Detailed v0.1 request states, timeout, retry, cancellation, reset, and diagnostic requirements are recorded in `docs/FAILURE_RECOVERY.md`.
 
 ## Constraints and open decisions
 
