@@ -72,3 +72,10 @@ The product direction and v0.1 boundary have owner confirmation. The items below
 - **Status:** Confirmed by owner for product direction
 - **Decision:** Build the first client as a browser-based web app. Consider mobile, tablet, watch, and other platforms later. The owner requires all assistant functionality to work both online and offline. A native Windows app is not needed for the initial client.
 - **Boundary:** Feature parity is a requirement, not yet a validated implementation design. Local models, local data needs, device resource limits, and the behavior of live third-party services without connectivity must be designed and tested. No external account integration or paid service is selected by this decision.
+
+
+## 2026-12-20 — Web UI and framework constraints
+
+- **Status:** Confirmed by owner for planning
+- **Decision:** Build the first client as a browser-based web app with a distinctive, creative UI. Do not use Streamlit.
+- **Boundary:** Frontend and backend frameworks remain unselected pending an options comparison that includes the offline feature-parity requirement, accessibility, maintenance, security, and cost. Recheck stable versions when implementation begins.

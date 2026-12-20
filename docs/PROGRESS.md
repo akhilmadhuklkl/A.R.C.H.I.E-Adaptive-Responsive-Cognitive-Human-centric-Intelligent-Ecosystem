@@ -45,3 +45,4 @@ Phase 2 — System architecture
 - Review proposed acceptance thresholds and supported environment assumptions with the project owner.
 - Resolve provider, data handling, cost, and access-control decisions before implementation or remote deployment.
 - Owner confirmed browser-based web as the first client, later platforms after it, and online/offline feature parity; native Windows is not needed for the initial client.
+- Owner confirmed a browser-first web UI with a distinctive, creative design and explicitly excluded Streamlit. Current frontend/backend options are being compared in `docs/FRAMEWORK_OPTIONS.md`.
