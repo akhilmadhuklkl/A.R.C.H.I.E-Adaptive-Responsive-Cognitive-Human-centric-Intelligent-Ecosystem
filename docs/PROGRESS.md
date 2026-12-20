@@ -20,6 +20,7 @@ Phase 1 — Product planning
 - Drafted the v0.1 software requirements, including functional checks and explicit exclusions, in `docs/SRS.md`.
 - Drafted measurable v0.1 release checks, test evidence expectations, and proposed thresholds in `docs/ACCEPTANCE.md`; owner review remains open.
 - Completed a draft v0.1 privacy impact review in `docs/SECURITY.md`, including active-session data flow, provider retention boundary, logging controls, and release gates.
+- Reviewed open product decisions and documented their decision owners and closure points in `docs/DECISIONS.md`.
 
 ## In progress
 

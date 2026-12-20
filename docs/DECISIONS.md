@@ -8,12 +8,25 @@ Record decisions here with context, options considered, outcome, and date. Use a
 - **Decision:** The project name is A.R.C.H.I.E., expanded as “Adaptive Responsive Cognitive Human-centric Intelligent Ecosystem.”
 - **Context:** The project owner is building a personal AI assistant inspired by fictional assistants J.A.R.V.I.S. and F.R.I.D.A.Y.
 
-## Pending decisions
+## Open decisions and owners
 
-- Initial user problems and release scope
-- Repository license
-- Technology stack and deployment model
-- Data handling and model provider choices
+The product direction and v0.1 boundary have owner confirmation. The items below remain open and are intentionally not treated as blockers to continued product planning. The project owner decides product preferences. Technical feasibility and current provider or platform terms must be researched when a concrete option is proposed.
+
+| Decision | Current state | Decision owner | Close when |
+|---|---|---|---|
+| v0.1 workflow and supported client | Desktop/web conversation using active-conversation context is confirmed. The initial end-to-end workflow and browser versus native desktop choice remain open. | Project owner, with implementation feasibility review | Before architecture and interface implementation are selected. |
+| Model provider and data handling | No provider selected. Active conversation text may be processed by the selected provider. | Project owner after privacy, capability, terms, and cost review | Before sending real personal context to a provider. |
+| Deployment and access control | No deployment model or authentication choice selected. | Project owner after threat and operational review | Before any remotely accessible deployment. |
+| Numeric quality and operating limits | Response-time, availability, offline, and spending limits are open. Draft test checks exist in `docs/ACCEPTANCE.md`. | Project owner after baseline measurement and cost review | Before release acceptance. |
+| Accessibility needs and supported environment | Inclusive defaults are documented. Specific accessibility needs, browsers, and OS support remain to be confirmed. | Project owner for needs, implementation team for compatibility evidence | Before selecting the client and release test matrix. |
+| Later service workflows | Apps are recorded in `docs/INTEGRATIONS.md`; workflows and permissions are not selected. | Project owner | When a later increment is planned. |
+| Repository license | No license has been selected. | Project owner | Before inviting external contributions or defining reuse terms. |
+
+## 2026-12-20 — Open decisions review
+
+- **Status:** Planning review recorded
+- **Decision:** Keep unresolved product, privacy, deployment, quality, compatibility, integration, and licensing choices visible with an owner and a point in the project when each must be decided.
+- **Boundary:** This record does not choose a workflow, provider, architecture, license, or permission scope on the owner's behalf.
 
 ## 2026-12-20 — Required product capability scope
 
