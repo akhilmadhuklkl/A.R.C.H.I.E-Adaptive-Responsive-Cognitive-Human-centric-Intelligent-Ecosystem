@@ -15,15 +15,15 @@ Phase 1 — Product planning
 - Drafted privacy and user-control expectations in `docs/PRD.md` and `docs/SECURITY.md`.
 - Added a draft success-measurement framework for all six required capability areas in `docs/PRD.md`; numeric targets await first-release scope and baseline data.
 - Recorded known cost categories and unresolved operating constraints in `docs/PRD.md`; spending cap and offline expectations remain open.
-- Drafted a proposed desktop/web, Android, and Galaxy Watch 7 sequence in `docs/PRD.md` and `docs/INTEGRATIONS.md`; first-client choice awaits owner review.
+- Owner confirmed desktop/web v0.1, the later mobile/watch/gadget direction, and Gmail, Google Calendar, WhatsApp, Instagram, and X as future service targets.
 
 ## In progress
 
-- Review the proposed first client, v0.1 boundary, and delivery order with the project owner.
+- Define the detailed v0.1 workflow and the later service workflows with the project owner.
 - Validate current daily tools and pain points with the project owner.
 
 ## Next
 
-- Confirm the proposed first-release scope and measurable acceptance criteria.
+- Confirm measurable acceptance criteria for the v0.1 desktop or web workflow.
 - Refine the product and software requirements documents.
 - Select architecture options based on those requirements.

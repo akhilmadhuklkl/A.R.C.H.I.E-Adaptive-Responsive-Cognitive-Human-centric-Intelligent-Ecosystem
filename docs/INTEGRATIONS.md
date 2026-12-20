@@ -11,17 +11,20 @@ This map separates tools and devices already present in the project context from
 | ChatGPT | Used for project planning and requirements discussion. | Confirmed in project conversation. | Keep decisions and product scope in repository documents so they can be used across sessions. |
 | Codex | Intended implementation environment for repository work. | Confirmed as the planned workflow. | Make repository instructions, tasks, and progress easy to follow. |
 | GitHub | Public A.R.C.H.I.E. repository used for project source and documentation. | Confirmed. | Repository tasks and change status are part of the development capability area. |
-| Windows computer | Current development context. | Confirmed by the project environment and prior planning. | A desktop or web client is a reasonable first-client proposal, pending owner confirmation. |
-| Android phone | Part of the intended device ecosystem. | Named in the project vision. | Validate mobile permissions, background limits, notifications, and synchronization before committing to implementation details. |
-| Samsung Galaxy Watch 7 | Part of the intended device ecosystem. | Named in the project vision. | Validate Wear OS capabilities, notification behavior, and companion-app needs before planning watch features. |
+| Windows computer | Current development context. | Confirmed. | Desktop or web is the confirmed first client direction. |
+| Android phone | Part of the intended device ecosystem. | Owner confirmed mobile after desktop/web. | Validate mobile permissions, background limits, notifications, and synchronization before committing to implementation details. |
+| Samsung Galaxy Watch 7 | Part of the intended device ecosystem. | Owner confirmed watch after mobile. | Validate Wear OS capabilities, notification behavior, and companion-app needs before planning watch features. |
 
 ## Possible service integrations
 
 | Service or provider | Possible role | Current status | Key validation needed |
 |---|---|---|---|
-| Google Calendar | Calendar summaries, scheduling, reminders. | Candidate, not selected. | Confirm actual service use, read/write needs, permissions, and time-zone behavior. |
-| Gmail | Search, summarize, and draft email. | Candidate, not selected. | Confirm actual use, minimum scopes, retention limits, and send confirmation behavior. |
-| WhatsApp | Messaging assistance. | Candidate, not selected. | Confirm user need and available supported interfaces before promising integration. |
+| Google Calendar | Calendar summaries, scheduling, reminders. | Owner-confirmed future target. | Define workflow, read/write needs, permissions, and time-zone behavior. |
+| Gmail | Search, summarize, and draft email. | Owner-confirmed future target. | Define workflow, minimum scopes, retention limits, and send confirmation behavior. |
+| WhatsApp | Messaging assistance. | Owner-confirmed future target. | Define use cases and check supported interfaces and permissions. |
+| Instagram | Social media assistance to be discussed later. | Owner-confirmed future target. | Define allowed workflows and check supported interfaces and permissions. |
+| X (Twitter) | Social media assistance to be discussed later. | Owner-confirmed future target. | Define allowed workflows and check supported interfaces and permissions. |
+| Other social media services | Possible later social workflows. | Deferred for future discussion. | Identify the service and user need before adding it to the integration plan. |
 | OpenAI | Possible primary model provider. | Candidate, not selected. | Compare capability, privacy settings, cost, latency, and terms for the chosen use cases. |
 | Claude and Gemini | Possible additional model providers. | Optional candidates, not selected. | Add only if they solve a defined need and can be operated safely. |
 
@@ -29,9 +32,9 @@ This map separates tools and devices already present in the project context from
 
 The project planning discussion happens in ChatGPT. Implementation and repository changes are intended to happen through Codex and GitHub. The project tracker and repository documents are the shared record of decisions and progress.
 
-## Proposed client order
+## Confirmed client order
 
-The current proposal is desktop or web on the Windows development environment, then Android phone, then Galaxy Watch 7 after companion and platform feasibility checks. This order is not confirmed by the owner.
+The owner confirmed desktop or web first, then mobile, Galaxy Watch 7, and other compatible gadgets. Specific mobile and wearable capabilities still require platform and use-case checks.
 
 ## Pain hypotheses to validate
 
@@ -48,8 +51,7 @@ These are hypotheses based on the requested capabilities, not confirmed reports 
 
 ## Owner input needed
 
-- Which calendar, task, reminder, email, and messaging apps do you actually use?
 - What are two or three repeated tasks that currently take unnecessary effort?
 - Which tools or actions must remain local or require your approval?
-- Is a Windows desktop or web client the right first interface?
 - Should GitHub assistance start with reading and explaining, or include proposing code changes?
+- Which workflows should Gmail, Google Calendar, WhatsApp, Instagram, and X support in later phases?

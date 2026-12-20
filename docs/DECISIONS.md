@@ -22,10 +22,15 @@ Record decisions here with context, options considered, outcome, and date. Use a
 - **Context:** The owner selected “All the Above” and clarified that each area is required.
 - **Follow-up:** Plan a delivery sequence across phases. A phased first release may start with a subset, while the overall product commitment continues to include all six areas.
 
-## 2026-12-20 — Proposed delivery sequence
+## 2026-12-20 — Confirmed delivery sequence
 
-- **Status:** Proposed for owner review
-- **Decision:** Stage the six required capability areas as v0.1 everyday conversation and active-conversation context, v0.2 development and GitHub help, v0.3 productivity, v0.4 email and messaging, v0.5 safe automation across approved tools, and v0.6 voice across selected devices.
+- **Status:** Accepted by owner
+- **Decision:** Start with v0.1 desktop or web conversation using active-conversation context, then stage development and GitHub help, productivity, email and messaging, safe automation, and voice across selected devices. Continue from desktop/web to mobile, Galaxy Watch 7, and other compatible gadgets.
 - **Reason:** This sequence starts with a useful assistant interaction and adds integrations after their permission, privacy, and failure behavior can be reviewed. Automation depends on stable individual tool workflows. Voice and wearable support depend on platform validation.
-- **Assumption:** The first client may be desktop or web based on the current Windows development context.
-- **Needs owner review:** Confirm the first client, the first release boundary, and the proposed order. All six capability areas remain required regardless of the final sequence.
+- **Owner confirmation:** The owner confirmed this direction on 2026-12-20. All six capability areas remain required in the overall product scope.
+
+## 2026-12-20 — Future service targets
+
+- **Status:** Accepted as future targets
+- **Decision:** Include Gmail, Google Calendar, WhatsApp, Instagram, and X (Twitter) in later integration planning. Discuss other social media services later.
+- **Boundary:** Specific workflows, API feasibility, permissions, and write actions remain to be defined. These targets are outside the v0.1 scope.

@@ -86,24 +86,24 @@ The first release proposal has no integration access and no persistent personal 
 
 ## First release
 
-### Proposed first useful release
+### Confirmed first useful release
 
 The proposed first useful release is a desktop or web chat assistant for everyday questions that can use information the owner provides in the current conversation. It should make uncertainty clear, let the owner stop or correct the interaction, and avoid taking external actions. Persistent personal memory, service integrations, voice, and cross-device synchronization would follow after their requirements and privacy controls are designed.
 
-This is a planning proposal based on the current Windows development context. The owner has not yet confirmed the first client or approved the exact release boundary.
+The owner confirmed this first-release direction on 2026-12-20. The first client will be desktop or web. The initial release will not include persistent memory, external service integrations, voice, automation, or actions outside the assistant. The six required capability areas remain part of the overall product and will follow in later increments.
 
 ### Proposed delivery sequence
 
 | Increment | Required area | Initial boundary | Main prerequisite |
 |---|---|---|---|
-| v0.1 | Everyday questions and context | Conversational assistant using context supplied in the active conversation. | Core assistant and an initial desktop or web interface. |
+| v0.1 | Everyday questions and context | Conversational assistant using context supplied in the active conversation, without persistent memory or external actions. | Core assistant and a desktop or web interface. |
 | v0.2 | Software development and GitHub | Project and repository assistance, beginning with read and explain workflows. | Tool permissions, repository access, and reviewable change reporting. |
 | v0.3 | Productivity | Calendar, tasks, reminders, and daily overview, beginning with read-only assistance. | Specific services selected, permission scopes agreed, and time handling defined. |
 | v0.4 | Email and messaging | Search, summarize, and draft messages. Sending requires a review and confirmation flow. | Specific services, content access rules, recipient checks, and confirmation behavior. |
 | v0.5 | Safe automation and approved tools | Combine stable, individually approved workflows with previews and audit history. | Existing integrations have reliable permissions, failure handling, and user controls. |
 | v0.6 | Voice across supported devices | Add voice to the primary client, then extend to selected phone and wearable experiences. | Voice privacy controls and platform feasibility validated for each device. |
 
-All six areas remain required in the overall scope. The increment order is a proposal, not a delivery-date commitment. Each increment should be reviewed against user value, platform feasibility, cost, privacy, and security before implementation.
+All six areas remain required in the overall scope. The owner confirmed desktop/web first, followed by mobile, Galaxy Watch 7, and other compatible gadgets. The increment order has no delivery-date commitment. Each increment should be reviewed against user value, platform feasibility, cost, privacy, and security before implementation.
 
 ## Draft success measures
 
@@ -142,20 +142,22 @@ Avoid collecting the contents of personal messages, calendar events, or conversa
 
 The project should not commit to a provider or deployment model until the owner sets an acceptable budget and chooses the first useful workflows.
 
-## Proposed device and platform order
+## Confirmed device and platform order
 
 1. **Desktop or web on the current Windows development environment** for the first user-facing interface.
 2. **Android phone** after the core assistant and chosen integrations work reliably in the first client.
 3. **Samsung Galaxy Watch 7** after phone connectivity, Wear OS capabilities, privacy behavior, and notification limits have been checked.
 
-This order is a proposal based on the project context. The owner has not confirmed the first client or agreed that this sequence is preferred. Device-specific implementation should wait until the target use cases and platform constraints are verified.
+The owner confirmed desktop/web first, followed by mobile, Galaxy Watch 7, and other compatible gadgets. Specific device support still depends on platform and use-case validation.
+
+## Owner-confirmed future service targets
+
+The owner identified Gmail, Google Calendar, WhatsApp, Instagram, and X (Twitter) as services to consider in later phases. Other social media services may be discussed later. Specific workflows, permission scopes, and write actions remain to be defined. These services are outside v0.1.
 
 ## Open questions
 
-- Which required capability area should be implemented first, and what useful end-to-end workflow should anchor it?
-- What delivery sequence should cover all six required capability areas?
-- Which device should be the first supported client?
-- Which specific calendar, task, email, messaging, and GitHub services are in scope?
+- Which useful end-to-end workflow should anchor the confirmed v0.1 desktop or web assistant?
+- Which tasks in the owner’s confirmed services should be included in later increments?
 - Which data can be processed by a hosted provider, and which should stay local?
 - What budget, offline-use, and availability limits should guide architecture?
 - What measurable result would make the first release useful to the owner?
