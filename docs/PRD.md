@@ -142,6 +142,14 @@ Avoid collecting the contents of personal messages, calendar events, or conversa
 
 The project should not commit to a provider or deployment model until the owner sets an acceptable budget and chooses the first useful workflows.
 
+## Proposed device and platform order
+
+1. **Desktop or web on the current Windows development environment** for the first user-facing interface.
+2. **Android phone** after the core assistant and chosen integrations work reliably in the first client.
+3. **Samsung Galaxy Watch 7** after phone connectivity, Wear OS capabilities, privacy behavior, and notification limits have been checked.
+
+This order is a proposal based on the project context. The owner has not confirmed the first client or agreed that this sequence is preferred. Device-specific implementation should wait until the target use cases and platform constraints are verified.
+
 ## Open questions
 
 - Which required capability area should be implemented first, and what useful end-to-end workflow should anchor it?

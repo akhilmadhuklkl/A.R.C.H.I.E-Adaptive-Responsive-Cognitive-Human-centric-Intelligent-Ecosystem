@@ -15,6 +15,7 @@ Phase 1 — Product planning
 - Drafted privacy and user-control expectations in `docs/PRD.md` and `docs/SECURITY.md`.
 - Added a draft success-measurement framework for all six required capability areas in `docs/PRD.md`; numeric targets await first-release scope and baseline data.
 - Recorded known cost categories and unresolved operating constraints in `docs/PRD.md`; spending cap and offline expectations remain open.
+- Drafted a proposed desktop/web, Android, and Galaxy Watch 7 sequence in `docs/PRD.md` and `docs/INTEGRATIONS.md`; first-client choice awaits owner review.
 
 ## In progress
 

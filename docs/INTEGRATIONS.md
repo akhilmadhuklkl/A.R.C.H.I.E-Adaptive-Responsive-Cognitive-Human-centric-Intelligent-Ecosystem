@@ -29,6 +29,10 @@ This map separates tools and devices already present in the project context from
 
 The project planning discussion happens in ChatGPT. Implementation and repository changes are intended to happen through Codex and GitHub. The project tracker and repository documents are the shared record of decisions and progress.
 
+## Proposed client order
+
+The current proposal is desktop or web on the Windows development environment, then Android phone, then Galaxy Watch 7 after companion and platform feasibility checks. This order is not confirmed by the owner.
+
 ## Pain hypotheses to validate
 
 | Hypothesis | Why it may matter | What to ask or observe |
