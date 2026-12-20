@@ -2,7 +2,7 @@
 
 ## Status and scope
 
-This is the draft specification for the owner-confirmed v0.1 desktop or web assistant. It is limited to everyday questions and context supplied in the active conversation. It does not include persistent memory, service integrations, voice, automation, or external actions. The technology stack, model provider, exact client type, and deployment model are not selected.
+This is the draft specification for the owner-confirmed v0.1 desktop or web assistant. It is limited to everyday questions and context supplied in the active conversation. It does not include persistent memory, service integrations, voice, automation, or external actions. The browser-based client direction and Next.js/React/TypeScript plus FastAPI/Python stack are selected for the Phase 2 architecture baseline. Hosting, local inference runtime, model provider, authentication, and exact deployment model remain open.
 
 ## Functional requirements
 
