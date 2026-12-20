@@ -1,0 +1,41 @@
+# A.R.C.H.I.E
+
+**Adaptive Responsive Cognitive Human-centric Intelligent Ecosystem**
+
+A.R.C.H.I.E. is a personal AI assistant project inspired by fictional assistants such as J.A.R.V.I.S. and F.R.I.D.A.Y. The goal is to build a useful, human-centered assistant that can understand requests, work with approved tools, and grow across devices over time.
+
+## Project status
+
+This repository is at the product planning stage. Product scope, architecture, technology choices, integrations, and delivery dates remain to be defined and validated.
+
+## Guiding principles
+
+- Keep the user in control of consequential actions.
+- Protect personal data and use the minimum access needed.
+- Make capabilities and limitations clear.
+- Build in small, reviewable phases.
+- Design for accessibility, reliability, and maintainability.
+
+## Planned capabilities
+
+The long-term vision may include conversational assistance, personal memory, productivity integrations, automation, voice, and web, desktop, mobile, and wearable experiences. These are goals for exploration, not commitments to a particular implementation.
+
+## Documentation
+
+- [Product requirements](docs/PRD.md)
+- [Software requirements](docs/SRS.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Use cases](docs/USE_CASES.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Security and privacy](docs/SECURITY.md)
+- [Decisions](docs/DECISIONS.md)
+- [Tasks and progress](docs/PROGRESS.md)
+
+## Development
+
+Implementation instructions and setup will be added after the initial product and architecture decisions are made. Do not put API keys, tokens, credentials, or personal data in the repository.
+
+## License
+
+No license has been selected yet. Until one is added, standard copyright applies and reuse is not granted.
+
