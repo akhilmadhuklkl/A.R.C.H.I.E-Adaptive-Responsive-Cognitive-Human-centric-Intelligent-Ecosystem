@@ -28,6 +28,12 @@ The product direction and v0.1 boundary have owner confirmation. The items below
 - **Decision:** Keep unresolved product, privacy, deployment, quality, compatibility, integration, and licensing choices visible with an owner and a point in the project when each must be decided.
 - **Boundary:** This record does not choose a workflow, provider, architecture, license, or permission scope on the owner's behalf.
 
+## 2026-12-20 — PRD owner review
+
+- **Status:** Reviewed and confirmed by owner
+- **Decision:** The project owner reviewed and confirmed the current Product Requirements Document (`docs/PRD.md`). Retain the documented product direction, required capability areas, proposed delivery sequence, v0.1 boundary, and recorded assumptions as the approved planning baseline.
+- **Boundary:** This confirmation does not close separately listed decisions about a specific v0.1 workflow, client type, provider, budget, operating limits, supported environment, or later service workflows. Future changes to the PRD should be recorded as a new dated decision or revision.
+
 ## 2026-12-20 — Required product capability scope
 
 - **Status:** Accepted

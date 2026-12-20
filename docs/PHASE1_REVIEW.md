@@ -2,7 +2,7 @@
 
 ## Status
 
-Planning review recorded. Phase 1 remains in progress because owner-specific workflow validation and several product decisions are still open. This record does not represent final owner approval of every draft or a decision to begin implementation.
+Planning review recorded. The owner has reviewed and confirmed the current PRD as the product planning baseline. Phase 1 remains in progress because specific workflow validation and several separate product decisions are still open. This does not imply approval of every supporting draft or authorize implementation.
 
 ## Evidence produced
 
