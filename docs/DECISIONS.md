@@ -79,3 +79,11 @@ The product direction and v0.1 boundary have owner confirmation. The items below
 - **Status:** Confirmed by owner for planning
 - **Decision:** Build the first client as a browser-based web app with a distinctive, creative UI. Do not use Streamlit.
 - **Boundary:** Frontend and backend frameworks remain unselected pending an options comparison that includes the offline feature-parity requirement, accessibility, maintenance, security, and cost. Recheck stable versions when implementation begins.
+
+
+## 2026-12-20 — Initial web/backend framework selection
+
+- **Status:** Selected for Phase 2 architecture baseline
+- **Decision:** Use Next.js with React and TypeScript for the browser-based web app, and FastAPI with Python for the backend API/local orchestration. Streamlit is excluded.
+- **Reason:** Current stable release activity and ecosystem adoption, custom UI flexibility, and a separate Python API that can be evaluated for local inference support.
+- **Boundary:** This does not select hosting, a model provider, a local inference engine, or paid infrastructure. Full offline feature parity still requires separate design and verification. Recheck stable versions and security advisories before implementation.

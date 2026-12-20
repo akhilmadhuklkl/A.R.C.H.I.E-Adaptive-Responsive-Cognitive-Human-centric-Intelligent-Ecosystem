@@ -46,3 +46,4 @@ Phase 2 — System architecture
 - Resolve provider, data handling, cost, and access-control decisions before implementation or remote deployment.
 - Owner confirmed browser-based web as the first client, later platforms after it, and online/offline feature parity; native Windows is not needed for the initial client.
 - Owner confirmed a browser-first web UI with a distinctive, creative design and explicitly excluded Streamlit. Current frontend/backend options are being compared in `docs/FRAMEWORK_OPTIONS.md`.
+- Selected Next.js with React/TypeScript and FastAPI/Python as the Phase 2 stack baseline in `docs/STACK_DECISION.md`; hosting and local inference design remain open.

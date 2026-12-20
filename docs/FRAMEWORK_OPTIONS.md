@@ -39,3 +39,8 @@ Do not select a framework solely because it has the newest major version. Compar
 - What offline model response quality and latency are acceptable on the current Windows computer?
 - Which browser support target should guide framework and offline API choices?
 - What dependency update and security review cadence will keep the stack current after launch?
+
+
+## Phase 2 selection
+
+The project selected Next.js with React and TypeScript for the browser UI and FastAPI with Python for the backend API/local orchestration. See [`STACK_DECISION.md`](STACK_DECISION.md) for rationale, deployment boundaries, and the offline parity constraint.
