@@ -132,15 +132,15 @@ Avoid collecting the contents of personal messages, calendar events, or conversa
 
 ## Budget and operating constraints
 
-- No monthly development or operating budget has been set.
+- The owner confirmed that no monthly development or operating spending limit is set for now. This records the current state and is not approval for unrestricted spending. Discuss a limit before enabling paid providers or infrastructure.
 - Model API usage may have charges separate from ChatGPT Plus or other consumer subscriptions. Confirm the current billing arrangements for any selected provider before implementation.
 - Costs to account for include model and speech APIs, hosting, database and backup storage, monitoring, mobile distribution, and any required domains or certificates.
 - The first user is one project owner. A multi-user scale target is not defined.
-- Availability, offline operation, and response-time targets have not been agreed.
+- The owner confirmed that A.R.C.H.I.E. should support both online and offline operation. Which v0.1 functions work offline and how transitions behave remain architecture questions. Availability and response-time targets also remain open.
 - Do not add optional providers or infrastructure until a required workflow justifies their cost and maintenance burden.
 - Cost limits, usage alerts, and per-feature usage visibility should be considered before connecting paid services.
 
-The project should not commit to a provider or deployment model until the owner sets an acceptable budget and chooses the first useful workflows.
+Compare provider and deployment options against the confirmed online/offline requirement. Review costs before enabling paid services. The owner will discuss a spending limit later, so no unrestricted spending is implied.
 
 ## Confirmed device and platform order
 
@@ -159,5 +159,6 @@ The owner identified Gmail, Google Calendar, WhatsApp, Instagram, and X (Twitter
 - Which useful end-to-end workflow should anchor the confirmed v0.1 desktop or web assistant?
 - Which tasks in the owner’s confirmed services should be included in later increments?
 - Which data can be processed by a hosted provider, and which should stay local?
-- What budget, offline-use, and availability limits should guide architecture?
+- What spending limit should be set before enabling paid providers or infrastructure?
+- Which v0.1 functions must remain available offline, and what should happen when online services cannot be reached?
 - What measurable result would make the first release useful to the owner?

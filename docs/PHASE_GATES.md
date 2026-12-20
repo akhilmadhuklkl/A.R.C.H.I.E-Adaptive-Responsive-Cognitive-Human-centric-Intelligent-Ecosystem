@@ -18,13 +18,15 @@ This checklist records what product planning has produced and what the next arch
 ### Remaining owner inputs
 
 - Choose a useful end-to-end v0.1 workflow and confirm browser-based web or native desktop direction before committing the client design.
-- Review proposed acceptance sample sizes and thresholds. Response-time and spending limits can wait until a baseline and provider costs are known.
+- Review proposed acceptance sample sizes and thresholds. Response-time and availability limits can be set after a baseline.
 - State specific accessibility needs and supported browser/OS preferences before finalizing release test coverage.
 - Review provider data handling before real personal conversation content is sent.
+- Define offline v0.1 behavior during architecture analysis. The owner confirmed both online and offline operation as an overall requirement.
+- Discuss a spending limit before enabling paid providers or infrastructure. No monthly limit is set for now.
 
 ### Phase 1 exit assessment
 
-**Assessment:** Product planning is sufficiently documented to begin architecture option analysis. It is not yet sufficient to lock a v0.1 implementation architecture or release plan. This assessment is a planning checkpoint and does not mark Phase 1 fully approved by the owner.
+**Assessment:** Phase 1 planning is complete based on the owner-confirmed product direction and recorded planning inputs. Architecture choices and implementation details remain for Phase 2. This gate does not approve paid services or an unreviewed implementation design.
 
 ## Phase 2 architecture entry and exit checks
 

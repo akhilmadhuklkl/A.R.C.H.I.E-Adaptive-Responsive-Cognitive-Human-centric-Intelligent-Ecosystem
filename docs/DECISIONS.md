@@ -17,7 +17,7 @@ The product direction and v0.1 boundary have owner confirmation. The items below
 | v0.1 workflow and supported client | Desktop/web conversation using active-conversation context is confirmed. The initial end-to-end workflow and browser versus native desktop choice remain open. | Project owner, with implementation feasibility review | Before architecture and interface implementation are selected. |
 | Model provider and data handling | No provider selected. Active conversation text may be processed by the selected provider. | Project owner after privacy, capability, terms, and cost review | Before sending real personal context to a provider. |
 | Deployment and access control | No deployment model or authentication choice selected. | Project owner after threat and operational review | Before any remotely accessible deployment. |
-| Numeric quality and operating limits | Response-time, availability, offline, and spending limits are open. Draft test checks exist in `docs/ACCEPTANCE.md`. | Project owner after baseline measurement and cost review | Before release acceptance. |
+| Numeric quality and operating limits | Owner confirmed online and offline operation are both required, and no monthly spending limit is set for now. Offline feature boundaries and response-time/availability targets remain open. Draft test checks exist in `docs/ACCEPTANCE.md`. | Project owner after architecture options and baseline/cost review | Define offline scope during architecture; discuss spending limit before enabling paid services; set quality targets before release acceptance. |
 | Accessibility needs and supported environment | Inclusive defaults are documented. Specific accessibility needs, browsers, and OS support remain to be confirmed. | Project owner for needs, implementation team for compatibility evidence | Before selecting the client and release test matrix. |
 | Later service workflows | Apps are recorded in `docs/INTEGRATIONS.md`; workflows and permissions are not selected. | Project owner | When a later increment is planned. |
 | Repository license | No license has been selected. | Project owner | Before inviting external contributions or defining reuse terms. |
@@ -39,6 +39,12 @@ The product direction and v0.1 boundary have owner confirmation. The items below
 - **Status:** Confirmed by owner for planning
 - **Decision:** Treat Gmail, Google Calendar, WhatsApp, Instagram, X (Twitter), Spotify, Strava, Zomato, and BookMyShow as part of the owner's current daily or frequently used tool inventory.
 - **Boundary:** This confirms the tool inventory only. It does not grant account access or choose specific workflows, permissions, write actions, or release timing. Those details may be discussed in the relevant later increment.
+
+## 2026-12-20 — Online/offline requirement and spending status
+
+- **Status:** Confirmed by owner for product planning
+- **Decision:** A.R.C.H.I.E. must support both online and offline operation. No monthly spending limit is set for now, and the owner will discuss one later.
+- **Boundary:** Offline feature scope and local data/model behavior remain to be designed and validated. No limit set does not mean unlimited or pre-approved spending. Discuss a limit before enabling paid providers or infrastructure.
 
 ## 2026-12-20 — Required product capability scope
 

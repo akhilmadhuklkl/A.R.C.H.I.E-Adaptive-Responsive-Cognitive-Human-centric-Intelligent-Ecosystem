@@ -14,7 +14,7 @@ Phase 1 — Product planning
 - Started the current tools and workflow map in `docs/INTEGRATIONS.md`, with confirmed context separated from integration candidates and unvalidated pain hypotheses.
 - Drafted privacy and user-control expectations in `docs/PRD.md` and `docs/SECURITY.md`.
 - Added a draft success-measurement framework for all six required capability areas in `docs/PRD.md`; numeric targets await first-release scope and baseline data.
-- Recorded known cost categories and unresolved operating constraints in `docs/PRD.md`; spending cap and offline expectations remain open.
+- Recorded the owner's confirmed no-limit-set-for-now spending status and requirement for both online and offline operation in `docs/PRD.md`; offline behavior and a future spending limit remain to be defined.
 - Owner confirmed desktop/web v0.1, the later mobile/watch/gadget direction, and Gmail, Google Calendar, WhatsApp, Instagram, and X as future service targets.
 - Owner identified Spotify, Strava, Zomato, and BookMyShow as frequently used apps for later workflow discussions.
 - Drafted the v0.1 software requirements, including functional checks and explicit exclusions, in `docs/SRS.md`.
@@ -25,9 +25,10 @@ Phase 1 — Product planning
 - Reviewed Phase 1 outputs and documented Phase 2 architecture entry/exit checks and dependencies in `docs/PHASE_GATES.md`.
 - Added implementation constraints and official platform, accessibility, and security references in `docs/IMPLEMENTATION_NOTES.md`; no client or stack was selected.
 - Documented v0.1 request failure, timeout, retry, cancellation, reset, and privacy-safe diagnostics in `docs/FAILURE_RECOVERY.md`.
-- Recorded Phase 1 evidence, lessons, and remaining dependencies in `docs/PHASE1_REVIEW.md`; Phase 1 remains in progress pending owner workflow validation and open decisions.
+- Recorded Phase 1 evidence and lessons in `docs/PHASE1_REVIEW.md`.
 - Owner reviewed and confirmed the current PRD. Product direction and documented v0.1 boundary are the approved planning baseline; separate open decisions remain tracked.
 - Owner confirmed the listed daily/frequently used app inventory. Individual task sequences and desired assistant actions remain for later workflow planning.
+- Owner confirmed that A.R.C.H.I.E. must support online and offline operation and that no monthly spending limit is set for now.
 
 ## In progress
 

@@ -2,7 +2,7 @@
 
 ## Status
 
-Planning review recorded. The owner has reviewed and confirmed the current PRD as the product planning baseline. Phase 1 remains in progress because specific workflow validation and several separate product decisions are still open. This does not imply approval of every supporting draft or authorize implementation.
+**Phase 1 planning is complete.** The owner has reviewed and confirmed the PRD and supplied the remaining planning inputs requested for the current Phase 1 checklist. Technical details, measurable targets, and implementation choices continue in later architecture and delivery work. Completion of Phase 1 does not authorize unreviewed spending or imply that v0.1 is implemented.
 
 ## Evidence produced
 
@@ -29,13 +29,14 @@ Planning review recorded. The owner has reviewed and confirmed the current PRD a
 
 ## Remaining work and dependencies
 
-- Validate specific daily workflows and pain points with the owner.
-- Confirm the first useful v0.1 workflow and browser-based versus native desktop preference before final client selection.
-- Review proposed sample sizes and pass thresholds. Set response-time and spending limits after measurement and provider cost review.
+- Define the specific v0.1 workflow and browser-based versus native desktop preference during architecture planning.
+- Review proposed sample sizes and pass thresholds. Set response-time and availability limits after measurement.
+- Discuss a monthly spending limit before enabling paid services. No limit is set for now.
+- Define which functions must work offline and validate feasible behavior during architecture analysis.
 - Confirm supported browsers/operating systems and any specific accessibility needs before fixing the test matrix.
 - Review provider data handling and credential architecture before sending real personal context.
 - Decide deployment access controls before any remote/public deployment.
-- Continue Phase 2 architecture option analysis only. Record an architecture decision before implementation choices are finalized.
+- Continue with Phase 2 architecture option analysis. Record an architecture decision before implementation choices are finalized.
 
 ## Review cadence
 

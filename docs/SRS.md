@@ -52,5 +52,7 @@ Draft measurable release checks and proposed thresholds are recorded in `docs/AC
 - Confirm whether v0.1 is a browser-based web app or a native desktop app.
 - Select the model provider after reviewing capability, cost, privacy, and retention terms.
 - Decide whether the single-user application needs authentication in its chosen deployment model.
-- Set response-time, availability, offline-use, and cost limits after measuring a working baseline.
+- Define which v0.1 functions must work offline and how transitions behave. The owner confirmed both modes are required.
+- Set response-time and availability targets after measuring a working baseline.
+- Discuss a spending limit before enabling paid providers or infrastructure. No monthly limit is set for now.
 - Confirm supported browsers and operating-system versions.
