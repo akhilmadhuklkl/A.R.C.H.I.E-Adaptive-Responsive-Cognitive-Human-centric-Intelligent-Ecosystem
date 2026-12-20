@@ -43,6 +43,8 @@ Phase 2 interface design. The project selected Next.js/React/TypeScript and Fast
 
 ## Route behavior
 
+Detailed mode policy, fallback matrix, and verification cases are in [`REQUEST_ROUTING.md`](REQUEST_ROUTING.md).
+
 - **Local adapter:** Executes on the owner’s device or approved local process and is the only allowed inference route when offline. Readiness includes model/runtime availability and resource checks.
 - **Hosted adapter:** Used only while online and after provider data handling, account configuration, credentials, and cost are reviewed. It is not the offline fallback.
 - **No route available:** Return a normalized `unavailable` result. Preserve retry/reset options and explain the limitation.

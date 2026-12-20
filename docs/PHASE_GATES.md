@@ -42,6 +42,7 @@ This checklist records what product planning has produced and what the next arch
 | Define authentication and conversation-session flows for local and remote modes. | Exit | See `docs/AUTH_SESSION_FLOWS.md`; validate the selected local endpoint and remote access controls before release. |
 | Define deny-by-default authorization and delegated-agent boundaries. | Exit | See `docs/AUTHORIZATION_MODEL.md`; enforce checks at trusted API/tool boundaries. |
 | Define a provider-neutral inference contract for local and hosted routes. | Exit | See `docs/INFERENCE_PROVIDER_ABSTRACTION.md`; adapters pass contract tests without exposing provider SDK types. |
+| Define explicit online/offline request routing and fallback behavior. | Exit | See `docs/REQUEST_ROUTING.md`; verify no silent local-to-hosted route changes. |
 | Compare client and server responsibility boundaries. | Before selection | See `docs/CLIENT_SERVER_BOUNDARIES.md`; choose only after the owner defines offline needs and client preference. |
 | Show how v0.1 acceptance checks can be tested. | Exit | Test strategy maps each acceptance area to a feasible test method and evidence. |
 | Record unresolved owner decisions and their impact. | Exit | Updated decision register with no silent assumptions. |

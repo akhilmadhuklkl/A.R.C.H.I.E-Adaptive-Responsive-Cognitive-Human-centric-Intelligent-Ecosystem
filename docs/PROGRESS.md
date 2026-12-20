@@ -52,3 +52,4 @@ Phase 2 — System architecture
 - Defined deny-by-default authorization, permission lifecycle, online/offline route rules, and future agent delegation limits in `docs/AUTHORIZATION_MODEL.md`.
 - Defined a provider-neutral local/hosted inference contract in `docs/INFERENCE_PROVIDER_ABSTRACTION.md`; no model provider or local runtime was selected.
 - Recommended Ollama as the first local inference runtime to evaluate, pending hardware, quality, licensing, privacy, and offline tests. No model or hosted provider selected.
+- Defined explicit online/offline route modes and fallback rules in `docs/REQUEST_ROUTING.md`; local/hosted providers and model capability remain to be validated.
