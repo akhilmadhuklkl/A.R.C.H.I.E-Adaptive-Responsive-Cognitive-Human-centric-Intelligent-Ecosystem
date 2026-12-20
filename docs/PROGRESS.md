@@ -49,3 +49,4 @@ Phase 2 — System architecture
 - Selected Next.js with React/TypeScript and FastAPI/Python as the Phase 2 stack baseline in `docs/STACK_DECISION.md`; hosting and local inference design remain open.
 - Defined proposed responsibilities for the browser client, API, local/hosted inference adapters, future agent orchestrator, and tool adapters in `docs/MODULE_RESPONSIBILITIES.md`; no runtime or deployment was selected.
 - Drafted authentication and separate application/conversation session flows for local/offline and remote/online modes in `docs/AUTH_SESSION_FLOWS.md`; deployment-specific controls remain open.
+- Defined deny-by-default authorization, permission lifecycle, online/offline route rules, and future agent delegation limits in `docs/AUTHORIZATION_MODEL.md`.
