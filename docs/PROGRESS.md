@@ -2,7 +2,7 @@
 
 ## Current stage
 
-Phase 1 — Product planning
+Phase 2 — System architecture
 
 ## Completed
 
@@ -29,6 +29,7 @@ Phase 1 — Product planning
 - Owner reviewed and confirmed the current PRD. Product direction and documented v0.1 boundary are the approved planning baseline; separate open decisions remain tracked.
 - Owner confirmed the listed daily/frequently used app inventory. Individual task sequences and desired assistant actions remain for later workflow planning.
 - Owner confirmed that A.R.C.H.I.E. must support online and offline operation and that no monthly spending limit is set for now.
+- Began Phase 2 with a local, hosted, hybrid, and native-client architecture options assessment in `docs/ARCHITECTURE_OPTIONS.md`; no final design or paid provider was selected.
 
 ## In progress
 

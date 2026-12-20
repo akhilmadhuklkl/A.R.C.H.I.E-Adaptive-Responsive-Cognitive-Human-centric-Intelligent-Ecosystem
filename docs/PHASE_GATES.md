@@ -35,6 +35,7 @@ This checklist records what product planning has produced and what the next arch
 | Keep the six required capability areas in the product scope. | Entry | Architecture options preserve a path for each area, even if v0.1 implements only conversation. |
 | Maintain the v0.1 boundary of active-conversation context with no app-managed persistent memory or external actions. | Entry | Data-flow and component diagrams show no memory store or integration/action connector for v0.1. |
 | Compare browser web and native desktop options against owner workflow, accessibility, privacy, cost, and maintenance. | Before selection | Written comparison with trade-offs and supported environment assumptions. |
+| Compare local, hosted, and hybrid deployment approaches against the confirmed online/offline requirement. | Before selection | See `docs/ARCHITECTURE_OPTIONS.md`; obtain the owner's offline workflow preference before final selection. |
 | Use the implementation references and open questions as comparison inputs. | Before selection | See `docs/IMPLEMENTATION_NOTES.md`; record the chosen path and evidence in an architecture decision record. |
 | Compare provider/deployment approaches without sending real personal data during evaluation. | Before selection | Data-flow, cost, retention, credential, and access-control comparison. |
 | Define client/server boundaries, secret handling, error handling, and content-free operational logging. | Exit | Architecture diagram and interface notes trace these concerns. |
