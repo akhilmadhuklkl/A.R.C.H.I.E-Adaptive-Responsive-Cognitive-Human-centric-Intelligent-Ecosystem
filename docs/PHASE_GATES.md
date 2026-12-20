@@ -41,6 +41,7 @@ This checklist records what product planning has produced and what the next arch
 | Define system context and trust boundaries for online and offline paths. | Exit | See `docs/SYSTEM_CONTEXT.md`; verify data-flow assumptions against the selected deployment before implementation. |
 | Define authentication and conversation-session flows for local and remote modes. | Exit | See `docs/AUTH_SESSION_FLOWS.md`; validate the selected local endpoint and remote access controls before release. |
 | Define deny-by-default authorization and delegated-agent boundaries. | Exit | See `docs/AUTHORIZATION_MODEL.md`; enforce checks at trusted API/tool boundaries. |
+| Define future tool execution and explicit approval flow. | Exit | See `docs/TOOL_EXECUTION_APPROVAL.md`; test confirmation binding, revocation, and duplicate-action handling. |
 | Define a provider-neutral inference contract for local and hosted routes. | Exit | See `docs/INFERENCE_PROVIDER_ABSTRACTION.md`; adapters pass contract tests without exposing provider SDK types. |
 | Define explicit online/offline request routing and fallback behavior. | Exit | See `docs/REQUEST_ROUTING.md`; verify no silent local-to-hosted route changes. |
 | Compare client and server responsibility boundaries. | Before selection | See `docs/CLIENT_SERVER_BOUNDARIES.md`; choose only after the owner defines offline needs and client preference. |

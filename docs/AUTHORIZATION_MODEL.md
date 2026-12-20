@@ -40,6 +40,8 @@ Multi-agent orchestration remains a future required capability. The orchestrator
 - External services and live third-party data remain unavailable offline unless a separately authorized cached/local workflow is designed.
 - Show which route is active before processing when route choice changes where user data goes.
 
+Detailed previews, confirmation binding, execution states, and retry safeguards are in [`TOOL_EXECUTION_APPROVAL.md`](TOOL_EXECUTION_APPROVAL.md).
+
 ## Permission lifecycle
 
 1. Identify the requested capability, data, action, route, and required scope.
