@@ -87,3 +87,11 @@ The product direction and v0.1 boundary have owner confirmation. The items below
 - **Decision:** Use Next.js with React and TypeScript for the browser-based web app, and FastAPI with Python for the backend API/local orchestration. Streamlit is excluded.
 - **Reason:** Current stable release activity and ecosystem adoption, custom UI flexibility, and a separate Python API that can be evaluated for local inference support.
 - **Boundary:** This does not select hosting, a model provider, a local inference engine, or paid infrastructure. Full offline feature parity still requires separate design and verification. Recheck stable versions and security advisories before implementation.
+
+
+## 2026-12-20 — Local inference runtime candidate
+
+- **Status:** Recommended for evaluation, not selected for production
+- **Recommendation:** Evaluate Ollama as the first local inference runtime candidate on the Windows development computer, behind the FastAPI boundary.
+- **Reason:** Documented Windows local operation and API access align with the browser/FastAPI design and online/offline requirement.
+- **Boundary:** No model or hosted provider selected. Verify machine resources, offline behavior, local endpoint security, model licensing, privacy, quality, and latency. Paid hosted API use requires a separate cost decision.

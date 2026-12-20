@@ -63,3 +63,8 @@ Phase 2 interface design. The project selected Next.js/React/TypeScript and Fast
 - Which API schema/version and streaming transport should the FastAPI layer expose?
 - How does the web client discover and authenticate to the local inference service?
 - What context-window and local model download/update behavior is acceptable?
+
+
+## Recommended evaluation candidate
+
+Ollama is the recommended first local runtime to evaluate on the Windows development computer. This is not a production selection. See [`INFERENCE_RUNTIME_RECOMMENDATION.md`](INFERENCE_RUNTIME_RECOMMENDATION.md) for evaluation and security requirements.
