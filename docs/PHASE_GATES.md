@@ -39,6 +39,7 @@ This checklist records what product planning has produced and what the next arch
 | Use the implementation references and open questions as comparison inputs. | Before selection | See `docs/IMPLEMENTATION_NOTES.md`; record the chosen path and evidence in an architecture decision record. |
 | Compare provider/deployment approaches without sending real personal data during evaluation. | Before selection | Data-flow, cost, retention, credential, and access-control comparison. |
 | Define system context and trust boundaries for online and offline paths. | Exit | See `docs/SYSTEM_CONTEXT.md`; verify data-flow assumptions against the selected deployment before implementation. |
+| Define versioned API conventions and normalized error responses. | Exit | See `docs/API_CONVENTIONS.md`; contract tests cover success, streaming, auth, limits, cancellation, and errors. |
 | Define authentication and conversation-session flows for local and remote modes. | Exit | See `docs/AUTH_SESSION_FLOWS.md`; validate the selected local endpoint and remote access controls before release. |
 | Define deny-by-default authorization and delegated-agent boundaries. | Exit | See `docs/AUTHORIZATION_MODEL.md`; enforce checks at trusted API/tool boundaries. |
 | Define future tool execution and explicit approval flow. | Exit | See `docs/TOOL_EXECUTION_APPROVAL.md`; test confirmation binding, revocation, and duplicate-action handling. |

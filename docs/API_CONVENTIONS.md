@@ -1,0 +1,105 @@
+# API Conventions and Error Responses
+
+## Status
+
+Phase 2 contract draft for the browser client and FastAPI boundary. Endpoint paths and transport are proposed and must be validated when local-service discovery, authentication, and hosting are selected. No provider-specific schema is exposed to the client.
+
+## General conventions
+
+- Use HTTPS for remote deployment. For a local service, bind to loopback and use an explicitly secured browser-to-local connection strategy.
+- Use `/api/v1` as the proposed versioned prefix. Return JSON with UTF-8 content types.
+- Use lower_snake_case JSON field names and ISO 8601 UTC timestamps.
+- Generate opaque random request/session identifiers. Do not derive identifiers from user content.
+- Enforce request body, prompt, turn-count, and output limits at the API boundary.
+- Authenticate and authorize before inference. Validate `Origin`/CSRF controls for cookie-authenticated remote requests.
+- Never return provider keys, stack traces, raw provider payloads, prompts from logs, or internal host paths.
+- Keep API and provider details out of the UI contract. Use typed normalized errors.
+
+## Proposed endpoints
+
+| Method and path | Purpose | Notes |
+|---|---|---|
+| `GET /api/v1/status` | Return application readiness and available route capability summary. | No prompts, secrets, or detailed environment paths. Report local/hosted readiness separately.
+| `POST /api/v1/conversations` | Start an ephemeral conversation session. | Returns random conversation ID and expiry/state. No persistent record.
+| `POST /api/v1/conversations/{conversation_id}/responses` | Submit a user turn and receive a response. | Body includes prompt, explicit route mode, and response options. Server checks session ownership and route policy.
+| `DELETE /api/v1/conversations/{conversation_id}` | Reset and invalidate active context. | Idempotent from the client’s perspective; response confirms application state was cleared. Does not claim provider-side deletion.
+| `POST /api/v1/requests/{request_id}/cancel` | Request cancellation of an active response. | Returns accepted/unknown state. Does not claim provider work stopped unless verified.
+
+## Request shape (proposal)
+
+```json
+{
+  "prompt": "string",
+  "route_mode": "offline_local",
+  "stream": true,
+  "client_request_id": "opaque-random-id"
+}
+```
+
+The client sends the current prompt. The server retrieves prior turns only from the active ephemeral context associated with the authenticated session, if that architecture is selected. If context is client-held, the body includes only the validated current-session turns needed for the answer. That placement remains an architecture choice. The route mode is required and must never default to hosted based on connectivity.
+
+## Non-streaming response shape (proposal)
+
+```json
+{
+  "request_id": "opaque-random-id",
+  "conversation_id": "opaque-random-id",
+  "route_used": "offline_local",
+  "status": "completed",
+  "response": "string",
+  "usage": null
+}
+```
+
+`usage` is optional and must be `null` when accurate usage is unavailable. It must not imply a billing guarantee.
+
+## Streaming events (proposal)
+
+If server-sent events are selected, emit a small documented event set: `request_started`, `response_delta`, `completed`, `cancelled`, and `error`. Every event contains a request ID and status metadata; only response deltas contain response text. End the stream after one terminal event. Partial output followed by an error must remain marked incomplete. The client must be able to stop rendering immediately after cancel/reset.
+
+## Error envelope
+
+```json
+{
+  "error": {
+    "code": "route_unavailable",
+    "message": "Local inference is unavailable right now.",
+    "retryable": true,
+    "request_id": "opaque-random-id"
+  }
+}
+```
+
+Keep messages user-safe and actionable. Do not return prompt content, credentials, internal stack traces, or raw provider diagnostics.
+
+## Error code and HTTP mapping
+
+| HTTP | Code | Meaning/recovery |
+|---|---|---|
+| 400 | `invalid_request` | Missing or invalid fields. Client may correct the request.
+| 401 | `authentication_required` | Missing/expired authentication for a deployment that requires it.
+| 403 | `permission_denied` | Session lacks permission for route/capability. Do not retry unchanged.
+| 404 | `conversation_not_found` | Unknown, expired, reset, or session-mismatched conversation. Start a new conversation.
+| 409 | `request_state_conflict` | Request already terminal or conflicting state. Fetch/reconcile state before retry.
+| 413 | `request_too_large` | Context exceeds configured limits. Reduce prompt or begin a new conversation.
+| 429 | `rate_limited` | Request limit reached. Return `Retry-After` when safe.
+| 503 | `route_unavailable` | Selected local/hosted route is not ready. Do not switch route silently.
+| 504 | `inference_timeout` | Request timed out. Outcome may be unknown if dispatch occurred; avoid blind duplicate submission.
+| 500 | `internal_error` | Unexpected failure. Return generic message and request ID only.
+
+## Security and privacy requirements
+
+- Validate all IDs against the authenticated session and conversation ownership.
+- Do not trust client-supplied route, capability, or session fields without server-side policy checks.
+- CORS must allow only the configured web origin. Local API CORS/Origin behavior requires malicious-origin testing.
+- Do not put tokens, prompts, or response content in URLs.
+- Do not log request bodies. Log only request ID, route kind, timing, status, and safe error category.
+- API cancellation, reset, and retry must match `FAILURE_RECOVERY.md` and `REQUEST_ROUTING.md`.
+
+## Open choices
+
+- Whether conversation turns live transiently on the client or in an ephemeral API process.
+- Whether to use SSE, fetch streaming, or non-streaming responses for v0.1.
+- Session cookie/auth mechanism and local API discovery.
+- Exact request/context limits after model/runtime selection and hardware tests.
+- Whether client-supplied or server-generated idempotency keys are needed for inference retries.

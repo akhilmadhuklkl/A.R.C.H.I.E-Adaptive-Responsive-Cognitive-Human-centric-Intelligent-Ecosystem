@@ -4,6 +4,8 @@
 
 Phase 2 interface design. The project selected Next.js/React/TypeScript and FastAPI/Python, but no local runtime, hosted provider, model, or deployment is selected. “Provider” here means any local or hosted inference implementation behind the internal contract.
 
+The browser/API wire contract and normalized errors are specified in [`API_CONVENTIONS.md`](API_CONVENTIONS.md).
+
 ## Goals
 
 - Keep application and future orchestration code independent of provider-specific SDKs and response formats.
