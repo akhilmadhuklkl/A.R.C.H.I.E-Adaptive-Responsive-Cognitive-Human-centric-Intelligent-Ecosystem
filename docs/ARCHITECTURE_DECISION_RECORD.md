@@ -42,3 +42,8 @@ Phase 2 decision register. Records confirmed choices and recommended evaluation 
 ## Change control
 
 A future stack upgrade or architecture change should record the trigger, alternatives, compatibility/security evidence, migration and rollback plan, and effect on offline parity. Recheck current stable releases and advisories before adopting upgrades.
+
+
+## Dependency status
+
+Phase 2 option analysis and documentation can proceed without further owner confirmation. Offline parity feasibility, local runtime testing, local API security, deployment/authentication, hosted-provider privacy/cost, and the concrete v0.1 workflow remain dependencies for final design or implementation, as classified in [`PHASE2_SCOPE_REVIEW.md`](PHASE2_SCOPE_REVIEW.md).

@@ -32,3 +32,21 @@ Review completed against the Phase 1 PRD and current owner confirmations. Phase 
 ## Scope and dependency conclusion
 
 The architecture work aligns with the owner-confirmed Phase 1 direction. The main dependency is converting online/offline feature parity into testable per-feature designs and proving the local path on the owner’s hardware. Hosting, provider, model, authentication, and integrations remain open. Do not claim full offline parity or begin paid service use until their stated evidence and approvals exist.
+
+## Dependency classification
+
+**Phase 2 architecture planning can continue.** The open items below are not blockers to the next analysis/design task. They block final architecture commitment, provider use, or implementation in the specific cases noted.
+
+| Item | Blocks next Phase 2 planning task? | Blocks finalization or implementation? | Next action
+|---|---|---|
+| Offline parity versus local model/device limits | No | Yes, final inference/deployment design cannot be verified yet. | Continue capability matrix and later test on the actual Windows hardware/browser.
+| Representative v0.1 workflow | No | Blocks a finalized UX/API acceptance plan, not general architecture analysis. | Keep proposing architecture options; get owner-selected example before implementation.
+| Browser-to-local API security | No | Blocks running a local inference service for real use. | Design and threat-test local origin/loopback approach before enabling it.
+| Hosted provider and monthly spend | No | Blocks real personal-data submission and paid provider use. | Compare only on paper/fake test adapters until data/cost/owner approval is complete.
+| Deployment and authentication topology | No | Blocks remote/public deployment and production auth decisions. | Compare local-only and remote options, then select before project setup.
+| Service-specific integration workflows | No | Blocks each relevant adapter and account connection only. | Defer service by service to the increment where its workflow is selected.
+| Multi-agent roles and tool permissions | No for current v0.1 architecture tasks | Blocks agent implementation, not present system-context design. | Keep agent runtime out of v0.1; do agent-specific threat/permission design before its phase.
+
+## Go-forward conclusion
+
+There is no current dependency preventing the next Phase 2 documentation/design task. Do not describe architecture as fully ready for implementation until the implementation-blocking evidence above is collected and reviewed.
