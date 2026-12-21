@@ -14,8 +14,8 @@
 | UI styling | Tailwind CSS 4 with project-owned components and CSS where needed | Allows a custom visual system and responsive layouts. Do not make a component library the design identity. Check accessibility and browser compatibility in the UI implementation. |
 | Backend API | FastAPI with Python 3.15 | FastAPI 0.168.3 is the current release in the official notes, and its release history includes Python 3.15 support. Pin current compatible stable versions in the backend lockfile. |
 | Python environment and package management | `uv` with `pyproject.toml` and `uv.lock` | Reproducible Python dependency resolution and environment setup. Install only the runtime and development groups required by each component. |
-| Backend development checks | Ruff for lint/format, pytest for tests, mypy for static typing | Keep checks automated and configured in project files. Framework-specific settings are finalized in the project setup tasks. |
-| Frontend checks | ESLint, TypeScript strict checking, Vitest with React Testing Library, and Playwright for browser flows | Separate fast component/logic checks from end-to-end tests. Validate package compatibility before exact versions are locked. |
+| Backend development checks | Ruff for lint/format, pytest for tests, mypy for static typing | Keep checks automated and configured in project files. See `docs/CODE_QUALITY_CONFIGURATION.md`. |
+| Frontend checks | ESLint with Next.js Core Web Vitals and TypeScript rules, Prettier formatting, TypeScript strict checking, Vitest/React Testing Library, and Playwright | Separate lint and formatting from type, component, and end-to-end tests. See `docs/CODE_QUALITY_CONFIGURATION.md`; validate package compatibility before exact versions are locked. |
 | API serving | Uvicorn ASGI server for local development | Development server choice only. Production process management follows the deployment decision. |
 
 The initial v0.1 application does not need a persistent database because its conversation context is planned to be ephemeral and no app-managed personal memory is in scope. Revisit storage only if a later approved feature requires it.

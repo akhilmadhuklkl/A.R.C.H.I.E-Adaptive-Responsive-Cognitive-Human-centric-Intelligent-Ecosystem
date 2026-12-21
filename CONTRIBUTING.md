@@ -21,7 +21,7 @@ A.R.C.H.I.E. is a personal AI assistant project in active development. Product p
 - Follow the [branch and commit conventions](docs/BRANCH_AND_COMMIT_CONVENTIONS.md).
 
 - Keep changes focused and explain the user or maintenance problem they solve.
-- Include relevant tests and documentation. State the commands run and their results.
+- Include relevant tests and documentation. Follow the [code formatting and lint guidance](docs/CODE_QUALITY_CONFIGURATION.md), and state the commands run and their results.
 - Link the project task or issue and update the tracker and `docs/PROGRESS.md` when a project task is completed.
 - Call out architecture changes, new dependencies, data retention, external network calls, security assumptions, and unverified behavior.
 - Check that the change follows the MIT License for this repository and preserves applicable third-party notices and license terms.
