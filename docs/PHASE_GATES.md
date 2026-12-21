@@ -61,6 +61,7 @@ The owner-confirmed product direction and planning inputs are recorded. These ar
 | Show how v0.1 acceptance checks can be tested. | Exit | Test strategy maps each acceptance area to a feasible test method and evidence. |
 | Record unresolved owner decisions and their impact. | Exit | Updated decision register with no silent assumptions. |
 | Define measurable Phase 2 architecture acceptance criteria. | Exit | See `docs/PHASE2_ACCEPTANCE_CRITERIA.md`; implementation evidence and owner review of proposed numeric limits remain required. |
+| Review failure and recovery behavior across request, stream, session, and route boundaries. | Exit | See `docs/PHASE2_FAILURE_RECOVERY_REVIEW.md`; selected runtime/transport/provider tests remain required before release. |
 
 ## Dependencies and current blockers
 

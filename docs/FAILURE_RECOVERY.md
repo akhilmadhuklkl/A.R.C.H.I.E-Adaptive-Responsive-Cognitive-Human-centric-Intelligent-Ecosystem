@@ -4,6 +4,10 @@
 
 Draft behavior for the desktop or web text conversation. v0.1 has no persistent memory, external integrations, or consequential actions. Provider cancellation and retention behavior are provider-dependent and must be verified after selection.
 
+## Architecture review
+
+Architecture-level review of race conditions, ambiguous dispatch, local-runtime failures, and partial-stream recovery is recorded in [`PHASE2_FAILURE_RECOVERY_REVIEW.md`](PHASE2_FAILURE_RECOVERY_REVIEW.md).
+
 ## Request lifecycle
 
 | State | Expected interface behavior | Recovery |

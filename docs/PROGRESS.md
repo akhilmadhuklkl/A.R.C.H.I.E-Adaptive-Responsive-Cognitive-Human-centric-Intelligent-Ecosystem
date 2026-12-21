@@ -68,3 +68,4 @@ Phase 2 — System architecture
 - Completed the Phase 2 architecture privacy review in `docs/PHASE2_PRIVACY_REVIEW.md`; implementation and provider-specific privacy gates remain open.
 - Completed the Phase 2 architecture security review in `docs/PHASE2_SECURITY_REVIEW.md`; local endpoint, routing, session, rendering, logging, and dependency controls remain implementation gates.
 - Defined measurable Phase 2 architecture acceptance criteria in `docs/PHASE2_ACCEPTANCE_CRITERIA.md`, including online/offline parity, routing, privacy, security, accessibility, reliability, and evidence requirements; implementation results and numeric targets remain open.
+- Reviewed Phase 2 failure and recovery behavior in `docs/PHASE2_FAILURE_RECOVERY_REVIEW.md`, including ambiguous dispatch, cancellation/reset races, partial streams, local-runtime failures, retries, and future action timeouts; implementation verification remains open.
