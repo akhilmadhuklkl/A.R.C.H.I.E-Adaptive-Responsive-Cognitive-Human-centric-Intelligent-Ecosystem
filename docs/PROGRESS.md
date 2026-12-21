@@ -55,3 +55,4 @@ Phase 2 — System architecture
 - Defined explicit online/offline route modes and fallback rules in `docs/REQUEST_ROUTING.md`; local/hosted providers and model capability remain to be validated.
 - Documented the future tool execution lifecycle, confirmation binding, agent delegation safeguards, and online/offline failure behavior in `docs/TOOL_EXECUTION_APPROVAL.md`; no tools are enabled in v0.1.
 - Defined active conversation context assembly, reset, route isolation, overflow, and session-separation behavior in `docs/CONVERSATION_CONTEXT.md`.
+- Defined v0.1 non-persistent memory boundaries, diagnostic data limits, reset semantics, and gates for any future personal memory in `docs/MEMORY_BOUNDARIES.md`.
