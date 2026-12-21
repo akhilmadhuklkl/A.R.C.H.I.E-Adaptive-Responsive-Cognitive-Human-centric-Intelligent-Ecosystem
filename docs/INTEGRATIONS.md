@@ -34,7 +34,7 @@ The owner confirms the listed tools and apps as part of the current daily/freque
 | OpenAI | Possible primary model provider. | Candidate, not selected. | Compare capability, privacy settings, cost, latency, and terms for the chosen use cases. |
 | Claude and Gemini | Possible additional model providers. | Optional candidates, not selected. | Add only if they solve a defined need and can be operated safely. |
 
-Apps named by the owner are inputs for later planning. Their inclusion here does not select an API, approve data access, or add them to v0.1.
+Apps named by the owner are inputs for later planning. Their inclusion here does not select an API, approve data access, or add them to v0.1. The generic read, draft, write, and offline data-flow boundaries are documented in [`INTEGRATION_DATA_FLOWS.md`](INTEGRATION_DATA_FLOWS.md).
 
 ## Workflow currently known
 

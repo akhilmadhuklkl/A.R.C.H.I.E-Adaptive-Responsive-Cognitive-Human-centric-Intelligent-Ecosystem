@@ -43,6 +43,7 @@ This checklist records what product planning has produced and what the next arch
 | Define authentication and conversation-session flows for local and remote modes. | Exit | See `docs/AUTH_SESSION_FLOWS.md`; validate the selected local endpoint and remote access controls before release. |
 | Define deny-by-default authorization and delegated-agent boundaries. | Exit | See `docs/AUTHORIZATION_MODEL.md`; enforce checks at trusted API/tool boundaries. |
 | Define future tool execution and explicit approval flow. | Exit | See `docs/TOOL_EXECUTION_APPROVAL.md`; test confirmation binding, revocation, and duplicate-action handling. |
+| Map future external-integration data flows and offline boundaries. | Exit | See `docs/INTEGRATION_DATA_FLOWS.md`; validate a concrete service workflow before adapter implementation. |
 | Define a provider-neutral inference contract for local and hosted routes. | Exit | See `docs/INFERENCE_PROVIDER_ABSTRACTION.md`; adapters pass contract tests without exposing provider SDK types. |
 | Define active conversation context lifecycle and session isolation. | Exit | See `docs/CONVERSATION_CONTEXT.md`; reset, route, and cross-session cases pass. |
 | Define storage boundaries for temporary context, diagnostics, credentials, and future memory. | Exit | See `docs/MEMORY_BOUNDARIES.md`; verify no v0.1 conversation persistence or content caching. |

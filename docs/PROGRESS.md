@@ -58,3 +58,4 @@ Phase 2 — System architecture
 - Defined v0.1 non-persistent memory boundaries, diagnostic data limits, reset semantics, and gates for any future personal memory in `docs/MEMORY_BOUNDARIES.md`.
 - Drafted a storage-neutral logical data model for ephemeral v0.1 sessions/requests and gated future memory, integrations, actions, agents, and device sync in `docs/LOGICAL_DATA_MODEL.md`.
 - Drafted versioned API conventions, success/error envelopes, route metadata, and failure status mapping in `docs/API_CONVENTIONS.md`; exact streaming/auth details remain open.
+- Mapped generic future integration data flows, service categories, permissions, write confirmations, and offline/cache boundaries in `docs/INTEGRATION_DATA_FLOWS.md`; no service connections are authorized.
