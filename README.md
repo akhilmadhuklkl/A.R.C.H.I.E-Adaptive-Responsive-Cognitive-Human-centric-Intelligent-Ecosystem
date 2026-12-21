@@ -50,6 +50,7 @@ All six areas are required parts of the overall product scope. They will be deli
 - [Coding agent instructions](AGENTS.md)
 - [Branch and commit conventions](docs/BRANCH_AND_COMMIT_CONVENTIONS.md)
 - [Environment configuration examples](docs/ENVIRONMENT_CONFIGURATION.md)
+- [Local development setup](docs/LOCAL_DEVELOPMENT_SETUP.md)
 - [Project tracker workbook](outputs/archie_project_tracker/ARCHIE_Project_Tracker.xlsx)
 
 ## Development

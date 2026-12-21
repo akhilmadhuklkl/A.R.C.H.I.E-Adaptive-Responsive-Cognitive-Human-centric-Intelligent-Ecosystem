@@ -28,7 +28,7 @@ A.R.C.H.I.E. is a personal AI assistant project in active development. Product p
 
 ## Development setup
 
-The application scaffold is not yet available. Setup and validation commands will be documented as the Phase 3 scaffold and lockfile tasks are completed. Until then, do not guess or commit generated framework output.
+See the [local development prerequisites](docs/LOCAL_DEVELOPMENT_SETUP.md). The application scaffold is not yet available, so setup and validation commands will continue to expand as Phase 3 work progresses.
 
 ## License
 

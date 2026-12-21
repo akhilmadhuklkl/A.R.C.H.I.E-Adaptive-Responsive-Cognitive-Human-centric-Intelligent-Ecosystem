@@ -42,6 +42,8 @@ A.R.C.H.I.E/
 ├── outputs/                     # Project tracker and explicitly intended artifacts
 ├── .editorconfig
 ├── .gitignore
+├── .node-version
+├── .python-version
 ├── LICENSE
 ├── README.md
 ├── package.json                 # pnpm workspace scripts and shared frontend tools
