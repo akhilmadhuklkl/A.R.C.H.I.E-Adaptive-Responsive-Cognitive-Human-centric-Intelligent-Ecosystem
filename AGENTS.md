@@ -27,6 +27,8 @@
 
 ## Make changes carefully
 
+- Follow `docs/BRANCH_AND_COMMIT_CONVENTIONS.md` for branch names, commit subjects, staging, and push behavior. Respect the project owner’s explicit per-task workflow.
+
 - Prefer the smallest coherent change that completes the requested task. Avoid unrelated refactors and speculative abstractions.
 - Add or update tests for changed behavior. Update documentation when contracts, setup, data flow, or user-visible behavior changes.
 - Add dependencies only when needed. Update the appropriate manifest and lockfile together, and explain why the dependency is required.

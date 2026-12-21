@@ -48,6 +48,7 @@ All six areas are required parts of the overall product scope. They will be deli
 - [Repository structure](docs/REPOSITORY_STRUCTURE.md)
 - [Contributing](CONTRIBUTING.md)
 - [Coding agent instructions](AGENTS.md)
+- [Branch and commit conventions](docs/BRANCH_AND_COMMIT_CONVENTIONS.md)
 - [Project tracker workbook](outputs/archie_project_tracker/ARCHIE_Project_Tracker.xlsx)
 
 ## Development

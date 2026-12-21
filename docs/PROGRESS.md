@@ -75,3 +75,4 @@ Phase 2 — System architecture
 - Formalized the Phase 3 application and developer-tool stack in `docs/STACK_DECISION.md`; exact dependency pins remain for `P03-12`, and hosting, inference provider/model, database, authentication, and agent framework remain open.
 - Defined the Phase 3 monorepo layout in `docs/REPOSITORY_STRUCTURE.md`, with separate browser/API ownership, test locations, and reserved later-phase boundaries; implementation directories will be created with their scaffold tasks.
 - Added `CONTRIBUTING.md` and root `AGENTS.md` with contribution guidance, scope and privacy boundaries, validation expectations, and project-record update requirements.
+- Recorded branch, commit, staging, and push conventions in `docs/BRANCH_AND_COMMIT_CONVENTIONS.md`, including the owner-authorized direct-to-main task workflow and pull requests for external contributions.

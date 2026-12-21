@@ -18,6 +18,8 @@ A.R.C.H.I.E. is a personal AI assistant project in active development. Product p
 
 ## Pull request expectations
 
+- Follow the [branch and commit conventions](docs/BRANCH_AND_COMMIT_CONVENTIONS.md).
+
 - Keep changes focused and explain the user or maintenance problem they solve.
 - Include relevant tests and documentation. State the commands run and their results.
 - Link the project task or issue and update the tracker and `docs/PROGRESS.md` when a project task is completed.
