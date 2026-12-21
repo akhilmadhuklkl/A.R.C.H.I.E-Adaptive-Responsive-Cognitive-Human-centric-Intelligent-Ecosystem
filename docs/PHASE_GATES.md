@@ -15,14 +15,16 @@ This checklist records what product planning has produced and what the next arch
 - Privacy data flow and draft security threats are recorded, including known provider and deployment boundaries.
 - Open decisions identify who decides and when each decision must be closed.
 
-### Remaining owner inputs
+### Remaining design inputs for architecture
 
-- Choose a useful end-to-end v0.1 workflow and confirm browser-based web or native desktop direction before committing the client design.
-- Review proposed acceptance sample sizes and thresholds. Response-time and availability limits can be set after a baseline.
-- State specific accessibility needs and supported browser/OS preferences before finalizing release test coverage.
-- Review provider data handling before real personal conversation content is sent.
-- Define offline v0.1 behavior during architecture analysis. The owner requires all assistant functionality to work in both modes. The local model/data design and third-party live-service behavior still need validation.
+The owner-confirmed product direction and planning inputs are recorded. These are architecture/release details, not missing Phase 1 confirmations:
+
+- Define a representative v0.1 conversation workflow and browser support matrix before implementation testing.
+- Design and test how every in-scope capability can work offline. The feature-parity requirement is confirmed, while the local model/data approach remains unvalidated.
+- Choose local inference runtime/model and test hardware, latency, quality, model licensing, and browser-to-local API safety.
+- Review hosted-provider data handling before sending real personal context. No hosted provider is selected.
 - Discuss a spending limit before enabling paid providers or infrastructure. No monthly limit is set for now.
+- Set response-time/availability targets after a baseline and review acceptance sample sizes with the owner.
 
 ### Phase 1 exit assessment
 
@@ -34,8 +36,8 @@ This checklist records what product planning has produced and what the next arch
 |---|---|---|
 | Keep the six required capability areas in the product scope. | Entry | Architecture options preserve a path for each area, even if v0.1 implements only conversation. |
 | Maintain the v0.1 boundary of active-conversation context with no app-managed persistent memory or external actions. | Entry | Data-flow and component diagrams show no memory store or integration/action connector for v0.1. |
-| Compare browser web and native desktop options against owner workflow, accessibility, privacy, cost, and maintenance. | Before selection | Written comparison with trade-offs and supported environment assumptions. |
-| Compare local, hosted, and hybrid deployment approaches against the confirmed online/offline requirement. | Before selection | See `docs/ARCHITECTURE_OPTIONS.md`; obtain the owner's offline workflow preference before final selection. |
+| Design the confirmed browser-based web client against owner workflow, accessibility, privacy, cost, and maintenance. | Before implementation | Written design with trade-offs and supported environment assumptions. Native Windows is not needed for the initial client. |
+| Compare local, hosted, and hybrid deployment approaches against the confirmed online/offline requirement. | Before selection | See `docs/ARCHITECTURE_OPTIONS.md`; the owner requires all functionality to work online and offline. Define and verify local implementation for each capability. |
 | Use the implementation references and open questions as comparison inputs. | Before selection | See `docs/IMPLEMENTATION_NOTES.md`; record the chosen path and evidence in an architecture decision record. |
 | Compare provider/deployment approaches without sending real personal data during evaluation. | Before selection | Data-flow, cost, retention, credential, and access-control comparison. |
 | Define system context and trust boundaries for online and offline paths. | Exit | See `docs/SYSTEM_CONTEXT.md`; verify data-flow assumptions against the selected deployment before implementation. |
