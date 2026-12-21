@@ -84,6 +84,8 @@ There are no service connectors, action tools, persistent memory stores, or auto
 - What export and deletion behavior is required for account data and backups?
 - Which model-provider processing and retention terms are acceptable for active conversation text?
 
+Configuration and secret-handling rules for the selected web/API stack are detailed in [`CONFIGURATION_SECRETS.md`](CONFIGURATION_SECRETS.md).
+
 ## Ongoing security controls
 
 - Never commit credentials, API keys, tokens, or private user data.

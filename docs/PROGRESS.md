@@ -60,3 +60,4 @@ Phase 2 — System architecture
 - Drafted versioned API conventions, success/error envelopes, route metadata, and failure status mapping in `docs/API_CONVENTIONS.md`; exact streaming/auth details remain open.
 - Mapped generic future integration data flows, service categories, permissions, write confirmations, and offline/cache boundaries in `docs/INTEGRATION_DATA_FLOWS.md`; no service connections are authorized.
 - Defined a no-user-data-sync v0.1 policy and later settings/memory synchronization options in `docs/DEVICE_SYNCHRONIZATION.md`.
+- Defined public/server/local configuration boundaries and credential handling rules in `docs/CONFIGURATION_SECRETS.md`; no secrets or providers configured.
