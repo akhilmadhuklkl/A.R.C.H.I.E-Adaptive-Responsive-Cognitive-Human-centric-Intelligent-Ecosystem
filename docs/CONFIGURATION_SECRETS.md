@@ -14,6 +14,10 @@ Phase 2 policy design for Next.js/React and FastAPI/Python. Deployment, hosting,
 | Secret material | Hosted-provider API keys, signing keys, auth credentials | Server-side secret store or OS-protected credential store appropriate to deployment | Never embed in browser assets, source control, command-line args, URLs, screenshots, or logs.
 | User authorization grants | Future integration tokens/scopes | Dedicated protected server/OS credential mechanism after integration design | Store only if a workflow is approved. Use narrow scopes, expiry, revocation, and encryption appropriate to deployment.
 
+## Environment examples
+
+Safe local development examples and the meaning of the browser-public variables are documented in [`ENVIRONMENT_CONFIGURATION.md`](ENVIRONMENT_CONFIGURATION.md).
+
 ## Development handling
 
 - Use a documented `.env.example` containing variable names and safe placeholders only.
