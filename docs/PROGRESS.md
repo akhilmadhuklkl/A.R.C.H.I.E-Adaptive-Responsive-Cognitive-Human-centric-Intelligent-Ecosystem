@@ -56,3 +56,4 @@ Phase 2 — System architecture
 - Documented the future tool execution lifecycle, confirmation binding, agent delegation safeguards, and online/offline failure behavior in `docs/TOOL_EXECUTION_APPROVAL.md`; no tools are enabled in v0.1.
 - Defined active conversation context assembly, reset, route isolation, overflow, and session-separation behavior in `docs/CONVERSATION_CONTEXT.md`.
 - Defined v0.1 non-persistent memory boundaries, diagnostic data limits, reset semantics, and gates for any future personal memory in `docs/MEMORY_BOUNDARIES.md`.
+- Drafted a storage-neutral logical data model for ephemeral v0.1 sessions/requests and gated future memory, integrations, actions, agents, and device sync in `docs/LOGICAL_DATA_MODEL.md`.
