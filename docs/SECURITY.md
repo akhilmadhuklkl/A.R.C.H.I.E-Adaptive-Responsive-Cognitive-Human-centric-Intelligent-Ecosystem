@@ -15,6 +15,8 @@ Security and privacy requirements must be designed into each phase. This file is
 
 Memory and storage boundaries for active context, diagnostics, and future personal memory are detailed in [`MEMORY_BOUNDARIES.md`](MEMORY_BOUNDARIES.md).
 
+Phase 2 architecture-specific privacy impacts and release gates are recorded in [`PHASE2_PRIVACY_REVIEW.md`](PHASE2_PRIVACY_REVIEW.md).
+
 ## v0.1 privacy impact review
 
 **Status:** Draft planning review for the owner-confirmed desktop or web conversation. Revisit after the client, deployment, and model provider are selected.

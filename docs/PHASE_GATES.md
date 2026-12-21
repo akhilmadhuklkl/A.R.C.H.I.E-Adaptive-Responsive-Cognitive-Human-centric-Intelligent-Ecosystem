@@ -52,6 +52,7 @@ The owner-confirmed product direction and planning inputs are recorded. These ar
 | Define a provider-neutral inference contract for local and hosted routes. | Exit | See `docs/INFERENCE_PROVIDER_ABSTRACTION.md`; adapters pass contract tests without exposing provider SDK types. |
 | Define active conversation context lifecycle and session isolation. | Exit | See `docs/CONVERSATION_CONTEXT.md`; reset, route, and cross-session cases pass. |
 | Define storage boundaries for temporary context, diagnostics, credentials, and future memory. | Exit | See `docs/MEMORY_BOUNDARIES.md`; verify no v0.1 conversation persistence or content caching. |
+| Review privacy impact of the Phase 2 architecture. | Exit | See `docs/PHASE2_PRIVACY_REVIEW.md`; revisit when provider, deployment, or integrations are selected. |
 | Draft the logical data model for active sessions and future entities. | Exit | See `docs/LOGICAL_DATA_MODEL.md`; verify v0.1 entities remain ephemeral. |
 | Define device synchronization policy across desktop, mobile, and wearable phases. | Exit | See `docs/DEVICE_SYNCHRONIZATION.md`; verify v0.1 conversation content is not synchronized. |
 | Define explicit online/offline request routing and fallback behavior. | Exit | See `docs/REQUEST_ROUTING.md`; verify no silent local-to-hosted route changes. |
