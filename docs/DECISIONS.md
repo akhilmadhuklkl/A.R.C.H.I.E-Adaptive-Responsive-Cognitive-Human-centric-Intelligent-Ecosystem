@@ -98,3 +98,14 @@ The product direction and v0.1 boundary have owner confirmation. The items below
 
 
 Architecture choices, alternatives, consequences, and open items are consolidated in [`ARCHITECTURE_DECISION_RECORD.md`](ARCHITECTURE_DECISION_RECORD.md).
+
+## Repository metadata confirmation
+
+- **Status:** Confirmed from the connected public GitHub repository
+- **Project name:** A.R.C.H.I.E.
+- **Expanded name:** Adaptive Responsive Cognitive Human-centric Intelligent Ecosystem
+- **Repository name:** `A.R.C.H.I.E-Adaptive-Responsive-Cognitive-Human-centric-Intelligent-Ecosystem`
+- **Visibility and default branch:** Public, `main`
+- **License:** Still open. No reuse rights are granted until a license is selected and added.
+- **Project status:** Phase 2 architecture planning is complete; Phase 3 project initialization is in progress; product implementation has not started.
+- **Boundary:** This confirms repository identity and current project metadata. It does not select a license, provider, spending limit, deployment topology, or production readiness status.

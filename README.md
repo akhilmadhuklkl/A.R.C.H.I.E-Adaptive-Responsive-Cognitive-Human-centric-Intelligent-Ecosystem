@@ -2,25 +2,37 @@
 
 **Adaptive Responsive Cognitive Human-centric Intelligent Ecosystem**
 
-A.R.C.H.I.E. is a personal AI assistant project inspired by J.A.R.V.I.S. and F.R.I.D.A.Y. Its required product scope includes everyday questions and context, productivity, voice across supported devices, safe automation, email and messaging help, and software development workflows. All six areas will be delivered in phases. The first release and order of delivery still need to be planned.
+A.R.C.H.I.E. is a personal AI assistant project inspired by J.A.R.V.I.S. and F.R.I.D.A.Y. The long-term product scope includes everyday assistance, productivity, voice across supported devices, safe automation, email and messaging help, and software development workflows.
 
 ## Project status
 
-🚧 **Work in progress — please wait for the first stable release before using or relying on A.R.C.H.I.E.**
+🚧 **Development in progress. A.R.C.H.I.E. is not ready for use.**
 
-Development is underway, beginning with product planning. Features, architecture, integrations, and timelines are still being defined and may change. A stable release will be announced here when the project is ready.
+Product planning and Phase 2 architecture planning are complete. The project is now in **Phase 3, project initialization**. The application has not yet been implemented. Architecture decisions that require hardware, provider, deployment, or security evidence remain open and are listed in the project documentation.
+
+The first client is planned as a browser-based web app using a Next.js/React/TypeScript frontend and FastAPI/Python backend. The requirement for online and offline operation is confirmed, while full feature parity has not yet been implemented or validated. No model provider or monthly spending limit has been selected. No external accounts or services are connected.
+
+## Repository metadata
+
+- **Project name:** A.R.C.H.I.E.
+- **Expanded name:** Adaptive Responsive Cognitive Human-centric Intelligent Ecosystem
+- **Repository:** [`akhilmadhuklkl/A.R.C.H.I.E-Adaptive-Responsive-Cognitive-Human-centric-Intelligent-Ecosystem`](https://github.com/akhilmadhuklkl/A.R.C.H.I.E-Adaptive-Responsive-Cognitive-Human-centric-Intelligent-Ecosystem)
+- **Visibility:** Public
+- **Default branch:** `main`
+- **License:** Not selected. Standard copyright applies until a license is added.
 
 ## Guiding principles
 
 - Keep the user in control of consequential actions.
 - Protect personal data and use the minimum access needed.
-- Make capabilities and limitations clear.
+- Make capabilities, data handling, and limitations clear.
 - Build in small, reviewable phases.
 - Design for accessibility, reliability, and maintainability.
+- Do not claim an online/offline capability until it is tested in both modes.
 
 ## Planned capabilities
 
-The long-term vision may include conversational assistance, personal memory, productivity integrations, automation, voice, and web, desktop, mobile, and wearable experiences. These are goals for exploration, not commitments to a particular implementation.
+All six areas are required parts of the overall product scope. They will be delivered in phases. The current v0.1 planning boundary is text conversation using active-conversation context, without persistent personal memory, external integrations, or external actions. Later capabilities require their own workflow, permission, privacy, security, and recovery reviews.
 
 ## Documentation
 
@@ -33,11 +45,8 @@ The long-term vision may include conversational assistance, personal memory, pro
 - [Security and privacy](docs/SECURITY.md)
 - [Decisions](docs/DECISIONS.md)
 - [Tasks and progress](docs/PROGRESS.md)
+- [Project tracker workbook](outputs/archie_project_tracker/ARCHIE_Project_Tracker.xlsx)
 
 ## Development
 
-Implementation instructions and setup will be added after the initial product and architecture decisions are made. Do not put API keys, tokens, credentials, or personal data in the repository.
-
-## License
-
-No license has been selected yet. Until one is added, standard copyright applies and reuse is not granted.
+Project setup instructions will be added during Phase 3. Do not put API keys, tokens, credentials, or personal data in the repository. See [`.gitignore`](.gitignore) for excluded local files.
