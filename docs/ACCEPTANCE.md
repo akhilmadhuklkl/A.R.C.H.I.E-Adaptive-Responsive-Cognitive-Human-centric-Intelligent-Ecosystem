@@ -21,6 +21,10 @@ Draft proposal for owner review. These checks apply only to the v0.1 desktop or 
 | Response time | Measure time from submission to first visible response for 20 requests under a documented test setup. | Report median and 95th percentile. Numeric release limits remain pending owner approval and baseline results. | Timing summary and test environment. |
 | Cost | Measure provider usage for the same 20-request sample if a hosted provider is selected. | Report total and estimated per-request cost. Spending limit remains pending owner approval. | Usage totals without prompt or response content. |
 
+## Architecture-level checks
+
+Architecture-level requirement-to-evidence checks, including explicit online/offline and local API security criteria, are consolidated in [`PHASE2_ACCEPTANCE_CRITERIA.md`](PHASE2_ACCEPTANCE_CRITERIA.md).
+
 ## Test data and handling
 
 - Use synthetic or non-sensitive test content for scripted cases.

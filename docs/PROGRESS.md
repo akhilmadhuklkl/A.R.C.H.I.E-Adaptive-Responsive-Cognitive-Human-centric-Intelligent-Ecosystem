@@ -67,3 +67,4 @@ Phase 2 — System architecture
 - Classified Phase 2 dependencies as non-blocking for continued architecture planning versus blocking finalization/implementation in `docs/PHASE2_SCOPE_REVIEW.md`.
 - Completed the Phase 2 architecture privacy review in `docs/PHASE2_PRIVACY_REVIEW.md`; implementation and provider-specific privacy gates remain open.
 - Completed the Phase 2 architecture security review in `docs/PHASE2_SECURITY_REVIEW.md`; local endpoint, routing, session, rendering, logging, and dependency controls remain implementation gates.
+- Defined measurable Phase 2 architecture acceptance criteria in `docs/PHASE2_ACCEPTANCE_CRITERIA.md`, including online/offline parity, routing, privacy, security, accessibility, reliability, and evidence requirements; implementation results and numeric targets remain open.
