@@ -2,7 +2,7 @@
 
 ## Current stage
 
-Phase 2 — System architecture
+Phase 3 — Project initialization
 
 ## Completed
 
@@ -79,5 +79,6 @@ Phase 2 — System architecture
 - Added secret-free web and API environment templates under `apps/web/.env.example` and `services/api/.env.example`, with handling guidance in `docs/ENVIRONMENT_CONFIGURATION.md`; runtime consumption and validation await the app scaffold.
 - Reviewed `.gitignore` against the web/API stack and repository structure. Added patterns for provider credential files, framework/Python tool caches, local model directories, and corrected the environment-example tree diagram.
 - Set up and verified Node.js 26.15.1, Python 3.15.3, uv 0.14.0, and pnpm 11.25.0 for local development. The pnpm baseline was adjusted from v12 because its native executable is denied by the managed execution policy; v11.25.0 passed under Node 26. Details are in `docs/LOCAL_DEVELOPMENT_SETUP.md` and `docs/DECISIONS.md`.
-- Added project formatting and lint configuration for EditorConfig, Prettier, Next.js ESLint flat config, and Ruff in `.editorconfig`, `.prettierrc.json`, `.prettierignore`, `apps/web/eslint.config.mjs`, and `ruff.toml`; tool execution awaits the package dependency/lockfile task.
-- Added strict TypeScript and mypy configuration in `apps/web/tsconfig.json` and `mypy.ini`, with execution guidance in `docs/TYPE_CHECK_CONFIGURATION.md`; actual type-check runs await the scaffold and locked dependencies.
+- Added project formatting and lint configuration for EditorConfig, Prettier, Next.js ESLint flat config, and Ruff in `.editorconfig`, `.prettierrc.json`, `.prettierignore`, `apps/web/eslint.config.mjs`, and `ruff.toml`; dependencies are now locked, while source-level checks await the app/API scaffold.
+- Added strict TypeScript and Python type-check configuration in `apps/web/tsconfig.json` and `pyrightconfig.json`, with execution guidance in `docs/TYPE_CHECK_CONFIGURATION.md`; actual source checks await the scaffold. Pyright replaced mypy after Windows Application Control blocked mypy's compiled extension.
+- Added frontend and API dependency manifests and generated frozen pnpm/uv lockfiles. Dependency selection and reproducible install commands are documented in `docs/DEPENDENCY_MANAGEMENT.md`; lockfiles validate, while a full clean install/build remains for scaffold verification.

@@ -15,7 +15,7 @@ The application scaffold and dependency manifests are not yet present. This guid
 | Python | `3.15.3` | FastAPI development and API tests. |
 | uv | `0.14.0` or later compatible stable release | Python version and dependency management. |
 
-Exact versions are pinned in `.node-version` and `.python-version`. Recheck supported versions and framework compatibility before changing these files. The dependency lockfile task will pin packages and record the project package-manager version.
+Exact versions are pinned in `.node-version` and `.python-version`. Recheck supported versions and framework compatibility before changing these files. The package manager and compatible application dependencies are recorded in the committed manifests and lockfiles.
 
 ## Windows setup
 

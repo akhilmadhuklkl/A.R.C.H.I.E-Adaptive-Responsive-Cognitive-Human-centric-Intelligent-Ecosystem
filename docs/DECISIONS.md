@@ -121,9 +121,9 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 ## 2026-12-20 — Initial application stack selected
 
 - **Status:** Selected for project initialization
-- **Decision:** Use Next.js App Router, React, and TypeScript for the browser client; FastAPI and Python for the API; Node.js 26 LTS and pnpm 12 for frontend tooling; Python 3.15 with uv for backend tooling. Use Tailwind CSS 4 with project-owned UI components.
-- **Quality tools:** ESLint, TypeScript strict checks, Vitest/React Testing Library, and Playwright for frontend checks; Ruff, pytest, and mypy for backend checks.
-- **Boundary:** Exact dependency versions and lockfiles are deferred to `P03-12`, after compatibility verification. Hosting, database, authentication, local inference runtime/model, hosted provider, and agent framework remain unselected. The stack does not prove offline parity.
+- **Decision:** Use Next.js App Router, React, and TypeScript for the browser client; FastAPI and Python for the API; Node.js 26 LTS and pnpm 11.25.0 for frontend tooling; Python 3.15 with uv for backend tooling. Use Tailwind CSS 4 with project-owned UI components.
+- **Quality tools:** ESLint, TypeScript strict checks, Vitest/React Testing Library, and Playwright for frontend checks; Ruff, pytest, and Pyright for backend checks.
+- **Boundary:** Exact dependency versions and lockfiles were resolved in `P03-12`. Hosting, database, authentication, local inference runtime/model, hosted provider, and agent framework remain unselected. The stack does not prove offline parity.
 - **Evidence:** `docs/STACK_DECISION.md`.
 
 ## 2026-12-20 — Initial repository structure defined
@@ -139,5 +139,13 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Status:** Selected for project initialization
 - **Decision:** Use pnpm 11.25.0 with the selected Node.js 26.15.1 runtime.
 - **Reason:** The pnpm 12.30.1 native executable was denied by the managed execution policy. The pnpm 11.25.0 JavaScript package was successfully verified under Node.js 26.15.1, and the official pnpm compatibility table lists pnpm 11 as supported on Node.js 26.
-- **Boundary:** No execution-policy bypass was attempted. Pin pnpm 11.25.0 in the project manifest/manager configuration during `P03-12`. Revisit only if an approved environment supports pnpm 12 or the stack changes.
+- **Boundary:** No execution-policy bypass was attempted. pnpm 11.25.0 is pinned in the project manifest. Revisit only if an approved environment supports pnpm 12 or the stack changes.
 - **Evidence:** `docs/LOCAL_DEVELOPMENT_SETUP.md` and [pnpm compatibility documentation](https://pnpm.io/installation).
+
+## 2026-12-21 — Dependency manifests and lockfiles configured
+
+- **Status:** Selected for Phase 3 project initialization
+- **Decision:** Pin the pnpm workspace and its direct JavaScript dependencies, and use the root Python `pyproject.toml` and `uv.lock` for API/runtime and development dependencies. Use strict TypeScript and Pyright for Python type checks.
+- **Reason:** Frozen lockfile checks passed for both package managers. Pyright 1.1.414 launches on the managed Windows workstation. Windows Application Control blocked native extensions from the mypy 2.5.0 wheel and its dependencies, including after trying the supported interpreted source installation path, so Pyright avoids that workstation-specific native dependency.
+- **Boundary:** API and web source trees are still pending, so complete application builds and source checks remain future scaffold validation. No inference provider, database, integration, authentication, hosting, or paid service was selected.
+- **Evidence:** `docs/DEPENDENCY_MANAGEMENT.md`, `docs/TYPE_CHECK_CONFIGURATION.md`, `pnpm-lock.yaml`, and `uv.lock`.

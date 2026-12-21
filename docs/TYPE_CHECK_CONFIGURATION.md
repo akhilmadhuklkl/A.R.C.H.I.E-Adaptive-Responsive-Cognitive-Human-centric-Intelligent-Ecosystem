@@ -12,23 +12,22 @@ pnpm exec tsc --noEmit --project apps/web/tsconfig.json
 
 ## Backend
 
-The root `mypy.ini` targets Python 3.15 and enables mypy strict mode, unreachable-code warnings, unused-config checks, and readable error output. Strict mode requires annotated application functions and catches common type errors.
+`pyrightconfig.json` targets Python 3.15 and enables Pyright strict mode for API source and tests. The local `.venv` is selected as the Python environment. Pyright runs on Node.js and avoids the native Windows extension that the managed Application Control policy blocked when mypy was tested.
 
 Run the backend type checker after the API scaffold and dependencies are installed
 
 ```powershell
-uv run mypy services/api/src services/api/tests
+pnpm typecheck:api
 ```
 
 ## Validation and dependency note
 
-Both configuration files parse successfully as JSON/INI. The TypeScript compiler and mypy are not installed in the project yet, and the app/API source files do not exist. These are configuration checks only. Run actual type checks when the scaffold and dependencies are available, then resolve findings before treating typing as an enforced build gate.
+Both TypeScript and Pyright configuration files parse successfully as JSON. TypeScript and Pyright are declared in the locked project dependencies. The app/API source files do not exist yet, so the current checks confirm tool installation and configuration only. Run actual source checks when the scaffold is available, then resolve findings before treating typing as an enforced build gate.
 
-Mypy 2.4 supports running on Python 3.15. During P03-12, select a compatible mypy release and pin it in the Python dependency lockfile.
+Pyright 1.1.414 is selected in the JavaScript workspace lockfile. The Python manifest remains focused on API runtime, tests, and Ruff tools.
 
 ## References
 
 - [TypeScript TSConfig reference](https://www.typescriptlang.org/tsconfig/)
 - [TypeScript `noEmit` option](https://www.typescriptlang.org/tsconfig/noEmit)
-- [Mypy configuration reference](https://mypy.readthedocs.io/en/stable/config_file.html)
-- [Mypy Python 3.15 support](https://mypy.readthedocs.io/en/stable/changelog.html#python-3-15-support)
+- [Pyright configuration reference](https://microsoft.github.io/pyright/#/configuration)

@@ -15,7 +15,7 @@ Static type-check settings for the browser app and API are documented in [`TYPE_
 
 ## Commands after dependency setup
 
-Run from the repository root after P03-12 has installed and locked the tools
+Run from the repository root after installing the locked dependencies
 
 ```powershell
 pnpm exec prettier --check .
@@ -28,9 +28,9 @@ For intentional formatting changes, use `pnpm exec prettier --write <paths>` or 
 
 ## Dependencies and validation status
 
-The config files reference the tool packages selected in `docs/STACK_DECISION.md`. Add compatible versions to the appropriate manifests and lockfiles in P03-12. Next.js 16 uses the ESLint CLI. Do not rely on the removed `next lint` command.
+The config files reference tool packages declared in `package.json` and root `pyproject.toml`, with exact dependency graphs recorded in their lockfiles. Next.js 16 uses the ESLint CLI. Do not rely on the removed `next lint` command.
 
-The configurations are syntactically reviewed, but ESLint, Prettier, and Ruff cannot yet run against the application because source files and dependency manifests do not exist. Current Next.js guidance notes that the TypeScript 7 compiler does not yet provide the API needed by `typescript-eslint`. During P03-12, choose a compatible TypeScript/parser arrangement and record it in the lockfile. Run the commands after the scaffold and dependencies are installed, then adjust only for verified compatibility issues.
+The configurations are syntactically reviewed, and the tool dependencies are now declared and locked. ESLint, Prettier, and Ruff have not yet run against application source because the scaffold is pending. TypeScript 5.9.3 is used because the current Next.js ESLint configuration supports TypeScript below 6.1. Run the commands after the scaffold and dependencies are installed, then adjust only for verified compatibility issues.
 
 ## References
 

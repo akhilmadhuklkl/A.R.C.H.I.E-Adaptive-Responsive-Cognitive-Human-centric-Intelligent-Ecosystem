@@ -46,14 +46,15 @@ A.R.C.H.I.E/
 ├── .prettierignore
 ├── .prettierrc.json
 ├── ruff.toml
-├── mypy.ini
+├── pyrightconfig.json           # Strict Python API type-check configuration
 ├── .gitignore
 ├── .node-version
 ├── .python-version
 ├── LICENSE
 ├── README.md
 ├── package.json                 # pnpm workspace scripts and shared frontend tools
-├── pnpm-workspace.yaml
+├── pnpm-workspace.yaml          # pnpm workspace membership
+├── pnpm-lock.yaml               # Locked JavaScript dependency graph
 ├── pyproject.toml               # Python workspace configuration
 └── uv.lock                      # Python dependency lockfile
 ```

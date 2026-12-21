@@ -1,0 +1,40 @@
+# Dependency Management
+
+## Package managers and lockfiles
+
+- The browser workspace uses pnpm 11.25.0. The root `package.json` pins the package manager, and `pnpm-lock.yaml` records the resolved workspace graph.
+- The Python workspace uses uv with root `pyproject.toml` and `uv.lock`. Runtime and development dependencies are separated in the manifest.
+- Runtime versions are recorded in `.node-version` and `.python-version`. The manifests also state the supported runtime ranges.
+- Direct JavaScript dependencies are pinned to exact versions. Python runtime dependencies are pinned where a reviewed baseline exists, while the lockfile records exact resolutions for every dependency.
+
+## Reproducible commands
+
+Run these commands from the repository root
+
+```powershell
+pnpm install --frozen-lockfile
+uv sync --locked
+```
+
+The Python development group is included by default with `uv sync`. To install only runtime dependencies, use
+
+```powershell
+uv sync --locked --no-dev
+```
+
+Regenerate lockfiles only after intentionally changing a manifest
+
+```powershell
+pnpm install
+uv lock
+```
+
+Review and commit the matching lockfile in the same change as its manifest. CI and contributor setup should use frozen/locked installs so dependency changes cannot be resolved implicitly.
+
+## Dependency selection notes
+
+The frontend uses the supported Next.js 16 line, React 19, TypeScript 5.9, and ESLint 10. Next.js 16.4 and later support ESLint 10, although some bundled plugins still declare peer ranges ending at ESLint 9. The standard workspace install allows those peer-range warnings. TypeScript 5.9 remains below the `eslint-config-next` supported TypeScript ceiling. Next.js 16.5.3 and the selected React packages were resolved together in the workspace lockfile.
+
+The Python manifest includes FastAPI, Uvicorn, pytest/httpx, and Ruff. Pyright 1.1.414 runs from the existing Node.js workspace for API type checks. This avoids mypy's compiled Windows extension, which the managed Application Control policy blocked during verification. No model provider, database, authentication service, external integration, or paid service is introduced by these dependencies.
+
+The lockfiles were generated and checked against the manifests. They have not yet been exercised through a complete clean install and application build because the browser and API scaffolds are still pending. Verify clean setup as part of the later setup and CI tasks.
