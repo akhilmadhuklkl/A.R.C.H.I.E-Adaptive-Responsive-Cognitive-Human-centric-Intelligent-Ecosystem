@@ -66,3 +66,4 @@ Phase 2 — System architecture
 - Reviewed Phase 2 scope and dependencies against confirmed owner requirements in `docs/PHASE2_SCOPE_REVIEW.md`; offline feature parity remains a requirement to validate, not a completed implementation.
 - Classified Phase 2 dependencies as non-blocking for continued architecture planning versus blocking finalization/implementation in `docs/PHASE2_SCOPE_REVIEW.md`.
 - Completed the Phase 2 architecture privacy review in `docs/PHASE2_PRIVACY_REVIEW.md`; implementation and provider-specific privacy gates remain open.
+- Completed the Phase 2 architecture security review in `docs/PHASE2_SECURITY_REVIEW.md`; local endpoint, routing, session, rendering, logging, and dependency controls remain implementation gates.

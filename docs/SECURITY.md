@@ -17,6 +17,8 @@ Memory and storage boundaries for active context, diagnostics, and future person
 
 Phase 2 architecture-specific privacy impacts and release gates are recorded in [`PHASE2_PRIVACY_REVIEW.md`](PHASE2_PRIVACY_REVIEW.md).
 
+Phase 2 architecture-specific security threats, boundaries, priorities, and verification gates are recorded in [`PHASE2_SECURITY_REVIEW.md`](PHASE2_SECURITY_REVIEW.md).
+
 ## v0.1 privacy impact review
 
 **Status:** Draft planning review for the owner-confirmed desktop or web conversation. Revisit after the client, deployment, and model provider are selected.
