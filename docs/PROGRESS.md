@@ -74,3 +74,4 @@ Phase 2 — System architecture
 - Added the owner-confirmed MIT License in `LICENSE`, linked it from the README, and recorded the selection and third-party license boundary in `docs/DECISIONS.md`.
 - Formalized the Phase 3 application and developer-tool stack in `docs/STACK_DECISION.md`; exact dependency pins remain for `P03-12`, and hosting, inference provider/model, database, authentication, and agent framework remain open.
 - Defined the Phase 3 monorepo layout in `docs/REPOSITORY_STRUCTURE.md`, with separate browser/API ownership, test locations, and reserved later-phase boundaries; implementation directories will be created with their scaffold tasks.
+- Added `CONTRIBUTING.md` and root `AGENTS.md` with contribution guidance, scope and privacy boundaries, validation expectations, and project-record update requirements.

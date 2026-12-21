@@ -46,6 +46,8 @@ All six areas are required parts of the overall product scope. They will be deli
 - [Decisions](docs/DECISIONS.md)
 - [Tasks and progress](docs/PROGRESS.md)
 - [Repository structure](docs/REPOSITORY_STRUCTURE.md)
+- [Contributing](CONTRIBUTING.md)
+- [Coding agent instructions](AGENTS.md)
 - [Project tracker workbook](outputs/archie_project_tracker/ARCHIE_Project_Tracker.xlsx)
 
 ## Development
