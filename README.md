@@ -19,7 +19,7 @@ The first client is planned as a browser-based web app using a Next.js/React/Typ
 - **Repository:** [`akhilmadhuklkl/A.R.C.H.I.E-Adaptive-Responsive-Cognitive-Human-centric-Intelligent-Ecosystem`](https://github.com/akhilmadhuklkl/A.R.C.H.I.E-Adaptive-Responsive-Cognitive-Human-centric-Intelligent-Ecosystem)
 - **Visibility:** Public
 - **Default branch:** `main`
-- **License:** Not selected. Standard copyright applies until a license is added.
+- **License:** MIT. See [`LICENSE`](LICENSE) for the terms.
 
 ## Guiding principles
 
@@ -50,3 +50,7 @@ All six areas are required parts of the overall product scope. They will be deli
 ## Development
 
 Project setup instructions will be added during Phase 3. Do not put API keys, tokens, credentials, or personal data in the repository. See [`.gitignore`](.gitignore) for excluded local files.
+
+## License
+
+A.R.C.H.I.E. is licensed under the MIT License. See [`LICENSE`](LICENSE). Third-party dependencies and assets may have separate licenses.

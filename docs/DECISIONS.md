@@ -20,7 +20,7 @@ The product direction and v0.1 boundary have owner confirmation. The items below
 | Numeric quality and operating limits | Owner confirmed online and offline operation are both required, and no monthly spending limit is set for now. Offline feature boundaries and response-time/availability targets remain open. Draft test checks exist in `docs/ACCEPTANCE.md`. | Project owner after architecture options and baseline/cost review | Define offline scope during architecture; discuss spending limit before enabling paid services; set quality targets before release acceptance. |
 | Accessibility needs and supported environment | Inclusive defaults are documented. Specific accessibility needs, browsers, and OS support remain to be confirmed. | Project owner for needs, implementation team for compatibility evidence | Before selecting the client and release test matrix. |
 | Later service workflows | Apps are recorded in `docs/INTEGRATIONS.md`; workflows and permissions are not selected. | Project owner | When a later increment is planned. |
-| Repository license | No license has been selected. | Project owner | Before inviting external contributions or defining reuse terms. |
+| Repository license | MIT selected and added to `LICENSE`. | Project owner | Closed by owner confirmation; selected for broad reuse with copyright/license notice retention. |
 
 ## 2026-12-20 — Open decisions review
 
@@ -106,6 +106,14 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Expanded name:** Adaptive Responsive Cognitive Human-centric Intelligent Ecosystem
 - **Repository name:** `A.R.C.H.I.E-Adaptive-Responsive-Cognitive-Human-centric-Intelligent-Ecosystem`
 - **Visibility and default branch:** Public, `main`
-- **License:** Still open. No reuse rights are granted until a license is selected and added.
+- **License:** MIT, confirmed by the project owner and added in `LICENSE`.
 - **Project status:** Phase 2 architecture planning is complete; Phase 3 project initialization is in progress; product implementation has not started.
 - **Boundary:** This confirms repository identity and current project metadata. It does not select a license, provider, spending limit, deployment topology, or production readiness status.
+
+## 2026-12-20 — MIT license selected
+
+- **Status:** Confirmed by owner
+- **Decision:** License the A.R.C.H.I.E. repository under the MIT License.
+- **Reason:** The owner selected a free, permissive license suitable for allowing broad use, modification, and redistribution while requiring preservation of the copyright and license notice.
+- **Evidence:** Root `LICENSE` file and README license link.
+- **Boundary:** Third-party code, packages, models, and assets remain subject to their own license and terms. This project license does not grant rights to those materials.

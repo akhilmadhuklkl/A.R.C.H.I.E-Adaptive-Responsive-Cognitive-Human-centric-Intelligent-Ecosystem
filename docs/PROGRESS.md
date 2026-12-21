@@ -71,3 +71,4 @@ Phase 2 — System architecture
 - Reviewed Phase 2 failure and recovery behavior in `docs/PHASE2_FAILURE_RECOVERY_REVIEW.md`, including ambiguous dispatch, cancellation/reset races, partial streams, local-runtime failures, retries, and future action timeouts; implementation verification remains open.
 - Consolidated Phase 2 completion evidence, lessons, and implementation/release follow-up gates in `docs/PHASE2_COMPLETION_EVIDENCE.md`; architecture documentation completion does not claim a built or release-ready product.
 - Confirmed the public repository identity, name, default branch, and current status; updated `README.md` and recorded the Phase 3 project-initialization status in `docs/DECISIONS.md`.
+- Added the owner-confirmed MIT License in `LICENSE`, linked it from the README, and recorded the selection and third-party license boundary in `docs/DECISIONS.md`.
