@@ -125,3 +125,11 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Quality tools:** ESLint, TypeScript strict checks, Vitest/React Testing Library, and Playwright for frontend checks; Ruff, pytest, and mypy for backend checks.
 - **Boundary:** Exact dependency versions and lockfiles are deferred to `P03-12`, after compatibility verification. Hosting, database, authentication, local inference runtime/model, hosted provider, and agent framework remain unselected. The stack does not prove offline parity.
 - **Evidence:** `docs/STACK_DECISION.md`.
+
+## 2026-12-20 — Initial repository structure defined
+
+- **Status:** Selected for Phase 3 initialization
+- **Decision:** Use one monorepo with `apps/web` for Next.js, `services/api` for FastAPI, `tests/e2e` for browser flows, and root `docs`, `outputs`, and tooling locations. Keep the backend as one service boundary rather than introducing microservices.
+- **Reason:** Matches the selected stack and keeps client, API trust boundary, tests, and project records easy to locate.
+- **Boundary:** Mobile/wearable clients, integrations, and agent-orchestration services are deferred to their planned phase. The directory layout alone does not authorize new data storage or external actions.
+- **Evidence:** `docs/REPOSITORY_STRUCTURE.md`.

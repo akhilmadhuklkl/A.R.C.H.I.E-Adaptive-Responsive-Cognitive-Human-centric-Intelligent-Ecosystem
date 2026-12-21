@@ -45,6 +45,7 @@ All six areas are required parts of the overall product scope. They will be deli
 - [Security and privacy](docs/SECURITY.md)
 - [Decisions](docs/DECISIONS.md)
 - [Tasks and progress](docs/PROGRESS.md)
+- [Repository structure](docs/REPOSITORY_STRUCTURE.md)
 - [Project tracker workbook](outputs/archie_project_tracker/ARCHIE_Project_Tracker.xlsx)
 
 ## Development
