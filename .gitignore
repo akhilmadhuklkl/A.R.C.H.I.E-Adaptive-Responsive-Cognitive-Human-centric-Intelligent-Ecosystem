@@ -8,11 +8,16 @@
 *.pfx
 secrets/
 .secrets/
+.netrc
+.pypirc
+.aws/credentials
 
 # Operating system files
 .DS_Store
 Thumbs.db
 Desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
 
 # Editors and IDEs
 .idea/
@@ -40,6 +45,7 @@ coverage/
 .nuxt/
 .output/
 .turbo/
+.vercel/
 .cache/
 *.tsbuildinfo
 npm-debug.log*
@@ -55,7 +61,15 @@ venv/
 env/
 .pytest_cache/
 .mypy_cache/
+.pyright/
+.pyrightcache/
 .ruff_cache/
+.tox/
+.nox/
+.hypothesis/
+.dmypy.json
+.coverage
+.coverage.*
 htmlcov/
 *.egg-info/
 pip-wheel-metadata/
@@ -89,8 +103,13 @@ obj/
 data/local/
 uploads/
 backups/
+models/
+.models/
+model-cache/
+model_cache/
 
 # Test and generated artifacts
 playwright-report/
 test-results/
 storybook-static/
+**/.aws/credentials

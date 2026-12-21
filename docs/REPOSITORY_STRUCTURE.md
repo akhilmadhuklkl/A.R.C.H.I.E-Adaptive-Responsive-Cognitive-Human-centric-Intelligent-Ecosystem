@@ -14,7 +14,7 @@ A.R.C.H.I.E/
 │   └── pull_request_template.md
 ├── apps/
 │   └── web/                     # Next.js browser experience
-│       └── .env.example         # Non-secret public development settings
+│       ├── .env.example         # Non-secret public development settings
 │       ├── public/              # Public static assets only
 │       ├── src/
 │       │   ├── app/             # Routes, layouts, loading/error boundaries
@@ -25,7 +25,7 @@ A.R.C.H.I.E/
 │       └── tests/               # Frontend unit/component tests
 ├── services/
 │   └── api/                     # FastAPI service, one process boundary initially
-│       └── .env.example         # Non-secret local API settings
+│       ├── .env.example         # Non-secret local API settings
 │       ├── src/archie_api/
 │       │   ├── api/             # Versioned route registration and handlers
 │       │   ├── core/            # Settings, errors, and cross-cutting policy

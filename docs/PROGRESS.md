@@ -77,3 +77,4 @@ Phase 2 — System architecture
 - Added `CONTRIBUTING.md` and root `AGENTS.md` with contribution guidance, scope and privacy boundaries, validation expectations, and project-record update requirements.
 - Recorded branch, commit, staging, and push conventions in `docs/BRANCH_AND_COMMIT_CONVENTIONS.md`, including the owner-authorized direct-to-main task workflow and pull requests for external contributions.
 - Added secret-free web and API environment templates under `apps/web/.env.example` and `services/api/.env.example`, with handling guidance in `docs/ENVIRONMENT_CONFIGURATION.md`; runtime consumption and validation await the app scaffold.
+- Reviewed `.gitignore` against the web/API stack and repository structure. Added patterns for provider credential files, framework/Python tool caches, local model directories, and corrected the environment-example tree diagram.
