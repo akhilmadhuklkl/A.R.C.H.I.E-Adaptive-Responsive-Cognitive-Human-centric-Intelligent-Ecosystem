@@ -33,7 +33,7 @@ Phase 2 design proposal for the browser-first application. The final hosting mod
 - Show the current processing mode before a request is sent.
 - Do not silently switch between local and hosted inference.
 - If connectivity changes, retain the current context only according to the active-session policy and ask/indicate whether an explicitly allowed route is available.
-- Any synchronization of conversations across devices is outside v0.1 and would require a separate storage, consent, and retention decision.
+- Any synchronization of conversations across devices is outside v0.1. The broader data-category policy is in [`DEVICE_SYNCHRONIZATION.md`](DEVICE_SYNCHRONIZATION.md).
 
 ## Session safeguards
 
