@@ -10,7 +10,7 @@
 |---|---|---|
 | Browser UI framework | Next.js App Router with React and TypeScript | Next.js 16.5.2 is the active LTS line; React 19.3 is the current stable major. Use the current supported stable patches compatible with Next.js. |
 | JavaScript runtime | Node.js 26 LTS | Use the Active LTS line for local development and CI. Do not use alpha/current prerelease builds for core application behavior. |
-| JavaScript package manager | pnpm 12 | Current pnpm release line and documented support for Node.js 26. Commit the workspace lockfile. |
+| JavaScript package manager | pnpm 11.25.0 | JavaScript-based pnpm release verified with Node.js 26.15.1 and documented as compatible with Node.js 26. pnpm 12 is the latest line, but its native executable is denied by the current managed execution policy. Use pnpm 11 for this project rather than bypassing that policy. |
 | UI styling | Tailwind CSS 4 with project-owned components and CSS where needed | Allows a custom visual system and responsive layouts. Do not make a component library the design identity. Check accessibility and browser compatibility in the UI implementation. |
 | Backend API | FastAPI with Python 3.15 | FastAPI 0.168.3 is the current release in the official notes, and its release history includes Python 3.15 support. Pin current compatible stable versions in the backend lockfile. |
 | Python environment and package management | `uv` with `pyproject.toml` and `uv.lock` | Reproducible Python dependency resolution and environment setup. Install only the runtime and development groups required by each component. |

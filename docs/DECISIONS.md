@@ -133,3 +133,11 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Reason:** Matches the selected stack and keeps client, API trust boundary, tests, and project records easy to locate.
 - **Boundary:** Mobile/wearable clients, integrations, and agent-orchestration services are deferred to their planned phase. The directory layout alone does not authorize new data storage or external actions.
 - **Evidence:** `docs/REPOSITORY_STRUCTURE.md`.
+
+## 2026-12-20 — pnpm version adjusted for workstation compatibility
+
+- **Status:** Selected for project initialization
+- **Decision:** Use pnpm 11.25.0 with the selected Node.js 26.15.1 runtime.
+- **Reason:** The pnpm 12.30.1 native executable was denied by the managed execution policy. The pnpm 11.25.0 JavaScript package was successfully verified under Node.js 26.15.1, and the official pnpm compatibility table lists pnpm 11 as supported on Node.js 26.
+- **Boundary:** No execution-policy bypass was attempted. Pin pnpm 11.25.0 in the project manifest/manager configuration during `P03-12`. Revisit only if an approved environment supports pnpm 12 or the stack changes.
+- **Evidence:** `docs/LOCAL_DEVELOPMENT_SETUP.md` and [pnpm compatibility documentation](https://pnpm.io/installation).

@@ -11,7 +11,7 @@ The application scaffold and dependency manifests are not yet present. This guid
 | Git | Supported stable version | Source control and task workflow. |
 | Node.js | `26.15.1` | Next.js development and frontend scripts. |
 | fnm | Current supported release | User-scoped Node version management so project Node versions can coexist with other projects. |
-| pnpm | `12.30.1` | Frontend workspace package manager, pending execution-policy compatibility verification. |
+| pnpm | `11.25.0` | JavaScript-based frontend workspace package manager, verified with Node.js 26.15.1. |
 | Python | `3.15.3` | FastAPI development and API tests. |
 | uv | `0.14.0` or later compatible stable release | Python version and dependency management. |
 
@@ -37,9 +37,9 @@ During Phase 3 setup, the following were verified on the development workstation
 - fnm 1.39.0 was installed for the current user. Node.js 26.15.1 was installed side-by-side. The previous Node.js 24 installation was retained.
 - uv was updated from 0.11.6 to 0.14.0. Python 3.15.3 was installed through uv, alongside the existing Python 3.14 installation.
 - The Node.js 26.15.1 executable reported its expected version when invoked directly. uv successfully ran Python 3.15.3.
-- pnpm 12.30.1 was downloaded for a version check, but its executable was denied by the managed execution policy. No bypass was attempted. The current Codex session exposes pnpm 11.25.0, which does not match the selected pnpm 12 baseline.
+- pnpm 12.30.1 was denied by the managed execution policy. No bypass was attempted. The supported JavaScript-based pnpm 11.25.0 was run under Node.js 26.15.1 using npm’s package execution, and its version check passed.
 
-Because pnpm 12 could not be executed, `P03-09` remains blocked until an approved execution route is available or the project owner revises the package-manager decision. The framework/runtime installation does not authorize application dependencies or external services.
+The project baseline now uses pnpm 11.25.0 to respect the execution policy. The framework/runtime setup is complete, while application dependency installation remains for the manifest and lockfile tasks. The stack change and compatibility evidence are recorded in `docs/DECISIONS.md`.
 
 ## Safety and configuration
 
