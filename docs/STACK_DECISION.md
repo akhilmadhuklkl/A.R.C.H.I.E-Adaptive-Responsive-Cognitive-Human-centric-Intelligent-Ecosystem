@@ -2,46 +2,59 @@
 
 ## Status
 
-**Selected for the Phase 2 architecture baseline.** Recheck stable versions and security advisories before implementation begins. This decision selects frameworks, not a hosting provider or paid plan.
+**Selected for Phase 3 project initialization.** The choices below define the application and developer-tool baseline, not a hosting provider, paid plan, model, or completed implementation. Exact compatible dependency versions and lockfiles will be created during `P03-12`, after checking framework peer requirements and security advisories. Version references below are point-in-time checks made on 2026-12-20.
 
 ## Selected stack
 
-| Layer | Choice | Version information checked 2026-12-20 |
+| Layer | Selection | Version baseline and rationale |
 |---|---|---|
-| Browser UI and web application framework | Next.js with React and TypeScript | Next.js 16.5 release series and React 19.3 release series are current stable lines shown by official release information. Pin exact compatible stable patch versions when initializing the project. |
-| Backend API and local orchestration | FastAPI with Python | FastAPI 0.168.3 appeared as the latest official release in the release notes during this review. Recheck package metadata and security advisories before installation. |
+| Browser UI framework | Next.js App Router with React and TypeScript | Next.js 16.5.2 is the active LTS line; React 19.3 is the current stable major. Use the current supported stable patches compatible with Next.js. |
+| JavaScript runtime | Node.js 26 LTS | Use the Active LTS line for local development and CI. Do not use alpha/current prerelease builds for core application behavior. |
+| JavaScript package manager | pnpm 12 | Current pnpm release line and documented support for Node.js 26. Commit the workspace lockfile. |
+| UI styling | Tailwind CSS 4 with project-owned components and CSS where needed | Allows a custom visual system and responsive layouts. Do not make a component library the design identity. Check accessibility and browser compatibility in the UI implementation. |
+| Backend API | FastAPI with Python 3.15 | FastAPI 0.168.3 is the current release in the official notes, and its release history includes Python 3.15 support. Pin current compatible stable versions in the backend lockfile. |
+| Python environment and package management | `uv` with `pyproject.toml` and `uv.lock` | Reproducible Python dependency resolution and environment setup. Install only the runtime and development groups required by each component. |
+| Backend development checks | Ruff for lint/format, pytest for tests, mypy for static typing | Keep checks automated and configured in project files. Framework-specific settings are finalized in the project setup tasks. |
+| Frontend checks | ESLint, TypeScript strict checking, Vitest with React Testing Library, and Playwright for browser flows | Separate fast component/logic checks from end-to-end tests. Validate package compatibility before exact versions are locked. |
+| API serving | Uvicorn ASGI server for local development | Development server choice only. Production process management follows the deployment decision. |
 
-Streamlit is explicitly excluded. Native Windows is not part of the initial client plan.
+The initial v0.1 application does not need a persistent database because its conversation context is planned to be ephemeral and no app-managed personal memory is in scope. Revisit storage only if a later approved feature requires it.
 
-## Why this combination
+## Why this stack
 
-- Next.js and React provide a widely adopted, actively released ecosystem for a distinctive browser UI and structured application routing. The Next.js repository reports more than 143,000 GitHub stars, while React reports more than 251,000, as an imperfect but visible ecosystem-interest signal.
-- FastAPI is actively released and provides a separate typed HTTP API boundary. Python is useful to evaluate for local model runtimes and inference libraries, which may be important for offline capability.
-- Separating the browser interface from the inference/API layer keeps UI design independent from local-versus-hosted inference choices.
-- “Trending” is not enough to select a production stack by itself. Stable releases, compatibility, security maintenance, accessibility, offline feasibility, and supportability are also part of this decision.
+- Next.js and React support a distinctive, responsive browser interface and a large ecosystem of UI and testing packages. TypeScript provides static checks for frontend contracts.
+- FastAPI keeps a typed API boundary separate from the browser client and uses the Python ecosystem for local inference evaluation.
+- Node.js and Python are both actively maintained runtime ecosystems. The chosen LTS/stable baselines avoid prerelease dependencies in core behavior.
+- pnpm and uv produce lockfiles so contributor and CI installs can be repeatable.
+- Custom project-owned UI components leave room for a unique ARCHIE interface rather than requiring a stock dashboard appearance.
+- The user’s multi-agent orchestration goal remains part of the product direction, but no orchestration framework or agent runtime is selected for v0.1.
 
 ## Required architecture constraint
 
-This stack does not automatically provide full online/offline feature parity. A browser UI still needs a local inference path and local data for offline operation. A FastAPI service can run locally on the computer or be deployed remotely, but a remote-only instance is unreachable without internet. The implementation must choose and test how the browser reaches a local service while offline, how local model/runtime requirements are installed and updated, and how requests are prevented from silently switching to online processing.
+This stack does not provide full online/offline feature parity on its own. A browser UI still needs local inference and locally available data for offline use. FastAPI may run locally or remotely, but a remote-only service is unavailable without internet. The browser-to-local API security approach, local runtime installation, and route behavior must be designed and tested before local inference is used with real personal context.
 
-Do not mark offline feature parity as implemented until every in-scope feature has an offline design and passes offline tests. Live third-party data and external actions remain unavailable without connectivity unless a separately designed, authorized local/cached behavior exists.
+The API must validate route policy. Connectivity alone does not authorize a hosted request, and local failures must not silently send prompts to a hosted provider. Do not mark offline parity as implemented until every in-scope capability has a design and passes offline tests on supported hardware and browsers.
 
-## Deployment remains open
+## Deferred choices
 
-- Browser app delivery may be remote, locally hosted, or packaged as an installable web app. No hosting provider is selected.
-- FastAPI may run locally for offline inference, remotely for online features, or in both modes after local/remote boundaries are designed.
-- No model provider, local inference engine, storage system, authentication scheme, or paid service is selected by this stack decision.
-- No monthly spending limit is set. This does not authorize unlimited spending. Discuss a limit before enabling paid services.
+- **Hosting and deployment:** No provider or topology selected. Compare local-only, remote, or hybrid approaches after deciding the workflow and access-control model.
+- **Inference:** Ollama remains the first local runtime candidate to evaluate. No model or hosted provider is selected.
+- **Data store:** None for v0.1. Persistent memory remains excluded.
+- **Authentication:** Depends on local versus remote exposure and the selected session topology.
+- **Integration and agent frameworks:** Deferred until concrete workflows, permissions, and capability-specific privacy/security reviews are approved.
+- **Paid services:** No monthly budget limit is set. This stack decision authorizes no paid usage.
 
 ## Version and maintenance policy
 
-Use supported stable releases and lock exact versions during project setup. Avoid canary, experimental, or prerelease packages for core behavior unless a written architecture decision justifies them. Review framework and dependency security advisories regularly, update deliberately, and rerun tests after upgrades. Recheck versions at implementation start because releases can change.
+Use stable supported releases and exact compatible versions in committed lockfiles. Recheck official release status and security advisories when dependencies are first installed. Avoid prerelease or experimental packages for core behavior unless a separate decision explains the need. Review updates deliberately and rerun tests after upgrades.
 
 ## Sources checked
 
-- [Next.js release blog](https://nextjs.org/blog)
-- [React versions and releases](https://react.dev/versions)
+- [Next.js December 2026 security release and supported versions](https://nextjs.org/blog/december-2026-security-release)
+- [Next.js support policy](https://nextjs.org/support-policy)
+- [React versions](https://react.dev/versions)
+- [Node.js releases](https://nodejs.org/en/about/previous-releases)
+- [Python 3.15.3 release](https://www.python.org/downloads/release/python-3153/)
 - [FastAPI release notes](https://fastapi.tiangolo.com/release-notes/)
-- [Next.js GitHub repository](https://github.com/vercel/next.js)
-- [React GitHub repository](https://github.com/facebook/react)
-- [FastAPI GitHub repository](https://github.com/fastapi/fastapi)
+- [pnpm installation and Node.js compatibility](https://pnpm.io/installation)
+- [TypeScript versions and setup](https://www.typescriptlang.org/download/)

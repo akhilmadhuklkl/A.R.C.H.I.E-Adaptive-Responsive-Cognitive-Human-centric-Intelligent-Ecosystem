@@ -117,3 +117,11 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Reason:** The owner selected a free, permissive license suitable for allowing broad use, modification, and redistribution while requiring preservation of the copyright and license notice.
 - **Evidence:** Root `LICENSE` file and README license link.
 - **Boundary:** Third-party code, packages, models, and assets remain subject to their own license and terms. This project license does not grant rights to those materials.
+
+## 2026-12-20 — Initial application stack selected
+
+- **Status:** Selected for project initialization
+- **Decision:** Use Next.js App Router, React, and TypeScript for the browser client; FastAPI and Python for the API; Node.js 26 LTS and pnpm 12 for frontend tooling; Python 3.15 with uv for backend tooling. Use Tailwind CSS 4 with project-owned UI components.
+- **Quality tools:** ESLint, TypeScript strict checks, Vitest/React Testing Library, and Playwright for frontend checks; Ruff, pytest, and mypy for backend checks.
+- **Boundary:** Exact dependency versions and lockfiles are deferred to `P03-12`, after compatibility verification. Hosting, database, authentication, local inference runtime/model, hosted provider, and agent framework remain unselected. The stack does not prove offline parity.
+- **Evidence:** `docs/STACK_DECISION.md`.

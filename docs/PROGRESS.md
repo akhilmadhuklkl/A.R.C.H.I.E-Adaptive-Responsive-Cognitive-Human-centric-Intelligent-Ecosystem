@@ -72,3 +72,4 @@ Phase 2 — System architecture
 - Consolidated Phase 2 completion evidence, lessons, and implementation/release follow-up gates in `docs/PHASE2_COMPLETION_EVIDENCE.md`; architecture documentation completion does not claim a built or release-ready product.
 - Confirmed the public repository identity, name, default branch, and current status; updated `README.md` and recorded the Phase 3 project-initialization status in `docs/DECISIONS.md`.
 - Added the owner-confirmed MIT License in `LICENSE`, linked it from the README, and recorded the selection and third-party license boundary in `docs/DECISIONS.md`.
+- Formalized the Phase 3 application and developer-tool stack in `docs/STACK_DECISION.md`; exact dependency pins remain for `P03-12`, and hosting, inference provider/model, database, authentication, and agent framework remain open.
