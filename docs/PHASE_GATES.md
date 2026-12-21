@@ -62,6 +62,11 @@ The owner-confirmed product direction and planning inputs are recorded. These ar
 | Record unresolved owner decisions and their impact. | Exit | Updated decision register with no silent assumptions. |
 | Define measurable Phase 2 architecture acceptance criteria. | Exit | See `docs/PHASE2_ACCEPTANCE_CRITERIA.md`; implementation evidence and owner review of proposed numeric limits remain required. |
 | Review failure and recovery behavior across request, stream, session, and route boundaries. | Exit | See `docs/PHASE2_FAILURE_RECOVERY_REVIEW.md`; selected runtime/transport/provider tests remain required before release. |
+| Record Phase 2 completion evidence, lessons, and follow-up gates. | Exit | See `docs/PHASE2_COMPLETION_EVIDENCE.md`; documentation completion does not imply implementation or release readiness. |
+
+## Phase 2 completion assessment
+
+Architecture planning evidence is consolidated in [`PHASE2_COMPLETION_EVIDENCE.md`](PHASE2_COMPLETION_EVIDENCE.md). The documented planning tasks can be marked complete while implementation-blocking decisions and tests remain open.
 
 ## Dependencies and current blockers
 
