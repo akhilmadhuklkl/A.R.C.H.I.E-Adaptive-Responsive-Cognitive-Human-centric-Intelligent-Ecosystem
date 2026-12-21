@@ -95,3 +95,6 @@ The product direction and v0.1 boundary have owner confirmation. The items below
 - **Recommendation:** Evaluate Ollama as the first local inference runtime candidate on the Windows development computer, behind the FastAPI boundary.
 - **Reason:** Documented Windows local operation and API access align with the browser/FastAPI design and online/offline requirement.
 - **Boundary:** No model or hosted provider selected. Verify machine resources, offline behavior, local endpoint security, model licensing, privacy, quality, and latency. Paid hosted API use requires a separate cost decision.
+
+
+Architecture choices, alternatives, consequences, and open items are consolidated in [`ARCHITECTURE_DECISION_RECORD.md`](ARCHITECTURE_DECISION_RECORD.md).

@@ -41,6 +41,7 @@ This checklist records what product planning has produced and what the next arch
 | Define system context and trust boundaries for online and offline paths. | Exit | See `docs/SYSTEM_CONTEXT.md`; verify data-flow assumptions against the selected deployment before implementation. |
 | Define versioned API conventions and normalized error responses. | Exit | See `docs/API_CONVENTIONS.md`; contract tests cover success, streaming, auth, limits, cancellation, and errors. |
 | Create architecture and data-flow diagrams. | Exit | See `docs/ARCHITECTURE_DIAGRAMS.md`; check all trust boundaries against routing, memory, and authorization notes. |
+| Record architecture decisions and rejected alternatives. | Exit | See `docs/ARCHITECTURE_DECISION_RECORD.md`; unresolved choices remain assigned with closure points. |
 | Define authentication and conversation-session flows for local and remote modes. | Exit | See `docs/AUTH_SESSION_FLOWS.md`; validate the selected local endpoint and remote access controls before release. |
 | Define configuration and secret-handling boundaries. | Exit | See `docs/CONFIGURATION_SECRETS.md`; verify browser assets and logs contain no secret material. |
 | Define deny-by-default authorization and delegated-agent boundaries. | Exit | See `docs/AUTHORIZATION_MODEL.md`; enforce checks at trusted API/tool boundaries. |

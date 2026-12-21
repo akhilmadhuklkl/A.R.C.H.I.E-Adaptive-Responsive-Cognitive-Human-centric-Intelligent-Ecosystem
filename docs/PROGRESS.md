@@ -62,3 +62,4 @@ Phase 2 — System architecture
 - Defined a no-user-data-sync v0.1 policy and later settings/memory synchronization options in `docs/DEVICE_SYNCHRONIZATION.md`.
 - Defined public/server/local configuration boundaries and credential handling rules in `docs/CONFIGURATION_SECRETS.md`; no secrets or providers configured.
 - Created logical component and request/data-flow diagrams in `docs/ARCHITECTURE_DIAGRAMS.md`, including future agent/tool boundaries and offline routing constraints.
+- Consolidated architecture selections, deferred/rejected alternatives, and remaining decisions in `docs/ARCHITECTURE_DECISION_RECORD.md`.
