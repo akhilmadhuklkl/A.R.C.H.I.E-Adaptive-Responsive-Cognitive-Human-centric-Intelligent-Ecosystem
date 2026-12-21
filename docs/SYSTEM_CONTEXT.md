@@ -2,14 +2,14 @@
 
 ## Status
 
-Phase 2 architecture draft. This technology-neutral context model separates confirmed product boundaries from options that still need owner review. It does not select a deployment or provider.
+Phase 2 architecture draft for the confirmed browser-first Next.js/React client and FastAPI/Python API. Hosting and inference implementation remain unselected. A combined component and request-flow view is in [`ARCHITECTURE_DIAGRAMS.md`](ARCHITECTURE_DIAGRAMS.md).
 
 ## Context diagram
 
 ```mermaid
 flowchart LR
   Owner[Project owner]
-  Client[A.R.C.H.I.E. desktop or web client\nClient choice open]
+  Client[A.R.C.H.I.E. browser web client\nNext.js + React + TypeScript]
   Local[Local conversation/model capability\nOffline option, scope open]
   Service[Optional online application service\nDeployment open]
   Model[Optional hosted model provider\nProvider not selected]
@@ -23,7 +23,7 @@ flowchart LR
   Client -->|Answer and status| Owner
 ```
 
-The local and online paths are alternatives under evaluation. The diagram does not imply both will be implemented in the first release. The minimum offline capability must be defined before architecture selection.
+The local and online paths are explicitly selected per request and are not interchangeable without owner choice. The local runtime remains unselected and full offline feature parity remains unverified.
 
 ## Trust boundaries
 
