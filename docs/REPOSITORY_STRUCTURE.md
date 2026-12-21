@@ -16,6 +16,7 @@ A.R.C.H.I.E/
 │   └── web/                     # Next.js browser experience
 │       ├── .env.example         # Non-secret public development settings
 │       ├── eslint.config.mjs    # Next.js ESLint flat config
+│       ├── tsconfig.json        # Strict frontend type-check configuration
 │       ├── public/              # Public static assets only
 │       ├── src/
 │       │   ├── app/             # Routes, layouts, loading/error boundaries
@@ -45,6 +46,7 @@ A.R.C.H.I.E/
 ├── .prettierignore
 ├── .prettierrc.json
 ├── ruff.toml
+├── mypy.ini
 ├── .gitignore
 ├── .node-version
 ├── .python-version

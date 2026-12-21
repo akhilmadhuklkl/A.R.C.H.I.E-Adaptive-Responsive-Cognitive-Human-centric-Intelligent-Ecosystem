@@ -9,6 +9,10 @@
 
 These are initial project-wide style choices. Do not apply a mass-format to existing planning documents as part of adding the configuration.
 
+## Static type checks
+
+Static type-check settings for the browser app and API are documented in [`TYPE_CHECK_CONFIGURATION.md`](TYPE_CHECK_CONFIGURATION.md).
+
 ## Commands after dependency setup
 
 Run from the repository root after P03-12 has installed and locked the tools

@@ -52,6 +52,7 @@ All six areas are required parts of the overall product scope. They will be deli
 - [Environment configuration examples](docs/ENVIRONMENT_CONFIGURATION.md)
 - [Local development setup](docs/LOCAL_DEVELOPMENT_SETUP.md)
 - [Code quality configuration](docs/CODE_QUALITY_CONFIGURATION.md)
+- [Static type-check configuration](docs/TYPE_CHECK_CONFIGURATION.md)
 - [Project tracker workbook](outputs/archie_project_tracker/ARCHIE_Project_Tracker.xlsx)
 
 ## Development
