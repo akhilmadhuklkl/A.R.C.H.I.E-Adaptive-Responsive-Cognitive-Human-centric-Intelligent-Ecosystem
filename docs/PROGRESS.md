@@ -4,6 +4,8 @@
 
 **Phase 5 Assistant Intelligence is underway. P05-C01 scope review, P05-01 initial model selection, and P05-02 local model adapter are complete. The initial development/evaluation model is Qwen3 0.6B through opt-in Ollama. Offline network-disabled verification remains open and is required before claiming offline parity.**
 
+The authenticated synthetic `offline_local` request also passed against the installed Qwen3 0.6B model, and a loopback-only runtime integration test passes. A physical network-off check remains blocked because Windows denied disabling the Wi-Fi adapter. No network-setting change was made.
+
 ## Completed
 
 - Completed Phase 4 task P04-01 by adding the FastAPI entry point, a process health route, two API tests, and documented local startup in `services/api/src/archie_api` and `docs/LOCAL_DEVELOPMENT_SETUP.md`. Ruff, pytest, and Pyright pass. Live loopback verification was later completed successfully on an isolated temporary port.
@@ -50,7 +52,7 @@
 
 ## Next
 
-- Phase 4 remains 23/26 in the tracker because P04-12/P04-13 are deferred while persistent personal memory is excluded and P04-15 is deferred while the API is loopback-only. Those tasks do not block current local-only Phase 5 work. The offline network-disabled check blocks offline-parity claims but not local synthetic implementation. P05-C01 is documented in `docs/PHASE5_SCOPE_REVIEW.md`.
+- Phase 4 remains 23/26 in the tracker because P04-12/P04-13 are deferred while persistent personal memory is excluded and P04-15 is deferred while the API is loopback-only. Those tasks do not block current local-only Phase 5 work. The physical network-disabled check blocks offline-parity claims but not local synthetic implementation. Windows denied disabling Wi-Fi during the latest attempt. The loopback-only integration and live synthetic model request passed. P05-C01 is documented in `docs/PHASE5_SCOPE_REVIEW.md`.
 
 ## Project decisions and history
 

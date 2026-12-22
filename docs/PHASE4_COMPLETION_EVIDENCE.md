@@ -15,9 +15,9 @@ This is an interim checkpoint for the local API and opt-in local inference adapt
 
 ## Verification evidence
 
-- The full API suite passed with **111 tests**, including session lifecycle, authorization, request-body limits, request IDs, errors, logging, route validation, and synthetic Ollama adapter behavior.
+- The full API suite passes with **112 tests**, including a real loopback HTTP integration test for an Ollama-compatible local runtime.
 - Ruff lint/format, Pyright, warnings-as-errors pytest, and `uv lock --check` pass. A live authenticated API request returned HTTP 200 using Qwen3 0.6B and synthetic input. The model was stopped after verification.
-- The default Ollama port was unreachable through the restricted shell, so the local service was reached with approved local access. Network-disabled verification remains open as a broader offline-parity check.
+- An authenticated synthetic request through `offline_local` returned HTTP 200 from the installed Qwen3 0.6B model. The physical network-off test remains open because Windows denied disabling the Wi-Fi adapter with “Access is denied,” and the adapter was confirmed still up.
 - Ruff lint and format checks passed, Pyright passed, and changed Markdown passed Prettier checks.
 - The tracker workbook ZIP and visible Overview/Progress Report rollups were verified after updates.
 - GitHub Actions `Web lint and build` and `Automated code checks` passed for integration commit `da98caa`.
@@ -40,7 +40,7 @@ This is an interim checkpoint for the local API and opt-in local inference adapt
 | P04-15 exposed-endpoint rate limiting                       | Current API is loopback-only. Reopen before any remote exposure.                                                                               | Deferred beyond current local-only scope.                                                                                                                |
 | P04-16 timeout and retry defaults                           | Implement and test bounded dispatch behavior and failure mapping against selected local runtime.                                               | Complete. Synthetic failure tests and an authenticated live Qwen3 0.6B API request passed. Network-disabled verification remains a broader parity check. |
 
-The current checkpoint does not approve paid provider use, real personal-content processing, database storage, account connections, remote deployment, or release readiness. P04-12, P04-13, and P04-15 do not block the next local-only, no-persistence phase work. P04-16 passed a live authenticated synthetic request. Network-disabled verification remains open because disabling Wi-Fi disconnects this Codex session. Preliminary Ollama/Qwen3 local evidence is in `LOCAL_INFERENCE_EVALUATION.md`. Repository-wide documentation formatting and automated secret/dependency scanning remain release-pipeline follow-ups. Reopen privacy, security, acceptance, and recovery checks before adding real personal data or any excluded data/deployment boundary.
+The current checkpoint does not approve paid provider use, real personal-content processing, database storage, account connections, remote deployment, or release readiness. P04-12, P04-13, and P04-15 do not block the next local-only, no-persistence phase work. The local route and synthetic loopback test pass. Physical network-disabled verification remains open because Windows denied disabling the Wi-Fi adapter in this session. Preliminary Ollama/Qwen3 local evidence is in `LOCAL_INFERENCE_EVALUATION.md`. Repository-wide documentation formatting and automated secret/dependency scanning remain release-pipeline follow-ups. Reopen privacy, security, acceptance, and recovery checks before adding real personal data or any excluded data/deployment boundary.
 
 ## Related records
 

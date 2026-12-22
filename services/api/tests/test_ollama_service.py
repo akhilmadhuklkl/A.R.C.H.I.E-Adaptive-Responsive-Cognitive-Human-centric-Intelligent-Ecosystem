@@ -1,6 +1,8 @@
 """Tests for the explicitly configured loopback Ollama response service."""
 
 import json
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
 from typing import cast
 from urllib.error import URLError
 from urllib.request import Request
@@ -86,6 +88,46 @@ def test_ollama_service_sends_one_bounded_local_non_streaming_request(
         "think": False,
         "options": {"num_predict": 512},
     }
+
+
+def test_ollama_service_completes_using_only_a_loopback_runtime() -> None:
+    received: list[dict[str, object]] = []
+
+    class LocalRuntimeHandler(BaseHTTPRequestHandler):
+        def do_POST(self) -> None:
+            length = int(self.headers.get("Content-Length", "0"))
+            received.append(cast(dict[str, object], json.loads(self.rfile.read(length))))
+            body = b'{"message":{"content":"Loopback-only synthetic answer."}}'
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, format: str, *args: object) -> None:
+            del format
+            del args
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), LocalRuntimeHandler)
+    server_thread = Thread(target=server.serve_forever, daemon=True)
+    server_thread.start()
+    try:
+        port = server.server_address[1]
+        settings = ApiSettings(
+            inference_enabled=True,
+            ollama_base_url=f"http://127.0.0.1:{port}",
+            _env_file=None,  # pyright: ignore[reportCallIssue]
+        )
+        result = OllamaResponseService(settings).create_response(_request())
+    finally:
+        server.shutdown()
+        server.server_close()
+        server_thread.join(timeout=2)
+
+    assert result.content == "Loopback-only synthetic answer."
+    assert len(received) == 1
+    assert received[0]["model"] == "qwen3:0.6b"
+    assert received[0]["stream"] is False
 
 
 def test_ollama_service_never_falls_back_for_hosted_route(

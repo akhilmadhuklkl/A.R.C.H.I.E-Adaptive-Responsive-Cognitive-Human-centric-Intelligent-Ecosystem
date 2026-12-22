@@ -4,7 +4,7 @@
 
 P05-C01 is complete. Phase 5 can proceed within the confirmed local-only, single-user, no-persistent-memory v0.1 boundary. P04-C08 is complete and is the predecessor for P05-01. P04-12/P04-13 remain deferred while persistent personal memory is out of scope, and P04-15 remains deferred while the API is loopback-only. None blocks subsequent local-only Phase 5 work.
 
-The offline-parity requirement remains open. The authenticated local inference path passed with a synthetic prompt, but a network-disabled test could not be completed from this Codex session because the session lost access to its network when Wi-Fi was disconnected. This is a product verification gate before claiming offline parity or using the assistant as fully available offline. It does not block the Phase 5 scope review or local-only implementation planning.
+The local-only path now has two useful checks. An authenticated synthetic request reached the installed Qwen3 0.6B runtime through the `offline_local` route, and a new integration test completed a real HTTP exchange with a loopback-only Ollama-compatible test server. The physical network-disabled check remains open. Windows denied the attempt to disable the Wi-Fi adapter with “Access is denied,” and the adapter was confirmed still up. The local checks do not establish that the full machine is disconnected from the internet, so do not claim verified offline parity or full offline availability yet. This evidence gap does not block local-only Phase 5 work.
 
 ## Confirmed boundary and current evidence
 
@@ -12,8 +12,9 @@ The offline-parity requirement remains open. The authenticated local inference p
 - The API remains loopback-only and single-user. No database, persistent personal memory, hosted model, external account, or remote deployment is included in this scope.
 - Local inference is opt-in through the FastAPI API and Ollama. Qwen3 0.6B is the initial small development/evaluation model. It is not a production-model approval.
 - The adapter makes one bounded, non-streaming loopback request, applies a timeout and output cap, refuses hosted-route selection, and does not automatically retry.
-- A live authenticated `POST /api/v1/responses` request returned HTTP 200 with a synthetic prompt and Qwen3 0.6B. The 111-test API suite, Ruff, Pyright, formatting, and lockfile checks passed for commit `da98caa`.
-- Network-disabled offline behavior remains unverified. Do not process real personal content or claim full online/offline feature parity based on the current evidence.
+- A live authenticated `POST /api/v1/responses` request returned HTTP 200 with a synthetic prompt and Qwen3 0.6B through `offline_local`. Wi-Fi was on for this live test.
+- A loopback-only integration test starts a local Ollama-compatible HTTP server and verifies that the inference service sends one bounded non-streaming request and returns its synthetic response. This test does not need or contact an internet service.
+- The API suite now passes 112 tests, with Ruff and Pyright passing. Physical network-disabled operation remains unverified because Windows denied disabling the Wi-Fi adapter. Do not process real personal content or claim full online/offline feature parity based on the current evidence.
 
 ## Phase 5 task dependency review
 
@@ -35,7 +36,7 @@ The offline-parity requirement remains open. The authenticated local inference p
 
 - P04-12 database connection management and P04-13 migrations depend on a future approved need for persistent personal memory, plus a retention and deletion policy. Current v0.1 excludes that storage.
 - P04-15 rate limiting for exposed endpoints depends on a future remote-exposure decision. The API currently binds to loopback.
-- Offline network-disabled verification is needed before accepting offline parity. Codex cannot remain connected while the workstation’s Wi-Fi is disabled, so conduct that check in a dedicated local session or suitable offline test harness.
+- Physical network-disabled verification is still needed before accepting offline parity. The current execution context received Access Denied when asking Windows to disable the Wi-Fi adapter. The loopback integration test and live local-model request verify the local route, while a true network-off run still needs to execute in an environment allowed to disconnect networking.
 
 These boundaries do not block the next local-only Phase 5 task. They do block the specific capabilities they govern.
 
