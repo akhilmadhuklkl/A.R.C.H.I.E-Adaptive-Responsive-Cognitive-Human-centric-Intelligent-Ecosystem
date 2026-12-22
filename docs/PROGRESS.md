@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Phase 4 Core Backend is underway. P04-01, P04-02, P04-03, P04-07, P04-C02, P04-04, P04-05, and P04-06 are complete under the owner-confirmed local-only v0.1 access boundary. P04-08 request validation is complete at the protected API boundary. P04-09 normalized errors is complete. P04-10 structured logging is complete. P04-11 request correlation IDs is complete. P04-14 repository/service boundaries is complete. P04-17 local API authentication behavior is documented. P04-18 backend security and recovery review and P04-C03 current-boundary privacy review are complete.**
+**Phase 4 Core Backend is underway. P04-01, P04-02, P04-03, P04-07, P04-C02, P04-04, P04-05, and P04-06 are complete under the owner-confirmed local-only v0.1 access boundary. P04-08 request validation is complete at the protected API boundary. P04-09 normalized errors is complete. P04-10 structured logging is complete. P04-11 request correlation IDs is complete. P04-14 repository/service boundaries is complete. P04-17 local API authentication behavior is documented. P04-18 backend security and recovery review and P04-C03 current-boundary privacy review and P04-C05 backend acceptance criteria are complete.**
 
 ## Completed
 
@@ -46,7 +46,7 @@
 
 ## In progress
 
-- No implementation task is currently in progress. P04-14, P04-17, P04-18, and P04-C03 are complete.
+- No implementation task is currently in progress. P04-14, P04-17, P04-18, P04-C03, and P04-C05 are complete.
 
 ## Next
 
@@ -127,3 +127,5 @@
 - Completed P04-C03 with a privacy review of the current local-only API data boundary in `docs/PHASE4_PRIVACY_REVIEW.md`. It inventories transient request content, in-memory sessions, request metadata, errors, logs, and repository/CI data. It confirms no configured external disclosure path or app-managed conversation persistence and records required reassessment triggers before inference, persistence, integrations, real personal content, or remote access.
 
 - Resolved the P04-08 request-size security follow-up by adding a 128 KiB total body cap to `/api/v1/` requests. The middleware rejects oversized declared lengths before downstream work, counts streamed chunks, and returns the normalized 413 envelope with the shared request ID. Five tests cover oversized integration requests, disallowed origins, chunked overflow, exact-limit replay, and middleware installation. The body-size release gate is closed for the current API boundary.
+
+- Completed P04-C05 by defining measurable acceptance criteria for local API health, configuration, sessions, authorization, the 128 KiB body cap, validation, errors, logging, fail-closed inference behavior, and automated checks. The criteria separate currently evidenced foundation behavior from runtime, database, remote deployment, and online/offline release gates.
