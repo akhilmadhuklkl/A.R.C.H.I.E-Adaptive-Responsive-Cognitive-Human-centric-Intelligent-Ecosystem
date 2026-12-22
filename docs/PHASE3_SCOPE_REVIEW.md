@@ -40,6 +40,7 @@ The review does not close the workflow, provider, spending, deployment, compatib
 
 ## Related records
 
+- [`PHASE3_ACCEPTANCE_CRITERIA.md`](PHASE3_ACCEPTANCE_CRITERIA.md)
 - [`PHASE_GATES.md`](PHASE_GATES.md)
 - [`PHASE2_COMPLETION_EVIDENCE.md`](PHASE2_COMPLETION_EVIDENCE.md)
 - [`DECISIONS.md`](DECISIONS.md)
