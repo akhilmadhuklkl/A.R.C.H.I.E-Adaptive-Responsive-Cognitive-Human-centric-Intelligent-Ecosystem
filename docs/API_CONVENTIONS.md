@@ -36,9 +36,9 @@ The browser should keep the bearer token in memory. The API stores only its SHA-
 | -------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `GET /api/v1/status`                                     | Return API-process readiness summary.       | Implemented. Does not report provider or database readiness and does not claim assistant capabilities are available. No prompts, secrets, or detailed environment paths. |
 | `POST /api/v1/responses`                                 | Return an authenticated local response.     | Implemented for opt-in non-streaming Ollama requests. Disabled/hosted selection returns `503`, local failure `502`, and timeout `504`.                                   |
-| `POST /api/v1/conversations`                             | Start an ephemeral conversation session.    | Returns random conversation ID and expiry/state. No persistent record.                                                                                                   |
-| `POST /api/v1/conversations/{conversation_id}/responses` | Submit a user turn and receive a response.  | Body includes prompt, explicit route mode, and response options. Server checks session ownership and route policy.                                                       |
-| `DELETE /api/v1/conversations/{conversation_id}`         | Reset and invalidate active context.        | Idempotent from the client’s perspective; response confirms application state was cleared. Does not claim provider-side deletion.                                        |
+| `POST /api/v1/conversations`                             | Start an ephemeral conversation session.    | Returns `ConversationCreatedResponse` with random conversation ID and expiry. No persistent record.                                                                      |
+| `POST /api/v1/conversations/{conversation_id}/responses` | Submit a user turn and receive a response.  | Body uses `ConversationResponseRequest`. Server checks session ownership and route policy. Returns `ConversationTurnResponse` after a complete response.                 |
+| `DELETE /api/v1/conversations/{conversation_id}`         | Reset and invalidate active context.        | Returns `200` with `ConversationResetResponse` after application state is cleared. Does not claim provider-side deletion.                                                |
 | `POST /api/v1/requests/{request_id}/cancel`              | Request cancellation of an active response. | Returns accepted/unknown state. Does not claim provider work stopped unless verified.                                                                                    |
 
 ## Request shape (proposal)
@@ -47,27 +47,27 @@ The browser should keep the bearer token in memory. The API stores only its SHA-
 {
   "prompt": "string",
   "route_mode": "offline_local",
-  "stream": true,
+  "stream": false,
   "client_request_id": "opaque-random-id"
 }
 ```
 
 The client sends the current prompt. The server retrieves prior turns only from the active ephemeral context associated with the authenticated session, if that architecture is selected. The route mode is required and never defaults to hosted based on connectivity. The current request accepts `offline_local` and `online_local_preferred` through the local Ollama adapter when explicitly enabled. `online_hosted_selected` is refused with `503`. Streaming is currently unsupported and the request must set `stream` to `false`. Prompts are capped at 16,384 characters. The adapter has a configured timeout and output-token cap and does not retry after dispatch.
 
+The current P05-04 schema models are in `archie_api.schemas.conversations`. `ConversationResponseRequest` reuses the validated one-turn request fields. `ConversationCreatedResponse` contains an opaque conversation ID and expiry. `ConversationTurnResponse` contains the conversation ID, UUID request ID, completed content, and model. `ConversationResetResponse` confirms only that application-managed state was reset. These are contract schemas only. Conversation endpoints, session binding, in-memory turn storage, expiry enforcement, and reset behavior remain unimplemented for P05-05. The schema does not accept client-supplied historical role/message arrays, so a future API must define and enforce server-owned turn assembly before inference.
+
 ## Non-streaming response shape (proposal)
 
 ```json
 {
-  "request_id": "opaque-random-id",
   "conversation_id": "opaque-random-id",
-  "route_used": "offline_local",
-  "status": "completed",
-  "response": "string",
-  "usage": null
+  "request_id": "uuid-v4",
+  "content": "string",
+  "model": "qwen3:0.6b"
 }
 ```
 
-The current success shape is `{"content":"...","model":"qwen3:0.6b"}`. It omits usage data and returns only a completed non-streaming response.
+This proposal matches `ConversationTurnResponse`. It returns only a completed non-streaming response. Token usage and actual selected route metadata are not included by the current service contract and remain open work.
 
 ## Streaming events (proposal)
 

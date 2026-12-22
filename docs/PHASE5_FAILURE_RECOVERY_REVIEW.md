@@ -37,6 +37,6 @@ The review is based on the API routes, local response service, error handlers, m
 
 ## Verification status
 
-Existing tests cover inference-disabled and hosted-route rejection, service timeout and unavailable mappings, malformed results, normalized response errors, request IDs, safe logging, rate limiting, request validation, and session lifecycle. The current recorded baseline is 116 API tests with Ruff and Pyright passing. These are unit and API-level checks. They do not verify browser cancellation, restart during active inference, physical network isolation, or product-level recovery language.
+Existing tests cover inference-disabled and hosted-route rejection, service timeout and unavailable mappings, malformed results, normalized response errors, request IDs, safe logging, rate limiting, request validation, and session lifecycle. The current recorded baseline is 123 API tests with Ruff and Pyright passing. These are unit and API-level checks. They do not verify browser cancellation, restart during active inference, physical network isolation, or product-level recovery language.
 
 Revisit this review when adding a browser client, conversation history, streaming, cancellation, hosted providers, multiple workers, remote deployment, persistent data, or tools/actions.

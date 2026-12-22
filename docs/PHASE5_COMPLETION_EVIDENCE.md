@@ -2,7 +2,7 @@
 
 ## What this record closes
 
-This record closes the Phase 5 planning and governance sequence P05-C01 through P05-C08, alongside the first development/evaluation model baseline (P05-01) and the current local model adapter (P05-02). It does **not** declare the full Assistant Intelligence phase complete. The tracker still contains 16 incomplete Phase 5 implementation and release tasks, and key capabilities remain unbuilt or unverified.
+This record closes the Phase 5 planning and governance sequence P05-C01 through P05-C08, alongside the first development/evaluation model baseline (P05-01), current local model adapter (P05-02), and conversation contract schemas (P05-04). It does **not** declare the full Assistant Intelligence phase complete. The tracker still contains 15 incomplete Phase 5 implementation and release tasks, and key capabilities remain unbuilt or unverified.
 
 ## Evidence completed
 
@@ -12,8 +12,9 @@ This record closes the Phase 5 planning and governance sequence P05-C01 through 
 | Privacy and security      | [`PHASE5_PRIVACY_REVIEW.md`](PHASE5_PRIVACY_REVIEW.md) and [`PHASE5_SECURITY_REVIEW.md`](PHASE5_SECURITY_REVIEW.md) document transient prompt handling, loopback boundaries, authorization, process-local state, and review triggers. |
 | Measurable acceptance     | [`PHASE5_ACCEPTANCE_CRITERIA.md`](PHASE5_ACCEPTANCE_CRITERIA.md) distinguishes current evidence from offline-parity and assistant-quality gates.                                                                                      |
 | Implementation guidance   | [`IMPLEMENTATION_NOTES.md`](IMPLEMENTATION_NOTES.md) matches the current opt-in Ollama route, request bounds, error handling, ephemeral state, and release limitations.                                                               |
+| Conversation contract     | `ConversationResponseRequest`, `ConversationCreatedResponse`, `ConversationTurnResponse`, and `ConversationResetResponse` are defined and tested. They do not implement endpoints, storage, or orchestration.                         |
 | Failure and recovery      | [`PHASE5_FAILURE_RECOVERY_REVIEW.md`](PHASE5_FAILURE_RECOVERY_REVIEW.md) records API failure mappings, ambiguity around timeout/disconnect, explicit retry rules, and unverified client/runtime behavior.                             |
-| Implementation evidence   | The current API suite passes 116 tests. Ruff and Pyright pass. A live synthetic Qwen3 0.6B request and a loopback Ollama-compatible integration test passed.                                                                          |
+| Implementation evidence   | The current API suite passes 123 tests. Ruff and Pyright pass. A live synthetic Qwen3 0.6B request and a loopback Ollama-compatible integration test passed.                                                                          |
 | Tracker                   | The workbook records the Phase 5 completed foundation and governance tasks, with remaining implementation tasks still open.                                                                                                           |
 
 ## Current limits and remaining gates
@@ -27,16 +28,17 @@ This record closes the Phase 5 planning and governance sequence P05-C01 through 
 
 ## Remaining Phase 5 tracker work
 
-| Tracker tasks                                                     | Current disposition                                                                                                                             |
-| ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| P05-03 provider keys                                              | Deferred until a hosted provider is selected and its data, security, and cost review is complete.                                               |
-| P05-04/P05-05 conversation schema and orchestration               | Open. Define the browser-facing active-conversation contract within the no-persistent-history boundary before implementing multi-turn behavior. |
-| P05-06 streaming                                                  | Open. Decide whether v0.1 needs streaming and define interrupted-response behavior before implementation.                                       |
-| P05-07 through P05-10 usage, cancellation, failures, and metadata | Partly covered by current foundation. Token usage, client cancellation, end-to-end recovery, and richer metadata remain open.                   |
-| P05-11 through P05-13 prompts and context                         | Open. Define trusted prompt ownership and bounded ephemeral context before adding history.                                                      |
-| P05-14 cost visibility                                            | No paid route exists. Reopen if a hosted or paid path is proposed.                                                                              |
-| P05-15/P05-16 examples and quality                                | Open. Build a synthetic representative set, rubric, and thresholds, then obtain owner review.                                                   |
-| P05-17/P05-18 data handling and pre-user-data review              | Existing reviews cover the current synthetic local path. Reassess and complete required review before any real personal content is introduced.  |
+| Tracker tasks                                                     | Current disposition                                                                                                                            |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| P05-03 provider keys                                              | Deferred until a hosted provider is selected and its data, security, and cost review is complete.                                              |
+| P05-04 conversation schemas                                       | Complete. Contract models exist. Routes, session binding, expiry enforcement, turn storage, and reset are still absent.                        |
+| P05-05 orchestration                                              | Open. Implement session-bound ephemeral context and server-owned turn assembly against P05-04 and `CONVERSATION_CONTEXT.md`.                   |
+| P05-06 streaming                                                  | Open. Decide whether v0.1 needs streaming and define interrupted-response behavior before implementation.                                      |
+| P05-07 through P05-10 usage, cancellation, failures, and metadata | Partly covered by current foundation. Token usage, client cancellation, end-to-end recovery, and richer metadata remain open.                  |
+| P05-11 through P05-13 prompts and context                         | Open. Define trusted prompt ownership and bounded ephemeral context before adding history.                                                     |
+| P05-14 cost visibility                                            | No paid route exists. Reopen if a hosted or paid path is proposed.                                                                             |
+| P05-15/P05-16 examples and quality                                | Open. Build a synthetic representative set, rubric, and thresholds, then obtain owner review.                                                  |
+| P05-17/P05-18 data handling and pre-user-data review              | Existing reviews cover the current synthetic local path. Reassess and complete required review before any real personal content is introduced. |
 
 ## Lessons
 
@@ -47,4 +49,4 @@ This record closes the Phase 5 planning and governance sequence P05-C01 through 
 
 ## Next recommended task
 
-Proceed with P05-04, defining the conversation request/response contract for a single active, ephemeral conversation. P05-03 remains gated on a hosted-provider decision and is not a prerequisite for this local contract. Keep persistence, hosted fallback, streaming, and external actions out of the contract unless separately reviewed and approved.
+Proceed with P05-05, implementing the single active, ephemeral conversation lifecycle against the P05-04 schemas. P05-03 remains gated on a hosted-provider decision and is not a prerequisite for this local orchestration. Keep persistence, hosted fallback, streaming, and external actions out of scope unless separately reviewed and approved.
