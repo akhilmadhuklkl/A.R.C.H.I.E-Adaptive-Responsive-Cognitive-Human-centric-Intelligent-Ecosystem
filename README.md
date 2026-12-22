@@ -58,7 +58,7 @@ All six areas are required parts of the overall product scope. They will be deli
 
 ## Development
 
-Project setup instructions will be added during Phase 3. Do not put API keys, tokens, credentials, or personal data in the repository. See [`.gitignore`](.gitignore) for excluded local files.
+See [Local Development Setup](docs/LOCAL_DEVELOPMENT_SETUP.md) for the supported Windows toolchain, locked dependency installation, available checks, and current scaffold limitations. Do not put API keys, tokens, credentials, or personal data in the repository. See [`.gitignore`](.gitignore) for excluded local files.
 
 ## License
 

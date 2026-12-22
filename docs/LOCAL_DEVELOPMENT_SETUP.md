@@ -1,58 +1,89 @@
-# Local Development Prerequisites
+# Local Development Setup
 
-## Status
+## Current status
 
-The application scaffold and dependency manifests are not yet present. This guide records the runtime baseline and setup commands for the browser/API monorepo. Exact application package versions and start/test commands will be added with the scaffold and lockfile tasks.
+The repository has its JavaScript and Python manifests and committed lockfiles. The browser and API source scaffolds are still pending, so dependency installation, formatting checks, lint, and Python tooling can be prepared now, while application builds, source type checks, and test suites become useful as source files are added. This guide describes the current repository state and does not imply that A.R.C.H.I.E. is ready to use.
 
-## Required tools
+## Supported tools
 
-| Tool | Project baseline | Purpose |
-|---|---|---|
-| Git | Supported stable version | Source control and task workflow. |
-| Node.js | `26.15.1` | Next.js development and frontend scripts. |
-| fnm | Current supported release | User-scoped Node version management so project Node versions can coexist with other projects. |
-| pnpm | `11.25.0` | JavaScript-based frontend workspace package manager, verified with Node.js 26.15.1. |
-| Python | `3.15.3` | FastAPI development and API tests. |
-| uv | `0.14.0` or later compatible stable release | Python version and dependency management. |
+| Tool    |          Project version | Purpose                                            |
+| ------- | -----------------------: | -------------------------------------------------- |
+| Git     | Supported stable release | Source control                                     |
+| Node.js |                `26.15.1` | Web tooling and JavaScript workspace               |
+| pnpm    |                `11.25.0` | JavaScript workspace and frozen dependency install |
+| Python  |                 `3.15.3` | API runtime and Python checks                      |
+| uv      |                 `0.14.0` | Python version and dependency management           |
 
-Exact versions are pinned in `.node-version` and `.python-version`. Recheck supported versions and framework compatibility before changing these files. The package manager and compatible application dependencies are recorded in the committed manifests and lockfiles.
+Node and Python versions are pinned in `.node-version` and `.python-version`. The package manager and exact dependency resolutions are recorded in `package.json`, `pnpm-lock.yaml`, `pyproject.toml`, and `uv.lock`. Use the repository's pinned versions when working on this project.
 
-## Windows setup
+## Windows first-time setup
 
-1. Install Git from its official Windows distribution if it is not already available.
-2. Install fnm for the current user and restart the terminal so the updated user PATH is loaded.
-3. From the repository root, run `fnm install` and `fnm use` to install and select the version in `.node-version`.
-4. Install or update uv using the official Astral installer or a trusted package manager.
-5. From the repository root, run `uv python install` to install the version in `.python-version`.
-6. Verify `node --version`, `pnpm --version`, `uv --version`, and `uv run --no-project python --version`. The final command should report Python 3.15.3.
-7. Install project dependencies only after `package.json`, `pnpm-workspace.yaml`, `pyproject.toml`, and committed lockfiles are added.
+Open PowerShell at the repository root for project commands.
 
-Do not install a global package-manager version just to work around a project or workstation execution restriction. Use the package-manager version permitted by the environment and documented in the project manifest.
+1. Install Git if needed.
+2. Install [fnm](https://github.com/Schniz/fnm), for example with `winget install Schniz.fnm`, then restart PowerShell so its PATH is refreshed.
+3. Configure fnm for the current PowerShell session with `fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression`. Run `fnm install` and `fnm use` in the repository root to select `.node-version`.
+4. Confirm `node --version` reports `v26.15.1`.
+5. Make pnpm 11.25.0 available. Node.js 26 does not bundle Corepack. If Corepack is already installed, use it to activate the version in `package.json`. Otherwise, an available route is `npm install --global corepack@latest`, followed by `corepack enable` and `corepack install`. Then check `pnpm --version` reports `11.25.0`. Follow your workstation's software installation policy.
+6. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) through an approved package manager or the official installer. Avoid changing PowerShell execution policy to install tools.
+7. Run `uv python install` from the root to install `.python-version` and check `uv --version`.
+8. Install project dependencies using the commands below.
 
-## Verified workstation status
+If a newly installed command is not found, restart the terminal and inspect `Get-Command fnm,node,pnpm,uv` to see which executable PowerShell resolves. Check versions before installing dependencies.
 
-During Phase 3 setup, the following were verified on the development workstation
+## Install dependencies
 
-- Git 2.56.0 is available.
-- fnm 1.39.0 was installed for the current user. Node.js 26.15.1 was installed side-by-side. The previous Node.js 24 installation was retained.
-- uv was updated from 0.11.6 to 0.14.0. Python 3.15.3 was installed through uv, alongside the existing Python 3.14 installation.
-- The Node.js 26.15.1 executable reported its expected version when invoked directly. uv successfully ran Python 3.15.3.
-- pnpm 12.30.1 was denied by the managed execution policy. No bypass was attempted. The supported JavaScript-based pnpm 11.25.0 was run under Node.js 26.15.1 using npm’s package execution, and its version check passed.
+Run from the repository root after selecting the pinned runtimes:
 
-The project baseline now uses pnpm 11.25.0 to respect the execution policy. The framework/runtime setup is complete, while application dependency installation remains for the manifest and lockfile tasks. The stack change and compatibility evidence are recorded in `docs/DECISIONS.md`.
+```powershell
+pnpm install --frozen-lockfile
+uv sync --locked
+```
 
-## Safety and configuration
+The Python development group, including Ruff and pytest, is installed by default. To install Python runtime dependencies only, use `uv sync --locked --no-dev`.
 
-- Copy `.env.example` to an ignored local environment file only when working on the scaffold.
-- Never commit `.env` files, API keys, tokens, private user data, local databases, or model weights.
-- Keep `NEXT_PUBLIC_*` values non-sensitive because Next.js exposes them in browser assets.
-- Do not select a hosted inference provider, paid plan, database, or remote deployment as part of prerequisite setup.
-- Do not claim online/offline parity from a successful tool installation.
+Regenerate a lockfile only when intentionally changing its manifest, then review and commit the manifest and lockfile together. JavaScript uses `pnpm install`; Python uses `uv lock`. See [dependency management](DEPENDENCY_MANAGEMENT.md) for package selection details.
 
-## References
+## Checks available now
 
-- [Node.js releases](https://nodejs.org/en/about/previous-releases)
-- [fnm documentation](https://github.com/Schniz/fnm)
+| Command                                            | Current use                                       |
+| -------------------------------------------------- | ------------------------------------------------- |
+| `pnpm exec prettier --check <paths>`               | Check formatting for the paths you name           |
+| `pnpm --filter @archie/web lint`                   | Run ESLint for the web package                    |
+| `uv run --locked ruff check services/api`          | Lint API Python files, if present                 |
+| `uv run --locked ruff format --check services/api` | Check API Python formatting, if present           |
+| `pnpm --filter @archie/web build`                  | Build once the Next.js app source scaffold exists |
+| `pnpm --filter @archie/web typecheck`              | Type-check once TypeScript app source exists      |
+| `pnpm typecheck:api`                               | Type-check once API Python source exists          |
+| `pnpm --filter @archie/web test`                   | Run once frontend tests exist                     |
+| `uv run --locked pytest`                           | Run once API tests exist                          |
+
+GitHub Actions currently runs locked installs, formatting checks, web lint, and Ruff checks. Type checks and tests are conditional on source/test files existing. The web build is also deferred until the Next.js scaffold is present. Some empty-directory checks may report that no Python files were found while exiting successfully.
+
+## Environment files and secrets
+
+The web and API `.env.example` files are placeholders for future scaffold configuration. Runtime code does not yet consume them. When a scaffold documents the required variables, copy the corresponding template to a local ignored `.env` file and fill only the values needed for that work. Never commit API keys, tokens, credentials, personal data, local databases, or model weights. Treat `NEXT_PUBLIC_*` values as public because Next.js exposes them to the browser.
+
+No provider, database, remote deployment, or external account is configured by this setup. Installing dependencies does not establish online/offline feature parity.
+
+## Troubleshooting
+
+- **Wrong Node version:** In the project root, activate fnm for the PowerShell session, then run `fnm use`. Recheck `node --version` and `Get-Command node`.
+- **pnpm version mismatch:** Check `Get-Command pnpm` and `pnpm --version`. Ensure the project-selected pnpm is 11.25.0 before running a frozen install. Do not regenerate the lockfile to work around a version mismatch.
+- **Frozen install reports a lockfile mismatch:** Do not remove the frozen flag. Check that the current branch includes both the manifest and its corresponding lockfile, and use the pinned package-manager version.
+- **uv cannot find the project Python:** Run `uv python install` at the repository root, then `uv sync --locked`.
+- **uv reports hardlink limitations:** This can occur when the cache and project virtual environment are on different filesystems. Retry with `uv sync --locked --link-mode copy` if needed.
+- **Build, type-check, or test says files/configuration are missing:** The relevant application scaffold is not yet complete. Keep the command documented and add source-aware validation with the scaffold task.
+- **A local environment value appears ignored:** Confirm the matching code path has been implemented. The example files are templates and currently have no consumer.
+
+## Verified workstation notes
+
+The setup baseline was verified on the project workstation with fnm 1.39.0, Node.js 26.15.1, pnpm 11.25.0, uv 0.14.0, and Python 3.15.3. pnpm 12's native executable was blocked by the managed execution policy, so the project uses the JavaScript-based pnpm 11.25.0 baseline. No policy bypass was used. This workstation record is evidence for this environment, not a claim that a clean setup on a second machine has been verified.
+
+## Official references
+
+- [fnm project and PowerShell setup](https://github.com/Schniz/fnm)
+- [pnpm installation](https://pnpm.io/installation)
+- [Corepack documentation](https://github.com/nodejs/corepack)
 - [uv installation](https://docs.astral.sh/uv/getting-started/installation/)
-- [uv Python installation and management](https://docs.astral.sh/uv/guides/install-python/)
-- [pnpm installation and compatibility](https://pnpm.io/installation)
+- [uv Python version management](https://docs.astral.sh/uv/guides/install-python/)
