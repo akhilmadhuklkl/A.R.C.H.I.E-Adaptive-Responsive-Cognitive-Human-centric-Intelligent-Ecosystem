@@ -2,7 +2,7 @@
 
 ## Status
 
-Phase 2 contract draft for the browser client and FastAPI boundary. `/api/v1/status` is implemented as the initial versioned route and reports API-process readiness only. A reusable response-request schema is implemented and tested. It is not yet mounted on a conversation endpoint. Wiring that schema to a response route depends on the session and authorization contract. Remaining endpoint paths and transport are proposals that must be validated when local-service discovery and hosting are selected. No provider-specific schema is exposed to the client.
+Phase 2 contract draft for the browser client and FastAPI boundary. `/api/v1/status` is implemented as the initial versioned route and reports API-process readiness only. A reusable response-request schema is implemented and tested, but P04-08 remains in progress because the schema is not yet mounted on a conversation endpoint. Wiring it to the response route depends on the owner’s session and authorization decisions tracked in P04-04 through P04-06. Remaining endpoint paths and transport are proposals that must be validated when local-service discovery and hosting are selected. No provider-specific schema is exposed to the client.
 
 ## General conventions
 
