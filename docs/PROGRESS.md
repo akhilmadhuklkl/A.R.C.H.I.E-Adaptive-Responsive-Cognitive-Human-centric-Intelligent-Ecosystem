@@ -85,3 +85,4 @@ Phase 3 — Project initialization
 - Added `.github/pull_request_template.md` with sections for change summary, related work, validation, privacy/security impact, and reviewer notes.
 - Added GitHub bug and feature request issue forms under `.github/ISSUE_TEMPLATE`, with prompts for reproduction or acceptance examples and reminders to omit sensitive information.
 - Added `.github/workflows/web-ci.yml` to install frozen pnpm dependencies and lint the web app on pushes and pull requests. The Next.js build runs once the planned app scaffold exists and is explicitly deferred before that point.
+- Added `.github/workflows/automated-checks.yml` for scoped formatting, Ruff, TypeScript/Pyright, and unit-test checks. Source-dependent steps are gated until their corresponding scaffold or test files exist.
