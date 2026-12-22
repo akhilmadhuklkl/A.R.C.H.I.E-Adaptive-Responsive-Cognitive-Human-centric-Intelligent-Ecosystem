@@ -2,7 +2,7 @@
 
 ## Current status
 
-The repository has its JavaScript and Python manifests and committed lockfiles. The browser and API source scaffolds are still pending, so dependency installation, formatting checks, lint, and Python tooling can be prepared now, while application builds, source type checks, and test suites become useful as source files are added. This guide describes the current repository state and does not imply that A.R.C.H.I.E. is ready to use.
+The repository has its JavaScript and Python manifests and committed lockfiles. The API now has a minimal FastAPI entry point and health route with tests. The browser application scaffold and assistant capabilities are still pending. The API foundation can be linted, type-checked, and tested, while browser builds and product-level API checks remain pending. This guide describes the current repository state and does not imply that A.R.C.H.I.E. is ready to use.
 
 ## Supported tools
 
@@ -44,6 +44,16 @@ The Python development group, including Ruff and pytest, is installed by default
 
 Regenerate a lockfile only when intentionally changing its manifest, then review and commit the manifest and lockfile together. JavaScript uses `pnpm install`; Python uses `uv lock`. See [dependency management](DEPENDENCY_MANAGEMENT.md) for package selection details.
 
+## Run the API foundation
+
+From the repository root, start the local API on loopback with:
+
+```powershell
+uv run --locked uvicorn archie_api.main:app --app-dir services/api/src --host 127.0.0.1 --port 8000
+```
+
+The initial `GET /health` route returns `{"status":"ok"}` to confirm the process responds. This is a process health check only. It does not indicate that an AI provider, database, authentication, or assistant capability is configured. The API tests exercise the route through FastAPI's in-process test client.
+
 ## Checks available now
 
 | Command                                            | Current use                                       |
@@ -56,9 +66,9 @@ Regenerate a lockfile only when intentionally changing its manifest, then review
 | `pnpm --filter @archie/web typecheck`              | Type-check once TypeScript app source exists      |
 | `pnpm typecheck:api`                               | Type-check once API Python source exists          |
 | `pnpm --filter @archie/web test`                   | Run once frontend tests exist                     |
-| `uv run --locked pytest`                           | Run once API tests exist                          |
+| `uv run --locked pytest`                           | Run the API foundation tests and later API tests  |
 
-GitHub Actions currently runs locked installs, formatting checks, web lint, and Ruff checks. Type checks and tests are conditional on source/test files existing. The web build is also deferred until the Next.js scaffold is present. Some empty-directory checks may report that no Python files were found while exiting successfully.
+GitHub Actions currently runs locked installs, formatting checks, web lint, and Ruff checks. Python type checks and API tests now run against the API foundation. The web build and TypeScript checks are deferred until the Next.js scaffold is present. Some empty-directory checks may report that no Python files were found while exiting successfully.
 
 ## Environment files and secrets
 

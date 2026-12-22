@@ -20,4 +20,5 @@ package = false
 
 [tool.pytest.ini_options]
 testpaths = ["services/api/tests"]
+pythonpath = ["services/api/src"]
 python_files = ["test_*.py"]

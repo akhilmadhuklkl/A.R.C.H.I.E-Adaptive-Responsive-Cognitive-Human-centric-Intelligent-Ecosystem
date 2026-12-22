@@ -6,6 +6,8 @@
 
 ## Completed
 
+- Completed Phase 4 task P04-01 by adding the FastAPI entry point, a process health route, two API tests, and documented local startup in `services/api/src/archie_api` and `docs/LOCAL_DEVELOPMENT_SETUP.md`. Ruff, pytest, and Pyright pass. Live HTTP access through the managed environment timed out and is recorded as unverified.
+
 - Completed P03-C08 by consolidating Phase 3 evidence, lessons, remaining follow-up gates, and a bounded transition recommendation in [PHASE3_COMPLETION_EVIDENCE.md](PHASE3_COMPLETION_EVIDENCE.md). All 26 Phase 3 initialization tasks are complete, with no product-readiness claim.
 
 - Established project identity and initial repository documentation scaffold.
@@ -37,12 +39,12 @@
 
 ## In progress
 
-- No active task. Phase 3 project initialization is complete. Application scaffolding has not started.
+- P04-01 is complete. No Phase 4 task is currently active.
 
 ## Next
 
-- Begin Phase 4 task P04-01, limited to initializing the FastAPI application entry point with no provider, database, account integration, deployment, or personal conversation data.
-- P04-02 may add validated non-secret development configuration.
+- Begin Phase 4 task P04-02, adding validated non-secret development configuration only.
+
 - Resolve identity, authentication, and session decisions before the corresponding later tasks. Provider, local inference, spending, deployment, integration, and agent-permission decisions remain gates for the features they control.
 - Owner confirmed browser-based web as the first client, later platforms after it, and online/offline feature parity; native Windows is not needed for the initial client.
 - Owner confirmed a browser-first web UI with a distinctive, creative design and explicitly excluded Streamlit. Current frontend/backend options are being compared in `docs/FRAMEWORK_OPTIONS.md`.
