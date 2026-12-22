@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Phase 4 Core Backend is underway. P04-01, P04-02, P04-03, P04-07, and P04-C02 are complete. P04-04 is next under the owner-confirmed local-only v0.1 access boundary. P04-08 is in progress because its schema is not yet attached to a response endpoint. P04-09 is queued behind P04-08.**
+**Phase 4 Core Backend is underway. P04-01, P04-02, P04-03, P04-07, and P04-C02 and P04-04 are complete under the owner-confirmed local-only v0.1 access boundary. P04-05 is next. P04-08 is in progress because its schema is not yet attached to a response endpoint. P04-09 is queued behind P04-08.**
 
 ## Completed
 
@@ -12,6 +12,7 @@
 - Completed Phase 4 task P04-07 by adding the `/api/v1` route group and `GET /api/v1/status`, extracting shared system response schemas, preserving `/health` and `/ready`, and testing versioned status and OpenAPI registration. All 24 API tests, Ruff, Pyright, and live smoke checks pass.
 - Completed Phase 4 review task P04-C01 in docs/PHASE4_SCOPE_REVIEW.md, reconciling phase status and identifying which backend tasks can proceed versus which need owner decisions or later security/privacy gates. At review time P04-03 was ready; its live loopback smoke check has since passed and is recorded in the P04-03 evidence.
 - Completed Phase 4 governance task P04-C02 by recording the owner-confirmed local-only, single-user v0.1 API boundary, temporary process-local session direction, and deferred remote sign-in/deployment decisions in `docs/DECISIONS.md`, `docs/AUTH_SESSION_FLOWS.md`, and `docs/AUTHORIZATION_MODEL.md`.
+- Completed Phase 4 task P04-04 by defining an immutable, process-local `local-owner` principal without account data or persistence. Tests verify its stable identity and immutability. The principal does not authenticate requests, which still require the P04-05 application session.
 
 - Completed P03-C08 by consolidating Phase 3 evidence, lessons, remaining follow-up gates, and a bounded transition recommendation in [PHASE3_COMPLETION_EVIDENCE.md](PHASE3_COMPLETION_EVIDENCE.md). All 26 Phase 3 initialization tasks are complete, with no product-readiness claim.
 
@@ -44,11 +45,11 @@
 
 ## In progress
 
-- P04-01, P04-02, P04-03, P04-07, P04-C01, and P04-C02 are complete. P04-04 is ready to begin. P04-08 is in progress. Its reusable request schema and synthetic tests are done, while attaching it to a response endpoint awaits implementation of local identity, sessions, and authorization in P04-04 through P04-06.
+- P04-01, P04-02, P04-03, P04-07, P04-C01, P04-C02, and P04-04 are complete. P04-05 is ready to begin. P04-08 is in progress. Its reusable request schema and synthetic tests are done, while attaching it to a response endpoint awaits implementation of local identity, sessions, and authorization in P04-04 through P04-06.
 
 ## Next
 
-- Complete P04-04 local-owner identity, P04-05 ephemeral sessions, and P04-06 authorization/origin controls. Then attach P04-08 validation to the response endpoint. Keep P04-09 queued until P04-08 meets its API-boundary acceptance criteria.
+- Complete P04-05 ephemeral sessions and P04-06 authorization/origin controls. Then attach P04-08 validation to the response endpoint. Keep P04-09 queued until P04-08 meets its API-boundary acceptance criteria.
 
 - Resolve identity, authentication, and session decisions before the corresponding later tasks. Provider, local inference, spending, deployment, integration, and agent-permission decisions remain gates for the features they control.
 - Owner confirmed browser-based web as the first client, later platforms after it, and online/offline feature parity; native Windows is not needed for the initial client.

@@ -2,7 +2,7 @@
 
 ## Status and current boundary
 
-Owner-confirmed v0.1 boundary. The API is local-only for one owner, with no remote access, external integrations, automation, persistent memory, or external action tools. The local API uses one local-owner principal and denies tool and account access because no such permission is defined. Remote identity and authorization require a later owner decision.
+Owner-confirmed v0.1 boundary. The API is local-only for one owner, with no remote access, external integrations, automation, persistent memory, or external action tools. The local API uses one immutable `local-owner` principal as its internal identity model. A valid session is required to authorize requests. It denies tool and account access because no such permission is defined. Remote identity and authorization require a later owner decision.
 
 Authentication proves which user/session is making a request. Authorization decides what that authenticated session may do. A valid session does not imply permission to access every data source or take every action.
 
