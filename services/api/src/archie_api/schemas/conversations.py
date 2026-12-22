@@ -7,7 +7,7 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from archie_api.schemas.requests import ResponseRequest
-from archie_api.schemas.responses import ResponseMetrics
+from archie_api.schemas.responses import ResponseMetadata, ResponseMetrics
 
 
 class ConversationResponseRequest(ResponseRequest):
@@ -50,6 +50,7 @@ class ConversationTurnResponse(BaseModel):
     expires_at: datetime
     content: str = Field(min_length=1)
     model: str = Field(min_length=1, max_length=128)
+    metadata: ResponseMetadata | None = None
     metrics: ResponseMetrics | None = None
     context_truncated: bool = False
 

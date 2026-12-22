@@ -105,7 +105,8 @@ def test_ollama_service_parses_token_counts_and_model_duration(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     opener = _FakeOpener(
-        b'{"message":{"content":"Synthetic answer."},'
+        b'{"model":"qwen3:0.6b","message":{"content":"Synthetic answer."},'
+        b'"done_reason":"stop",'
         b'"prompt_eval_count":23,"eval_count":7,"total_duration":1250000000}'
     )
     settings = ApiSettings(inference_enabled=True, _env_file=None)  # pyright: ignore[reportCallIssue]
@@ -118,6 +119,9 @@ def test_ollama_service_parses_token_counts_and_model_duration(
     assert result.metrics.output_tokens == 7
     assert result.metrics.total_tokens == 30
     assert result.metrics.model_duration_ms == 1250
+    assert result.metadata is not None
+    assert result.metadata.requested_route_mode == "offline_local"
+    assert result.metadata.finish_reason == "stop"
 
 
 def test_ollama_service_completes_using_only_a_loopback_runtime() -> None:

@@ -65,6 +65,10 @@ P05-04 defined schemas in `archie_api.schemas.conversations`, and P05-05 impleme
   "expires_at": "2026-12-22T12:30:00Z",
   "content": "string",
   "model": "qwen3:0.6b",
+  "metadata": {
+    "requested_route_mode": "offline_local",
+    "finish_reason": "stop"
+  },
   "metrics": {
     "input_tokens": 23,
     "output_tokens": 7,
@@ -75,7 +79,7 @@ P05-04 defined schemas in `archie_api.schemas.conversations`, and P05-05 impleme
 }
 ```
 
-`metrics` is nullable and contains only provider-reported local token counts and model duration. Missing or malformed Ollama counters are omitted as null fields. `model_duration_ms` is Ollama's `total_duration` converted from nanoseconds. It does not represent browser time-to-first-token or the full API request duration. Metrics are returned for that response and are not stored in SQLite or logged. This shape matches the implemented `ConversationTurnResponse` and `AssistantResponse`.
+`metadata` and `metrics` are nullable. Metadata identifies the validated requested route mode and, when Ollama returns a safe completion reason, its finish reason. The response model name uses the runtime-reported name when valid and otherwise the configured model name. Metrics contain only provider-reported local token counts and model duration. Missing or malformed Ollama values remain null. `model_duration_ms` is Ollama's `total_duration` converted from nanoseconds. It does not represent browser time-to-first-token or the full API request duration. These fields are returned with that response and are not stored in SQLite or logged. This shape matches the implemented `ConversationTurnResponse` and `AssistantResponse`.
 
 ## Streaming events (deferred proposal)
 

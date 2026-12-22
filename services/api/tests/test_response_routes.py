@@ -6,7 +6,7 @@ from typing import cast
 import pytest
 from archie_api.main import create_app
 from archie_api.schemas.requests import ResponseRequest
-from archie_api.schemas.responses import AssistantResponse, ResponseMetrics
+from archie_api.schemas.responses import AssistantResponse, ResponseMetadata, ResponseMetrics
 from archie_api.services.responses import (
     InferenceExecutionError,
     InferenceRateLimitError,
@@ -102,6 +102,10 @@ def test_response_route_returns_service_result() -> None:
             return AssistantResponse(
                 content="A synthetic answer.",
                 model="qwen3:0.6b",
+                metadata=ResponseMetadata(
+                    requested_route_mode="offline_local",
+                    finish_reason="stop",
+                ),
                 metrics=ResponseMetrics(
                     input_tokens=23,
                     output_tokens=7,
@@ -117,6 +121,7 @@ def test_response_route_returns_service_result() -> None:
     assert response.json() == {
         "content": "A synthetic answer.",
         "model": "qwen3:0.6b",
+        "metadata": {"requested_route_mode": "offline_local", "finish_reason": "stop"},
         "metrics": {
             "input_tokens": 23,
             "output_tokens": 7,

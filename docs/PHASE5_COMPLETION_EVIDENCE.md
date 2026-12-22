@@ -2,7 +2,7 @@
 
 ## What this record closes
 
-This record closes the Phase 5 planning and governance sequence P05-C01 through P05-C08, alongside the first development/evaluation model baseline (P05-01), local model adapter (P05-02), conversation contract/orchestration tasks (P05-04/P05-05), P05-06 streaming decision, P05-07 local usage/model-duration reporting, and P05-09 local provider failure/rate-limit handling. It does **not** declare the full Assistant Intelligence phase complete. The tracker still contains 11 incomplete Phase 5 implementation and release tasks, and key capabilities remain unbuilt or unverified.
+This record closes the Phase 5 planning and governance sequence P05-C01 through P05-C08, alongside the first development/evaluation model baseline (P05-01), local model adapter (P05-02), conversation contract/orchestration tasks (P05-04/P05-05), P05-06 streaming decision, P05-07 local usage/model-duration reporting, P05-09 local provider failure/rate-limit handling, and P05-10 response metadata. It does **not** declare the full Assistant Intelligence phase complete. The tracker still contains 10 incomplete Phase 5 implementation and release tasks, and key capabilities remain unbuilt or unverified.
 
 ## Evidence completed
 
@@ -36,7 +36,7 @@ This record closes the Phase 5 planning and governance sequence P05-C01 through 
 | P05-07 usage and model latency                       | Complete for per-response Ollama token counts and model-reported duration. Metrics are optional and transient. Browser latency and historical aggregation are not included. |
 | P05-08 cancellation handling                         | Open. Timeout is handled, but cancellation requires browser behavior and verified disconnect propagation.                                                                   |
 | P05-09 provider failures and rate limits             | Complete for current local behavior. Rate limits are explicit and safe retry intervals are bounded.                                                                         |
-| P05-10 response metadata                             | Model identity and optional local metrics are available. Additional metadata needs a defined use.                                                                           |
+| P05-10 response metadata                             | Complete for the current local contract. Runtime model name, validated requested route mode, safe finish reason, and optional metrics are returned per response.            |
 | P05-11 through P05-13 prompts and context            | Open. Define trusted prompt ownership and token-aware context management before expanding beyond current bounded user/assistant history.                                    |
 | P05-14 cost visibility                               | No paid route exists. Reopen if a hosted or paid path is proposed.                                                                                                          |
 | P05-15/P05-16 examples and quality                   | Open. Build a synthetic representative set, rubric, and thresholds, then obtain owner review.                                                                               |
@@ -51,4 +51,4 @@ This record closes the Phase 5 planning and governance sequence P05-C01 through 
 
 ## Next recommended task
 
-P05-09 local provider failure/rate-limit handling is complete. P05-08 cancellation remains dependent on the browser client and verified runtime disconnect behavior. P05-10 response metadata is next where a concrete useful field can be defined. P05-03 remains gated on a hosted-provider decision. Keep persistence, hosted fallback, and external actions out of scope unless separately reviewed and approved.
+P05-10 response metadata is complete for the current local contract. P05-08 cancellation remains dependent on the browser client and verified runtime disconnect behavior. P05-11 system prompt ownership and versioning is next. P05-03 remains gated on a hosted-provider decision. Keep persistence, hosted fallback, and external actions out of scope unless separately reviewed and approved.

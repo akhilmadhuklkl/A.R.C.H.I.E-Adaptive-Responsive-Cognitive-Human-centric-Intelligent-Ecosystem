@@ -9,7 +9,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from archie_api.config import ApiSettings
 from archie_api.schemas.conversations import ConversationContextMessage
 from archie_api.schemas.requests import ResponseRequest
-from archie_api.schemas.responses import AssistantResponse, ResponseMetrics
+from archie_api.schemas.responses import AssistantResponse, ResponseMetadata, ResponseMetrics
 
 
 class ResponseService(Protocol):
@@ -143,6 +143,22 @@ class OllamaResponseService:
         input_tokens = _nonnegative_int(parsed_result.get("prompt_eval_count"))
         output_tokens = _nonnegative_int(parsed_result.get("eval_count"))
         total_duration_ns = _nonnegative_int(parsed_result.get("total_duration"))
+        returned_model = parsed_result.get("model")
+        model = (
+            returned_model
+            if isinstance(returned_model, str) and 1 <= len(returned_model) <= 128
+            else self._settings.ollama_model
+        )
+        finish_reason = parsed_result.get("done_reason")
+        metadata = ResponseMetadata(
+            requested_route_mode=request.route_mode,
+            finish_reason=finish_reason
+            if isinstance(finish_reason, str)
+            and len(finish_reason) <= 64
+            and finish_reason.isascii()
+            and finish_reason.replace("_", "").replace("-", "").replace(".", "").isalnum()
+            else None,
+        )
         metrics = ResponseMetrics(
             input_tokens=input_tokens,
             output_tokens=output_tokens,
@@ -155,7 +171,8 @@ class OllamaResponseService:
         )
         return AssistantResponse(
             content=content,
-            model=self._settings.ollama_model,
+            model=model,
+            metadata=metadata,
             metrics=metrics
             if any(
                 value is not None

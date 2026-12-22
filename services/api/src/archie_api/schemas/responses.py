@@ -2,6 +2,17 @@
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from archie_api.schemas.requests import RouteMode
+
+
+class ResponseMetadata(BaseModel):
+    """Safe metadata about the selected request and model completion."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    requested_route_mode: RouteMode
+    finish_reason: str | None = Field(default=None, max_length=64, pattern=r"^[A-Za-z0-9_.-]+$")
+
 
 class ResponseMetrics(BaseModel):
     """Optional provider-reported usage and model execution duration."""
@@ -21,4 +32,5 @@ class AssistantResponse(BaseModel):
 
     content: str = Field(min_length=1)
     model: str = Field(min_length=1, max_length=128)
+    metadata: ResponseMetadata | None = None
     metrics: ResponseMetrics | None = None
