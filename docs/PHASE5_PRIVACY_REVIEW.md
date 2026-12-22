@@ -33,7 +33,7 @@ This review covers the current Phase 5 local inference groundwork and the Phase 
 - Application sessions and limiter state remain in memory. No personal content is persisted.
 - Conversation turns are process-local, session-bound, idle-expiring, and resettable. Trimming is explicit in the response. No browser client storage is implemented yet.
 - Database baseline and migration tests confirm only the Alembic version table exists.
-- The API suite has 132 passing tests. Ruff, Pyright, formatting, and lockfile checks pass.
+- The API suite has 141 passing tests. Ruff, Pyright, formatting, and lockfile checks pass.
 
 ## Required review triggers
 

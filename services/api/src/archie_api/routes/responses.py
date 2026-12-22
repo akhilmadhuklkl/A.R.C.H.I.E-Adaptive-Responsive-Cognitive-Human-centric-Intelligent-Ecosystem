@@ -7,6 +7,7 @@ from archie_api.schemas.requests import ResponseRequest
 from archie_api.schemas.responses import AssistantResponse
 from archie_api.services.responses import (
     InferenceExecutionError,
+    InferenceRateLimitError,
     InferenceTimeoutError,
     InferenceUnavailableError,
 )
@@ -24,6 +25,17 @@ def create_response(
     """Return a response through the configured, explicit local inference route."""
     try:
         return request.app.state.response_service.create_response(payload)
+    except InferenceRateLimitError as exc:
+        headers = (
+            {"Retry-After": str(exc.retry_after_seconds)}
+            if exc.retry_after_seconds is not None
+            else None
+        )
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="The inference route is rate-limited. Wait before retrying.",
+            headers=headers,
+        ) from exc
     except InferenceUnavailableError as exc:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,

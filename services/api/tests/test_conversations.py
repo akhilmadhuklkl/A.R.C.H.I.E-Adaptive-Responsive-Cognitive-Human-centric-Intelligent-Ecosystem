@@ -10,7 +10,7 @@ from archie_api.main import create_app
 from archie_api.schemas.conversations import ConversationContextMessage
 from archie_api.schemas.requests import ResponseRequest
 from archie_api.schemas.responses import AssistantResponse, ResponseMetrics
-from archie_api.services.responses import InferenceUnavailableError
+from archie_api.services.responses import InferenceRateLimitError, InferenceUnavailableError
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
@@ -165,6 +165,41 @@ def test_failed_inference_does_not_append_an_incomplete_turn() -> None:
 
     assert failed.status_code == 503
     assert retried.status_code == 200
+    assert service.calls[0][1] == ()
+
+
+def test_provider_rate_limit_does_not_commit_conversation_turn() -> None:
+    client = TestClient(create_app())  # pyright: ignore[reportUnknownMemberType]
+    headers = _session(client)
+    conversation_id = _conversation(client, headers)
+    app = cast(FastAPI, client.app)
+
+    class RateLimitedService:
+        def create_response(
+            self,
+            _request: ResponseRequest,
+            context: Sequence[ConversationContextMessage] = (),
+        ) -> AssistantResponse:
+            del context
+            raise InferenceRateLimitError(8)
+
+    app.state.response_service = RateLimitedService()
+    limited = client.post(
+        f"/api/v1/conversations/{conversation_id}/responses",
+        headers=headers,
+        json=_PAYLOAD,
+    )  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
+    service = RecordingService()
+    app.state.response_service = service
+    retry = client.post(
+        f"/api/v1/conversations/{conversation_id}/responses",
+        headers=headers,
+        json={**_PAYLOAD, "prompt": "A second attempt."},
+    )  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
+
+    assert limited.status_code == 429
+    assert limited.headers["retry-after"] == "8"
+    assert retry.status_code == 200
     assert service.calls[0][1] == ()
 
 

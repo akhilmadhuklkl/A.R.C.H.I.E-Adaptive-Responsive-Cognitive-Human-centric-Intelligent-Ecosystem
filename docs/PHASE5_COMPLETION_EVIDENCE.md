@@ -2,7 +2,7 @@
 
 ## What this record closes
 
-This record closes the Phase 5 planning and governance sequence P05-C01 through P05-C08, alongside the first development/evaluation model baseline (P05-01), local model adapter (P05-02), conversation contract/orchestration tasks (P05-04/P05-05), P05-06 streaming decision, and P05-07 local usage/model-duration reporting. It does **not** declare the full Assistant Intelligence phase complete. The tracker still contains 12 incomplete Phase 5 implementation and release tasks, and key capabilities remain unbuilt or unverified.
+This record closes the Phase 5 planning and governance sequence P05-C01 through P05-C08, alongside the first development/evaluation model baseline (P05-01), local model adapter (P05-02), conversation contract/orchestration tasks (P05-04/P05-05), P05-06 streaming decision, P05-07 local usage/model-duration reporting, and P05-09 local provider failure/rate-limit handling. It does **not** declare the full Assistant Intelligence phase complete. The tracker still contains 11 incomplete Phase 5 implementation and release tasks, and key capabilities remain unbuilt or unverified.
 
 ## Evidence completed
 
@@ -14,7 +14,7 @@ This record closes the Phase 5 planning and governance sequence P05-C01 through 
 | Implementation guidance   | [`IMPLEMENTATION_NOTES.md`](IMPLEMENTATION_NOTES.md) matches the current opt-in Ollama route, request bounds, error handling, ephemeral state, and release limitations.                                                               |
 | Conversation contract     | P05-04 schemas and P05-05 authenticated endpoints are implemented. Turn state is process-local, session-bound, capped, and removed on reset/logout/expiry. It does not use database storage.                                          |
 | Failure and recovery      | [`PHASE5_FAILURE_RECOVERY_REVIEW.md`](PHASE5_FAILURE_RECOVERY_REVIEW.md) records API failure mappings, ambiguity around timeout/disconnect, explicit retry rules, and unverified client/runtime behavior.                             |
-| Implementation evidence   | The current API suite passes 132 tests, and local checks pass. Ollama token counts and model duration are returned as optional per-response metadata and covered by synthetic adapter/API tests.                                      |
+| Implementation evidence   | The current API suite passes 141 tests, and local checks pass. Ollama token counts, model duration, and bounded provider rate-limit handling are covered by synthetic adapter/API tests.                                              |
 | Tracker                   | The workbook records the Phase 5 completed foundation and governance tasks, with remaining implementation tasks still open.                                                                                                           |
 
 ## Current limits and remaining gates
@@ -28,17 +28,19 @@ This record closes the Phase 5 planning and governance sequence P05-C01 through 
 
 ## Remaining Phase 5 tracker work
 
-| Tracker tasks                                              | Current disposition                                                                                                                                                         |
-| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| P05-03 provider keys                                       | Deferred until a hosted provider is selected and its data, security, and cost review is complete.                                                                           |
-| P05-04/P05-05 conversation schema and orchestration        | Complete for the current local API boundary. Hosted history, persistence, browser UI, streaming, and cancellation are not included.                                         |
-| P05-06 streaming                                           | Decision complete. Keep v0.1 non-streaming until browser workflow and local latency are measured. Revisit with cancellation and partial-output recovery.                    |
-| P05-07 usage and model latency                             | Complete for per-response Ollama token counts and model-reported duration. Metrics are optional and transient. Browser latency and historical aggregation are not included. |
-| P05-08 through P05-10 cancellation, failures, and metadata | Partly covered by current foundation. Client cancellation, end-to-end recovery, and richer metadata remain open.                                                            |
-| P05-11 through P05-13 prompts and context                  | Open. Define trusted prompt ownership and token-aware context management before expanding beyond current bounded user/assistant history.                                    |
-| P05-14 cost visibility                                     | No paid route exists. Reopen if a hosted or paid path is proposed.                                                                                                          |
-| P05-15/P05-16 examples and quality                         | Open. Build a synthetic representative set, rubric, and thresholds, then obtain owner review.                                                                               |
-| P05-17/P05-18 data handling and pre-user-data review       | Existing reviews cover the current synthetic local path. Reassess and complete required review before any real personal content is introduced.                              |
+| Tracker tasks                                        | Current disposition                                                                                                                                                         |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P05-03 provider keys                                 | Deferred until a hosted provider is selected and its data, security, and cost review is complete.                                                                           |
+| P05-04/P05-05 conversation schema and orchestration  | Complete for the current local API boundary. Hosted history, persistence, browser UI, streaming, and cancellation are not included.                                         |
+| P05-06 streaming                                     | Decision complete. Keep v0.1 non-streaming until browser workflow and local latency are measured. Revisit with cancellation and partial-output recovery.                    |
+| P05-07 usage and model latency                       | Complete for per-response Ollama token counts and model-reported duration. Metrics are optional and transient. Browser latency and historical aggregation are not included. |
+| P05-08 cancellation handling                         | Open. Timeout is handled, but cancellation requires browser behavior and verified disconnect propagation.                                                                   |
+| P05-09 provider failures and rate limits             | Complete for current local behavior. Rate limits are explicit and safe retry intervals are bounded.                                                                         |
+| P05-10 response metadata                             | Model identity and optional local metrics are available. Additional metadata needs a defined use.                                                                           |
+| P05-11 through P05-13 prompts and context            | Open. Define trusted prompt ownership and token-aware context management before expanding beyond current bounded user/assistant history.                                    |
+| P05-14 cost visibility                               | No paid route exists. Reopen if a hosted or paid path is proposed.                                                                                                          |
+| P05-15/P05-16 examples and quality                   | Open. Build a synthetic representative set, rubric, and thresholds, then obtain owner review.                                                                               |
+| P05-17/P05-18 data handling and pre-user-data review | Existing reviews cover the current synthetic local path. Reassess and complete required review before any real personal content is introduced.                              |
 
 ## Lessons
 
@@ -49,4 +51,4 @@ This record closes the Phase 5 planning and governance sequence P05-C01 through 
 
 ## Next recommended task
 
-P05-06 decision is recorded in `DECISIONS.md`. The next implementation task should establish the browser conversation workflow and measure response timing before reconsidering streaming. P05-03 remains gated on a hosted-provider decision. Keep persistence, hosted fallback, and external actions out of scope unless separately reviewed and approved.
+P05-09 local provider failure/rate-limit handling is complete. P05-08 cancellation remains dependent on the browser client and verified runtime disconnect behavior. P05-10 response metadata is next where a concrete useful field can be defined. P05-03 remains gated on a hosted-provider decision. Keep persistence, hosted fallback, and external actions out of scope unless separately reviewed and approved.

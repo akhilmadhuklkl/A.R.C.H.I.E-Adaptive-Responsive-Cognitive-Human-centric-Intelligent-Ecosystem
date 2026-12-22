@@ -15,6 +15,7 @@ from archie_api.schemas.conversations import (
 from archie_api.schemas.responses import AssistantResponse
 from archie_api.services.responses import (
     InferenceExecutionError,
+    InferenceRateLimitError,
     InferenceTimeoutError,
     InferenceUnavailableError,
 )
@@ -74,6 +75,18 @@ def create_conversation_response(
             payload,
             context=snapshot.context,
         )
+    except InferenceRateLimitError as exc:
+        store.abandon_turn(snapshot)
+        headers = (
+            {"Retry-After": str(exc.retry_after_seconds)}
+            if exc.retry_after_seconds is not None
+            else None
+        )
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="The inference route is rate-limited. Wait before retrying.",
+            headers=headers,
+        ) from exc
     except InferenceUnavailableError as exc:
         store.abandon_turn(snapshot)
         raise HTTPException(

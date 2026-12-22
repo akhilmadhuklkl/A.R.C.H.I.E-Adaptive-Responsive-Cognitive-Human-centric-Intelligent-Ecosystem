@@ -9,6 +9,7 @@ from archie_api.schemas.requests import ResponseRequest
 from archie_api.schemas.responses import AssistantResponse, ResponseMetrics
 from archie_api.services.responses import (
     InferenceExecutionError,
+    InferenceRateLimitError,
     InferenceTimeoutError,
     InferenceUnavailableError,
     UnconfiguredResponseService,
@@ -148,6 +149,24 @@ def test_response_route_normalizes_inference_failures(
     assert response.status_code == status_code
     assert response.json()["error"]["code"] == code
     assert str(_VALID_REQUEST["prompt"]) not in response.text
+
+
+def test_response_route_returns_safe_provider_rate_limit_and_retry_after() -> None:
+    client, headers = _client_with_session()
+    app = cast(FastAPI, client.app)
+
+    class RateLimitedService:
+        def create_response(self, _request: ResponseRequest) -> AssistantResponse:
+            raise InferenceRateLimitError(12)
+
+    app.state.response_service = RateLimitedService()
+    response = _post(client, headers, _VALID_REQUEST)
+
+    assert response.status_code == 429
+    assert response.headers["retry-after"] == "12"
+    assert response.json()["error"]["code"] == "rate_limited"
+    assert response.json()["error"]["retryable"] is True
+    assert "provider" not in response.text
 
 
 def test_unconfigured_response_service_fails_closed() -> None:

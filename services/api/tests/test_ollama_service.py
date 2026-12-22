@@ -1,10 +1,11 @@
 """Tests for the explicitly configured loopback Ollama response service."""
 
 import json
+from email.message import Message
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 from typing import cast
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request
 
 import pytest
@@ -13,6 +14,7 @@ from archie_api.schemas.conversations import ConversationContextMessage
 from archie_api.schemas.requests import ResponseRequest
 from archie_api.services import responses as response_service
 from archie_api.services.responses import (
+    InferenceRateLimitError,
     InferenceTimeoutError,
     InferenceUnavailableError,
     OllamaResponseService,
@@ -207,6 +209,44 @@ def test_ollama_service_maps_connection_failure_to_unavailable(
 
     with pytest.raises(InferenceUnavailableError):
         OllamaResponseService(settings).create_response(_request())
+
+
+@pytest.mark.parametrize(
+    ("retry_after", "expected"),
+    [
+        ("12", 12),
+        (" 12 ", 12),
+        ("0", None),
+        ("5000", None),
+        ("9" * 5000, None),
+        ("tomorrow", None),
+        (None, None),
+    ],
+)
+def test_ollama_rate_limit_preserves_only_bounded_delta_seconds(
+    monkeypatch: pytest.MonkeyPatch,
+    retry_after: str | None,
+    expected: int | None,
+) -> None:
+    headers = Message()
+    if retry_after is not None:
+        headers["Retry-After"] = retry_after
+    error = HTTPError(
+        "http://127.0.0.1:11434/api/chat",
+        429,
+        "rate limited private provider detail",
+        headers,
+        None,
+    )
+    opener = _FakeOpener(error)
+    _install_opener(monkeypatch, opener)
+    settings = ApiSettings(inference_enabled=True, _env_file=None)  # pyright: ignore[reportCallIssue]
+
+    with pytest.raises(InferenceRateLimitError) as raised:
+        OllamaResponseService(settings).create_response(_request())
+
+    assert raised.value.retry_after_seconds == expected
+    assert opener.calls == 1
 
 
 @pytest.mark.parametrize("payload", [b"not-json", b"{}", b'{"message":{"content":"  "}}'])

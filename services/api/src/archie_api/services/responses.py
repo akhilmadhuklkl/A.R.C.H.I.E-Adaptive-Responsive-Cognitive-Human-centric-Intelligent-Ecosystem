@@ -36,6 +36,14 @@ class InferenceTimeoutError(Exception):
     """Raised when local inference exceeds the configured time limit."""
 
 
+class InferenceRateLimitError(Exception):
+    """Raised when the inference runtime explicitly rate-limits a request."""
+
+    def __init__(self, retry_after_seconds: int | None = None) -> None:
+        super().__init__()
+        self.retry_after_seconds = retry_after_seconds
+
+
 class InferenceExecutionError(Exception):
     """Raised when the selected inference service returns an unusable result."""
 
@@ -108,7 +116,10 @@ class OllamaResponseService:
         except TimeoutError as error:
             raise InferenceTimeoutError from error
         except HTTPError as error:
-            if error.code in {429, 503}:
+            if error.code == 429:
+                retry_after = _retry_after_seconds(error.headers.get("Retry-After"))
+                raise InferenceRateLimitError(retry_after) from error
+            if error.code == 503:
                 raise InferenceUnavailableError from error
             raise InferenceExecutionError from error
         except URLError as error:
@@ -163,3 +174,16 @@ def _nonnegative_int(value: object) -> int | None:
     if isinstance(value, int) and not isinstance(value, bool) and value >= 0:
         return value
     return None
+
+
+def _retry_after_seconds(value: str | None) -> int | None:
+    """Accept a bounded delta-seconds Retry-After value, ignoring unsafe forms."""
+    value = value.strip() if value is not None else None
+    if value is None or not value.isascii() or not value.isdecimal():
+        return None
+    if len(value) > 4:
+        return None
+    seconds = int(value)
+    if not 1 <= seconds <= 3600:
+        return None
+    return seconds

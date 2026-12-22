@@ -98,21 +98,21 @@ Keep messages user-safe and actionable. Do not return prompt content, credential
 
 ## Error code and HTTP mapping
 
-| HTTP | Code                      | Meaning/recovery                                                                                   |
-| ---- | ------------------------- | -------------------------------------------------------------------------------------------------- |
-| 400  | `invalid_request`         | Missing or invalid fields. Client may correct the request.                                         |
-| 422  | `invalid_request`         | Compatibility mapping for validation failures that originate outside request parsing.              |
-| 401  | `authentication_required` | Missing/expired authentication for a deployment that requires it.                                  |
-| 403  | `permission_denied`       | Session lacks permission for route/capability. Do not retry unchanged.                             |
-| 404  | `not_found`               | The requested resource was not found. Verify the path or start a new conversation when applicable. |
-| 405  | `method_not_allowed`      | The requested HTTP method is not supported for this path.                                          |
-| 409  | `request_state_conflict`  | Request already terminal or conflicting state. Fetch/reconcile state before retry.                 |
-| 413  | `request_too_large`       | Context exceeds configured limits. Reduce prompt or begin a new conversation.                      |
-| 415  | `unsupported_media_type`  | Send a supported request content type.                                                             |
-| 429  | `rate_limited`            | Request limit reached. Return `Retry-After` when safe.                                             |
-| 503  | `route_unavailable`       | Selected local/hosted route is not ready. Do not switch route silently.                            |
-| 504  | `inference_timeout`       | Request timed out. Outcome may be unknown if dispatch occurred; reconcile before retrying.         |
-| 500  | `internal_error`          | Unexpected failure. Return a generic message and request ID only.                                  |
+| HTTP | Code                      | Meaning/recovery                                                                                                                          |
+| ---- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| 400  | `invalid_request`         | Missing or invalid fields. Client may correct the request.                                                                                |
+| 422  | `invalid_request`         | Compatibility mapping for validation failures that originate outside request parsing.                                                     |
+| 401  | `authentication_required` | Missing/expired authentication for a deployment that requires it.                                                                         |
+| 403  | `permission_denied`       | Session lacks permission for route/capability. Do not retry unchanged.                                                                    |
+| 404  | `not_found`               | The requested resource was not found. Verify the path or start a new conversation when applicable.                                        |
+| 405  | `method_not_allowed`      | The requested HTTP method is not supported for this path.                                                                                 |
+| 409  | `request_state_conflict`  | Request already terminal or conflicting state. Fetch/reconcile state before retry.                                                        |
+| 413  | `request_too_large`       | Context exceeds configured limits. Reduce prompt or begin a new conversation.                                                             |
+| 415  | `unsupported_media_type`  | Send a supported request content type.                                                                                                    |
+| 429  | `rate_limited`            | The API or selected inference runtime is rate-limited. Return a validated `Retry-After` delta when available. Do not retry automatically. |
+| 503  | `route_unavailable`       | Selected local/hosted route is not ready. Do not switch route silently.                                                                   |
+| 504  | `inference_timeout`       | Request timed out. Outcome may be unknown if dispatch occurred; reconcile before retrying.                                                |
+| 500  | `internal_error`          | Unexpected failure. Return a generic message and request ID only.                                                                         |
 
 ## Security and privacy requirements
 
