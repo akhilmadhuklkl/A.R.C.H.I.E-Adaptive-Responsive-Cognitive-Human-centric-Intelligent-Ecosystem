@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Phase 4 Core Backend is underway. P04-01, P04-02, P04-03, P04-07, P04-C02, P04-04, P04-05, and P04-06 are complete under the owner-confirmed local-only v0.1 access boundary. P04-08 request validation is complete at the protected API boundary. P04-09 normalized errors is complete. P04-10 structured logging is complete. P04-11 request correlation IDs is complete. P04-14 repository/service boundaries is complete. P04-17 local API authentication behavior is documented. P04-18 backend security and recovery review and P04-C03 current-boundary privacy review, P04-C04 backend security review, P04-C05 backend acceptance criteria, P04-C06 implementation notes, and P04-C07 current-API recovery review are complete.**
+**Phase 4 Core Backend is underway. P04-01, P04-02, P04-03, P04-07, P04-C02, P04-04, P04-05, and P04-06 are complete under the owner-confirmed local-only v0.1 access boundary. P04-08 request validation is complete at the protected API boundary. P04-09 normalized errors is complete. P04-10 structured logging is complete. P04-11 request correlation IDs is complete. P04-14 repository/service boundaries is complete. P04-17 local API authentication behavior is documented. P04-18 backend security and recovery review and P04-C03 current-boundary privacy review, P04-C04 backend security review, P04-C05 backend acceptance criteria, P04-C06 implementation notes, P04-C07 current-API recovery review, and P04-C08 interim checkpoint evidence are complete. Phase 4 remains in progress.**
 
 ## Completed
 
@@ -46,13 +46,17 @@
 
 ## In progress
 
-- No implementation task is currently in progress. P04-14, P04-17, P04-18, P04-C03, P04-C04, P04-C05, P04-C06, and P04-C07 are complete.
+- No implementation task is currently in progress. P04-14, P04-17, P04-18, P04-C03, P04-C04, P04-C05, P04-C06, P04-C07, and P04-C08 are complete.
 
 ## Next
 
-- Continue with an eligible Phase 4 task after checking its predecessor and scope. P04-17 documents local-only bearer authentication, origin checks, session revocation, and current protected-route behavior. Remote sign-in remains deferred. P04-12 database connection management and P04-13 migrations remain deferred until a database and data-retention need are selected. P04-15 exposed-endpoint rate limiting remains deferred while the API is local-only. P04-16 enforced inference timeouts and retry behavior await the selected inference service. P04-18 identified a total request-body limit, which is now enforced at 128 KiB. Inference timeout and recovery checks still await a selected runtime. Valid authenticated response requests still receive a documented 503 because no inference runtime is configured.
+- Phase 4 has an interim checkpoint record in `docs/PHASE4_COMPLETION_EVIDENCE.md`, but is not complete. P04-12 database connections and P04-13 migrations await a selected storage need and retention policy. P04-15 rate limiting awaits a remote deployment boundary. P04-16 timeout and retry behavior awaits an inference service. These dependencies are recorded for the stage where they apply.
+- No additional current-backend task is unblocked until one of those dependency-scoped tasks is selected or the owner approves a scope change.
 
-- Resolve identity, authentication, and session decisions before the corresponding later tasks. Provider, local inference, spending, deployment, integration, and agent-permission decisions remain gates for the features they control.
+## Project decisions and history
+
+- Provider, local inference, spending, deployment, integration, and agent-permission decisions remain gates for the features they control.
+
 - Owner confirmed browser-based web as the first client, later platforms after it, and online/offline feature parity; native Windows is not needed for the initial client.
 - Owner confirmed a browser-first web UI with a distinctive, creative design and explicitly excluded Streamlit. Current frontend/backend options are being compared in `docs/FRAMEWORK_OPTIONS.md`.
 - Selected Next.js with React/TypeScript and FastAPI/Python as the Phase 2 stack baseline in `docs/STACK_DECISION.md`; hosting and local inference design remain open.
@@ -135,3 +139,5 @@
 - Completed P04-C06 by reconciling implementation notes and local setup guidance with the current FastAPI source. The docs now identify route, schema, service, middleware, CORS, session, request-ID, logging, and 128 KiB body-limit ownership. Official FastAPI middleware/CORS and Starlette ASGI middleware references were checked on 2026-12-22. The prior clean-clone evidence remains tied to its historical commit.
 
 - Completed P04-C07 by adding a current API outcome and safe-recovery matrix to `docs/PHASE4_SECURITY_RECOVERY_REVIEW.md`. It covers invalid requests, authentication, origin denial, oversized bodies, unconfigured inference, unexpected errors, and the not-yet-active rate-limit mapping. Runtime timeouts, cancellation, ambiguous provider dispatch, and partial streams remain explicitly unverified.
+
+- Completed P04-C08 with an interim Phase 4 checkpoint in `docs/PHASE4_COMPLETION_EVIDENCE.md`. It records completed foundation work, test and CI evidence, lessons, and remaining gated tasks. It explicitly does not claim Phase 4 completion or release readiness.
