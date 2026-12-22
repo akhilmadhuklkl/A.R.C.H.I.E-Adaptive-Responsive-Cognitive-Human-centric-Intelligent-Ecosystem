@@ -18,8 +18,8 @@ This is an interim checkpoint for the current local API foundation. **Phase 4 re
 - The full API suite passed with **83 tests**, including session lifecycle, authorization, request-body limits, request IDs, errors, logging, route validation, and service-boundary behavior.
 - Ruff lint and format checks passed, Pyright passed, and changed Markdown passed Prettier checks.
 - The tracker workbook ZIP and visible Overview/Progress Report rollups were verified after updates.
-- GitHub Actions `Web lint and build` and `Automated code checks` passed for the latest pushed P04-C07 checkpoint commit `e3d941a`.
-- The local pnpm launcher still warns that it reports Node.js 24.22.3 while the project pins Node.js 26.15.1. The relevant GitHub workflows use the pinned project runtime and passed.
+- GitHub Actions `Web lint and build` and `Automated code checks` passed for checkpoint commit `78b0d40`.
+- Node.js 26.15.1 is installed and available. The managed `pnpm` wrapper invokes a separate Node.js 24 runtime and prints an engine warning. The pinned pnpm 11.25.0 CLI runs cleanly when invoked with the Node.js 26.15.1 binary. GitHub workflows also use the pinned runtime.
 
 ## Lessons and boundaries
 
@@ -32,13 +32,13 @@ This is an interim checkpoint for the current local API foundation. **Phase 4 re
 
 ## Remaining Phase 4 gates
 
-| Tasks                                                       | Dependency before implementation                                                                                     | Current status                        |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| P04-12 database connection management and P04-13 migrations | Select a concrete persistence need, database, and retention/deletion policy.                                         | Deferred.                             |
-| P04-15 exposed-endpoint rate limiting                       | Select a remotely reachable deployment and its access-control boundary.                                              | Deferred while the API is local-only. |
-| P04-16 timeout and retry defaults                           | Select an inference service so timeout, cancellation, and ambiguous-dispatch behavior can be implemented and tested. | Staged until runtime selection.       |
+| Tasks                                                       | Dependency before implementation                                                                                                                           | Current status                            |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| P04-12 database connection management and P04-13 migrations | Current v0.1 excludes app-managed persistent personal memory. Reopen only after a persistence need and retention/deletion policy are approved.             | Deferred beyond current v0.1 scope.       |
+| P04-15 exposed-endpoint rate limiting                       | Current API is loopback-only. Reopen before any remote exposure.                                                                                           | Deferred beyond current local-only scope. |
+| P04-16 timeout and retry defaults                           | Approve an inference runtime and evaluate a local model so bounded execution, cancellation, and ambiguous-dispatch behavior can be implemented and tested. | Remaining runtime implementation gate.    |
 
-The current checkpoint does not approve paid provider use, real personal-content processing, database storage, account connections, remote deployment, or release readiness. Reopen the affected acceptance, privacy, security, and recovery checks when their prerequisites are selected.
+The current checkpoint does not approve paid provider use, real personal-content processing, database storage, account connections, remote deployment, or release readiness. Phase 4 work on the current local-only/no-persistence boundary is not blocked by P04-12, P04-13, or P04-15. Runtime-dependent P04-16 remains gated by an explicit inference-runtime decision and local model evaluation. Repository-wide documentation formatting and automated secret/dependency scanning remain release-pipeline follow-ups. Reopen the affected acceptance, privacy, security, and recovery checks when inference or any excluded data/deployment boundary is selected.
 
 ## Related records
 

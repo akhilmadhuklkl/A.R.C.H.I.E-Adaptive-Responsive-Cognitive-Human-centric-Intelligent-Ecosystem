@@ -164,3 +164,10 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Context:** The owner selected the local-only, single-user option to unblock identity, session, authorization, and request-validation implementation.
 - **Boundary:** This decision does not select an inference provider or remove the product requirement for online and offline operation. Online inference, if later approved, may be called by the local API under the separate provider, privacy, and cost gates. Remote access remains disabled until its identity, deployment, threat, and privacy decisions are reviewed.
 - **Implementation notes:** Browser-origin protections remain required for the local API. Session expiration values are implementation defaults and must be reviewed before release.
+
+## 2026-12-22 — Phase 4 local-only and persistence scope clarification
+
+- **Status:** Scope clarification based on existing owner-confirmed v0.1 boundary
+- **Decision:** Keep the current Phase 4 API loopback-only and do not add app-managed persistent personal memory or a database in the current v0.1 scope. P04-12 and P04-13 are deferred beyond this scope. P04-15 remote rate limiting is deferred until remote exposure is explicitly selected.
+- **Reason:** The existing v0.1 boundary is active-conversation context, no persistent personal memory, and local-only single-user API access. Adding storage or remote access would expand the data and threat boundary.
+- **Remaining owner decision:** Before inference implementation, select whether to proceed with local inference evaluation using the documented Ollama candidate, and provide or approve the hardware/model evaluation criteria. No hosted provider, paid use, model, or hardware capacity is approved by this record.

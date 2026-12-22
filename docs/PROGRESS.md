@@ -50,12 +50,11 @@
 
 ## Next
 
-- Phase 4 has an interim checkpoint record in `docs/PHASE4_COMPLETION_EVIDENCE.md`, but is not complete. P04-12 database connections and P04-13 migrations await a selected storage need and retention policy. P04-15 rate limiting awaits a remote deployment boundary. P04-16 timeout and retry behavior awaits an inference service. These dependencies are recorded for the stage where they apply.
-- No additional current-backend task is unblocked until one of those dependency-scoped tasks is selected or the owner approves a scope change.
+- Phase 4 has an interim checkpoint record in `docs/PHASE4_COMPLETION_EVIDENCE.md`, but is not complete. P04-12 database connections and P04-13 migrations are deferred beyond the current v0.1 boundary because app-managed persistent personal memory is excluded. P04-15 remote rate limiting is deferred because the API is loopback-only. Neither item blocks the current Phase 4 scope. P04-16 runtime timeout and retry behavior is the remaining implementation gate and requires an approved inference runtime and model evaluation.
 
 ## Project decisions and history
 
-- Provider, local inference, spending, deployment, integration, and agent-permission decisions remain gates for the features they control.
+- The current local-only/no-persistence Phase 4 scope is clarified in `docs/DECISIONS.md`. P04-12/P04-13 and P04-15 are deferred beyond this scope. P04-16 remains gated by inference runtime selection and local-model evaluation. Provider, spending, integration, and agent-permission decisions remain gates for the features they control.
 
 - Owner confirmed browser-based web as the first client, later platforms after it, and online/offline feature parity; native Windows is not needed for the initial client.
 - Owner confirmed a browser-first web UI with a distinctive, creative design and explicitly excluded Streamlit. Current frontend/backend options are being compared in `docs/FRAMEWORK_OPTIONS.md`.
