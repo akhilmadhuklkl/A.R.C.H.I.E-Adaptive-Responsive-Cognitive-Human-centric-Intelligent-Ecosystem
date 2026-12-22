@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Phase 4 Core Backend is underway. P04-01, P04-02, P04-03, P04-07, P04-C02, P04-04, P04-05, and P04-06 are complete under the owner-confirmed local-only v0.1 access boundary. P04-08 request validation is complete at the protected API boundary. P04-09 normalized errors is complete. P04-10 structured logging is complete. P04-11 request correlation IDs is complete. P04-14 repository/service boundaries is complete.**
+**Phase 4 Core Backend is underway. P04-01, P04-02, P04-03, P04-07, P04-C02, P04-04, P04-05, and P04-06 are complete under the owner-confirmed local-only v0.1 access boundary. P04-08 request validation is complete at the protected API boundary. P04-09 normalized errors is complete. P04-10 structured logging is complete. P04-11 request correlation IDs is complete. P04-14 repository/service boundaries is complete. P04-17 local API authentication behavior is documented.**
 
 ## Completed
 
@@ -46,11 +46,11 @@
 
 ## In progress
 
-- No implementation task is currently in progress. P04-14 is complete.
+- No implementation task is currently in progress. P04-14 and P04-17 are complete.
 
 ## Next
 
-- Continue with an eligible Phase 4 task after checking its predecessor and scope. P04-12 database connection management and P04-13 migrations remain deferred until a database and data-retention need are selected. P04-15 exposed-endpoint rate limiting remains deferred while the API is local-only. Valid authenticated response requests still receive a documented 503 because no inference runtime is configured.
+- Continue with an eligible Phase 4 task after checking its predecessor and scope. P04-17 documents local-only bearer authentication, origin checks, session revocation, and current protected-route behavior. Remote sign-in remains deferred. P04-12 database connection management and P04-13 migrations remain deferred until a database and data-retention need are selected. P04-15 exposed-endpoint rate limiting remains deferred while the API is local-only. Valid authenticated response requests still receive a documented 503 because no inference runtime is configured.
 
 - Resolve identity, authentication, and session decisions before the corresponding later tasks. Provider, local inference, spending, deployment, integration, and agent-permission decisions remain gates for the features they control.
 - Owner confirmed browser-based web as the first client, later platforms after it, and online/offline feature parity; native Windows is not needed for the initial client.
@@ -119,3 +119,5 @@
 - Completed Phase 4 task P04-11 with request-wide UUIDv4 identifiers. The API preserves a canonical client-supplied UUIDv4 or generates a replacement when the header is missing or invalid. The same ID is returned in `X-Request-ID`, included in normalized error bodies, and written to structured request logs. CORS permits and exposes the header. Tests cover generated/preserved/replaced values, error-body/header equality, CORS behavior, and matching log metadata. All 76 API tests, Ruff, and Pyright pass.
 
 - Completed P04-14 by adding the response application-service boundary. `POST /api/v1/responses` passes only a validated `ResponseRequest` to the service, and maps its explicit unavailable signal to the existing normalized HTTP 503 response. The default service does not store or forward prompt content. Tests verify delegation and fail-closed behavior.
+
+- Completed P04-17 by documenting the implemented local API authentication contract for status, session creation, session inspection/revocation, and protected response requests. The docs specify exact configured-origin checks, bearer token handling, normalized 401/403 behavior, CORS restrictions, provisional session expiry, and the remote-authentication gate. Existing authorization, session lifecycle, and response-route tests provide implementation evidence.

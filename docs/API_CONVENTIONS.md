@@ -15,6 +15,20 @@ Phase 2 contract draft for the browser client and FastAPI boundary. `/api/v1/sta
 - Never return provider keys, stack traces, raw provider payloads, prompts from logs, or internal host paths.
 - Keep API and provider details out of the UI contract. Use typed normalized errors.
 
+## Implemented local API authentication behavior
+
+The current API uses the local operating-system account as its trust boundary for a single owner. It does not provide remote sign-in or isolate another process running under the same trusted account. The development settings accept loopback API hosts only. Any remotely reachable deployment requires a separate identity, access-control, and threat-review decision.
+
+| Method and path                   | Authentication and origin requirement                                                                                       | Result                                                                                                                                    |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/v1/status`              | No bearer session. Browser CORS still applies when an `Origin` is supplied.                                                 | API-process readiness only.                                                                                                               |
+| `POST /api/v1/sessions`           | Exact configured local `Origin` required. This endpoint creates a session and does not require a pre-existing bearer token. | `201` with session metadata and a bearer token returned once.                                                                             |
+| `GET /api/v1/sessions/current`    | Exact configured local `Origin` and active `Authorization: Bearer <token>` required.                                        | `200` with current session metadata. The bearer token is omitted.                                                                         |
+| `DELETE /api/v1/sessions/current` | Exact configured local `Origin` and active bearer token required.                                                           | `204` after revoking the current session.                                                                                                 |
+| `POST /api/v1/responses`          | Exact configured local `Origin` and active bearer token required.                                                           | Validated request is delegated to the response service. Current unconfigured service returns normalized `503` without inference dispatch. |
+
+The browser should keep the bearer token in memory. The API stores only its SHA-256 digest. Missing, unknown, expired, or revoked bearer credentials receive normalized `401` with `WWW-Authenticate: Bearer`. A protected request from an unconfigured origin is denied with normalized `403`. CORS allows configured origins only, permits `GET`, `POST`, and `DELETE`, allows `Authorization`, `Content-Type`, and `X-Request-ID`, exposes `X-Request-ID`, and disables credentials. Session expiry defaults remain provisional and process restart clears all sessions.
+
 ## Proposed endpoints
 
 | Method and path                                          | Purpose                                     | Notes                                                                                                                                                                    |

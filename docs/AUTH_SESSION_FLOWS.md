@@ -43,6 +43,12 @@ This mode is outside the v0.1 boundary and requires a new owner decision, hostin
 - Clear client-visible context on reset/logout and test browser refresh, tab close, service restart, timeout, and mode-switch behavior.
 - Never log credentials, cookies, access tokens, or conversation text.
 
+## Implemented API behavior
+
+The local FastAPI implementation exposes `POST /api/v1/sessions` to issue one temporary bearer session after an exact configured local browser origin check. The raw token is returned only in the creation response and is stored server-side only as a SHA-256 digest. `GET /api/v1/sessions/current` and `DELETE /api/v1/sessions/current` require both that configured origin and an active bearer token. Inspection omits the token, revocation returns no content, and later use of a revoked or expired token receives `401` with `WWW-Authenticate: Bearer`. Session and state-changing API requests from a disallowed origin receive `403`. CORS is limited to configured origins and does not enable credentials. The protected response route applies the same session/origin checks, then returns `503` because inference is not configured. `/api/v1/status` reports API process readiness without requiring a session and does not claim inference readiness.
+
+Automated evidence for the local behavior is in `services/api/tests/test_authorization.py`, `services/api/tests/test_sessions.py`, and `services/api/tests/test_response_routes.py`. Remote authentication, secure-cookie policy, and remote CSRF design are intentionally not implemented or approved.
+
 ## Remaining decisions and implementation gates
 
 - Remote access and identity provider remain undecided and disabled for v0.1.
