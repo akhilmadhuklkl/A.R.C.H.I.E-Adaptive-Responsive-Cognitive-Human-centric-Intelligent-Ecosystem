@@ -8,9 +8,7 @@ A.R.C.H.I.E. is a personal AI assistant project inspired by J.A.R.V.I.S. and F.R
 
 🚧 **Development in progress. A.R.C.H.I.E. is not ready for use.**
 
-Product planning and Phase 2 architecture planning are complete. The project is now in **Phase 3, project initialization**. The application has not yet been implemented. Architecture decisions that require hardware, provider, deployment, or security evidence remain open and are listed in the project documentation.
-
-The first client is planned as a browser-based web app using a Next.js/React/TypeScript frontend and FastAPI/Python backend. The requirement for online and offline operation is confirmed, while full feature parity has not yet been implemented or validated. No model provider or monthly spending limit has been selected. No external accounts or services are connected.
+Product planning, Phase 2 architecture planning, and Phase 3 project initialization are complete. The project is moving into **Phase 4, Core Backend**. No application features have been implemented yet. Architecture and product decisions that require workflow, hardware, provider, deployment, or security evidence remain open and are listed in the project documentation.
 
 ## Repository metadata
 
@@ -55,6 +53,7 @@ All six areas are required parts of the overall product scope. They will be deli
 - [Static type-check configuration](docs/TYPE_CHECK_CONFIGURATION.md)
 - [Dependency management and lockfiles](docs/DEPENDENCY_MANAGEMENT.md)
 - [Project tracker workbook](outputs/archie_project_tracker/ARCHIE_Project_Tracker.xlsx)
+- [Phase 3 completion evidence and lessons](docs/PHASE3_COMPLETION_EVIDENCE.md)
 
 ## Development
 

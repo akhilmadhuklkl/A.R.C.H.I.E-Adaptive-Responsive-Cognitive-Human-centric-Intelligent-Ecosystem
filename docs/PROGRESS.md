@@ -2,9 +2,11 @@
 
 ## Current stage
 
-Phase 3 — Project initialization
+**Phase 3 project initialization is complete. Phase 4 Core Backend is next.**
 
 ## Completed
+
+- Completed P03-C08 by consolidating Phase 3 evidence, lessons, remaining follow-up gates, and a bounded transition recommendation in [PHASE3_COMPLETION_EVIDENCE.md](PHASE3_COMPLETION_EVIDENCE.md). All 26 Phase 3 initialization tasks are complete, with no product-readiness claim.
 
 - Established project identity and initial repository documentation scaffold.
 - Drafted the product vision, problem hypothesis, initial user, and six candidate problem areas in `docs/PRD.md`.
@@ -35,15 +37,13 @@ Phase 3 — Project initialization
 
 ## In progress
 
-- Define the detailed v0.1 workflow and the later service workflows with the project owner.
-- Validate current daily tools and pain points with the project owner.
+- No active task. Phase 3 project initialization is complete. Application scaffolding has not started.
 
 ## Next
 
-- Validate the specific v0.1 workflow and current daily pain points with the project owner.
-- Compare browser-based web and native desktop options, then record a recommendation for owner review.
-- Review proposed acceptance thresholds and supported environment assumptions with the project owner.
-- Resolve provider, data handling, cost, and access-control decisions before implementation or remote deployment.
+- Begin Phase 4 task P04-01, limited to initializing the FastAPI application entry point with no provider, database, account integration, deployment, or personal conversation data.
+- P04-02 may add validated non-secret development configuration.
+- Resolve identity, authentication, and session decisions before the corresponding later tasks. Provider, local inference, spending, deployment, integration, and agent-permission decisions remain gates for the features they control.
 - Owner confirmed browser-based web as the first client, later platforms after it, and online/offline feature parity; native Windows is not needed for the initial client.
 - Owner confirmed a browser-first web UI with a distinctive, creative design and explicitly excluded Streamlit. Current frontend/backend options are being compared in `docs/FRAMEWORK_OPTIONS.md`.
 - Selected Next.js with React/TypeScript and FastAPI/Python as the Phase 2 stack baseline in `docs/STACK_DECISION.md`; hosting and local inference design remain open.
