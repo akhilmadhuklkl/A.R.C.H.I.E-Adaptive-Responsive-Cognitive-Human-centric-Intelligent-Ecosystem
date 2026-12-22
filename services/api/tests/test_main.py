@@ -14,6 +14,24 @@ def test_health_route_returns_ok() -> None:
     assert response.json() == {"status": "ok"}  # pyright: ignore[reportUnknownMemberType]
 
 
+def test_readiness_route_reports_api_process_only() -> None:
+    client = TestClient(create_app())  # pyright: ignore[reportUnknownMemberType]
+
+    response = client.get("/ready")  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
+
+    assert response.status_code == 200  # pyright: ignore[reportUnknownMemberType]
+    expected = {
+        "status": "ready",
+        "scope": "api_process",
+        "checks": {
+            "configuration": "valid",
+            "inference": "not_configured",
+            "database": "not_configured",
+        },
+    }
+    assert response.json() == expected  # pyright: ignore[reportUnknownMemberType]
+
+
 def test_health_route_is_documented_in_openapi() -> None:
     client = TestClient(create_app())  # pyright: ignore[reportUnknownMemberType]
 
@@ -21,6 +39,7 @@ def test_health_route_is_documented_in_openapi() -> None:
 
     assert response.status_code == 200  # pyright: ignore[reportUnknownMemberType]
     assert "/health" in response.json()["paths"]  # pyright: ignore[reportUnknownMemberType]
+    assert "/ready" in response.json()["paths"]  # pyright: ignore[reportUnknownMemberType]
 
 
 def test_app_uses_injected_settings() -> None:

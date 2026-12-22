@@ -2,13 +2,14 @@
 
 ## Current stage
 
-**Phase 4 Core Backend is underway. P04-01 and P04-02 are complete. P04-03 is next.**
+**Phase 4 Core Backend is underway. P04-01, P04-02, and P04-03 are complete. P04-07 is the next ready task.**
 
 ## Completed
 
 - Completed Phase 4 task P04-01 by adding the FastAPI entry point, a process health route, two API tests, and documented local startup in `services/api/src/archie_api` and `docs/LOCAL_DEVELOPMENT_SETUP.md`. Ruff, pytest, and Pyright pass. Live HTTP access through the managed environment timed out and is recorded as unverified.
 - Completed Phase 4 task P04-02 by adding Pydantic Settings 2.16.4, loading process environment and the ignored API .env file, validating loopback hosts, port bounds, local web origins, environment, and log level, and documenting that origins are not yet CORS enforcement. The frozen lockfile is updated and validated; all 22 API tests, Ruff, and Pyright pass.
-- Completed Phase 4 review task P04-C01 in docs/PHASE4_SCOPE_REVIEW.md, reconciling current phase status and identifying which backend tasks can proceed versus which need owner decisions or later security/privacy gates. P04-03 is ready; the live loopback smoke check remains scheduled with that task.
+- Completed Phase 4 task P04-03 by keeping `/health` as process liveness and adding `/ready` with explicit API-process scope, valid configuration, and inference/database marked not configured. In-process route and OpenAPI tests pass. A live external loopback request remains unverified because the managed environment timed out, and the owner is checking it separately.
+- Completed Phase 4 review task P04-C01 in docs/PHASE4_SCOPE_REVIEW.md, reconciling phase status and identifying which backend tasks can proceed versus which need owner decisions or later security/privacy gates. At review time P04-03 was ready; its live loopback smoke check remains a separate manual verification.
 
 - Completed P03-C08 by consolidating Phase 3 evidence, lessons, remaining follow-up gates, and a bounded transition recommendation in [PHASE3_COMPLETION_EVIDENCE.md](PHASE3_COMPLETION_EVIDENCE.md). All 26 Phase 3 initialization tasks are complete, with no product-readiness claim.
 
@@ -41,11 +42,11 @@
 
 ## In progress
 
-- P04-01, P04-02, and P04-C01 are complete. No Phase 4 task is currently active.
+- P04-01, P04-02, P04-03, and P04-C01 are complete. No Phase 4 task is currently active. The external loopback HTTP smoke check remains unverified while the owner checks it.
 
 ## Next
 
-- Begin Phase 4 task P04-03, adding readiness reporting distinct from process liveness and attempting a local HTTP smoke test.
+- Begin Phase 4 task P04-07, establishing versioned API paths and route registration while preserving the current health endpoints.
 
 - Resolve identity, authentication, and session decisions before the corresponding later tasks. Provider, local inference, spending, deployment, integration, and agent-permission decisions remain gates for the features they control.
 - Owner confirmed browser-based web as the first client, later platforms after it, and online/offline feature parity; native Windows is not needed for the initial client.
