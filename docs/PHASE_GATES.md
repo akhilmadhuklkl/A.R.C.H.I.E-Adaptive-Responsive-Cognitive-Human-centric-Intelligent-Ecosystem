@@ -84,9 +84,9 @@ Open decisions remain specific gates rather than general blockers. Phase 4 may b
 
 ## Phase 4 Core Backend scope review
 
-Current scope, dependencies, and verification follow-ups are recorded in [`PHASE4_SCOPE_REVIEW.md`](PHASE4_SCOPE_REVIEW.md). **P04-01, P04-02, P04-03, and P04-07 are complete. P04-08 is the next ready task.** The tracker reports 5 of 26 Phase 4 tasks complete and 83 of 390 project tasks complete. No task is currently marked blocked.
+Current scope, dependencies, and verification follow-ups are recorded in [`PHASE4_SCOPE_REVIEW.md`](PHASE4_SCOPE_REVIEW.md). **P04-01, P04-02, P04-03, P04-07, and P04-08 are complete. P04-09 is the next ready task.** The tracker reports 6 of 26 Phase 4 tasks complete and 84 of 390 project tasks complete. No task is currently marked blocked.
 
-P04-03 separates process-liveness and API-process readiness semantics, and P04-07 adds the initial `/api/v1/status` route group. In-process tests cover all three endpoints and OpenAPI registration. A live loopback HTTP smoke check passed for `/health` and `/ready` on an isolated temporary port. Identity, authentication, session, database, migration, remote-exposure, provider, and personal-data work remain behind the owner decisions and privacy/security gates that control them. Root-doc CI formatting and automated secret/dependency scanning remain follow-ups before broader release use.
+P04-03 separates process-liveness and API-process readiness semantics, and P04-07 adds the initial `/api/v1/status` route group. In-process tests cover all three endpoints and OpenAPI registration. P04-08 adds a tested request schema with a provisional prompt limit, while endpoint integration awaits session and authorization decisions. P04-09 normalized error responses can proceed independently with synthetic failures. A live loopback HTTP smoke check passed for `/health` and `/ready` on an isolated temporary port. Identity, authentication, session, database, migration, remote-exposure, provider, and personal-data work remain behind the owner decisions and privacy/security gates that control them. Root-doc CI formatting and automated secret/dependency scanning remain follow-ups before broader release use.
 
 ## Review rule
 

@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Phase 4 Core Backend is underway. P04-01, P04-02, P04-03, and P04-07 are complete. P04-08 is the next ready task.**
+**Phase 4 Core Backend is underway. P04-01, P04-02, P04-03, P04-07, and P04-08 are complete. P04-09 is the next ready task.**
 
 ## Completed
 
@@ -10,6 +10,7 @@
 - Completed Phase 4 task P04-02 by adding Pydantic Settings 2.16.4, loading process environment and the ignored API .env file, validating loopback hosts, port bounds, local web origins, environment, and log level, and documenting that origins are not yet CORS enforcement. The frozen lockfile is updated and validated; all 22 API tests, Ruff, and Pyright pass.
 - Completed Phase 4 task P04-03 by keeping `/health` as process liveness and adding `/ready` with explicit API-process scope, valid configuration, and inference/database marked not configured. In-process route and OpenAPI tests pass. A live loopback smoke check passed on an isolated temporary port. `/health` returned `{"status":"ok"}` and `/ready` reported API-process readiness with inference and database not configured.
 - Completed Phase 4 task P04-07 by adding the `/api/v1` route group and `GET /api/v1/status`, extracting shared system response schemas, preserving `/health` and `/ready`, and testing versioned status and OpenAPI registration. All 24 API tests, Ruff, Pyright, and live smoke checks pass.
+- Completed Phase 4 task P04-08 by adding a reusable provider-neutral Pydantic response request schema with explicit route modes, required stream selection, prompt and request-ID validation, and rejection of unknown fields. Twelve synthetic validation cases pass, including route-mode requirements, blank and oversized prompts, unknown fields, request-ID format, and hidden prompt input in validation errors. Attaching it to a conversation endpoint remains gated on the session and authorization contract. The 16,384-character prompt ceiling is provisional pending model and hardware validation.
 - Completed Phase 4 review task P04-C01 in docs/PHASE4_SCOPE_REVIEW.md, reconciling phase status and identifying which backend tasks can proceed versus which need owner decisions or later security/privacy gates. At review time P04-03 was ready; its live loopback smoke check has since passed and is recorded in the P04-03 evidence.
 
 - Completed P03-C08 by consolidating Phase 3 evidence, lessons, remaining follow-up gates, and a bounded transition recommendation in [PHASE3_COMPLETION_EVIDENCE.md](PHASE3_COMPLETION_EVIDENCE.md). All 26 Phase 3 initialization tasks are complete, with no product-readiness claim.
@@ -43,11 +44,11 @@
 
 ## In progress
 
-- P04-01, P04-02, P04-03, P04-07, and P04-C01 are complete. No Phase 4 task is currently active.
+- P04-01, P04-02, P04-03, P04-07, P04-08, and P04-C01 are complete. No Phase 4 task is currently active.
 
 ## Next
 
-- Begin Phase 4 task P04-08, adding request validation against the provider-neutral API contract using synthetic inputs.
+- Begin Phase 4 task P04-09, defining consistent normalized API error responses.
 
 - Resolve identity, authentication, and session decisions before the corresponding later tasks. Provider, local inference, spending, deployment, integration, and agent-permission decisions remain gates for the features they control.
 - Owner confirmed browser-based web as the first client, later platforms after it, and online/offline feature parity; native Windows is not needed for the initial client.

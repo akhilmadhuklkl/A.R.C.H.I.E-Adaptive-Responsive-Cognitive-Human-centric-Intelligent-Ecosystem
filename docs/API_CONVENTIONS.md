@@ -2,7 +2,7 @@
 
 ## Status
 
-Phase 2 contract draft for the browser client and FastAPI boundary. `/api/v1/status` is implemented as the initial versioned route and reports API-process readiness only. The remaining endpoint paths and transport are proposals that must be validated when local-service discovery, authentication, and hosting are selected. No provider-specific schema is exposed to the client.
+Phase 2 contract draft for the browser client and FastAPI boundary. `/api/v1/status` is implemented as the initial versioned route and reports API-process readiness only. A reusable response-request schema is implemented and tested. It is not yet mounted on a conversation endpoint. Wiring that schema to a response route depends on the session and authorization contract. Remaining endpoint paths and transport are proposals that must be validated when local-service discovery and hosting are selected. No provider-specific schema is exposed to the client.
 
 ## General conventions
 
@@ -36,7 +36,7 @@ Phase 2 contract draft for the browser client and FastAPI boundary. `/api/v1/sta
 }
 ```
 
-The client sends the current prompt. The server retrieves prior turns only from the active ephemeral context associated with the authenticated session, if that architecture is selected. If context is client-held, the body includes only the validated current-session turns needed for the answer. That placement remains an architecture choice. The route mode is required and must never default to hosted based on connectivity.
+The client sends the current prompt. The server retrieves prior turns only from the active ephemeral context associated with the authenticated session, if that architecture is selected. If context is client-held, the body includes only the validated current-session turns needed for the answer. That placement remains an architecture choice. The route mode is required and must never default to hosted based on connectivity. P04-08 implements this shape as a reusable Pydantic request schema. It is not an inference endpoint and does not dispatch the request. The initial request schema accepts only `offline_local`, `online_local_preferred`, or `online_hosted_selected`, requires an explicit boolean `stream` value, rejects unknown fields and whitespace-only prompts, and provisionally limits prompts to 16,384 characters. The prompt ceiling is an implementation guard pending model-context and hardware validation. No inference route is dispatched by this schema.
 
 ## Non-streaming response shape (proposal)
 
