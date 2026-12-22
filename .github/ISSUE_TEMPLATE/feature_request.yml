@@ -1,0 +1,50 @@
+name: Feature request
+description: Suggest a capability or improvement for A.R.C.H.I.E.
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Please search existing issues first. Do not include credentials, tokens, private personal
+        data, or private conversation content. A request is a proposal and does not imply that the
+        feature is accepted or scheduled.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or need
+      description: What are you trying to accomplish, and what makes it difficult today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe what you would like A.R.C.H.I.E. to do.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome and acceptance examples
+      description: How would you know this capability works well?
+      placeholder: |
+        Given...
+        When...
+        Then...
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Important constraints or trade-offs
+      description: Note accessibility, privacy, security, online/offline, or platform considerations.
+    validations:
+      required: false
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Describe any other approaches you considered.
+    validations:
+      required: false
