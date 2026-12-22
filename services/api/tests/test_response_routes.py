@@ -4,6 +4,9 @@ from collections.abc import Mapping
 from typing import cast
 
 from archie_api.main import create_app
+from archie_api.schemas.requests import ResponseRequest
+from archie_api.services.responses import InferenceUnavailableError, UnconfiguredResponseService
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from httpx2 import Response
 
@@ -59,6 +62,38 @@ def test_valid_response_request_reaches_boundary_without_inference_dispatch() ->
     assert response.json()["error"]["code"] == "route_unavailable"
     assert response.json()["error"]["retryable"] is False
     assert response.json()["error"]["request_id"] == response.headers["x-request-id"]
+
+
+def test_response_route_delegates_validated_schema_to_service_boundary() -> None:
+    client, headers = _client_with_session()
+    app = cast(FastAPI, client.app)
+    captured: list[ResponseRequest] = []
+
+    class RecordingService:
+        def create_response(self, request: ResponseRequest) -> None:
+            captured.append(request)
+            raise InferenceUnavailableError
+
+    app.state.response_service = RecordingService()
+
+    response = _post(client, headers, _VALID_REQUEST)
+
+    assert response.status_code == 503
+    assert len(captured) == 1
+    assert captured[0].prompt == _VALID_REQUEST["prompt"]
+    assert captured[0].route_mode == _VALID_REQUEST["route_mode"]
+
+
+def test_unconfigured_response_service_fails_closed() -> None:
+    service = UnconfiguredResponseService()
+    request = ResponseRequest.model_validate(_VALID_REQUEST)
+
+    try:
+        service.create_response(request)
+    except InferenceUnavailableError:
+        pass
+    else:
+        raise AssertionError("unconfigured service must not execute a response")
 
 
 def test_response_route_openapi_declares_request_schema_and_session_auth() -> None:

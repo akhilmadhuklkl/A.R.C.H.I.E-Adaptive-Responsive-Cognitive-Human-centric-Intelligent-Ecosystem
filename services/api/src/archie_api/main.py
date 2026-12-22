@@ -13,6 +13,7 @@ from archie_api.middleware import (
 from archie_api.routes.v1 import router as api_v1_router
 from archie_api.safe_logging import configure_api_logger
 from archie_api.schemas.system import ReadinessChecks, ReadinessResponse
+from archie_api.services.responses import UnconfiguredResponseService
 from archie_api.sessions import InMemorySessionStore
 
 
@@ -27,6 +28,7 @@ def create_app(settings: ApiSettings | None = None) -> FastAPI:
     )
     app.state.settings = app_settings
     app.state.session_store = InMemorySessionStore()
+    app.state.response_service = UnconfiguredResponseService()
     install_error_handlers(app)
     app.add_middleware(
         LocalOriginMiddleware,

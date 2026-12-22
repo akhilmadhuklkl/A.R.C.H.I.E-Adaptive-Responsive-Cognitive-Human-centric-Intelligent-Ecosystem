@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Phase 4 Core Backend is underway. P04-01, P04-02, P04-03, P04-07, P04-C02, P04-04, P04-05, and P04-06 are complete under the owner-confirmed local-only v0.1 access boundary. P04-08 request validation is complete at the protected API boundary. P04-09 normalized errors is complete. P04-10 structured logging is complete. P04-11 request correlation IDs is complete. P04-14 repository/service boundaries is ready.**
+**Phase 4 Core Backend is underway. P04-01, P04-02, P04-03, P04-07, P04-C02, P04-04, P04-05, and P04-06 are complete under the owner-confirmed local-only v0.1 access boundary. P04-08 request validation is complete at the protected API boundary. P04-09 normalized errors is complete. P04-10 structured logging is complete. P04-11 request correlation IDs is complete. P04-14 repository/service boundaries is complete.**
 
 ## Completed
 
@@ -46,11 +46,11 @@
 
 ## In progress
 
-- P04-01, P04-02, P04-03, P04-07, P04-C01, P04-C02, P04-04, P04-05, P04-06, P04-08, P04-09, P04-10, and P04-11 are complete. P04-14 is ready.
+- No implementation task is currently in progress. P04-14 is complete.
 
 ## Next
 
-- Implement P04-14 repository/service boundaries. P04-12 database connection management and P04-13 migrations remain deferred until a database and data-retention need are selected. Valid authenticated response requests still receive a documented 503 because no inference runtime is configured.
+- Continue with an eligible Phase 4 task after checking its predecessor and scope. P04-12 database connection management and P04-13 migrations remain deferred until a database and data-retention need are selected. P04-15 exposed-endpoint rate limiting remains deferred while the API is local-only. Valid authenticated response requests still receive a documented 503 because no inference runtime is configured.
 
 - Resolve identity, authentication, and session decisions before the corresponding later tasks. Provider, local inference, spending, deployment, integration, and agent-permission decisions remain gates for the features they control.
 - Owner confirmed browser-based web as the first client, later platforms after it, and online/offline feature parity; native Windows is not needed for the initial client.
@@ -117,3 +117,5 @@
 - Completed Phase 4 task P04-10 with an allowlisted JSON logger and API request middleware. Each versioned API request logs its method, matched route template, status code, duration, timestamp, log level, and fixed event name. User-controlled method values are reduced to `OTHER`, unmatched paths are logged as `/unmatched`, and prompt/response bodies, tokens, authorization headers, query strings, client IPs, and arbitrary log messages are excluded. Uvicorn access logging is disabled to prevent duplicate unstructured request logs. Tests verify field allowlisting and a live request log has no prompt or bearer token. All 72 API tests, Ruff, and Pyright passed. P04-11 now attaches a shared request ID to each API request, error, and structured log.
 
 - Completed Phase 4 task P04-11 with request-wide UUIDv4 identifiers. The API preserves a canonical client-supplied UUIDv4 or generates a replacement when the header is missing or invalid. The same ID is returned in `X-Request-ID`, included in normalized error bodies, and written to structured request logs. CORS permits and exposes the header. Tests cover generated/preserved/replaced values, error-body/header equality, CORS behavior, and matching log metadata. All 76 API tests, Ruff, and Pyright pass.
+
+- Completed P04-14 by adding the response application-service boundary. `POST /api/v1/responses` passes only a validated `ResponseRequest` to the service, and maps its explicit unavailable signal to the existing normalized HTTP 503 response. The default service does not store or forward prompt content. Tests verify delegation and fail-closed behavior.
