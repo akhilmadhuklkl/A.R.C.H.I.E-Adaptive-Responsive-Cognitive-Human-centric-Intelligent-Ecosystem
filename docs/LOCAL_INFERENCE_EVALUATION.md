@@ -2,7 +2,7 @@
 
 ## Status
 
-**Local smoke evaluation completed.** Ollama 0.40.25 was already installed on the workstation. Qwen3 0.6B and Qwen3 1.7B were downloaded for synthetic local tests. Ollama is the runtime candidate for evaluation, and neither model is selected for production or connected to the A.R.C.H.I.E. API. The response endpoint remains fail-closed with HTTP 503 until runtime integration and the required reviews are complete.
+**Local smoke evaluation completed.** Ollama 0.40.25 was already installed on the workstation. Qwen3 0.6B and Qwen3 1.7B were downloaded for synthetic local tests. After the comparison, the owner chose to keep only the recommended Qwen3 0.6B model installed. Qwen3 1.7B was removed and can be downloaded again for a later comparison if needed. Ollama is the runtime candidate for evaluation, and neither model is selected for production or connected to the A.R.C.H.I.E. API. The response endpoint remains fail-closed with HTTP 503 until runtime integration and the required reviews are complete.
 
 ## Workstation evidence
 
@@ -40,7 +40,7 @@ Both models answered a simple, non-personal task-versus-project prompt locally w
 | Qwen3 0.6B |  About 523 MB |                     3.25 seconds |            About 164.54 tokens/second | Completed a concise, relevant one-sentence answer.                                                                                         |
 | Qwen3 1.7B |  About 1.4 GB | 9.87 seconds on a later warm run | About 42.92 tokens/second on that run | Completed a concise, relevant one-sentence answer. An earlier run took 42.08 seconds, so startup/runtime variation needs more measurement. |
 
-These are single-prompt smoke observations. They do not establish broad quality, sustained speed, offline behavior with network disabled, heat/power impact, or production readiness. The 0.6B result makes it the better first evaluation baseline for the requested small-model-first approach. The 1.7B model remains a useful later comparison if answer quality proves insufficient.
+These are single-prompt smoke observations. They do not establish broad quality, sustained speed, offline behavior with network disabled, heat/power impact, or production readiness. The 0.6B result makes it the better first evaluation baseline for the requested small-model-first approach. The 1.7B model was removed after the initial comparison to save disk space. It remains a possible later comparison and can be downloaded again if 0.6B answer quality proves insufficient.
 
 ## What the evaluation should measure
 
