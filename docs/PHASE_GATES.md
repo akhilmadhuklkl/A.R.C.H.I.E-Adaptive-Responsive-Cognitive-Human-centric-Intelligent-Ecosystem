@@ -86,7 +86,7 @@ Open decisions remain specific gates rather than general blockers. Phase 4 may b
 
 Current scope, dependencies, and verification follow-ups are recorded in [`PHASE4_SCOPE_REVIEW.md`](PHASE4_SCOPE_REVIEW.md). **P04-01, P04-02, and P04-03 are complete. P04-07 is the next ready task.** The tracker reports 4 of 26 Phase 4 tasks complete and 82 of 390 project tasks complete. No task is currently marked blocked.
 
-P04-03 now separates process-liveness and API-process readiness semantics. In-process route and OpenAPI tests pass. A live loopback HTTP smoke check remains unverified because requests from the managed environment timed out, and the owner is checking it separately. Identity, authentication, session, database, migration, remote-exposure, provider, and personal-data work remain behind the owner decisions and privacy/security gates that control them. Root-doc CI formatting and automated secret/dependency scanning remain follow-ups before broader release use.
+P04-03 now separates process-liveness and API-process readiness semantics. In-process route and OpenAPI tests pass. A live loopback HTTP smoke check passed on an isolated temporary port. `/health` returned `{"status":"ok"}`, and `/ready` reported API-process readiness with inference and database not configured. Identity, authentication, session, database, migration, remote-exposure, provider, and personal-data work remain behind the owner decisions and privacy/security gates that control them. Root-doc CI formatting and automated secret/dependency scanning remain follow-ups before broader release use.
 
 ## Review rule
 

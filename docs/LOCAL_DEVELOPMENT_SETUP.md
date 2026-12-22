@@ -52,7 +52,7 @@ From the repository root, start the local API on loopback with:
 uv run --locked python -m archie_api.run
 ```
 
-The runner reads validated settings from process environment variables and the ignored `services/api/.env` file. Its host is restricted to loopback and its log level, port, and local web origins are validated. The `web_origins` list is configuration data only and is not yet connected to CORS enforcement. `GET /health` returns `{"status":"ok"}` as a process-liveness check. `GET /ready` reports API-process readiness and explicitly shows inference and database as not configured. It does not claim that assistant capabilities are available. Both routes are exercised through FastAPI's in-process test client. A live local HTTP smoke check is still a separate manual verification.
+The runner reads validated settings from process environment variables and the ignored `services/api/.env` file. Its host is restricted to loopback and its log level, port, and local web origins are validated. The `web_origins` list is configuration data only and is not yet connected to CORS enforcement. `GET /health` returns `{"status":"ok"}` as a process-liveness check. `GET /ready` reports API-process readiness and explicitly shows inference and database as not configured. It does not claim that assistant capabilities are available. Both routes are exercised through FastAPI's in-process test client. A live local HTTP smoke check was verified on an isolated temporary port. `/health` returned `{"status":"ok"}` and `/ready` returned API-process readiness with inference and database not configured.
 
 ## Checks available now
 

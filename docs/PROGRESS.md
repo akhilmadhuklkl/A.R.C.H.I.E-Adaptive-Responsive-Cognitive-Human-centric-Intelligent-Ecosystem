@@ -6,10 +6,10 @@
 
 ## Completed
 
-- Completed Phase 4 task P04-01 by adding the FastAPI entry point, a process health route, two API tests, and documented local startup in `services/api/src/archie_api` and `docs/LOCAL_DEVELOPMENT_SETUP.md`. Ruff, pytest, and Pyright pass. Live HTTP access through the managed environment timed out and is recorded as unverified.
+- Completed Phase 4 task P04-01 by adding the FastAPI entry point, a process health route, two API tests, and documented local startup in `services/api/src/archie_api` and `docs/LOCAL_DEVELOPMENT_SETUP.md`. Ruff, pytest, and Pyright pass. Live loopback verification was later completed successfully on an isolated temporary port.
 - Completed Phase 4 task P04-02 by adding Pydantic Settings 2.16.4, loading process environment and the ignored API .env file, validating loopback hosts, port bounds, local web origins, environment, and log level, and documenting that origins are not yet CORS enforcement. The frozen lockfile is updated and validated; all 22 API tests, Ruff, and Pyright pass.
-- Completed Phase 4 task P04-03 by keeping `/health` as process liveness and adding `/ready` with explicit API-process scope, valid configuration, and inference/database marked not configured. In-process route and OpenAPI tests pass. A live external loopback request remains unverified because the managed environment timed out, and the owner is checking it separately.
-- Completed Phase 4 review task P04-C01 in docs/PHASE4_SCOPE_REVIEW.md, reconciling phase status and identifying which backend tasks can proceed versus which need owner decisions or later security/privacy gates. At review time P04-03 was ready; its live loopback smoke check remains a separate manual verification.
+- Completed Phase 4 task P04-03 by keeping `/health` as process liveness and adding `/ready` with explicit API-process scope, valid configuration, and inference/database marked not configured. In-process route and OpenAPI tests pass. A live loopback smoke check passed on an isolated temporary port. `/health` returned `{"status":"ok"}` and `/ready` reported API-process readiness with inference and database not configured.
+- Completed Phase 4 review task P04-C01 in docs/PHASE4_SCOPE_REVIEW.md, reconciling phase status and identifying which backend tasks can proceed versus which need owner decisions or later security/privacy gates. At review time P04-03 was ready; its live loopback smoke check has since passed and is recorded in the P04-03 evidence.
 
 - Completed P03-C08 by consolidating Phase 3 evidence, lessons, remaining follow-up gates, and a bounded transition recommendation in [PHASE3_COMPLETION_EVIDENCE.md](PHASE3_COMPLETION_EVIDENCE.md). All 26 Phase 3 initialization tasks are complete, with no product-readiness claim.
 
@@ -42,7 +42,7 @@
 
 ## In progress
 
-- P04-01, P04-02, P04-03, and P04-C01 are complete. No Phase 4 task is currently active. The external loopback HTTP smoke check remains unverified while the owner checks it.
+- P04-01, P04-02, P04-03, and P04-C01 are complete. No Phase 4 task is currently active. The external loopback HTTP smoke check passed on an isolated temporary port.
 
 ## Next
 
