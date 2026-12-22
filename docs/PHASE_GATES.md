@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This checklist records what product planning has produced and what the next architecture phase may safely explore. It does not authorize implementation, select a technology, or close owner decisions that remain open.
+This checklist records phase predecessor evidence, entry/exit checks, and dependencies. It does not authorize paid services, external account access, public deployment, or release, and it does not close owner decisions that remain open.
 
 ## Phase 1 product-planning review
 
@@ -75,6 +75,12 @@ Architecture planning evidence is consolidated in [`PHASE2_COMPLETION_EVIDENCE.m
 - Connecting a provider or sending personal content depends on provider review, data-handling decision, and credential design.
 - Public or remote deployment depends on an access-control decision and corresponding threat review.
 - Release sign-off depends on owner review of acceptance limits and results from the selected implementation.
+
+## Phase 3 project initialization entry review
+
+The predecessor inputs and current Phase 3 dependencies were reviewed in [`PHASE3_SCOPE_REVIEW.md`](PHASE3_SCOPE_REVIEW.md). Product direction, Phase 2 architecture-planning evidence, stack baseline, repository conventions, locked dependencies, automated checks, and clean-clone setup evidence are present. **Phase 3 initialization may proceed**, including the next governance/documentation task.
+
+Open decisions remain specific gates rather than general blockers. The representative workflow and supported environment must be defined before final interface/compatibility acceptance. Provider and spending decisions are required before hosted or paid use. Local runtime and hardware evidence are required before offline inference or parity claims. Authentication and local-origin protections are required before enabling local inference in a browser. Concrete workflows and permission reviews are required before connecting services or enabling agent/tool execution. No release-readiness or full-feature parity claim is made by this entry review.
 
 ## Review rule
 
