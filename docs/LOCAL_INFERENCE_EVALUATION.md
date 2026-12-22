@@ -17,7 +17,7 @@ This is enough to justify a small-model evaluation. It does not establish expect
 
 ## Owner preference and suggested sequence
 
-The owner wants to begin with a smaller model for testing and leave larger models for later. Record this as a small-model-first evaluation preference. It does not select Ollama or authorize installing software or downloading a model.
+The owner wants to begin with a smaller model for testing and leave larger models for later. Ollama was already installed and used for synthetic local smoke tests. Qwen3 0.6B is retained as the evaluation baseline. This evaluation does not select a production runtime or model and does not connect inference to the A.R.C.H.I.E. API.
 
 Following the owner’s small-model-first preference, the recommended first test candidate is `qwen3:0.6b`, with a Q4_K_M download of about 523 MB and Apache 2.0 licensing. `qwen3:1.7b` at about 1.4 GB is the next comparison. These are package sizes, not full runtime memory requirements. Start with short context and one request at a time. Compare 4B and larger models only in a later evaluation stage.
 

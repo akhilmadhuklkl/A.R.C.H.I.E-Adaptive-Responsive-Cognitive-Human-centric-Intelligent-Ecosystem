@@ -54,7 +54,7 @@
 
 ## Project decisions and history
 
-- The current local-only/no-persistence Phase 4 scope is clarified in `docs/DECISIONS.md`. P04-12/P04-13 and P04-15 are deferred beyond this scope. P04-16 remains gated by inference runtime selection and local-model evaluation. Provider, spending, integration, and agent-permission decisions remain gates for the features they control.
+- The current local-only/no-persistence Phase 4 scope is clarified in `docs/DECISIONS.md`. P04-12/P04-13 and P04-15 are deferred beyond this scope. P04-16 implementation remains open. Ollama/Qwen3 0.6B passed only a preliminary local smoke test. Safe API integration, timeout/retry behavior, broader synthetic quality checks, and an offline network-disabled test remain to be completed. Provider, spending, integration, and agent-permission decisions remain gates for the features they control.
 
 - Owner confirmed browser-based web as the first client, later platforms after it, and online/offline feature parity; native Windows is not needed for the initial client.
 - Owner confirmed a browser-first web UI with a distinctive, creative design and explicitly excluded Streamlit. Current frontend/backend options are being compared in `docs/FRAMEWORK_OPTIONS.md`.
