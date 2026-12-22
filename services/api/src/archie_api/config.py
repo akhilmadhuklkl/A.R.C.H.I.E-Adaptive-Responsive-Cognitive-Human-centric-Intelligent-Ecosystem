@@ -37,6 +37,11 @@ class ApiSettings(BaseSettings):
         ]
     )
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
+    inference_enabled: bool = False
+    ollama_base_url: str = "http://127.0.0.1:11434"
+    ollama_model: str = "qwen3:0.6b"
+    inference_timeout_seconds: float = Field(default=60, ge=1, le=300)
+    inference_max_output_tokens: int = Field(default=512, ge=1, le=4096)
 
     @field_validator("api_host")
     @classmethod
@@ -97,6 +102,44 @@ class ApiSettings(BaseSettings):
         if len(set(normalized)) != len(normalized):
             raise ValueError("web origins must not contain duplicates")
         return normalized
+
+    @field_validator("ollama_base_url")
+    @classmethod
+    def validate_ollama_base_url(cls, value: str) -> str:
+        """Restrict local inference to a plain HTTP loopback endpoint."""
+        try:
+            parsed = urlsplit(value.strip())
+            port = parsed.port
+        except ValueError as error:
+            raise ValueError("Ollama URL must be a valid loopback URL") from error
+        if (
+            parsed.scheme != "http"
+            or parsed.hostname not in _LOCAL_HOSTS
+            or (port is not None and not 1 <= port <= 65535)
+            or parsed.username is not None
+            or parsed.password is not None
+            or parsed.path not in {"", "/"}
+            or parsed.query
+            or parsed.fragment
+        ):
+            raise ValueError("Ollama URL must be a plain HTTP loopback origin")
+        return f"http://{parsed.netloc.lower()}"
+
+    @field_validator("ollama_model")
+    @classmethod
+    def validate_ollama_model(cls, value: str) -> str:
+        """Accept a simple local Ollama model tag without URL/path syntax."""
+        model = value.strip()
+        if (
+            not model
+            or len(model) > 128
+            or any(
+                char not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._:-"
+                for char in model
+            )
+        ):
+            raise ValueError("Ollama model must be a simple non-empty model tag")
+        return model
 
 
 @lru_cache(maxsize=1)

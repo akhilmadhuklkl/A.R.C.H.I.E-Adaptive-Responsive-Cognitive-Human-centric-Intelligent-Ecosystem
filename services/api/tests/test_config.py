@@ -18,6 +18,22 @@ def test_settings_load_development_defaults() -> None:
         "http://127.0.0.1:3000",
     ]
     assert settings.log_level == "INFO"
+    assert settings.inference_enabled is False
+    assert settings.ollama_base_url == "http://127.0.0.1:11434"
+    assert settings.ollama_model == "qwen3:0.6b"
+    assert settings.inference_timeout_seconds == 60
+    assert settings.inference_max_output_tokens == 512
+
+
+def test_settings_enable_only_the_explicitly_configured_local_model(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("ARCHIE_INFERENCE_ENABLED", "true")
+
+    settings = ApiSettings(_env_file=None)  # pyright: ignore[reportCallIssue]
+
+    assert settings.inference_enabled is True
+    assert settings.ollama_model == "qwen3:0.6b"
 
 
 def test_settings_load_ignored_env_file() -> None:
@@ -55,6 +71,44 @@ def test_settings_reject_invalid_ports(monkeypatch: pytest.MonkeyPatch, port: st
 @pytest.mark.parametrize("host", ["0.0.0.0", "192.0.2.1", "api.example.com"])
 def test_settings_reject_non_loopback_hosts(monkeypatch: pytest.MonkeyPatch, host: str) -> None:
     monkeypatch.setenv("ARCHIE_API_HOST", host)
+
+    with pytest.raises(ValidationError):
+        ApiSettings(_env_file=None)  # pyright: ignore[reportCallIssue]
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://127.0.0.1:11434",
+        "http://0.0.0.0:11434",
+        "http://192.0.2.10:11434",
+        "http://user@localhost:11434",
+        "http://localhost:11434/path",
+        "http://localhost:11434?route=hosted",
+        "http://localhost:not-a-port",
+    ],
+)
+def test_settings_reject_unsafe_ollama_urls(monkeypatch: pytest.MonkeyPatch, url: str) -> None:
+    monkeypatch.setenv("ARCHIE_OLLAMA_BASE_URL", url)
+
+    with pytest.raises(ValidationError):
+        ApiSettings(_env_file=None)  # pyright: ignore[reportCallIssue]
+
+
+@pytest.mark.parametrize(
+    ("name", "value"),
+    [
+        ("ARCHIE_INFERENCE_TIMEOUT_SECONDS", "0"),
+        ("ARCHIE_INFERENCE_TIMEOUT_SECONDS", "301"),
+        ("ARCHIE_INFERENCE_MAX_OUTPUT_TOKENS", "0"),
+        ("ARCHIE_INFERENCE_MAX_OUTPUT_TOKENS", "4097"),
+        ("ARCHIE_OLLAMA_MODEL", "../hosted-model"),
+    ],
+)
+def test_settings_reject_unsafe_inference_values(
+    monkeypatch: pytest.MonkeyPatch, name: str, value: str
+) -> None:
+    monkeypatch.setenv(name, value)
 
     with pytest.raises(ValidationError):
         ApiSettings(_env_file=None)  # pyright: ignore[reportCallIssue]

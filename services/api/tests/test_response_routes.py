@@ -3,9 +3,16 @@
 from collections.abc import Mapping
 from typing import cast
 
+import pytest
 from archie_api.main import create_app
 from archie_api.schemas.requests import ResponseRequest
-from archie_api.services.responses import InferenceUnavailableError, UnconfiguredResponseService
+from archie_api.schemas.responses import AssistantResponse
+from archie_api.services.responses import (
+    InferenceExecutionError,
+    InferenceTimeoutError,
+    InferenceUnavailableError,
+    UnconfiguredResponseService,
+)
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from httpx2 import Response
@@ -70,7 +77,7 @@ def test_response_route_delegates_validated_schema_to_service_boundary() -> None
     captured: list[ResponseRequest] = []
 
     class RecordingService:
-        def create_response(self, request: ResponseRequest) -> None:
+        def create_response(self, request: ResponseRequest) -> AssistantResponse:
             captured.append(request)
             raise InferenceUnavailableError
 
@@ -82,6 +89,50 @@ def test_response_route_delegates_validated_schema_to_service_boundary() -> None
     assert len(captured) == 1
     assert captured[0].prompt == _VALID_REQUEST["prompt"]
     assert captured[0].route_mode == _VALID_REQUEST["route_mode"]
+
+
+def test_response_route_returns_service_result() -> None:
+    client, headers = _client_with_session()
+    app = cast(FastAPI, client.app)
+
+    class RecordingService:
+        def create_response(self, request: ResponseRequest) -> AssistantResponse:
+            assert request.prompt == _VALID_REQUEST["prompt"]
+            return AssistantResponse(content="A synthetic answer.", model="qwen3:0.6b")
+
+    app.state.response_service = RecordingService()
+    response = _post(client, headers, _VALID_REQUEST)
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "content": "A synthetic answer.",
+        "model": "qwen3:0.6b",
+    }
+
+
+@pytest.mark.parametrize(
+    ("error", "status_code", "code"),
+    [
+        (InferenceTimeoutError(), 504, "inference_timeout"),
+        (InferenceExecutionError(), 502, "inference_failed"),
+    ],
+)
+def test_response_route_normalizes_inference_failures(
+    error: Exception, status_code: int, code: str
+) -> None:
+    client, headers = _client_with_session()
+    app = cast(FastAPI, client.app)
+
+    class FailingService:
+        def create_response(self, _request: ResponseRequest) -> AssistantResponse:
+            raise error
+
+    app.state.response_service = FailingService()
+    response = _post(client, headers, _VALID_REQUEST)
+
+    assert response.status_code == status_code
+    assert response.json()["error"]["code"] == code
+    assert str(_VALID_REQUEST["prompt"]) not in response.text
 
 
 def test_unconfigured_response_service_fails_closed() -> None:
@@ -106,6 +157,10 @@ def test_response_route_openapi_declares_request_schema_and_session_auth() -> No
         == "#/components/schemas/ResponseRequest"
     )
     assert operation["security"] == [{"HTTPBearer": []}]
+    assert (
+        operation["responses"]["200"]["content"]["application/json"]["schema"]["$ref"]
+        == "#/components/schemas/AssistantResponse"
+    )
 
 
 def test_unknown_api_path_uses_normalized_not_found_error() -> None:

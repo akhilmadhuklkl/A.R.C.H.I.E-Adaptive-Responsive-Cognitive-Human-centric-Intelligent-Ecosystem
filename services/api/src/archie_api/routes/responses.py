@@ -1,26 +1,41 @@
-"""Validated response request boundary without inference dispatch."""
+"""Authenticated response request and local inference boundary."""
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 
 from archie_api.authorization import AuthorizedSession, require_local_session
 from archie_api.schemas.requests import ResponseRequest
-from archie_api.services.responses import InferenceUnavailableError
+from archie_api.schemas.responses import AssistantResponse
+from archie_api.services.responses import (
+    InferenceExecutionError,
+    InferenceTimeoutError,
+    InferenceUnavailableError,
+)
 
 router = APIRouter(prefix="/responses", tags=["responses"])
 _session_dependency = Depends(require_local_session)
 
 
-@router.post("", status_code=status.HTTP_503_SERVICE_UNAVAILABLE)
+@router.post("", response_model=AssistantResponse)
 def create_response(
     request: Request,
     payload: ResponseRequest,
     _session: AuthorizedSession = _session_dependency,
-) -> None:
-    """Validate an authenticated response request without sending it to a model."""
+) -> AssistantResponse:
+    """Return a response through the configured, explicit local inference route."""
     try:
-        request.app.state.response_service.create_response(payload)
+        return request.app.state.response_service.create_response(payload)
     except InferenceUnavailableError as exc:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Inference is not configured for this API process.",
+            detail="The selected inference route is not available.",
+        ) from exc
+    except InferenceTimeoutError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_504_GATEWAY_TIMEOUT,
+            detail="The inference request timed out.",
+        ) from exc
+    except InferenceExecutionError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="The inference service could not complete the request.",
         ) from exc

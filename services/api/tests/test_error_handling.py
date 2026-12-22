@@ -23,6 +23,7 @@ from fastapi.testclient import TestClient
         (429, "rate_limited", True),
         (422, "invalid_request", False),
         (503, "route_unavailable", False),
+        (502, "inference_failed", False),
         (504, "inference_timeout", False),
         (500, "internal_error", False),
     ],

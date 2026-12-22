@@ -22,6 +22,7 @@ _ERRORS: dict[int, tuple[str, str, bool]] = {
     429: ("rate_limited", "Too many requests. Try again later.", True),
     422: ("invalid_request", "The request is invalid.", False),
     503: ("route_unavailable", "The selected inference route is not available.", False),
+    502: ("inference_failed", "The inference service could not complete the request.", False),
     504: ("inference_timeout", "The inference request timed out.", False),
 }
 

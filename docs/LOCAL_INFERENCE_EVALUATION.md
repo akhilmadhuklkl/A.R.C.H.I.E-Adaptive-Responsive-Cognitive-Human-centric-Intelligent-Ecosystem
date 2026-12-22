@@ -2,7 +2,7 @@
 
 ## Status
 
-**Local smoke evaluation completed.** Ollama 0.40.25 was already installed on the workstation. Qwen3 0.6B and Qwen3 1.7B were downloaded for synthetic local tests. After the comparison, the owner chose to keep only the recommended Qwen3 0.6B model installed. Qwen3 1.7B was removed and can be downloaded again for a later comparison if needed. Ollama is the runtime candidate for evaluation, and neither model is selected for production or connected to the A.R.C.H.I.E. API. The response endpoint remains fail-closed with HTTP 503 until runtime integration and the required reviews are complete.
+**Preliminary local smoke evaluation completed.** Ollama 0.40.25 was previously installed and Qwen3 0.6B and 1.7B were tested with synthetic prompts. The owner chose to keep only the recommended Qwen3 0.6B model installed. A bounded, opt-in adapter has since been added to the API. A live authenticated API request returned HTTP 200 with Qwen3 0.6B and synthetic input. Qwen3 1.7B was removed and can be downloaded again later. Neither model is selected for production.
 
 ## Workstation evidence
 
@@ -48,7 +48,7 @@ These are single-prompt smoke observations. They do not establish broad quality,
 2. Run a small synthetic prompt set covering general answers, planning, and code explanation.
 3. Record cold-start time, warm response time, tokens per second, peak memory use, and failure behavior.
 4. Repeat the same test with network access disabled after the model is downloaded.
-5. Confirm the API integration can call only the loopback endpoint, times out safely, and does not silently use a hosted provider.
+5. Confirm the API integration can call only the loopback endpoint, returns a live synthetic answer, times out safely, and does not silently use a hosted provider. The live synthetic API request passed. Verify network-disabled operation separately before making offline-parity claims.
 6. Review the Qwen3 license and Ollama telemetry/cloud settings before any real personal content is used.
 
 ## Decision still needed

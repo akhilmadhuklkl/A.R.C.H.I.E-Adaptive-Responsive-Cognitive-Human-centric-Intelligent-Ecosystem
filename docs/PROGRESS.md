@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Phase 4 Core Backend is underway. P04-01, P04-02, P04-03, P04-07, P04-C02, P04-04, P04-05, and P04-06 are complete under the owner-confirmed local-only v0.1 access boundary. P04-08 request validation is complete at the protected API boundary. P04-09 normalized errors is complete. P04-10 structured logging is complete. P04-11 request correlation IDs is complete. P04-14 repository/service boundaries is complete. P04-17 local API authentication behavior is documented. P04-18 backend security and recovery review and P04-C03 current-boundary privacy review, P04-C04 backend security review, P04-C05 backend acceptance criteria, P04-C06 implementation notes, P04-C07 current-API recovery review, and P04-C08 interim checkpoint evidence are complete. Phase 4 remains in progress.**
+**Phase 4 Core Backend is underway. P04-01 through P04-11, P04-14, P04-16 implementation, P04-17, P04-18, and P04-C02 through P04-C08 are complete for the local-only boundary. Live model and network-disabled verification remain pending. Phase 4 remains in progress.**
 
 ## Completed
 
@@ -46,15 +46,15 @@
 
 ## In progress
 
-- No implementation task is currently in progress. P04-14, P04-17, P04-18, P04-C03, P04-C04, P04-C05, P04-C06, P04-C07, and P04-C08 are complete.
+- P04-16 is complete. The opt-in loopback Ollama adapter passed synthetic timeout/failure tests and a live authenticated Qwen3 0.6B API request. Network-disabled parity validation remains open.
 
 ## Next
 
-- Phase 4 has an interim checkpoint record in `docs/PHASE4_COMPLETION_EVIDENCE.md`, but is not complete. P04-12 database connections and P04-13 migrations are deferred beyond the current v0.1 boundary because app-managed persistent personal memory is excluded. P04-15 remote rate limiting is deferred because the API is loopback-only. Neither item blocks the current Phase 4 scope. P04-16 runtime timeout and retry behavior is the remaining implementation gate. The owner prefers a smaller model first and larger models later. A preliminary synthetic local comparison is recorded in `docs/LOCAL_INFERENCE_EVALUATION.md`. Qwen3 0.6B is the recommended first evaluation baseline, with 1.7B for later comparison. Neither is integrated into the app or selected for production. The owner chose to keep Qwen3 0.6B installed and remove the unused 1.7B model, which can be downloaded again later. Offline network-disabled validation and broader quality testing remain pending.
+- Phase 4 has an interim checkpoint record in `docs/PHASE4_COMPLETION_EVIDENCE.md`, but is not complete. P04-12/P04-13 are deferred because app-managed persistent personal memory is excluded. P04-15 is deferred while loopback-only. P04-16 integrates opt-in Ollama/Qwen3 0.6B with timeout and no automatic retry, and a live authenticated synthetic API request passed. Network-disabled offline parity remains open. The owner prefers a smaller model first and larger models later.
 
 ## Project decisions and history
 
-- The current local-only/no-persistence Phase 4 scope is clarified in `docs/DECISIONS.md`. P04-12/P04-13 and P04-15 are deferred beyond this scope. P04-16 implementation remains open. Ollama/Qwen3 0.6B passed only a preliminary local smoke test. Safe API integration, timeout/retry behavior, broader synthetic quality checks, and an offline network-disabled test remain to be completed. Provider, spending, integration, and agent-permission decisions remain gates for the features they control.
+- The current local-only/no-persistence Phase 4 scope is clarified in `docs/DECISIONS.md`. P04-12/P04-13 and P04-15 remain deferred. P04-16 implementation is complete, with live runtime and network-disabled verification pending. Provider, spending, integration, and agent-permission decisions remain gates for the features they control.
 
 - Owner confirmed browser-based web as the first client, later platforms after it, and online/offline feature parity; native Windows is not needed for the initial client.
 - Owner confirmed a browser-first web UI with a distinctive, creative design and explicitly excluded Streamlit. Current frontend/backend options are being compared in `docs/FRAMEWORK_OPTIONS.md`.

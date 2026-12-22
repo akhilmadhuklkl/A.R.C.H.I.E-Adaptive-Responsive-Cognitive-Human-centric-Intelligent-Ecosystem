@@ -14,7 +14,7 @@ from archie_api.middleware import (
 from archie_api.routes.v1 import router as api_v1_router
 from archie_api.safe_logging import configure_api_logger
 from archie_api.schemas.system import ReadinessChecks, ReadinessResponse
-from archie_api.services.responses import UnconfiguredResponseService
+from archie_api.services.responses import OllamaResponseService, UnconfiguredResponseService
 from archie_api.sessions import InMemorySessionStore
 
 
@@ -29,7 +29,11 @@ def create_app(settings: ApiSettings | None = None) -> FastAPI:
     )
     app.state.settings = app_settings
     app.state.session_store = InMemorySessionStore()
-    app.state.response_service = UnconfiguredResponseService()
+    app.state.response_service = (
+        OllamaResponseService(app_settings)
+        if app_settings.inference_enabled
+        else UnconfiguredResponseService()
+    )
     install_error_handlers(app)
     app.add_middleware(RequestBodyLimitMiddleware)
     app.add_middleware(
@@ -55,7 +59,12 @@ def create_app(settings: ApiSettings | None = None) -> FastAPI:
     @app.get("/ready", response_model=ReadinessResponse, tags=["system"])
     def readiness() -> ReadinessResponse:
         """Report API-process readiness without claiming assistant dependencies."""
-        return ReadinessResponse(checks=ReadinessChecks())
+        inference_check = (
+            ReadinessChecks(inference="configured_unverified")
+            if app_settings.inference_enabled
+            else ReadinessChecks()
+        )
+        return ReadinessResponse(checks=inference_check)
 
     app.include_router(api_v1_router)
     return app

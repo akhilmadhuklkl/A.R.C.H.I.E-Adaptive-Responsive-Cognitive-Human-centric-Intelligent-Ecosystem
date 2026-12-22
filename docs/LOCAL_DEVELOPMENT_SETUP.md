@@ -2,7 +2,7 @@
 
 ## Current status
 
-The repository has its JavaScript and Python manifests and committed lockfiles. The API now has a FastAPI entry point, readiness and versioned status routes, local bearer sessions, request validation, normalized errors, request IDs, structured logging, a fail-closed response service, and a total request-body limit. These boundaries have API tests. The browser application scaffold and assistant capabilities are still pending. The API foundation can be linted, type-checked, and tested, while browser builds and product-level API checks remain pending. This guide describes the current repository state and does not imply that A.R.C.H.I.E. is ready to use.
+The repository has its JavaScript and Python manifests and committed lockfiles. The API now has a FastAPI entry point, readiness and versioned status routes, local bearer sessions, request validation, normalized errors, request IDs, structured logging, and a bounded, opt-in Ollama response service. The default keeps inference disabled. These boundaries have API tests. The browser application scaffold and full assistant capabilities are still pending. This guide describes the current repository state and does not imply that A.R.C.H.I.E. is ready to use.
 
 ## Supported tools
 
@@ -52,7 +52,7 @@ From the repository root, start the local API on loopback with:
 uv run --locked python -m archie_api.run
 ```
 
-The runner reads validated settings from process environment variables and the ignored `services/api/.env` file. Its host is restricted to loopback and its log level, port, and local web origins are validated. Configured `web_origins` are applied to CORS and exact-origin checks for session and state-changing API requests. The API also uses bearer-session authorization, normalized errors, request IDs, content-free structured request logs, and a 128 KiB total body limit for `/api/v1/` requests. `GET /health` returns `{"status":"ok"}` as a process-liveness check. `GET /ready` reports API-process readiness and explicitly shows inference and database as not configured. `GET /api/v1/status` exposes the same scoped readiness summary through the initial versioned route group. It does not claim that assistant capabilities are available. Routes are exercised through FastAPI's in-process test client. A live local HTTP smoke check for `/health` and `/ready` was verified earlier on an isolated temporary port. Body-limit integration and streamed-chunk cases are covered by API tests. No inference request is dispatched.
+The runner reads validated settings from process environment variables and the ignored `services/api/.env` file. Its host is restricted to loopback and its log level, port, local web origins, and optional Ollama settings are validated. Inference is disabled by default. To enable the local Ollama adapter, ensure Ollama is running with the configured model and set `ARCHIE_INFERENCE_ENABLED=true` in the ignored API `.env`. The adapter makes one bounded non-streaming call, has no automatic retry or hosted fallback, and maps timeout, unavailable, and malformed-service outcomes to normalized errors. `GET /ready` reports `configured_unverified` when enabled. This indicates configuration only, not live model readiness. Network-disabled offline operation and broader quality/performance validation remain pending. The API also uses bearer-session authorization, content-free structured request logs, and a 128 KiB total body limit for `/api/v1/` requests.
 
 ## Checks available now
 

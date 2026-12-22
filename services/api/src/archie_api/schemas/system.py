@@ -9,7 +9,7 @@ class ReadinessChecks(BaseModel):
     """Availability of foundations currently implemented by the API."""
 
     configuration: Literal["valid"] = "valid"
-    inference: Literal["not_configured"] = "not_configured"
+    inference: Literal["not_configured", "configured_unverified"] = "not_configured"
     database: Literal["not_configured"] = "not_configured"
 
 

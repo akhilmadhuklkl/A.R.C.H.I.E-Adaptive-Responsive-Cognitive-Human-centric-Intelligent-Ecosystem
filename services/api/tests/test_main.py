@@ -70,3 +70,12 @@ def test_app_uses_injected_settings() -> None:
     app = create_app(settings)
 
     assert app.state.settings is settings
+
+
+def test_enabling_inference_reports_only_that_runtime_is_unverified() -> None:
+    settings = ApiSettings(inference_enabled=True, _env_file=None)  # pyright: ignore[reportCallIssue]
+    client = TestClient(create_app(settings))  # pyright: ignore[reportUnknownMemberType]
+
+    response = client.get("/ready")  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
+
+    assert response.json()["checks"]["inference"] == "configured_unverified"

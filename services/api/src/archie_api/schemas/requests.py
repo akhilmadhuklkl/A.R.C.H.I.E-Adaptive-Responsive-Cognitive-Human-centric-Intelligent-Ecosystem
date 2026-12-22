@@ -12,13 +12,13 @@ RouteMode = Literal[
 
 
 class ResponseRequest(BaseModel):
-    """Validate a response request without dispatching it to an inference route."""
+    """Validate a response request before selected local inference dispatch."""
 
     model_config = ConfigDict(extra="forbid", hide_input_in_errors=True)
 
     prompt: str = Field(min_length=1, max_length=16_384)
     route_mode: RouteMode
-    stream: bool
+    stream: Literal[False]
     client_request_id: str | None = Field(
         default=None,
         min_length=1,

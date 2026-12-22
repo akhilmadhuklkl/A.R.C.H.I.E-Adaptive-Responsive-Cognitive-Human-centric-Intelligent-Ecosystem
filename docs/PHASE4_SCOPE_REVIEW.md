@@ -2,7 +2,7 @@
 
 ## Assessment
 
-**P04-14 repository/service boundaries is complete.** The owner has confirmed local-only, single-user v0.1 access. P04-01, P04-02, P04-03, P04-07, P04-C01, P04-C02, P04-04, P04-05, P04-06, P04-08, and P04-09 are complete. P04-08 attaches the validated request schema to a protected response route and now enforces a 128 KiB total body limit. P04-09 adds normalized errors. P04-10 and P04-11 are complete. P04-14 is complete. It establishes the response application-service seam without selecting an inference runtime. P04-17 is complete for the local-only API authentication behavior. P04-18 completes a bounded review of current backend security and recovery paths. P04-C03 completes the privacy review for the current local-only data boundary. P04-C05 defines measurable acceptance checks for the backend foundation and keeps runtime-dependent release gates open. P04-C04 completes the threat and trust-boundary review for the current implementation. P04-C06 updates implementation notes and local setup guidance to match the current API. P04-C07 reviews current API failures and safe recovery paths. P04-C08 records this checkpoint and its lessons while Phase 4 remains in progress. Remote authentication remains deferred. A cross-phase tracker audit found that every completed task dependency resolves to a completed predecessor. Legacy “Phase entry review” entries are now explicit: P02-01 depends on P01-C08, P03-01 depends on P02-C08, and P04-01 depends on P03-C08. P01-01 is the root task and has no predecessor. P04-08 was returned to In Progress for route integration and is now complete. P04-09, P04-10, and P04-11 are complete. P04-14 is complete. This review does not grant permission for provider use, personal data handling, account access, database storage, or remote deployment.
+**P04-14 and P04-16 are complete.** The API adapter is opt-in, loopback-only, bounded, and has no automatic retries or hosted fallback. A live authenticated synthetic API request passed. Network-disabled operation remains a separate offline-parity verification. Other Phase 4 foundation tasks and current-boundary reviews remain complete. Remote authentication, database work, personal data handling, account access, and deployment remain outside the confirmed scope.
 
 ## Current evidence
 
@@ -41,7 +41,7 @@
 | P04-17 API authentication behavior | Complete | Documented local bearer-session and exact-origin behavior against implemented routes and tests. Remote authentication remains deferred until remote access is selected. |
 | P04-12 database management and P04-13 migrations | Defer | No database is selected, and v0.1 excludes app-managed persistent personal memory. Agree on a concrete data need, retention boundary, and storage design first. |
 | P04-15 exposed-endpoint rate limiting | Defer remote controls | The API is intentionally loopback-only. Select deployment and access controls before claiming protection for a remotely exposed service. |
-| P04-16 timeout/retry defaults | Stage with inference service work | Generic retry principles are documented. Enforced timeouts and runtime-specific retry behavior require a selected inference service. |
+| P04-16 timeout/retry defaults | Implementation complete, environment verification open | Ollama calls use bounded timeouts and output, map unavailable/timeout/failure outcomes, and never automatically retry. Live generation and network-disabled validation remain open. |
 
 ## Follow-up classification
 

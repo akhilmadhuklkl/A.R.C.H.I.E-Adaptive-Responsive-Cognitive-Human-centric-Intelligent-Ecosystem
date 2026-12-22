@@ -2,7 +2,7 @@
 
 ## Scope
 
-The committed examples under `apps/web/.env.example` and `services/api/.env.example` contain non-secret local development values only. They document a proposed interface for the future scaffold. The API scaffold now reads and validates the API variables described below. The web variables remain a future client contract.
+The committed examples under `apps/web/.env.example` and `services/api/.env.example` contain non-secret local development values only. The API reads and validates its server settings. The web variables remain a future client contract.
 
 ## Web client example
 
@@ -10,7 +10,7 @@ The committed examples under `apps/web/.env.example` and `services/api/.env.exam
 
 ## API example
 
-The FastAPI example contains only non-secret settings for the local development server. `ApiSettings` reads process environment variables and `services/api/.env`, with process variables taking priority. It validates the environment name, a loopback-only host, a port from 1024 through 65535, local HTTP(S) web origins, and the log level. The origin list is validated data for later CORS configuration. It does not currently enforce CORS or authorize requests.
+The FastAPI example contains only non-secret settings for the local development server and optional local Ollama inference. `ApiSettings` reads process environment variables and `services/api/.env`, with process variables taking priority. It validates the environment name, loopback-only API and Ollama addresses, a port from 1024 through 65535, local HTTP(S) web origins, the log level, model tag, inference timeout, and output-token bound. Inference remains disabled unless `ARCHIE_INFERENCE_ENABLED=true` is explicitly set. Hosted inference is not configured and there is no fallback.
 
 ## Local use
 
@@ -22,7 +22,7 @@ The FastAPI example contains only non-secret settings for the local development 
 
 ## Intentionally omitted settings
 
-There is no provider key, authentication secret, signing key, database URL, hosted API URL, production origin, model name, or spending configuration in these examples. The owner has not selected a hosted provider, deployment topology, authentication mechanism, model, or monthly spending limit. Add a variable only when the related design and handling requirements are decided.
+There is no provider key, authentication secret, signing key, database URL, hosted API URL, production origin, or spending configuration in these examples. The owner selected Qwen3 0.6B as the first local evaluation model. This is a configurable development baseline, not a production model approval. Add hosted settings only after the related data-handling, credential, and spending requirements are decided.
 
 ## Validation and current status
 
