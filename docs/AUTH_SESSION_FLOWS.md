@@ -2,7 +2,7 @@
 
 ## Status
 
-Phase 2 design proposal for the browser-first application. The final hosting model and authentication provider are not selected. This document distinguishes identity/authentication from the temporary conversation session.
+Owner-confirmed v0.1 boundary for the browser-first application. The API is local-only for one owner, remote access is disabled, and application sessions are temporary and process-local. Remote hosting and sign-in remain future decisions. This document distinguishes identity/authentication from the temporary conversation session.
 
 ## Concepts
 
@@ -12,21 +12,18 @@ Phase 2 design proposal for the browser-first application. The final hosting mod
 
 ## Proposed flows
 
-### Local/offline mode
+### Local v0.1 mode
 
-1. Owner opens the installed/cached browser app and starts or connects to the local A.R.C.H.I.E. service using a deliberately configured local endpoint.
-2. App verifies that the endpoint is the expected local service and reports that processing is local/offline.
-3. No remote login is required only if the design confirms the service is bound to the local device, protected from other local users, and inaccessible from the network.
-4. The app creates an ephemeral application session and a separate temporary conversation session.
-5. Reset clears active conversation context. Closing the app ends the session. Do not claim deletion from OS/browser artifacts unless verified.
+1. The browser app connects to the API on the same device. The API binds only to a loopback interface and does not accept remote network access.
+2. The API accepts browser requests only from explicitly configured local web origins and applies origin checks to state-changing requests.
+3. The single local owner does not create an account or sign in for v0.1. The API represents the owner as a local principal and issues an unpredictable, temporary application-session bearer token.
+4. The browser keeps the bearer token in memory only. It is not written to local storage, URLs, logs, or telemetry.
+5. Application sessions and active conversation state are held in process memory and disappear on expiry, logout, or service restart. Reset clears active conversation context. Do not claim deletion from OS/browser artifacts unless verified.
+6. Online inference remains a separate user-approved route decision. A hosted provider, if approved later, is called by the local API. It does not require making the API remotely reachable.
 
-### Online/remote mode
+### Future remote mode
 
-1. Owner opens the web app and authenticates before accessing a remotely reachable API.
-2. API issues a short-lived, revocable session using secure cookie settings appropriate to the selected deployment. Keep authentication tokens out of browser local storage and URLs.
-3. Each API request is authenticated and checked against the owner/session boundary. Reject expired, invalid, or cross-session requests.
-4. Conversation context stays temporary and is scoped to the active session. A remote model request is sent only through an explicitly approved route with provider handling disclosed.
-5. Logout revokes or expires the application session and clears client-held conversation context. Provider-side request records follow provider terms and are not deleted merely by app logout.
+This mode is outside the v0.1 boundary and requires a new owner decision, hosting design, identity choice, threat review, and privacy review. If later approved, the owner opens the web app and authenticates before accessing a remotely reachable API. 2. API issues a short-lived, revocable session using secure cookie settings appropriate to the selected deployment. Keep authentication tokens out of browser local storage and URLs. 3. Each API request is authenticated and checked against the owner/session boundary. Reject expired, invalid, or cross-session requests. 4. Conversation context stays temporary and is scoped to the active session. A remote model request is sent only through an explicitly approved route with provider handling disclosed. 5. Logout revokes or expires the application session and clears client-held conversation context. Provider-side request records follow provider terms and are not deleted merely by app logout.
 
 ### Mode transition
 
@@ -39,19 +36,18 @@ Phase 2 design proposal for the browser-first application. The final hosting mod
 
 - Generate unpredictable session identifiers and validate them on every request.
 - Use transport encryption for remote service connections.
-- Prefer secure, HttpOnly, SameSite cookies for remote browser sessions after framework and deployment specifics are chosen. Add CSRF protections appropriate to the cookie/API design.
+- Use a bearer token retained only in browser memory for the local v0.1 application session. A future remote browser session needs a separate secure-cookie and CSRF design.
 - Apply origin checks and restrict a local API to the intended local browser origin and loopback interface. Do not assume that a “localhost” service is automatically safe from malicious websites or other local processes.
 - Set idle and absolute expiration values during implementation planning. Their numeric values remain open pending usability and risk review.
 - Clear client-visible context on reset/logout and test browser refresh, tab close, service restart, timeout, and mode-switch behavior.
 - Never log credentials, cookies, access tokens, or conversation text.
 
-## Unresolved decisions
+## Remaining decisions and implementation gates
 
-- Whether local mode needs an app-level lock in addition to OS account access.
-- Whether the remote version is private to one owner and what identity provider is suitable.
-- Idle and absolute session timeouts.
-- How the browser safely discovers/authenticates to a locally running API.
-- Whether session state stays only in browser memory or needs another ephemeral mechanism. Persistent conversation storage is excluded in v0.1.
+- Remote access and identity provider remain undecided and disabled for v0.1.
+- Idle and absolute session timeout defaults must be reviewed before release.
+- Exact local browser-to-API origin and token handling must pass malicious-origin and restart tests.
+- Conversation state placement remains an implementation detail, with persistence excluded from v0.1.
 
 ## Verification cases
 

@@ -2,7 +2,7 @@
 
 ## Status and current boundary
 
-Phase 2 design proposal. v0.1 has one owner, a browser client, and a conversation API. It has no external integrations, automation, persistent memory, or external action tools. Therefore, v0.1 must deny tool and account access because no such permission is defined.
+Owner-confirmed v0.1 boundary. The API is local-only for one owner, with no remote access, external integrations, automation, persistent memory, or external action tools. The local API uses one local-owner principal and denies tool and account access because no such permission is defined. Remote identity and authorization require a later owner decision.
 
 Authentication proves which user/session is making a request. Authorization decides what that authenticated session may do. A valid session does not imply permission to access every data source or take every action.
 
@@ -19,14 +19,14 @@ Authentication proves which user/session is making a request. Authorization deci
 
 ## Capability levels for later phases
 
-| Level | Example | Default confirmation expectation |
-|---|---|---|
-| Conversation only | Use the current prompt and active-session turns. | No external action. v0.1 scope.
-| Local inference | Process the active context on the owner’s device. | Must show local processing state and respect the offline policy.
-| Read integration | Read a defined calendar, message, activity, or repository resource. | Owner must connect the specific service and grant a narrow read scope.
-| Prepare or draft | Produce a proposed event, message, code change, or plan without applying/sending it. | User reviews the result. No implicit write.
-| Consequential write | Send, publish, create, modify, delete, book, purchase, or deploy. | Show target and effect and require the configured explicit confirmation immediately before execution.
-| Scheduled/agent action | An agent or schedule invokes a previously approved capability. | Separate opt-in, bounded scope, expiration/revocation, and auditable execution. Never inherit broad user authority automatically.
+| Level                  | Example                                                                              | Default confirmation expectation                                                                                                  |
+| ---------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| Conversation only      | Use the current prompt and active-session turns.                                     | No external action. v0.1 scope.                                                                                                   |
+| Local inference        | Process the active context on the owner’s device.                                    | Must show local processing state and respect the offline policy.                                                                  |
+| Read integration       | Read a defined calendar, message, activity, or repository resource.                  | Owner must connect the specific service and grant a narrow read scope.                                                            |
+| Prepare or draft       | Produce a proposed event, message, code change, or plan without applying/sending it. | User reviews the result. No implicit write.                                                                                       |
+| Consequential write    | Send, publish, create, modify, delete, book, purchase, or deploy.                    | Show target and effect and require the configured explicit confirmation immediately before execution.                             |
+| Scheduled/agent action | An agent or schedule invokes a previously approved capability.                       | Separate opt-in, bounded scope, expiration/revocation, and auditable execution. Never inherit broad user authority automatically. |
 
 ## Multi-agent authorization boundary
 
@@ -54,6 +54,8 @@ Detailed previews, confirmation binding, execution states, and retry safeguards 
 
 ## v0.1 authorization checks
 
+- Accept application-session credentials only for the local single-owner API. Reject missing, malformed, expired, revoked, or unknown sessions before any conversation operation.
+- Permit browser state-changing requests only from explicitly configured local web origins. Do not expose the API to network interfaces.
 - Requests are limited to active-session conversation and the selected local/online inference route.
 - There is no tool registry exposed to the model and no external action endpoint.
 - A browser request cannot override server-side route, session, or capability policy.

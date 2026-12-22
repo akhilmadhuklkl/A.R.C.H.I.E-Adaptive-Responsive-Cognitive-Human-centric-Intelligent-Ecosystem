@@ -156,3 +156,11 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Reason:** Phase 3 scope review and clean-clone evidence show that repository initialization may continue. They do not establish implementation behavior or close product, provider, deployment, cost, or permission choices.
 - **Boundary:** This governance review does not grant account access, paid use, provider data transfer, remote deployment, or agent/tool permissions.
 - **Evidence:** `docs/PHASE3_SCOPE_REVIEW.md` and `docs/PHASE_GATES.md`.
+
+## 2026-12-22 — Local-only v0.1 access boundary
+
+- **Status:** Confirmed by owner
+- **Decision:** The first browser-based v0.1 uses a single-user API reachable only on the local device, with temporary in-memory application sessions and no remote API access. Remote sign-in and remote deployment are deferred for a later decision.
+- **Context:** The owner selected the local-only, single-user option to unblock identity, session, authorization, and request-validation implementation.
+- **Boundary:** This decision does not select an inference provider or remove the product requirement for online and offline operation. Online inference, if later approved, may be called by the local API under the separate provider, privacy, and cost gates. Remote access remains disabled until its identity, deployment, threat, and privacy decisions are reviewed.
+- **Implementation notes:** Browser-origin protections remain required for the local API. Session expiration values are implementation defaults and must be reviewed before release.

@@ -8,7 +8,7 @@ A.R.C.H.I.E. is a personal AI assistant project inspired by J.A.R.V.I.S. and F.R
 
 🚧 **Development in progress. A.R.C.H.I.E. is not ready for use.**
 
-Product planning, Phase 2 architecture planning, and Phase 3 project initialization are complete. **Phase 4, Core Backend, is underway.** P04-01, P04-02, P04-03, and P04-07 are complete. P04-08 is in progress pending session and authorization decisions. P04-09 remains queued behind it. The API foundation exists, while assistant features remain unimplemented. Architecture and product decisions that require workflow, hardware, provider, deployment, or security evidence remain open and are listed in the project documentation.
+Product planning, Phase 2 architecture planning, and Phase 3 project initialization are complete. **Phase 4, Core Backend, is underway.** P04-01, P04-02, P04-03, P04-07, and P04-C02 are complete. P04-04 is next under the owner-confirmed local-only v0.1 access boundary. P04-08 request-route integration remains in progress, and P04-09 is queued behind it. The API foundation exists, while assistant features remain unimplemented. Architecture and product decisions that require workflow, hardware, provider, deployment, or security evidence remain open and are listed in the project documentation.
 
 ## Repository metadata
 
