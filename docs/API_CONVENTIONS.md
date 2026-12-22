@@ -2,7 +2,7 @@
 
 ## Status
 
-Phase 2 contract draft for the browser client and FastAPI boundary. Endpoint paths and transport are proposed and must be validated when local-service discovery, authentication, and hosting are selected. No provider-specific schema is exposed to the client.
+Phase 2 contract draft for the browser client and FastAPI boundary. `/api/v1/status` is implemented as the initial versioned route and reports API-process readiness only. The remaining endpoint paths and transport are proposals that must be validated when local-service discovery, authentication, and hosting are selected. No provider-specific schema is exposed to the client.
 
 ## General conventions
 
@@ -17,13 +17,13 @@ Phase 2 contract draft for the browser client and FastAPI boundary. Endpoint pat
 
 ## Proposed endpoints
 
-| Method and path | Purpose | Notes |
-|---|---|---|
-| `GET /api/v1/status` | Return application readiness and available route capability summary. | No prompts, secrets, or detailed environment paths. Report local/hosted readiness separately.
-| `POST /api/v1/conversations` | Start an ephemeral conversation session. | Returns random conversation ID and expiry/state. No persistent record.
-| `POST /api/v1/conversations/{conversation_id}/responses` | Submit a user turn and receive a response. | Body includes prompt, explicit route mode, and response options. Server checks session ownership and route policy.
-| `DELETE /api/v1/conversations/{conversation_id}` | Reset and invalidate active context. | Idempotent from the client’s perspective; response confirms application state was cleared. Does not claim provider-side deletion.
-| `POST /api/v1/requests/{request_id}/cancel` | Request cancellation of an active response. | Returns accepted/unknown state. Does not claim provider work stopped unless verified.
+| Method and path                                          | Purpose                                     | Notes                                                                                                                                                                    |
+| -------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `GET /api/v1/status`                                     | Return API-process readiness summary.       | Implemented. Does not report provider or database readiness and does not claim assistant capabilities are available. No prompts, secrets, or detailed environment paths. |
+| `POST /api/v1/conversations`                             | Start an ephemeral conversation session.    | Returns random conversation ID and expiry/state. No persistent record.                                                                                                   |
+| `POST /api/v1/conversations/{conversation_id}/responses` | Submit a user turn and receive a response.  | Body includes prompt, explicit route mode, and response options. Server checks session ownership and route policy.                                                       |
+| `DELETE /api/v1/conversations/{conversation_id}`         | Reset and invalidate active context.        | Idempotent from the client’s perspective; response confirms application state was cleared. Does not claim provider-side deletion.                                        |
+| `POST /api/v1/requests/{request_id}/cancel`              | Request cancellation of an active response. | Returns accepted/unknown state. Does not claim provider work stopped unless verified.                                                                                    |
 
 ## Request shape (proposal)
 
@@ -74,18 +74,18 @@ Keep messages user-safe and actionable. Do not return prompt content, credential
 
 ## Error code and HTTP mapping
 
-| HTTP | Code | Meaning/recovery |
-|---|---|---|
-| 400 | `invalid_request` | Missing or invalid fields. Client may correct the request.
-| 401 | `authentication_required` | Missing/expired authentication for a deployment that requires it.
-| 403 | `permission_denied` | Session lacks permission for route/capability. Do not retry unchanged.
-| 404 | `conversation_not_found` | Unknown, expired, reset, or session-mismatched conversation. Start a new conversation.
-| 409 | `request_state_conflict` | Request already terminal or conflicting state. Fetch/reconcile state before retry.
-| 413 | `request_too_large` | Context exceeds configured limits. Reduce prompt or begin a new conversation.
-| 429 | `rate_limited` | Request limit reached. Return `Retry-After` when safe.
-| 503 | `route_unavailable` | Selected local/hosted route is not ready. Do not switch route silently.
-| 504 | `inference_timeout` | Request timed out. Outcome may be unknown if dispatch occurred; avoid blind duplicate submission.
-| 500 | `internal_error` | Unexpected failure. Return generic message and request ID only.
+| HTTP | Code                      | Meaning/recovery                                                                                  |
+| ---- | ------------------------- | ------------------------------------------------------------------------------------------------- |
+| 400  | `invalid_request`         | Missing or invalid fields. Client may correct the request.                                        |
+| 401  | `authentication_required` | Missing/expired authentication for a deployment that requires it.                                 |
+| 403  | `permission_denied`       | Session lacks permission for route/capability. Do not retry unchanged.                            |
+| 404  | `conversation_not_found`  | Unknown, expired, reset, or session-mismatched conversation. Start a new conversation.            |
+| 409  | `request_state_conflict`  | Request already terminal or conflicting state. Fetch/reconcile state before retry.                |
+| 413  | `request_too_large`       | Context exceeds configured limits. Reduce prompt or begin a new conversation.                     |
+| 429  | `rate_limited`            | Request limit reached. Return `Retry-After` when safe.                                            |
+| 503  | `route_unavailable`       | Selected local/hosted route is not ready. Do not switch route silently.                           |
+| 504  | `inference_timeout`       | Request timed out. Outcome may be unknown if dispatch occurred; avoid blind duplicate submission. |
+| 500  | `internal_error`          | Unexpected failure. Return generic message and request ID only.                                   |
 
 ## Security and privacy requirements
 

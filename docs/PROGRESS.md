@@ -2,13 +2,14 @@
 
 ## Current stage
 
-**Phase 4 Core Backend is underway. P04-01, P04-02, and P04-03 are complete. P04-07 is the next ready task.**
+**Phase 4 Core Backend is underway. P04-01, P04-02, P04-03, and P04-07 are complete. P04-08 is the next ready task.**
 
 ## Completed
 
 - Completed Phase 4 task P04-01 by adding the FastAPI entry point, a process health route, two API tests, and documented local startup in `services/api/src/archie_api` and `docs/LOCAL_DEVELOPMENT_SETUP.md`. Ruff, pytest, and Pyright pass. Live loopback verification was later completed successfully on an isolated temporary port.
 - Completed Phase 4 task P04-02 by adding Pydantic Settings 2.16.4, loading process environment and the ignored API .env file, validating loopback hosts, port bounds, local web origins, environment, and log level, and documenting that origins are not yet CORS enforcement. The frozen lockfile is updated and validated; all 22 API tests, Ruff, and Pyright pass.
 - Completed Phase 4 task P04-03 by keeping `/health` as process liveness and adding `/ready` with explicit API-process scope, valid configuration, and inference/database marked not configured. In-process route and OpenAPI tests pass. A live loopback smoke check passed on an isolated temporary port. `/health` returned `{"status":"ok"}` and `/ready` reported API-process readiness with inference and database not configured.
+- Completed Phase 4 task P04-07 by adding the `/api/v1` route group and `GET /api/v1/status`, extracting shared system response schemas, preserving `/health` and `/ready`, and testing versioned status and OpenAPI registration. All 24 API tests, Ruff, Pyright, and live smoke checks pass.
 - Completed Phase 4 review task P04-C01 in docs/PHASE4_SCOPE_REVIEW.md, reconciling phase status and identifying which backend tasks can proceed versus which need owner decisions or later security/privacy gates. At review time P04-03 was ready; its live loopback smoke check has since passed and is recorded in the P04-03 evidence.
 
 - Completed P03-C08 by consolidating Phase 3 evidence, lessons, remaining follow-up gates, and a bounded transition recommendation in [PHASE3_COMPLETION_EVIDENCE.md](PHASE3_COMPLETION_EVIDENCE.md). All 26 Phase 3 initialization tasks are complete, with no product-readiness claim.
@@ -42,11 +43,11 @@
 
 ## In progress
 
-- P04-01, P04-02, P04-03, and P04-C01 are complete. No Phase 4 task is currently active. The external loopback HTTP smoke check passed on an isolated temporary port.
+- P04-01, P04-02, P04-03, P04-07, and P04-C01 are complete. No Phase 4 task is currently active.
 
 ## Next
 
-- Begin Phase 4 task P04-07, establishing versioned API paths and route registration while preserving the current health endpoints.
+- Begin Phase 4 task P04-08, adding request validation against the provider-neutral API contract using synthetic inputs.
 
 - Resolve identity, authentication, and session decisions before the corresponding later tasks. Provider, local inference, spending, deployment, integration, and agent-permission decisions remain gates for the features they control.
 - Owner confirmed browser-based web as the first client, later platforms after it, and online/offline feature parity; native Windows is not needed for the initial client.
