@@ -21,6 +21,8 @@ Phase 3 repository, dependency, CI, tracker, and developer-setup privacy impacts
 
 Phase 2 architecture-specific security threats, boundaries, priorities, and verification gates are recorded in [`PHASE2_SECURITY_REVIEW.md`](PHASE2_SECURITY_REVIEW.md).
 
+Phase 3 repository and developer-pipeline threats, current controls, residual risks, and follow-up gates are recorded in [`PHASE3_SECURITY_REVIEW.md`](PHASE3_SECURITY_REVIEW.md). This is a setup-stage review and does not establish application security.
+
 ## v0.1 privacy impact review
 
 **Status:** Draft planning review for the owner-confirmed desktop or web conversation. Revisit after the client, deployment, and model provider are selected.
