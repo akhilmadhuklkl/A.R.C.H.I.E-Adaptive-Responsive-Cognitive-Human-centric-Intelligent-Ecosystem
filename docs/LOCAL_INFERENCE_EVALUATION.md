@@ -15,9 +15,11 @@ A read-only Windows hardware inventory on 2026-12-22 reported:
 
 This is enough to justify a small-model evaluation. It does not establish expected speed, available VRAM under normal use, or acceptable response quality. Laptop power, cooling, currently available memory, context length, quantization, and other running applications can change results.
 
-## Suggested first experiment
+## Owner preference and suggested sequence
 
-Use Ollama as a local-only evaluation runtime, then test `qwen3:4b` as an initial candidate. The Ollama model page lists the Q4_K_M package at about 2.5 GB and Apache 2.0 licensing. This is the download size, not the full runtime memory requirement. Begin with a short context and one request at a time. If it is too slow or exceeds available memory, compare a smaller local model before rejecting local inference.
+The owner wants to begin with a smaller model for testing and leave larger models for later. Record this as a small-model-first evaluation preference. It does not select Ollama or authorize installing software or downloading a model.
+
+If the owner approves a local evaluation, use Ollama as the candidate runtime and start with `qwen3:1.7b`. The Ollama model listing shows a Q4_K_M download of about 1.4 GB and Apache 2.0 licensing. If even smaller is desired or performance is poor, compare `qwen3:0.6b` at about 523 MB. These are package sizes, not full runtime memory requirements. Start with short context and one request at a time. Compare the 4B and larger models only in a later evaluation stage.
 
 Ollama provides a Windows application with NVIDIA support and serves its local API on `http://localhost:11434`. Its documentation says prompts and responses are not sent back when running locally. For a privacy-focused evaluation, disable cloud features and verify the process binds only to loopback. A model must be downloaded once while online. An already-downloaded model can then be tested offline.
 
@@ -25,7 +27,9 @@ Sources checked 2026-12-22:
 
 - [Ollama Windows documentation](https://github.com/ollama/ollama/blob/main/docs/windows.mdx)
 - [Ollama local FAQ](https://docs.ollama.com/faq)
-- [Ollama Qwen3 4B model listing](https://ollama.com/library/qwen3:4b)
+- [Ollama Qwen3 1.7B model listing](https://ollama.com/library/qwen3:1.7b)
+- [Ollama Qwen3 0.6B model listing](https://ollama.com/library/qwen3:0.6b)
+- [Ollama Qwen3 4B model listing for later comparison](https://ollama.com/library/qwen3:4b)
 
 ## What the evaluation should measure
 
@@ -38,6 +42,6 @@ Sources checked 2026-12-22:
 
 ## Decision still needed
 
-The owner should approve or decline **installing Ollama and downloading the Qwen3 4B evaluation model**. This would be a local evaluation only, with no paid provider and no real personal content. If approved, implementation should keep the runtime disabled from A.R.C.H.I.E. until synthetic-data evaluation and privacy/security/recovery checks pass.
+The owner should approve or decline **installing Ollama and downloading the Qwen3 1.7B evaluation model**. This would be a local evaluation only, with no paid provider and no real personal content. If approved, implementation should keep the runtime disabled from A.R.C.H.I.E. until synthetic-data evaluation and privacy/security/recovery checks pass.
 
 If the owner prefers not to install yet, the API can remain safely unavailable for inference. The database and remote rate-limiting tasks remain deferred outside the currently confirmed no-persistence, loopback-only v0.1 boundary.
