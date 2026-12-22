@@ -82,6 +82,12 @@ The predecessor inputs and Phase 3 dependencies were reviewed in [`PHASE3_SCOPE_
 
 Open decisions remain specific gates rather than general blockers. Phase 4 may begin with P04-01, limited to initializing the FastAPI application entry point without a provider, database, external account, deployment, or personal conversation data. P04-02 may add validated non-secret development settings. The representative workflow and supported environment must be defined before final interface/compatibility acceptance. Provider and spending decisions are required before hosted or paid use. Local runtime and hardware evidence are required before offline inference or parity claims. Authentication and local-origin protections are required before enabling local inference in a browser. Concrete workflows and permission reviews are required before connecting services or enabling agent/tool execution. No release-readiness or full-feature parity claim is made by this exit review.
 
+## Phase 4 Core Backend scope review
+
+Current scope, dependencies, and verification follow-ups are recorded in [`PHASE4_SCOPE_REVIEW.md`](PHASE4_SCOPE_REVIEW.md). **P04-01 and P04-02 are complete, and P04-03 is ready.** The tracker reports 3 of 26 Phase 4 tasks complete and 81 of 390 project tasks complete after P04-C01. No task is currently marked blocked.
+
+P04-03 can proceed with separate process-liveness and readiness semantics. A live loopback HTTP smoke check remains unverified because requests from the managed environment timed out, so attempt it as part of P04-03 when the local server is reachable. Identity, authentication, session, database, migration, remote-exposure, provider, and personal-data work remain behind the owner decisions and privacy/security gates that control them. Root-doc CI formatting and automated secret/dependency scanning remain follow-ups before broader release use.
+
 ## Review rule
 
 Update this checklist when scope, data flow, deployment exposure, integrations, or device targets change. A phase gate records evidence and unresolved dependencies. It does not imply that a future phase is implemented or released.

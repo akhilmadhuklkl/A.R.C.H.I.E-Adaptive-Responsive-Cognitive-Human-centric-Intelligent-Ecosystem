@@ -106,7 +106,7 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Repository name:** `A.R.C.H.I.E-Adaptive-Responsive-Cognitive-Human-centric-Intelligent-Ecosystem`
 - **Visibility and default branch:** Public, `main`
 - **License:** MIT, confirmed by the project owner and added in `LICENSE`.
-- **Project status:** Phase 2 architecture planning is complete; Phase 3 project initialization is in progress; product implementation has not started.
+- **Project status:** Historical status at repository confirmation. The current status is Phase 4 Core Backend, with P04-01 and P04-02 complete and P04-03 next. See `README.md` and `docs/PROGRESS.md`.
 - **Boundary:** This confirms repository identity and current project metadata. It does not select a license, provider, spending limit, deployment topology, or production readiness status.
 
 ## 2026-12-20 — MIT license selected
