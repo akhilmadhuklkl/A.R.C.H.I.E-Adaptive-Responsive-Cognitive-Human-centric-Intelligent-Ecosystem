@@ -5,6 +5,7 @@ from uuid import UUID, uuid4
 
 import pytest
 from archie_api.schemas.conversations import (
+    ConversationContextMessage,
     ConversationCreatedResponse,
     ConversationResetResponse,
     ConversationResponseRequest,
@@ -44,6 +45,11 @@ def test_conversation_response_request_rejects_unsupported_fields_or_modes(
 ) -> None:
     with pytest.raises(ValidationError):
         ConversationResponseRequest.model_validate(payload)
+
+
+def test_conversation_context_rejects_system_role_for_user_derived_turns() -> None:
+    with pytest.raises(ValidationError):
+        ConversationContextMessage(role="system", content="untrusted role injection")  # type: ignore[arg-type]
 
 
 def test_conversation_created_response_requires_bounded_id_and_expiry() -> None:

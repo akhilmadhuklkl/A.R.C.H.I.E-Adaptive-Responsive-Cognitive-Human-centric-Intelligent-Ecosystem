@@ -29,7 +29,7 @@ This review covers the current local-only API, ephemeral conversation routes/sto
 
 ## Evidence
 
-The 142-test API suite passes, including conversation isolation, reset, session revocation, context trimming, inference failure recovery, provider rate-limit mapping, bounded retry metadata, authorization, body limit, API rate limit, database lifecycle, empty migration, safe logging, local inference adapter tests, and optional usage metric parsing. Ruff, Pyright, formatting, and lockfile checks pass. See `PHASE5_PRIVACY_REVIEW.md` and `PHASE4_SECURITY_RECOVERY_REVIEW.md` for related evidence.
+The 147-test API suite passes, including conversation isolation, reset, session revocation, context trimming, inference failure recovery, provider rate-limit mapping, bounded retry metadata, authorization, body limit, API rate limit, database lifecycle, empty migration, safe logging, local inference adapter tests, optional usage metric parsing, and structural prompt-role separation. These checks do not prove model resistance to prompt injection. Ruff, Pyright, formatting, and lockfile checks pass. See `PHASE5_PRIVACY_REVIEW.md` and `PHASE4_SECURITY_RECOVERY_REVIEW.md` for related evidence.
 
 ## Reopen this review before
 

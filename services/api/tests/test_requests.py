@@ -53,6 +53,21 @@ def test_response_request_rejects_unknown_fields() -> None:
         )
 
 
+@pytest.mark.parametrize("field", ["messages", "system", "system_prompt"])
+def test_response_request_rejects_client_supplied_instruction_or_history_fields(
+    field: str,
+) -> None:
+    with pytest.raises(ValidationError):
+        ResponseRequest.model_validate(
+            {
+                "prompt": "synthetic test prompt",
+                "route_mode": "offline_local",
+                "stream": False,
+                field: "client content cannot define trusted instructions",
+            }
+        )
+
+
 def test_response_request_preserves_nonblank_prompt() -> None:
     request = ResponseRequest(
         prompt="  synthetic test prompt  ",
