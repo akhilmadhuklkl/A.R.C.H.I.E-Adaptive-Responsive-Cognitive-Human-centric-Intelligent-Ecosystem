@@ -12,15 +12,19 @@ Record decisions here with context, options considered, outcome, and date. Use a
 
 The product direction and v0.1 boundary have owner confirmation. The items below remain open and are intentionally not treated as blockers to continued product planning. The project owner decides product preferences. Technical feasibility and current provider or platform terms must be researched when a concrete option is proposed.
 
-| Decision | Current state | Decision owner | Close when |
-|---|---|---|---|
-| v0.1 workflow and supported client | Desktop/web conversation using active-conversation context is confirmed. The initial end-to-end workflow and browser versus native desktop choice remain open. | Project owner, with implementation feasibility review | Before architecture and interface implementation are selected. |
-| Model provider and data handling | No provider selected. Active conversation text may be processed by the selected provider. | Project owner after privacy, capability, terms, and cost review | Before sending real personal context to a provider. |
-| Deployment and access control | No deployment model or authentication choice selected. | Project owner after threat and operational review | Before any remotely accessible deployment. |
-| Numeric quality and operating limits | Owner confirmed online and offline operation are both required, and no monthly spending limit is set for now. Offline feature boundaries and response-time/availability targets remain open. Draft test checks exist in `docs/ACCEPTANCE.md`. | Project owner after architecture options and baseline/cost review | Define offline scope during architecture; discuss spending limit before enabling paid services; set quality targets before release acceptance. |
-| Accessibility needs and supported environment | Inclusive defaults are documented. Specific accessibility needs, browsers, and OS support remain to be confirmed. | Project owner for needs, implementation team for compatibility evidence | Before selecting the client and release test matrix. |
-| Later service workflows | Apps are recorded in `docs/INTEGRATIONS.md`; workflows and permissions are not selected. | Project owner | When a later increment is planned. |
-| Repository license | MIT selected and added to `LICENSE`. | Project owner | Closed by owner confirmation; selected for broad reuse with copyright/license notice retention. |
+| Decision                                               | Current state                                                                                                                                                                                                   | Decision owner                                                                 | Close when                                                                                                                                                           |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Representative v0.1 workflow and supported environment | Browser-based web client is confirmed. Native Windows is not needed for the initial client. The concrete conversation workflow, browser/OS support matrix, and specific accessibility needs remain open.        | Project owner for workflow and needs, with implementation compatibility review | Before detailed interface behavior and release compatibility criteria are finalized.                                                                                 |
+| Model provider and data handling                       | No hosted provider is selected. Ollama is only a local-runtime candidate for evaluation. Active conversation text may be processed by a selected provider.                                                      | Project owner after privacy, capability, terms, cost, and hardware review      | Before configuring a hosted provider or sending real personal context; choose and validate a local runtime/model before offline inference implementation.            |
+| Deployment and access control                          | No deployment topology or authentication choice is selected.                                                                                                                                                    | Project owner after threat and operational review                              | Before any remotely accessible deployment.                                                                                                                           |
+| Spending and operating limits                          | No monthly spending limit is set for now. This is not authorization for paid use. Offline feature boundaries and response-time/availability targets also remain open. Draft checks are in `docs/ACCEPTANCE.md`. | Project owner, informed by implementation baseline and cost review             | Discuss a spending limit before enabling paid services; define offline scope before inference implementation; set numeric quality targets before release acceptance. |
+| Later service workflows and permissions                | Gmail, Google Calendar, WhatsApp, Instagram, X, Spotify, Strava, Zomato, and BookMyShow are recorded as future targets. No workflow, account scope, or write action is selected.                                | Project owner, with API/privacy/security feasibility review                    | Before planning or implementing each specific integration.                                                                                                           |
+| Multi-agent roles and delegated permissions            | Future orchestration is an architectural direction. Roles, runtime/framework, delegation, evaluations, and permitted actions are not selected.                                                                  | Project owner with security and implementation review                          | Before agent orchestration or consequential tool execution is implemented.                                                                                           |
+
+### Closed decisions
+
+- **Repository license:** MIT was selected by the owner and added to `LICENSE`. Third-party packages, models, and assets retain their own license terms.
+- **Initial client direction and framework baseline:** Browser-first web, no native Windows app requirement for the first client, Next.js/React/TypeScript, and FastAPI/Python are recorded in the dated decisions below. Provider, hosting, authentication, database, and offline parity remain separate decisions.
 
 ## 2026-12-20 — Open decisions review
 
@@ -66,20 +70,17 @@ The product direction and v0.1 boundary have owner confirmation. The items below
 - **Decision:** Record Gmail, Google Calendar, WhatsApp, Instagram, and X (Twitter) as services the owner uses. Also record Spotify, Strava, Zomato, and BookMyShow as frequently used apps for later workflow discussions. Other social media services can be added later.
 - **Boundary:** Specific workflows, API feasibility, permissions, and write actions remain to be defined. These services are outside the v0.1 scope and may be added to planning at any stage.
 
-
 ## 2026-12-20 — Browser-first client and online/offline feature parity
 
 - **Status:** Confirmed by owner for product direction
 - **Decision:** Build the first client as a browser-based web app. Consider mobile, tablet, watch, and other platforms later. The owner requires all assistant functionality to work both online and offline. A native Windows app is not needed for the initial client.
 - **Boundary:** Feature parity is a requirement, not yet a validated implementation design. Local models, local data needs, device resource limits, and the behavior of live third-party services without connectivity must be designed and tested. No external account integration or paid service is selected by this decision.
 
-
 ## 2026-12-20 — Web UI and framework constraints
 
 - **Status:** Confirmed by owner for planning
 - **Decision:** Build the first client as a browser-based web app with a distinctive, creative UI. Do not use Streamlit.
 - **Boundary:** Frontend and backend frameworks remain unselected pending an options comparison that includes the offline feature-parity requirement, accessibility, maintenance, security, and cost. Recheck stable versions when implementation begins.
-
 
 ## 2026-12-20 — Initial web/backend framework selection
 
@@ -88,14 +89,12 @@ The product direction and v0.1 boundary have owner confirmation. The items below
 - **Reason:** Current stable release activity and ecosystem adoption, custom UI flexibility, and a separate Python API that can be evaluated for local inference support.
 - **Boundary:** This does not select hosting, a model provider, a local inference engine, or paid infrastructure. Full offline feature parity still requires separate design and verification. Recheck stable versions and security advisories before implementation.
 
-
 ## 2026-12-20 — Local inference runtime candidate
 
 - **Status:** Recommended for evaluation, not selected for production
 - **Recommendation:** Evaluate Ollama as the first local inference runtime candidate on the Windows development computer, behind the FastAPI boundary.
 - **Reason:** Documented Windows local operation and API access align with the browser/FastAPI design and online/offline requirement.
 - **Boundary:** No model or hosted provider selected. Verify machine resources, offline behavior, local endpoint security, model licensing, privacy, quality, and latency. Paid hosted API use requires a separate cost decision.
-
 
 Architecture choices, alternatives, consequences, and open items are consolidated in [`ARCHITECTURE_DECISION_RECORD.md`](ARCHITECTURE_DECISION_RECORD.md).
 
@@ -149,3 +148,11 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Reason:** Frozen lockfile checks passed for both package managers. Pyright 1.1.414 launches on the managed Windows workstation. Windows Application Control blocked native extensions from the mypy 2.5.0 wheel and its dependencies, including after trying the supported interpreted source installation path, so Pyright avoids that workstation-specific native dependency.
 - **Boundary:** API and web source trees are still pending, so complete application builds and source checks remain future scaffold validation. No inference provider, database, integration, authentication, hosting, or paid service was selected.
 - **Evidence:** `docs/DEPENDENCY_MANAGEMENT.md`, `docs/TYPE_CHECK_CONFIGURATION.md`, `pnpm-lock.yaml`, and `uv.lock`.
+
+## 2026-12-22 — Phase 3 decisions and open questions reviewed
+
+- **Status:** Project-initialization governance review recorded
+- **Decision:** Keep the confirmed browser-first client, selected initial stack, and MIT license out of the unresolved-decision list. Retain workflow/environment, provider/data handling, deployment/access control, spending and operating limits, service workflows, and future agent roles as open decisions with named owners and closure points.
+- **Reason:** Phase 3 scope review and clean-clone evidence show that repository initialization may continue. They do not establish implementation behavior or close product, provider, deployment, cost, or permission choices.
+- **Boundary:** This governance review does not grant account access, paid use, provider data transfer, remote deployment, or agent/tool permissions.
+- **Evidence:** `docs/PHASE3_SCOPE_REVIEW.md` and `docs/PHASE_GATES.md`.
