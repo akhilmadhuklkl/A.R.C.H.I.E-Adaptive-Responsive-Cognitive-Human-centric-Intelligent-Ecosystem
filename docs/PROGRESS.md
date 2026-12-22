@@ -84,3 +84,4 @@ Phase 3 — Project initialization
 - Added frontend and API dependency manifests and generated frozen pnpm/uv lockfiles. Dependency selection and reproducible install commands are documented in `docs/DEPENDENCY_MANAGEMENT.md`; lockfiles validate, while a full clean install/build remains for scaffold verification.
 - Added `.github/pull_request_template.md` with sections for change summary, related work, validation, privacy/security impact, and reviewer notes.
 - Added GitHub bug and feature request issue forms under `.github/ISSUE_TEMPLATE`, with prompts for reproduction or acceptance examples and reminders to omit sensitive information.
+- Added `.github/workflows/web-ci.yml` to install frozen pnpm dependencies and lint the web app on pushes and pull requests. The Next.js build runs once the planned app scaffold exists and is explicitly deferred before that point.
