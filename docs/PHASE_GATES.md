@@ -90,7 +90,7 @@ The local API includes health/readiness, versioned status, process-local session
 
 ## Phase 5 Assistant Intelligence scope review
 
-The scope and dependency review is recorded in [`PHASE5_SCOPE_REVIEW.md`](PHASE5_SCOPE_REVIEW.md). Earlier Phase 5 planning and local inference groundwork preceded clear communication that Phase 4 was still open. Phase 4 is now complete for its recorded boundary. The tracker records nine Phase 5 tasks complete, including the P05-C03 privacy review, P05-C04 security review, P05-C05 acceptance criteria, P05-C06 implementation notes reconciliation, and P05-C07 failure/recovery review. P05-C08 completion evidence and lessons is next. Offline-parity verification remains required before parity claims or real personal-content use.
+The scope, dependency review, and governance completion evidence are recorded in [`PHASE5_SCOPE_REVIEW.md`](PHASE5_SCOPE_REVIEW.md) and [`PHASE5_COMPLETION_EVIDENCE.md`](PHASE5_COMPLETION_EVIDENCE.md). Phase 4 is complete for its recorded boundary. Ten of 26 Phase 5 tracker tasks are complete, including P05-01, P05-02, and P05-C01 through P05-C08. Sixteen implementation/release tasks remain open, so Phase 5 is still in progress. P05-04 is the next recommended local contract task. P05-03 remains gated on hosted-provider selection and review. Offline-parity verification remains required before parity claims or real personal-content use.
 
 ## Review rule
 
