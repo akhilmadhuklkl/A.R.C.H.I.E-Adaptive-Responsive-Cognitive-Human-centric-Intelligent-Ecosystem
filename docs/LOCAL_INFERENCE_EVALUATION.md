@@ -2,7 +2,7 @@
 
 ## Status
 
-**Recommendation only.** Ollama is the first local-runtime candidate to evaluate. Neither Ollama nor a model is selected for production or connected to the API. No installer or model has been downloaded as part of this review. The response endpoint remains fail-closed with HTTP 503 until a runtime is approved and implementation/reviews are complete.
+**Local smoke evaluation completed.** Ollama 0.40.25 was already installed on the workstation. Qwen3 0.6B and Qwen3 1.7B were downloaded for synthetic local tests. Ollama is the runtime candidate for evaluation, and neither model is selected for production or connected to the A.R.C.H.I.E. API. The response endpoint remains fail-closed with HTTP 503 until runtime integration and the required reviews are complete.
 
 ## Workstation evidence
 
@@ -19,7 +19,7 @@ This is enough to justify a small-model evaluation. It does not establish expect
 
 The owner wants to begin with a smaller model for testing and leave larger models for later. Record this as a small-model-first evaluation preference. It does not select Ollama or authorize installing software or downloading a model.
 
-If the owner approves a local evaluation, use Ollama as the candidate runtime and start with `qwen3:1.7b`. The Ollama model listing shows a Q4_K_M download of about 1.4 GB and Apache 2.0 licensing. If even smaller is desired or performance is poor, compare `qwen3:0.6b` at about 523 MB. These are package sizes, not full runtime memory requirements. Start with short context and one request at a time. Compare the 4B and larger models only in a later evaluation stage.
+Following the owner’s small-model-first preference, the recommended first test candidate is `qwen3:0.6b`, with a Q4_K_M download of about 523 MB and Apache 2.0 licensing. `qwen3:1.7b` at about 1.4 GB is the next comparison. These are package sizes, not full runtime memory requirements. Start with short context and one request at a time. Compare 4B and larger models only in a later evaluation stage.
 
 Ollama provides a Windows application with NVIDIA support and serves its local API on `http://localhost:11434`. Its documentation says prompts and responses are not sent back when running locally. For a privacy-focused evaluation, disable cloud features and verify the process binds only to loopback. A model must be downloaded once while online. An already-downloaded model can then be tested offline.
 
@@ -30,6 +30,17 @@ Sources checked 2026-12-22:
 - [Ollama Qwen3 1.7B model listing](https://ollama.com/library/qwen3:1.7b)
 - [Ollama Qwen3 0.6B model listing](https://ollama.com/library/qwen3:0.6b)
 - [Ollama Qwen3 4B model listing for later comparison](https://ollama.com/library/qwen3:4b)
+
+## Preliminary synthetic smoke results
+
+Both models answered a simple, non-personal task-versus-project prompt locally with thinking disabled and a 2,048-token context limit. They were run on the same machine and reported 100% GPU placement by `ollama ps`.
+
+| Model      | Download size |          One-prompt elapsed time |                       Generation rate | Result                                                                                                                                     |
+| ---------- | ------------: | -------------------------------: | ------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Qwen3 0.6B |  About 523 MB |                     3.25 seconds |            About 164.54 tokens/second | Completed a concise, relevant one-sentence answer.                                                                                         |
+| Qwen3 1.7B |  About 1.4 GB | 9.87 seconds on a later warm run | About 42.92 tokens/second on that run | Completed a concise, relevant one-sentence answer. An earlier run took 42.08 seconds, so startup/runtime variation needs more measurement. |
+
+These are single-prompt smoke observations. They do not establish broad quality, sustained speed, offline behavior with network disabled, heat/power impact, or production readiness. The 0.6B result makes it the better first evaluation baseline for the requested small-model-first approach. The 1.7B model remains a useful later comparison if answer quality proves insufficient.
 
 ## What the evaluation should measure
 
@@ -42,6 +53,4 @@ Sources checked 2026-12-22:
 
 ## Decision still needed
 
-The owner should approve or decline **installing Ollama and downloading the Qwen3 1.7B evaluation model**. This would be a local evaluation only, with no paid provider and no real personal content. If approved, implementation should keep the runtime disabled from A.R.C.H.I.E. until synthetic-data evaluation and privacy/security/recovery checks pass.
-
-If the owner prefers not to install yet, the API can remain safely unavailable for inference. The database and remote rate-limiting tasks remain deferred outside the currently confirmed no-persistence, loopback-only v0.1 boundary.
+The recommended next evaluation step is a broader synthetic prompt set, a repeatable cold/warm timing run, and an offline test with network access disabled. No personal content has been used, and no paid provider was involved. Do not connect either model to the A.R.C.H.I.E. API until runtime integration, privacy/security/recovery review, and timeout behavior are implemented and verified. The database and remote rate-limiting tasks remain deferred outside the currently confirmed no-persistence, loopback-only v0.1 boundary.

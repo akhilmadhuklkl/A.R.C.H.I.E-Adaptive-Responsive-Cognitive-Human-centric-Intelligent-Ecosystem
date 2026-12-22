@@ -50,7 +50,7 @@
 
 ## Next
 
-- Phase 4 has an interim checkpoint record in `docs/PHASE4_COMPLETION_EVIDENCE.md`, but is not complete. P04-12 database connections and P04-13 migrations are deferred beyond the current v0.1 boundary because app-managed persistent personal memory is excluded. P04-15 remote rate limiting is deferred because the API is loopback-only. Neither item blocks the current Phase 4 scope. P04-16 runtime timeout and retry behavior is the remaining implementation gate. The owner prefers a smaller model first and larger models later. `docs/LOCAL_INFERENCE_EVALUATION.md` recommends Ollama with Qwen3 1.7B first and 0.6B as a smaller comparison; installation/download approval remains pending.
+- Phase 4 has an interim checkpoint record in `docs/PHASE4_COMPLETION_EVIDENCE.md`, but is not complete. P04-12 database connections and P04-13 migrations are deferred beyond the current v0.1 boundary because app-managed persistent personal memory is excluded. P04-15 remote rate limiting is deferred because the API is loopback-only. Neither item blocks the current Phase 4 scope. P04-16 runtime timeout and retry behavior is the remaining implementation gate. The owner prefers a smaller model first and larger models later. A preliminary synthetic local comparison is recorded in `docs/LOCAL_INFERENCE_EVALUATION.md`. Qwen3 0.6B is the recommended first evaluation baseline, with 1.7B for later comparison. Neither is integrated into the app or selected for production. Offline network-disabled validation and broader quality testing remain pending.
 
 ## Project decisions and history
 
