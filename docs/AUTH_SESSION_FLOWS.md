@@ -17,8 +17,8 @@ Owner-confirmed v0.1 boundary for the browser-first application. The API is loca
 1. The browser app connects to the API on the same device. The API binds only to a loopback interface and does not accept remote network access.
 2. The API accepts browser requests only from explicitly configured local web origins and applies origin checks to state-changing requests.
 3. The single local owner does not create an account or sign in for v0.1. The API represents the owner internally as the immutable `local-owner` principal with source `local_process`. This value is an identity model and does not authenticate a request. A valid application session is still required before protected operations.
-4. The browser keeps the bearer token in memory only. It is not written to local storage, URLs, logs, or telemetry.
-5. Application sessions and active conversation state are held in process memory and disappear on expiry, logout, or service restart. Reset clears active conversation context. Do not claim deletion from OS/browser artifacts unless verified.
+4. The browser keeps the bearer token in memory only. It is not written to local storage, URLs, logs, or telemetry. The API stores a SHA-256 digest of the token, never the raw bearer token.
+5. Application sessions and active conversation state are held in process memory and disappear on expiry, logout, or service restart. The current provisional session defaults are 30 minutes idle and 8 hours absolute lifetime. They require review before release. Reset clears active conversation context. Do not claim deletion from OS/browser artifacts unless verified.
 6. Online inference remains a separate user-approved route decision. A hosted provider, if approved later, is called by the local API. It does not require making the API remotely reachable.
 
 ### Future remote mode
