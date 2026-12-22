@@ -43,6 +43,7 @@ def test_session_creation_requires_configured_local_origin() -> None:
     assert missing_origin.status_code == 403
     assert remote_origin.status_code == 403
     assert allowed_origin.status_code == 201
+    assert "x-request-id" in allowed_origin.headers["access-control-expose-headers"].lower()
 
 
 def test_session_routes_require_a_valid_bearer_session() -> None:
@@ -108,7 +109,7 @@ def test_cors_preflight_allows_only_configured_local_origin() -> None:
         {
             "Origin": _ALLOWED_ORIGIN,
             "Access-Control-Request-Method": "POST",
-            "Access-Control-Request-Headers": "authorization",
+            "Access-Control-Request-Headers": "authorization,x-request-id",
         },
     )
     denied = _options(
@@ -123,6 +124,7 @@ def test_cors_preflight_allows_only_configured_local_origin() -> None:
 
     assert allowed.status_code == 200
     assert allowed.headers["access-control-allow-origin"] == _ALLOWED_ORIGIN
+    assert "x-request-id" in allowed.headers["access-control-allow-headers"].lower()
     assert denied.status_code == 400
     assert denied.headers["content-type"].startswith("application/json")
     assert int(denied.headers["content-length"]) == len(denied.content)

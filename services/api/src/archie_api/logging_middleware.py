@@ -2,6 +2,7 @@
 
 import logging
 from time import perf_counter
+from typing import cast
 
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
@@ -43,5 +44,14 @@ class ApiRequestLoggingMiddleware:
                     "archie_route": route_template,
                     "archie_status_code": response_status,
                     "archie_duration_ms": duration_ms,
+                    "archie_request_id": self._request_id(scope),
                 },
             )
+
+    @staticmethod
+    def _request_id(scope: Scope) -> str:
+        state = cast(dict[str, object], scope.get("state", {}))
+        request_id = state.get("request_id")
+        if isinstance(request_id, str):
+            return request_id
+        return ""

@@ -5,7 +5,11 @@ from fastapi import FastAPI
 from archie_api.config import ApiSettings, get_settings
 from archie_api.error_handling import install_error_handlers
 from archie_api.logging_middleware import ApiRequestLoggingMiddleware
-from archie_api.middleware import LocalOriginMiddleware, NormalizedCORSMiddleware
+from archie_api.middleware import (
+    LocalOriginMiddleware,
+    NormalizedCORSMiddleware,
+    RequestIdMiddleware,
+)
 from archie_api.routes.v1 import router as api_v1_router
 from archie_api.safe_logging import configure_api_logger
 from archie_api.schemas.system import ReadinessChecks, ReadinessResponse
@@ -33,8 +37,10 @@ def create_app(settings: ApiSettings | None = None) -> FastAPI:
         allow_origins=app_settings.web_origins,
         allow_credentials=False,
         allow_methods=["GET", "POST", "DELETE"],
-        allow_headers=["Authorization", "Content-Type"],
+        allow_headers=["Authorization", "Content-Type", "X-Request-ID"],
+        expose_headers=["X-Request-ID"],
     )
+    app.add_middleware(RequestIdMiddleware)
     app.add_middleware(ApiRequestLoggingMiddleware)
 
     @app.get("/health", tags=["system"])

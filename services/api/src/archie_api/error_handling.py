@@ -29,6 +29,7 @@ _ERRORS: dict[int, tuple[str, str, bool]] = {
 def make_error_response(
     status_code: int,
     headers: Mapping[str, str] | None = None,
+    request_id: str | None = None,
 ) -> JSONResponse:
     """Build a safe error envelope and matching response request identifier."""
     if status_code not in _ERRORS and status_code != 500:
@@ -37,7 +38,7 @@ def make_error_response(
         status_code,
         ("internal_error", "The API could not complete the request.", False),
     )
-    request_id = str(uuid4())
+    request_id = request_id or str(uuid4())
     body = ErrorResponse(
         error=ErrorDetail(
             code=code,
@@ -60,18 +61,22 @@ def install_error_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(RequestValidationError)
     async def handle_validation_error(
-        _request: Request,
+        request: Request,
         _exception: RequestValidationError,
     ) -> JSONResponse:
-        return make_error_response(400)
+        return make_error_response(400, request_id=getattr(request.state, "request_id", None))
 
     @app.exception_handler(StarletteHTTPException)
     async def handle_http_error(
-        _request: Request,
+        request: Request,
         exception: StarletteHTTPException,
     ) -> JSONResponse:
-        return make_error_response(exception.status_code, exception.headers)
+        return make_error_response(
+            exception.status_code,
+            exception.headers,
+            request_id=getattr(request.state, "request_id", None),
+        )
 
     @app.exception_handler(Exception)
-    async def handle_unexpected_error(_request: Request, _exception: Exception) -> JSONResponse:
-        return make_error_response(500)
+    async def handle_unexpected_error(request: Request, _exception: Exception) -> JSONResponse:
+        return make_error_response(500, request_id=getattr(request.state, "request_id", None))

@@ -2,7 +2,7 @@
 
 ## Status
 
-Phase 2 contract draft for the browser client and FastAPI boundary. `/api/v1/status` reports API-process readiness only. P04-08 attaches the reusable response-request schema to the protected `POST /api/v1/responses` route. A valid authenticated request is validated, then receives HTTP 503 because inference is not configured. The endpoint does not dispatch to a provider or produce an assistant response. P04-09 returns normalized JSON error envelopes for API errors, validation failures, origin rejections, CORS preflight denials, and unexpected exceptions. Each error carries a generated opaque request ID in both the body and `X-Request-ID` header. These IDs identify an individual error response and are not yet end-to-end correlation IDs. Other endpoint paths and transport remain proposals to validate when local-service discovery and hosting are selected. No provider-specific schema is exposed to the client.
+Phase 2 contract draft for the browser client and FastAPI boundary. `/api/v1/status` reports API-process readiness only. P04-08 attaches the reusable response-request schema to the protected `POST /api/v1/responses` route. A valid authenticated request is validated, then receives HTTP 503 because inference is not configured. The endpoint does not dispatch to a provider or produce an assistant response. P04-09 returns normalized JSON error envelopes for API errors, validation failures, origin rejections, CORS preflight denials, and unexpected exceptions. P04-11 assigns one UUIDv4 request ID to every `/api/v1` request and carries it through response headers, error bodies, and structured logs. A client-supplied `X-Request-ID` is preserved only when it is a canonical UUIDv4. Missing or invalid values are replaced with a generated UUIDv4. CORS permits the request header and exposes it to the browser. Other endpoint paths and transport remain proposals to validate when local-service discovery and hosting are selected. No provider-specific schema is exposed to the client.
 
 ## General conventions
 
@@ -97,7 +97,7 @@ Keep messages user-safe and actionable. Do not return prompt content, credential
 - Do not trust client-supplied route, capability, or session fields without server-side policy checks.
 - CORS must allow only the configured web origin. Local API CORS/Origin behavior requires malicious-origin testing.
 - Do not put tokens, prompts, or response content in URLs.
-- Do not log request bodies. Log only request ID, route kind, timing, status, and safe error category.
+- Do not log request bodies. Log only the validated request ID, method, matched route template, timing, and status.
 - API cancellation, reset, and retry must match `FAILURE_RECOVERY.md` and `REQUEST_ROUTING.md`.
 
 ## Open choices

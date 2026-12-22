@@ -83,6 +83,7 @@ def test_api_requests_emit_structured_metadata_without_prompt_or_token(
     )
     assert getattr(response_event, "archie_method", None) == "POST"
     assert getattr(response_event, "archie_status_code", None) == 503
+    assert getattr(response_event, "archie_request_id", None) == response.headers["x-request-id"]
     assert "archie_duration_ms" in response_event.__dict__
     assert prompt not in caplog.text
     assert token not in caplog.text

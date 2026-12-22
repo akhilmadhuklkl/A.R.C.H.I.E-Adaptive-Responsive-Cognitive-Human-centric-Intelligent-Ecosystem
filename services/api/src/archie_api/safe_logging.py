@@ -12,6 +12,7 @@ _ALLOWED_EXTRA_FIELDS = (
     "route",
     "status_code",
     "duration_ms",
+    "request_id",
 )
 _ALLOWED_EVENTS = {"api_request_completed"}
 _ALLOWED_METHODS = {"GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"}
