@@ -8,6 +8,8 @@ Draft behavior for the desktop or web text conversation. v0.1 has no persistent 
 
 Architecture-level review of race conditions, ambiguous dispatch, local-runtime failures, and partial-stream recovery is recorded in [`PHASE2_FAILURE_RECOVERY_REVIEW.md`](PHASE2_FAILURE_RECOVERY_REVIEW.md).
 
+Repository, developer setup, dependency, CI, Git operation, and tracker failure/recovery guidance for Phase 3 is recorded in [`PHASE3_FAILURE_RECOVERY_REVIEW.md`](PHASE3_FAILURE_RECOVERY_REVIEW.md).
+
 ## Request lifecycle
 
 | State | Expected interface behavior | Recovery |
