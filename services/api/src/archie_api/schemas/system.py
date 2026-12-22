@@ -10,7 +10,9 @@ class ReadinessChecks(BaseModel):
 
     configuration: Literal["valid"] = "valid"
     inference: Literal["not_configured", "configured_unverified"] = "not_configured"
-    database: Literal["not_configured"] = "not_configured"
+    database: Literal["not_configured", "configured_unverified", "available", "unavailable"] = (
+        "not_configured"
+    )
 
 
 class ReadinessResponse(BaseModel):

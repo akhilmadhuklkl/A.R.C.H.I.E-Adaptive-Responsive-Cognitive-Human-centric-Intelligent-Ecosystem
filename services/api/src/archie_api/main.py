@@ -1,13 +1,23 @@
 """FastAPI application entry point for the A.R.C.H.I.E. backend."""
 
+from collections.abc import AsyncGenerator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
+from sqlalchemy.exc import SQLAlchemyError
 
 from archie_api.config import ApiSettings, get_settings
+from archie_api.database import (
+    check_database_connection,
+    close_database_engine,
+    create_database_engine,
+)
 from archie_api.error_handling import install_error_handlers
 from archie_api.logging_middleware import ApiRequestLoggingMiddleware
 from archie_api.middleware import (
     LocalOriginMiddleware,
     NormalizedCORSMiddleware,
+    RateLimitMiddleware,
     RequestBodyLimitMiddleware,
     RequestIdMiddleware,
 )
@@ -22,20 +32,48 @@ def create_app(settings: ApiSettings | None = None) -> FastAPI:
     """Create the API application with its foundational health route."""
     app_settings = settings or get_settings()
     configure_api_logger(app_settings.log_level)
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
+        yield
+        await close_database_engine(app.state.database_engine)
+
     app = FastAPI(
         title="A.R.C.H.I.E. API",
         description="Local development API foundation for A.R.C.H.I.E.",
         version="0.1.0",
+        lifespan=lifespan,
     )
     app.state.settings = app_settings
+    app.state.database_engine = create_database_engine(app_settings)
     app.state.session_store = InMemorySessionStore()
     app.state.response_service = (
         OllamaResponseService(app_settings)
         if app_settings.inference_enabled
         else UnconfiguredResponseService()
     )
+
+    async def get_readiness() -> ReadinessResponse:
+        inference_check = (
+            "configured_unverified" if app_settings.inference_enabled else "not_configured"
+        )
+        try:
+            await check_database_connection(app.state.database_engine)
+            database_check = "available"
+        except SQLAlchemyError:
+            database_check = "unavailable"
+        return ReadinessResponse(
+            checks=ReadinessChecks(inference=inference_check, database=database_check)
+        )
+
+    app.state.get_readiness = get_readiness
     install_error_handlers(app)
     app.add_middleware(RequestBodyLimitMiddleware)
+    app.add_middleware(
+        RateLimitMiddleware,
+        requests=app_settings.rate_limit_requests,
+        window_seconds=app_settings.rate_limit_window_seconds,
+    )
     app.add_middleware(
         LocalOriginMiddleware,
         allowed_origins=app_settings.web_origins,
@@ -57,14 +95,9 @@ def create_app(settings: ApiSettings | None = None) -> FastAPI:
         return {"status": "ok"}
 
     @app.get("/ready", response_model=ReadinessResponse, tags=["system"])
-    def readiness() -> ReadinessResponse:
+    async def readiness() -> ReadinessResponse:
         """Report API-process readiness without claiming assistant dependencies."""
-        inference_check = (
-            ReadinessChecks(inference="configured_unverified")
-            if app_settings.inference_enabled
-            else ReadinessChecks()
-        )
-        return ReadinessResponse(checks=inference_check)
+        return await get_readiness()
 
     app.include_router(api_v1_router)
     return app

@@ -1,5 +1,8 @@
 """Browser-origin safeguards for the local API."""
 
+from collections import deque
+from threading import Lock
+from time import monotonic
 from typing import cast
 from uuid import RFC_4122, UUID, uuid4
 
@@ -75,6 +78,54 @@ class RequestBodyLimitMiddleware:
         response = make_error_response(
             413,
             request_id=request_id,
+        )
+        await response(scope, receive, send)
+
+
+class RateLimitMiddleware:
+    """Apply a bounded in-memory sliding window to versioned API requests."""
+
+    def __init__(
+        self,
+        app: ASGIApp,
+        requests: int = 120,
+        window_seconds: int = 60,
+    ) -> None:
+        if requests < 1 or window_seconds < 1:
+            raise ValueError("rate limit values must be positive")
+        self.app = app
+        self.requests = requests
+        self.window_seconds = window_seconds
+        self._entries: dict[str, deque[float]] = {}
+        self._lock = Lock()
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http" or not scope.get("path", "").startswith("/api/v1/"):
+            await self.app(scope, receive, send)
+            return
+        client = scope.get("client")
+        key = str(client[0]) if client is not None else "unknown"
+        now = monotonic()
+        with self._lock:
+            timestamps = self._entries.setdefault(key, deque())
+            while timestamps and now - timestamps[0] >= self.window_seconds:
+                timestamps.popleft()
+            limited = len(timestamps) >= self.requests
+            if not limited:
+                timestamps.append(now)
+                retry_after = 0
+            else:
+                retry_after = max(1, int(self.window_seconds - (now - timestamps[0]) + 0.999))
+        if not limited:
+            await self.app(scope, receive, send)
+            return
+        state_value = scope.get("state", {})
+        state = cast(dict[str, object], state_value) if isinstance(state_value, dict) else {}
+        request_id = state.get("request_id")
+        response = make_error_response(
+            429,
+            headers={"Retry-After": str(retry_after)},
+            request_id=request_id if isinstance(request_id, str) else None,
         )
         await response(scope, receive, send)
 

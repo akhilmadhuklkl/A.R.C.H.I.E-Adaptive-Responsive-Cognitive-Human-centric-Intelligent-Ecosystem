@@ -79,8 +79,16 @@ def test_api_requests_emit_structured_metadata_without_prompt_or_token(
         if getattr(record, "archie_event", None) == "api_request_completed"
     ]
     response_event = next(
-        record for record in request_events if getattr(record, "archie_route", None) == "/responses"
+        (
+            record
+            for record in request_events
+            if getattr(record, "archie_route", None) in {"/responses", "/api/v1/responses"}
+        ),
+        None,
     )
+    assert response_event is not None, [
+        getattr(record, "archie_route", None) for record in request_events
+    ]
     assert getattr(response_event, "archie_method", None) == "POST"
     assert getattr(response_event, "archie_status_code", None) == 503
     assert getattr(response_event, "archie_request_id", None) == response.headers["x-request-id"]

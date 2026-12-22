@@ -34,7 +34,13 @@ class ApiRequestLoggingMiddleware:
             route = scope.get("route")
             route_template = getattr(route, "path", None)
             if not isinstance(route_template, str):
-                route_template = "/unmatched"
+                known_routes = {
+                    "/api/v1/sessions": "/sessions",
+                    "/api/v1/sessions/current": "/sessions/current",
+                    "/api/v1/responses": "/responses",
+                    "/api/v1/status": "/status",
+                }
+                route_template = known_routes.get(str(scope.get("path", "")), "/unmatched")
             duration_ms = round((perf_counter() - started) * 1000, 2)
             self.logger.info(
                 "api_request_completed",

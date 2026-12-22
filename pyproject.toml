@@ -4,8 +4,11 @@ version = "0.1.0"
 description = "A.R.C.H.I.E local-first assistant"
 requires-python = ">=3.15,<3.16"
 dependencies = [
+  "aiosqlite>=0.21.0",
+  "alembic==1.20.1",
   "fastapi==0.168.3",
   "pydantic-settings==2.16.4",
+  "sqlalchemy[asyncio]==2.1.10",
   "uvicorn[standard]==0.58.0",
 ]
 

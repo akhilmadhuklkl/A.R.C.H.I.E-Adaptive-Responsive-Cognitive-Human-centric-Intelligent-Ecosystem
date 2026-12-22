@@ -42,6 +42,9 @@ class ApiSettings(BaseSettings):
     ollama_model: str = "qwen3:0.6b"
     inference_timeout_seconds: float = Field(default=60, ge=1, le=300)
     inference_max_output_tokens: int = Field(default=512, ge=1, le=4096)
+    database_url: str = "sqlite+aiosqlite:///./data/local/archie.db"
+    rate_limit_requests: int = Field(default=120, ge=1, le=10000)
+    rate_limit_window_seconds: int = Field(default=60, ge=1, le=3600)
 
     @field_validator("api_host")
     @classmethod
@@ -140,6 +143,20 @@ class ApiSettings(BaseSettings):
         ):
             raise ValueError("Ollama model must be a simple non-empty model tag")
         return model
+
+    @field_validator("database_url")
+    @classmethod
+    def validate_database_url(cls, value: str) -> str:
+        """Keep the current database local and SQLite-backed."""
+        url = value.strip()
+        if not url.startswith("sqlite+aiosqlite:///"):
+            raise ValueError("database URL must use local SQLite with aiosqlite")
+        if url in {"sqlite+aiosqlite:///:memory:", "sqlite+aiosqlite://"}:
+            return url
+        path = url.removeprefix("sqlite+aiosqlite:///")
+        if not path or path.startswith(("/", "\\")) or ":" in path:
+            raise ValueError("database path must be relative to the application directory")
+        return url
 
 
 @lru_cache(maxsize=1)

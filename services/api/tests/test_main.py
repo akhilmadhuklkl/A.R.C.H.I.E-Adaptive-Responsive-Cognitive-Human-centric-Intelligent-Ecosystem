@@ -26,7 +26,7 @@ def test_readiness_route_reports_api_process_only() -> None:
         "checks": {
             "configuration": "valid",
             "inference": "not_configured",
-            "database": "not_configured",
+            "database": "available",
         },
     }
     assert response.json() == expected  # pyright: ignore[reportUnknownMemberType]
@@ -57,7 +57,7 @@ def test_versioned_status_reports_api_process_readiness() -> None:
             "checks": {
                 "configuration": "valid",
                 "inference": "not_configured",
-                "database": "not_configured",
+                "database": "available",
             },
         },
     }
@@ -79,3 +79,16 @@ def test_enabling_inference_reports_only_that_runtime_is_unverified() -> None:
     response = client.get("/ready")  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
 
     assert response.json()["checks"]["inference"] == "configured_unverified"
+
+
+def test_versioned_api_rate_limit_returns_normalized_429() -> None:
+    settings = ApiSettings(rate_limit_requests=1, _env_file=None)  # pyright: ignore[reportCallIssue]
+    client = TestClient(create_app(settings))  # pyright: ignore[reportUnknownMemberType]
+
+    first = client.get("/api/v1/status")  # pyright: ignore[reportUnknownMemberType]
+    second = client.get("/api/v1/status")  # pyright: ignore[reportUnknownMemberType]
+
+    assert first.status_code == 200
+    assert second.status_code == 429
+    assert second.headers["retry-after"]
+    assert second.json()["error"]["code"] == "rate_limited"

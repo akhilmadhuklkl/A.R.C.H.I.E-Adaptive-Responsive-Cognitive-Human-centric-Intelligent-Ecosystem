@@ -1,10 +1,10 @@
 """Version 1 API routes."""
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Request
 
 from archie_api.routes.responses import router as responses_router
 from archie_api.routes.sessions import router as sessions_router
-from archie_api.schemas.system import ApiStatusResponse, ReadinessChecks, ReadinessResponse
+from archie_api.schemas.system import ApiStatusResponse
 
 router = APIRouter(prefix="/api/v1", tags=["v1"])
 router.include_router(sessions_router)
@@ -12,8 +12,8 @@ router.include_router(responses_router)
 
 
 @router.get("/status", response_model=ApiStatusResponse)
-def status() -> ApiStatusResponse:
+async def status(request: Request) -> ApiStatusResponse:
     """Report API-process readiness without claiming assistant capabilities."""
     return ApiStatusResponse(
-        readiness=ReadinessResponse(checks=ReadinessChecks()),
+        readiness=await request.app.state.get_readiness(),
     )
