@@ -65,11 +65,17 @@ P05-04 defined schemas in `archie_api.schemas.conversations`, and P05-05 impleme
   "expires_at": "2026-12-22T12:30:00Z",
   "content": "string",
   "model": "qwen3:0.6b",
+  "metrics": {
+    "input_tokens": 23,
+    "output_tokens": 7,
+    "total_tokens": 30,
+    "model_duration_ms": 1250.0
+  },
   "context_truncated": false
 }
 ```
 
-This shape matches the implemented `ConversationTurnResponse`. It returns only a completed non-streaming response. Token usage and actual selected route metadata are not included by the current service contract and remain open work.
+`metrics` is nullable and contains only provider-reported local token counts and model duration. Missing or malformed Ollama counters are omitted as null fields. `model_duration_ms` is Ollama's `total_duration` converted from nanoseconds. It does not represent browser time-to-first-token or the full API request duration. Metrics are returned for that response and are not stored in SQLite or logged. This shape matches the implemented `ConversationTurnResponse` and `AssistantResponse`.
 
 ## Streaming events (deferred proposal)
 

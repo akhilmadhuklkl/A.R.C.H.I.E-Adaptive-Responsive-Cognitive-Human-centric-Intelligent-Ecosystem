@@ -9,7 +9,7 @@ from archie_api.conversations import ConversationBusyError, InMemoryConversation
 from archie_api.main import create_app
 from archie_api.schemas.conversations import ConversationContextMessage
 from archie_api.schemas.requests import ResponseRequest
-from archie_api.schemas.responses import AssistantResponse
+from archie_api.schemas.responses import AssistantResponse, ResponseMetrics
 from archie_api.services.responses import InferenceUnavailableError
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
@@ -44,7 +44,16 @@ class RecordingService:
         context: Sequence[ConversationContextMessage] = (),
     ) -> AssistantResponse:
         self.calls.append((request.prompt, tuple(context)))
-        return AssistantResponse(content=f"Answer {len(self.calls)}.", model="test-model")
+        return AssistantResponse(
+            content=f"Answer {len(self.calls)}.",
+            model="test-model",
+            metrics=ResponseMetrics(
+                input_tokens=9,
+                output_tokens=3,
+                total_tokens=12,
+                model_duration_ms=80,
+            ),
+        )
 
 
 def test_conversation_lifecycle_uses_ephemeral_context_and_reset() -> None:
@@ -70,6 +79,8 @@ def test_conversation_lifecycle_uses_ephemeral_context_and_reset() -> None:
     assert first.json()["conversation_id"] == conversation_id
     assert first.json()["request_id"] == first.headers["x-request-id"]
     assert first.json()["context_truncated"] is False
+    assert first.json()["metrics"]["total_tokens"] == 12
+    assert first.json()["metrics"]["model_duration_ms"] == 80
     assert follow_up.status_code == 200
     assert [message.role for message in service.calls[1][1]] == ["user", "assistant"]
     assert [message.content for message in service.calls[1][1]] == [

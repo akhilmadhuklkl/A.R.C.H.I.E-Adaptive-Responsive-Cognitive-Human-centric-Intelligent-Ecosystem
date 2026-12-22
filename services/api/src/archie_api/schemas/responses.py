@@ -3,6 +3,17 @@
 from pydantic import BaseModel, ConfigDict, Field
 
 
+class ResponseMetrics(BaseModel):
+    """Optional provider-reported usage and model execution duration."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    input_tokens: int | None = Field(default=None, ge=0)
+    output_tokens: int | None = Field(default=None, ge=0)
+    total_tokens: int | None = Field(default=None, ge=0)
+    model_duration_ms: float | None = Field(default=None, ge=0)
+
+
 class AssistantResponse(BaseModel):
     """A completed, non-streaming assistant response."""
 
@@ -10,3 +21,4 @@ class AssistantResponse(BaseModel):
 
     content: str = Field(min_length=1)
     model: str = Field(min_length=1, max_length=128)
+    metrics: ResponseMetrics | None = None

@@ -6,7 +6,7 @@ from typing import cast
 import pytest
 from archie_api.main import create_app
 from archie_api.schemas.requests import ResponseRequest
-from archie_api.schemas.responses import AssistantResponse
+from archie_api.schemas.responses import AssistantResponse, ResponseMetrics
 from archie_api.services.responses import (
     InferenceExecutionError,
     InferenceTimeoutError,
@@ -98,7 +98,16 @@ def test_response_route_returns_service_result() -> None:
     class RecordingService:
         def create_response(self, request: ResponseRequest) -> AssistantResponse:
             assert request.prompt == _VALID_REQUEST["prompt"]
-            return AssistantResponse(content="A synthetic answer.", model="qwen3:0.6b")
+            return AssistantResponse(
+                content="A synthetic answer.",
+                model="qwen3:0.6b",
+                metrics=ResponseMetrics(
+                    input_tokens=23,
+                    output_tokens=7,
+                    total_tokens=30,
+                    model_duration_ms=1250,
+                ),
+            )
 
     app.state.response_service = RecordingService()
     response = _post(client, headers, _VALID_REQUEST)
@@ -107,6 +116,12 @@ def test_response_route_returns_service_result() -> None:
     assert response.json() == {
         "content": "A synthetic answer.",
         "model": "qwen3:0.6b",
+        "metrics": {
+            "input_tokens": 23,
+            "output_tokens": 7,
+            "total_tokens": 30,
+            "model_duration_ms": 1250,
+        },
     }
 
 

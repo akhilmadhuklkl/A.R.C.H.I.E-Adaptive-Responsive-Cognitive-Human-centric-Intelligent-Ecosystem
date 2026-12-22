@@ -90,7 +90,7 @@ The local API includes health/readiness, versioned status, process-local session
 
 ## Phase 5 Assistant Intelligence scope review
 
-The scope, dependency review, and governance completion evidence are recorded in [`PHASE5_SCOPE_REVIEW.md`](PHASE5_SCOPE_REVIEW.md) and [`PHASE5_COMPLETION_EVIDENCE.md`](PHASE5_COMPLETION_EVIDENCE.md). Phase 4 is complete for its recorded boundary. Thirteen of 26 Phase 5 tracker tasks are complete, including P05-01, P05-02, P05-04, P05-05, the P05-06 streaming decision, and P05-C01 through P05-C08. Actual streaming remains deferred until browser workflow and local latency are measured. P05-03 remains gated on hosted-provider selection and review. Offline-parity verification remains required before parity claims or real personal-content use.
+The scope, dependency review, and governance completion evidence are recorded in [`PHASE5_SCOPE_REVIEW.md`](PHASE5_SCOPE_REVIEW.md) and [`PHASE5_COMPLETION_EVIDENCE.md`](PHASE5_COMPLETION_EVIDENCE.md). Phase 4 is complete for its recorded boundary. Fourteen of 26 Phase 5 tracker tasks are complete, including P05-01, P05-02, P05-04, P05-05, the P05-06 streaming decision, P05-07 local usage/model-duration reporting, and P05-C01 through P05-C08. Actual streaming remains deferred until browser workflow and latency are measured. P05-03 remains gated on hosted-provider selection and review. Offline-parity verification remains required before parity claims or real personal-content use.
 
 ## Review rule
 

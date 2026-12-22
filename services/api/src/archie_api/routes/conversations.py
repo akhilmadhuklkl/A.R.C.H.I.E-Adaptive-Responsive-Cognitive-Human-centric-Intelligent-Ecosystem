@@ -109,6 +109,7 @@ def create_conversation_response(
         expires_at=info.expires_at,
         content=response.content,
         model=response.model,
+        metrics=response.metrics,
         context_truncated=snapshot.context_truncated,
     )
 

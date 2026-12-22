@@ -9,7 +9,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from archie_api.config import ApiSettings
 from archie_api.schemas.conversations import ConversationContextMessage
 from archie_api.schemas.requests import ResponseRequest
-from archie_api.schemas.responses import AssistantResponse
+from archie_api.schemas.responses import AssistantResponse, ResponseMetrics
 
 
 class ResponseService(Protocol):
@@ -129,4 +129,37 @@ class OllamaResponseService:
         if not isinstance(content, str) or not content.strip():
             raise InferenceExecutionError
 
-        return AssistantResponse(content=content, model=self._settings.ollama_model)
+        input_tokens = _nonnegative_int(parsed_result.get("prompt_eval_count"))
+        output_tokens = _nonnegative_int(parsed_result.get("eval_count"))
+        total_duration_ns = _nonnegative_int(parsed_result.get("total_duration"))
+        metrics = ResponseMetrics(
+            input_tokens=input_tokens,
+            output_tokens=output_tokens,
+            total_tokens=(input_tokens + output_tokens)
+            if input_tokens is not None and output_tokens is not None
+            else None,
+            model_duration_ms=(total_duration_ns / 1_000_000)
+            if total_duration_ns is not None
+            else None,
+        )
+        return AssistantResponse(
+            content=content,
+            model=self._settings.ollama_model,
+            metrics=metrics
+            if any(
+                value is not None
+                for value in (
+                    input_tokens,
+                    output_tokens,
+                    total_duration_ns,
+                )
+            )
+            else None,
+        )
+
+
+def _nonnegative_int(value: object) -> int | None:
+    """Accept only valid provider counters and omit missing/malformed metadata."""
+    if isinstance(value, int) and not isinstance(value, bool) and value >= 0:
+        return value
+    return None
