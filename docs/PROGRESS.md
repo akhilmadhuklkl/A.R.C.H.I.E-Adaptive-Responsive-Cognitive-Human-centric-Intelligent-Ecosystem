@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Phase 5 Assistant Intelligence is underway. P05-C01 scope review, P05-01 initial model selection, and P05-02 local model adapter are complete. The initial development/evaluation model is Qwen3 0.6B through opt-in Ollama. Offline network-disabled verification remains open and is required before claiming offline parity.**
+**Phase 4 Core Backend is complete for the current local-only, no-personal-persistence boundary. All 26 Phase 4 tracker tasks are complete. Phase 5 planning and initial local inference work have already begun, with four Phase 5 tasks recorded complete.**
 
 The authenticated synthetic `offline_local` request also passed against the installed Qwen3 0.6B model, and a loopback-only runtime integration test passes. A physical network-off check remains blocked because Windows denied disabling the Wi-Fi adapter. No network-setting change was made.
 
@@ -48,15 +48,15 @@ The authenticated synthetic `offline_local` request also passed against the inst
 
 ## In progress
 
-- No task is currently in progress. The next planned task is P05-C02, updating Phase 5 decisions and open questions.
+- No task is currently in progress. Phase 4 is complete for its recorded local-only/no-personal-persistence boundary. P05-C02 is recorded complete, and P05-C03 is the next planned task.
 
 ## Next
 
-- Phase 4 remains 23/26 in the tracker because P04-12/P04-13 are deferred while persistent personal memory is excluded and P04-15 is deferred while the API is loopback-only. Those tasks do not block current local-only Phase 5 work. The physical network-disabled check blocks offline-parity claims but not local synthetic implementation. Windows denied disabling Wi-Fi during the latest attempt. The loopback-only integration and live synthetic model request passed. P05-C01 is documented in `docs/PHASE5_SCOPE_REVIEW.md`.
+- Phase 4 is 26/26 complete in the tracker. P04-12/P04-13 provide local SQLite connection and empty migration infrastructure without personal-data tables. P04-15 provides process-local rate limiting for the current API. Physical network-disabled verification remains open and blocks offline-parity claims. Windows denied disabling Wi-Fi. The loopback integration and live synthetic model request passed. P05-C02 is recorded complete in the tracker following its decision review.
 
 ## Project decisions and history
 
-- P04-12/P04-13 and P04-15 remain deferred beyond the current Phase 4 boundary. P04-16 has a live synthetic request result. P05-01 records Qwen3 0.6B as an initial development/evaluation model and P05-02 reuses the tested Ollama adapter. Provider, spending, integration, offline-parity, and agent-permission decisions remain gates for the features they control.
+- P04-12, P04-13, and P04-15 are implemented for the current boundary. P04-16 has a live synthetic request result. P05-01 records Qwen3 0.6B as an initial development/evaluation model and P05-02 reuses the tested Ollama adapter. Provider, spending, integration, offline-parity, and agent-permission decisions remain gates for the features they control.
 
 - Owner confirmed browser-based web as the first client, later platforms after it, and online/offline feature parity; native Windows is not needed for the initial client.
 - Owner confirmed a browser-first web UI with a distinctive, creative design and explicitly excluded Streamlit. Current frontend/backend options are being compared in `docs/FRAMEWORK_OPTIONS.md`.
@@ -141,4 +141,4 @@ The authenticated synthetic `offline_local` request also passed against the inst
 
 - Completed P04-C07 by adding a current API outcome and safe-recovery matrix to `docs/PHASE4_SECURITY_RECOVERY_REVIEW.md`. It covers invalid requests, authentication, origin denial, oversized bodies, unconfigured inference, unexpected errors, and the not-yet-active rate-limit mapping. Runtime timeouts, cancellation, ambiguous provider dispatch, and partial streams remain explicitly unverified.
 
-- Completed P04-C08 with an interim Phase 4 checkpoint in `docs/PHASE4_COMPLETION_EVIDENCE.md`. It records completed foundation work, test and CI evidence, lessons, and remaining gated tasks. It explicitly does not claim Phase 4 completion or release readiness.
+- Completed P04-C08 with the Phase 4 completion record in `docs/PHASE4_COMPLETION_EVIDENCE.md`. All 26 tracker tasks are complete for the current local-only/no-personal-persistence boundary. Offline parity and broader release readiness remain unverified.

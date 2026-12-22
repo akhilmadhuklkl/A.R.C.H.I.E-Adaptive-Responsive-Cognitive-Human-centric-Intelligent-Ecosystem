@@ -173,6 +173,20 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Owner preference:** Test a smaller model first and consider larger models later.
 - **Evaluation preference:** Start with the smallest practical local model and compare larger models later. The preliminary Ollama smoke test found Qwen3 0.6B to be the recommended first evaluation baseline, with Qwen3 1.7B as a later comparison. No hosted provider, paid use, production model, or connection to the A.R.C.H.I.E. API is approved by this evaluation. See `LOCAL_INFERENCE_EVALUATION.md`.
 
+## 2026-12-22 — Phase 4 local database and rate-limit foundation
+
+- **Status:** Implemented within the existing local-only/no-personal-persistence boundary.
+- **Decision:** Use SQLite through SQLAlchemy and aiosqlite for local connection lifecycle support. Use Alembic for schema versioning. The initial migration is intentionally empty, and no conversation or personal-data tables are defined. Apply a process-local sliding-window limit to versioned API routes at 120 requests per 60 seconds per client address.
+- **Reason:** This closes the Phase 4 infrastructure tasks while preserving the existing exclusion of persistent personal memory and remote access.
+- **Boundary:** The limiter is not shared across multiple workers and resets on API restart. Reassess it before remote exposure, multi-worker operation, or persistent personal data is added.
+- **Evidence:** `PHASE4_COMPLETION_EVIDENCE.md`, `PHASE4_ACCEPTANCE_CRITERIA.md`, and API tests.
+
+## 2026-12-22 — Phase 4 completion checkpoint
+
+- **Status:** All 26 Phase 4 tracker tasks complete for the current local-only/no-personal-persistence boundary.
+- **Open verification:** Physical network-disabled behavior remains unverified because Windows denied disabling the Wi-Fi adapter. The local inference request and loopback integration test pass. Do not claim full online/offline parity until the offline capability matrix is tested.
+- **Evidence:** `PHASE4_COMPLETION_EVIDENCE.md` and `PHASE4_SCOPE_REVIEW.md`.
+
 ## 2026-12-22 — Phase 5 decisions and open questions review
 
 - **Status:** P05-C02 review recorded.

@@ -2,7 +2,7 @@
 
 ## Status
 
-This is an interim checkpoint for the local API and opt-in local inference adapter. The implementation tasks for the current local-only/no-persistence boundary are complete. P04-12/P04-13 and P04-15 remain deferred outside that boundary. Network-disabled operation, cancellation, persistent memory, remote access, and full online/offline parity are separate open capabilities or verification items.
+This is the Phase 4 completion record for the current local-only/no-personal-persistence boundary. All 26 tracker tasks are complete. P04-12 provides the SQLite connection foundation, P04-13 provides an empty Alembic migration baseline, and P04-15 rate-limits current versioned API routes. No conversation or personal-data tables are defined. Network-disabled operation, cancellation, persistent memory, remote access, and full online/offline parity remain separate open capabilities or verification items.
 
 ## Completed foundation scope
 
@@ -11,11 +11,13 @@ This is an interim checkpoint for the local API and opt-in local inference adapt
 - Protected response-request validation and a configurable local Ollama adapter. Inference remains disabled by default. The adapter provides bounded non-streaming calls, explicit hosted-route refusal, safe error mapping, and no automatic retry.
 - Normalized API errors and one request ID carried through relevant response headers, error envelopes, and content-free structured request logs.
 - A 128 KiB `/api/v1/` request-body cap that checks declared sizes and counts streamed chunks before downstream parsing.
+- Local SQLite engine lifecycle and Alembic migration management. The baseline migration creates no personal-data tables.
+- A process-local sliding-window request limit on versioned API routes with normalized 429 responses and `Retry-After` headers.
 - Local API authentication, current-boundary privacy, security/threat, backend acceptance, implementation-note, and recovery reviews.
 
 ## Verification evidence
 
-- The full API suite passes with **112 tests**, including a real loopback HTTP integration test for an Ollama-compatible local runtime.
+- The full API suite passes with **116 tests**, including database lifecycle, empty migration, rate-limit, and loopback HTTP integration tests.
 - Ruff lint/format, Pyright, warnings-as-errors pytest, and `uv lock --check` pass. A live authenticated API request returned HTTP 200 using Qwen3 0.6B and synthetic input. The model was stopped after verification.
 - An authenticated synthetic request through `offline_local` returned HTTP 200 from the installed Qwen3 0.6B model. The physical network-off test remains open because Windows denied disabling the Wi-Fi adapter with “Access is denied,” and the adapter was confirmed still up.
 - Ruff lint and format checks passed, Pyright passed, and changed Markdown passed Prettier checks.
@@ -40,7 +42,7 @@ This is an interim checkpoint for the local API and opt-in local inference adapt
 | P04-15 exposed-endpoint rate limiting                       | Current API is loopback-only. Reopen before any remote exposure.                                                                               | Deferred beyond current local-only scope.                                                                                                                |
 | P04-16 timeout and retry defaults                           | Implement and test bounded dispatch behavior and failure mapping against selected local runtime.                                               | Complete. Synthetic failure tests and an authenticated live Qwen3 0.6B API request passed. Network-disabled verification remains a broader parity check. |
 
-The current checkpoint does not approve paid provider use, real personal-content processing, database storage, account connections, remote deployment, or release readiness. P04-12, P04-13, and P04-15 do not block the next local-only, no-persistence phase work. The local route and synthetic loopback test pass. Physical network-disabled verification remains open because Windows denied disabling the Wi-Fi adapter in this session. Preliminary Ollama/Qwen3 local evidence is in `LOCAL_INFERENCE_EVALUATION.md`. Repository-wide documentation formatting and automated secret/dependency scanning remain release-pipeline follow-ups. Reopen privacy, security, acceptance, and recovery checks before adding real personal data or any excluded data/deployment boundary.
+All Phase 4 tracker tasks are complete within the current local-only/no-personal-persistence boundary. This does not approve real personal-content processing, account connections, remote deployment, paid provider use, or release readiness. The local route and synthetic loopback tests pass. Physical network-disabled verification remains open because Windows denied disabling the Wi-Fi adapter. Preliminary Ollama/Qwen3 local evidence is in `LOCAL_INFERENCE_EVALUATION.md`. Reopen privacy, security, acceptance, and recovery checks before adding real personal data or changing the data/deployment boundary.
 
 ## Related records
 
