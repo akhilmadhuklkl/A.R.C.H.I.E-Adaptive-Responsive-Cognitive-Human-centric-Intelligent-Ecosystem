@@ -8,7 +8,7 @@ A.R.C.H.I.E. is a personal AI assistant project inspired by J.A.R.V.I.S. and F.R
 
 🚧 **Development in progress. A.R.C.H.I.E. is not ready for use.**
 
-Product planning, Phase 2 architecture planning, and Phase 3 project initialization are complete. **Phase 4, Core Backend, is underway.** P04-01, P04-02, P04-03, P04-07, and P04-C02 are complete. P04-04 identity modeling and P04-05 ephemeral session lifecycle are complete under the owner-confirmed local-only v0.1 access boundary. P04-06 session authorization and local-origin controls are complete. P04-08 request validation and a 128 KiB total API body limit are enforced at the protected boundary. P04-09 normalized error responses are complete. P04-10 structured logging is complete. P04-11 request correlation IDs is complete. P04-14 repository/service boundaries is complete. P04-17 local API authentication behavior is documented; P04-18 security and recovery review and P04-C03 privacy review are complete for the current local-only boundary. P04-C05 backend acceptance criteria and the current-boundary P04-C04 security review are complete. Remote sign-in remains deferred. The protected response route delegates to an explicit application service, which remains unconfigured until inference is approved. The API foundation exists, while assistant features remain unimplemented. Architecture and product decisions that require workflow, hardware, provider, deployment, or security evidence remain open and are listed in the project documentation.
+Product planning, Phase 2 architecture planning, and Phase 3 project initialization are complete. **Phase 4, Core Backend, is underway.** P04-01, P04-02, P04-03, P04-07, and P04-C02 are complete. P04-04 identity modeling and P04-05 ephemeral session lifecycle are complete under the owner-confirmed local-only v0.1 access boundary. P04-06 session authorization and local-origin controls are complete. P04-08 request validation and a 128 KiB total API body limit are enforced at the protected boundary. P04-09 normalized error responses are complete. P04-10 structured logging is complete. P04-11 request correlation IDs is complete. P04-14 repository/service boundaries is complete. P04-17 local API authentication behavior is documented; P04-18 security and recovery review and P04-C03 privacy review are complete for the current local-only boundary. P04-C05 backend acceptance criteria and the current-boundary P04-C04 security review are complete. P04-C06 implementation notes and references are current. Remote sign-in remains deferred. The protected response route delegates to an explicit application service, which remains unconfigured until inference is approved. The API foundation exists, while assistant features remain unimplemented. Architecture and product decisions that require workflow, hardware, provider, deployment, or security evidence remain open and are listed in the project documentation.
 
 ## Repository metadata
 
@@ -40,6 +40,7 @@ All six areas are required parts of the overall product scope. They will be deli
 - [Use cases](docs/USE_CASES.md)
 - [Current tools and integration map](docs/INTEGRATIONS.md)
 - [Architecture](docs/ARCHITECTURE.md)
+- [Implementation notes](docs/IMPLEMENTATION_NOTES.md)
 - [Security and privacy](docs/SECURITY.md)
 - [Decisions](docs/DECISIONS.md)
 - [Tasks and progress](docs/PROGRESS.md)

@@ -13,6 +13,18 @@ The initial product boundary is a text conversation using the active conversatio
 - Keep the browser responsible for presentation, accessible interaction, and active-session UI. Keep trusted request validation, route enforcement, provider credentials, and future tool authorization inside the API or another explicitly reviewed trusted boundary.
 - The API contract and normalized failures should follow [`API_CONVENTIONS.md`](API_CONVENTIONS.md). Do not add a second Next.js inference/API path that bypasses the FastAPI route, session, or approval policy.
 
+## Implemented Phase 4 API foundation
+
+- `services/api/src/archie_api/main.py` is the application composition point. It wires versioned routes, process-local sessions, the unconfigured response service, normalized error handling, and the request middleware stack.
+- Versioned route handlers live in `services/api/src/archie_api/routes`. Pydantic request and response types live in `services/api/src/archie_api/schemas`. Application behavior belongs behind a service boundary in `services/api/src/archie_api/services` when a route has work to dispatch.
+- The current response service intentionally returns unavailable. Do not introduce provider SDK calls, database repositories, or remote access as incidental details of a route task.
+- `/api/v1/` request bodies are capped at 128 KiB before downstream request parsing. The ASGI middleware checks declared lengths and counts streamed chunks, and the normalized `413` error carries the request ID. The prompt field also has a 16,384-character validation limit. Keep the two limits distinct.
+- CORS permits configured local web origins, selected methods and headers, and exposes `X-Request-ID` without allowing credentials. Exact origin checks protect session and state-changing routes. They do not establish operating-system identity or isolate processes under the same account.
+- Middleware that reads or wraps ASGI messages must preserve streamed-body semantics and request IDs. Test both over-limit streams and exact-limit replay. Follow the official [FastAPI middleware guidance](https://fastapi.tiangolo.com/tutorial/middleware/) and [Starlette middleware guidance](https://www.starlette.io/middleware/) for the pinned versions.
+- `uv run --locked pytest -W error::DeprecationWarning`, Ruff, Pyright, and focused Prettier checks validate the current foundation. The managed local `pnpm` launcher can report a Node engine mismatch, so record that warning and use CI results before making frontend tooling claims.
+
+The current body cap, local-session behavior, service boundary, and release limitations are recorded in [`PHASE4_ACCEPTANCE_CRITERIA.md`](PHASE4_ACCEPTANCE_CRITERIA.md), [`PHASE4_SECURITY_RECOVERY_REVIEW.md`](PHASE4_SECURITY_RECOVERY_REVIEW.md), and [`PHASE4_PRIVACY_REVIEW.md`](PHASE4_PRIVACY_REVIEW.md).
+
 ## Client and rendering guidance
 
 Next.js App Router layouts and pages are Server Components by default. Use Client Components only where interaction, browser APIs, or client state require them. Treat the server/client boundary as a security and data-flow boundary. Never import provider credentials or trusted policy into browser-delivered modules. Verify that generated client assets contain no secrets.
@@ -40,6 +52,7 @@ The selected first client is a browser app. PWA installability is optional futur
 - Review the [OWASP GenAI LLM Top 10 for 2026](https://genai.owasp.org/top-10-for-llm-applications-2026/) when adding model-backed behavior, and map applicable risks to [`PHASE2_SECURITY_REVIEW.md`](PHASE2_SECURITY_REVIEW.md) and the implementation threat review. This reference does not itself establish security.
 - Use [OWASP ASVS 5.0](https://asvs.owasp.org/) as a candidate web/API verification checklist when source and deployment architecture exist. Select applicable requirements instead of claiming blanket compliance.
 - Consult the [Next.js App Router documentation](https://nextjs.org/docs/app), especially [Server and Client Components](https://nextjs.org/docs/app/getting-started/server-and-client-components), and the [FastAPI tutorial](https://fastapi.tiangolo.com/tutorial/) for framework conventions. Recheck framework guidance against the pinned project version at implementation time.
+- Consult the official [FastAPI middleware guide](https://fastapi.tiangolo.com/tutorial/middleware/), [FastAPI CORS guide](https://fastapi.tiangolo.com/tutorial/cors/), and [Starlette ASGI middleware guide](https://www.starlette.io/middleware/) when changing request-body handling, middleware order, CORS, or response headers. Middleware order is observable behavior and requires integration tests.
 - For future PWA work, consult MDN on [installability](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable), [offline operation](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation), and [caching](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Caching). Browser and platform support varies, and caching must be reviewed against the no-persistent-conversation boundary.
 
 ## Decisions still required before affected work
