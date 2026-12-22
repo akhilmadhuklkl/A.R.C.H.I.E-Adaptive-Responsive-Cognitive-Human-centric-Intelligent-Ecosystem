@@ -80,6 +80,8 @@ No provider, database, remote deployment, or external account is configured by t
 
 The setup baseline was verified on the project workstation with fnm 1.39.0, Node.js 26.15.1, pnpm 11.25.0, uv 0.14.0, and Python 3.15.3. pnpm 12's native executable was blocked by the managed execution policy, so the project uses the JavaScript-based pnpm 11.25.0 baseline. No policy bypass was used. This workstation record is evidence for this environment, not a claim that a clean setup on a second machine has been verified.
 
+P03-18 clean-clone verification was completed in a disposable Linux container using the official `node:26.15.1-bookworm-slim` image. A shallow clone of public `main` at `b4621ce43b016af16ce1a60267d7a68f24320feb` reported Node.js 26.15.1, pnpm 11.25.0, uv 0.14.0, and Python 3.15.3. `pnpm install --frozen-lockfile`, `uv sync --locked`, the CI-scoped Prettier check, web ESLint, Ruff lint, and Ruff format check all passed. ESLint emitted its expected notice that the planned Pages source directory is not present, and Ruff reported that no API Python files exist yet. This verifies a clean Linux clone and install. It does not verify a second physical workstation or application build/type/test behavior before source scaffolds exist.
+
 ## Official references
 
 - [fnm project and PowerShell setup](https://github.com/Schniz/fnm)
