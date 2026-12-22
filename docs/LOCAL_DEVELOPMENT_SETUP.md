@@ -52,7 +52,7 @@ From the repository root, start the local API on loopback with:
 uv run --locked python -m archie_api.run
 ```
 
-The runner reads validated settings from process environment variables and the ignored `services/api/.env` file. Its host is restricted to loopback and its log level, port, local web origins, and optional Ollama settings are validated. Inference is disabled by default. To enable the local Ollama adapter, ensure Ollama is running with the configured model and set `ARCHIE_INFERENCE_ENABLED=true` in the ignored API `.env`. The adapter makes one bounded non-streaming call, has no automatic retry or hosted fallback, and maps timeout, unavailable, and malformed-service outcomes to normalized errors. `GET /ready` reports `configured_unverified` when enabled. This indicates configuration only, not live model readiness. Network-disabled offline operation and broader quality/performance validation remain pending. The API also uses bearer-session authorization, content-free structured request logs, and a 128 KiB total body limit for `/api/v1/` requests.
+The runner reads validated settings from process environment variables and the ignored `services/api/.env` file. Its host is restricted to loopback and its log level, port, local web origins, and optional Ollama settings are validated. Inference is disabled by default. To enable the local Ollama adapter, ensure Ollama is running with the configured model and set `ARCHIE_INFERENCE_ENABLED=true` in the ignored API `.env`. The adapter makes one bounded non-streaming call, has no automatic retry or hosted fallback, and maps timeout, unavailable, and malformed-service outcomes to normalized errors. `GET /ready` reports `configured_unverified` when enabled. This indicates configuration only, not live model readiness. A live synthetic API request has passed. Network-disabled offline operation and broader quality/performance validation remain pending. The API also uses bearer-session authorization, content-free structured request logs, and a 128 KiB total body limit for `/api/v1/` requests.
 
 ## Checks available now
 
@@ -72,7 +72,7 @@ GitHub Actions runs locked installs, formatting checks, web lint, Ruff, Pyright,
 
 ## Environment files and secrets
 
-The web and API `.env.example` files are placeholders for future scaffold configuration. Runtime code does not yet consume them. When a scaffold documents the required variables, copy the corresponding template to a local ignored `.env` file and fill only the values needed for that work. Never commit API keys, tokens, credentials, personal data, local databases, or model weights. Treat `NEXT_PUBLIC_*` values as public because Next.js exposes them to the browser.
+The API reads validated settings from the ignored `services/api/.env` file and process environment. The API example documents non-secret local Ollama settings. Inference stays disabled unless explicitly enabled in the ignored file. The web `.env.example` remains a client template. Never commit API keys, tokens, credentials, personal data, local databases, or model weights. Treat `NEXT_PUBLIC_*` values as public because Next.js exposes them to the browser.
 
 No provider, database, remote deployment, or external account is configured by this setup. Installing dependencies does not establish online/offline feature parity.
 

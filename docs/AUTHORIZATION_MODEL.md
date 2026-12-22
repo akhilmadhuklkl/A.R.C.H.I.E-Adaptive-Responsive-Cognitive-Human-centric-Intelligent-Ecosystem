@@ -34,7 +34,7 @@ Multi-agent orchestration remains a future required capability. The orchestrator
 
 ## Online/offline rules
 
-- A local inference grant permits local model processing only; it does not authorize sending context to a hosted provider.
+- A local inference grant permits local model processing only; it does not authorize sending context to a hosted provider. The current API adapter is opt-in, loopback-only, and has no hosted fallback.
 - A hosted inference route must be explicitly enabled and follow the selected provider/data policy.
 - Do not silently fall back from local to hosted processing after a local failure or network change.
 - External services and live third-party data remain unavailable offline unless a separately authorized cached/local workflow is designed.

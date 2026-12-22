@@ -2,7 +2,7 @@
 
 ## Status
 
-Phase 2 interface design. The project selected Next.js/React/TypeScript and FastAPI/Python, but no local runtime, hosted provider, model, or deployment is selected. “Provider” here means any local or hosted inference implementation behind the internal contract.
+Phase 2 interface design updated with the Phase 4 implementation boundary. The project has an opt-in loopback Ollama adapter using Qwen3 0.6B as the initial development/evaluation model. This is not a production model approval. No hosted provider or deployment is selected. “Provider” here means any local or hosted inference implementation behind the internal contract.
 
 The browser/API wire contract and normalized errors are specified in [`API_CONVENTIONS.md`](API_CONVENTIONS.md).
 
@@ -16,14 +16,14 @@ The browser/API wire contract and normalized errors are specified in [`API_CONVE
 
 ## Proposed request contract
 
-| Field | Purpose | Constraint |
-|---|---|---|
-| `request_id` | Correlate lifecycle and content-free diagnostics. | Random identifier, not derived from prompt text. |
-| `session_id` | Bind request to authenticated/authorized application session. | Never grants extra permissions by itself. |
-| `messages` | Current prompt and minimum active context needed for response. | Ephemeral; excluded from routine logs. |
-| `route` | Explicit `local` or `hosted` route selected by user/product policy. | Never silently change route. |
-| `capabilities` | Requested response capabilities such as streaming or cancellation. | Adapter declares support; caller handles unsupported capability clearly. |
-| `limits` | Input/output token or resource/time bounds where supported. | Must not be interpreted as a billing guarantee. |
+| Field          | Purpose                                                             | Constraint                                                               |
+| -------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `request_id`   | Correlate lifecycle and content-free diagnostics.                   | Random identifier, not derived from prompt text.                         |
+| `session_id`   | Bind request to authenticated/authorized application session.       | Never grants extra permissions by itself.                                |
+| `messages`     | Current prompt and minimum active context needed for response.      | Ephemeral; excluded from routine logs.                                   |
+| `route`        | Explicit `local` or `hosted` route selected by user/product policy. | Never silently change route.                                             |
+| `capabilities` | Requested response capabilities such as streaming or cancellation.  | Adapter declares support; caller handles unsupported capability clearly. |
+| `limits`       | Input/output token or resource/time bounds where supported.         | Must not be interpreted as a billing guarantee.                          |
 
 ## Proposed response contract
 
@@ -67,7 +67,6 @@ Detailed mode policy, fallback matrix, and verification cases are in [`REQUEST_R
 - Which API schema/version and streaming transport should the FastAPI layer expose?
 - How does the web client discover and authenticate to the local inference service?
 - What context-window and local model download/update behavior is acceptable?
-
 
 ## Recommended evaluation candidate
 

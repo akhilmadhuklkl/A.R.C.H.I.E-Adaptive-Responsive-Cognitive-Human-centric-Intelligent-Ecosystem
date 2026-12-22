@@ -1,0 +1,52 @@
+# Phase 5 Assistant Intelligence Scope and Dependency Review
+
+## Assessment
+
+P05-C01 is complete. Phase 5 can proceed within the confirmed local-only, single-user, no-persistent-memory v0.1 boundary. P04-C08 is complete and is the predecessor for P05-01. P04-12/P04-13 remain deferred while persistent personal memory is out of scope, and P04-15 remains deferred while the API is loopback-only. None blocks subsequent local-only Phase 5 work.
+
+The offline-parity requirement remains open. The authenticated local inference path passed with a synthetic prompt, but a network-disabled test could not be completed from this Codex session because the session lost access to its network when Wi-Fi was disconnected. This is a product verification gate before claiming offline parity or using the assistant as fully available offline. It does not block the Phase 5 scope review or local-only implementation planning.
+
+## Confirmed boundary and current evidence
+
+- First client is browser-based, with later platforms considered after the desktop/web workflow is validated.
+- The API remains loopback-only and single-user. No database, persistent personal memory, hosted model, external account, or remote deployment is included in this scope.
+- Local inference is opt-in through the FastAPI API and Ollama. Qwen3 0.6B is the initial small development/evaluation model. It is not a production-model approval.
+- The adapter makes one bounded, non-streaming loopback request, applies a timeout and output cap, refuses hosted-route selection, and does not automatically retry.
+- A live authenticated `POST /api/v1/responses` request returned HTTP 200 with a synthetic prompt and Qwen3 0.6B. The 111-test API suite, Ruff, Pyright, formatting, and lockfile checks passed for commit `da98caa`.
+- Network-disabled offline behavior remains unverified. Do not process real personal content or claim full online/offline feature parity based on the current evidence.
+
+## Phase 5 task dependency review
+
+| Task or area                                                      | Current finding                                                                                                                                    | Gate or next step                                                                                                                                         |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P05-C01 scope and dependencies                                    | Complete in this review.                                                                                                                           | No predecessor.                                                                                                                                           |
+| P05-01 initial model and rationale                                | The owner-approved first evaluation baseline is Qwen3 0.6B, with rationale and preliminary comparison recorded in `LOCAL_INFERENCE_EVALUATION.md`. | Map the legacy phase-entry dependency to completed P04-C08. Track as complete for the initial development baseline, with production selection still open. |
+| P05-02 model client adapter                                       | The local Ollama adapter and protected API route are implemented and tested under P04-16.                                                          | Track as complete for the current local adapter. Hosted-provider support remains out of scope.                                                            |
+| P05-03 provider keys                                              | No hosted provider or credential is configured.                                                                                                    | Defer until a hosted provider is selected and its data, security, and cost review is complete.                                                            |
+| P05-04/P05-05 conversation schema and orchestration               | Current API accepts one prompt and returns one non-streaming answer. It has no multi-turn context store or conversation lifecycle.                 | Define the first browser chat contract and context placement before expanding these tasks. Keep state ephemeral.                                          |
+| P05-06 streaming                                                  | The current request requires `stream=false`.                                                                                                       | Decide whether streaming is needed for v0.1, then implement only after selecting transport and partial-response recovery behavior.                        |
+| P05-07 through P05-10 usage, cancellation, failures, and metadata | Timeout, basic error mapping, request ID, duration logging, and model name are present. Token usage and cancellation are not implemented.          | Reuse completed controls. Keep cancellation, precise usage, and richer metadata open until requirements are specified.                                    |
+| P05-11 through P05-13 prompts and context                         | No versioned system prompt or multi-turn context-window manager exists.                                                                            | Define trusted instruction ownership and context limits before adding conversation history. Treat user-supplied content as untrusted.                     |
+| P05-14 cost visibility                                            | Local-only inference is the current baseline.                                                                                                      | No paid route is enabled. Reopen with any hosted/paid provider proposal.                                                                                  |
+| P05-15/P05-16 examples and quality                                | Only preliminary single-prompt smoke observations exist.                                                                                           | Build a small representative synthetic evaluation set and define correctness/usefulness checks.                                                           |
+| P05-17/P05-18 data handling and pre-user-data review              | Local inference is implemented, while privacy and offline-parity evidence is incomplete for real personal content.                                 | Reopen privacy/security review and complete offline verification before real personal content is used.                                                    |
+
+## Dependencies that remain deferred
+
+- P04-12 database connection management and P04-13 migrations depend on a future approved need for persistent personal memory, plus a retention and deletion policy. Current v0.1 excludes that storage.
+- P04-15 rate limiting for exposed endpoints depends on a future remote-exposure decision. The API currently binds to loopback.
+- Offline network-disabled verification is needed before accepting offline parity. Codex cannot remain connected while the workstation’s Wi-Fi is disabled, so conduct that check in a dedicated local session or suitable offline test harness.
+
+These boundaries do not block the next local-only Phase 5 task. They do block the specific capabilities they govern.
+
+## Next planned work
+
+Use P05-C02 to update phase decisions, then continue with measurable acceptance and privacy/security review before expanding conversation context, integrations, or personal data handling. Keep the initial model choice scoped to development/evaluation and do not enable hosted inference.
+
+## Related records
+
+- [`PHASE4_COMPLETION_EVIDENCE.md`](PHASE4_COMPLETION_EVIDENCE.md)
+- [`PHASE4_ACCEPTANCE_CRITERIA.md`](PHASE4_ACCEPTANCE_CRITERIA.md)
+- [`LOCAL_INFERENCE_EVALUATION.md`](LOCAL_INFERENCE_EVALUATION.md)
+- [`INFERENCE_PROVIDER_ABSTRACTION.md`](INFERENCE_PROVIDER_ABSTRACTION.md)
+- [`PROGRESS.md`](PROGRESS.md)

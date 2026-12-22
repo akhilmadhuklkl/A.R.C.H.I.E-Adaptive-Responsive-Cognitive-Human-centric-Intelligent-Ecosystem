@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Phase 4 Core Backend is underway. P04-01 through P04-11, P04-14, P04-16 implementation, P04-17, P04-18, and P04-C02 through P04-C08 are complete for the local-only boundary. Live model and network-disabled verification remain pending. Phase 4 remains in progress.**
+**Phase 5 Assistant Intelligence is underway. P05-C01 scope review, P05-01 initial model selection, and P05-02 local model adapter are complete. The initial development/evaluation model is Qwen3 0.6B through opt-in Ollama. Offline network-disabled verification remains open and is required before claiming offline parity.**
 
 ## Completed
 
@@ -46,15 +46,15 @@
 
 ## In progress
 
-- P04-16 is complete. The opt-in loopback Ollama adapter passed synthetic timeout/failure tests and a live authenticated Qwen3 0.6B API request. Network-disabled parity validation remains open.
+- No task is currently in progress. The next planned task is P05-C02, updating Phase 5 decisions and open questions.
 
 ## Next
 
-- Phase 4 has an interim checkpoint record in `docs/PHASE4_COMPLETION_EVIDENCE.md`, but is not complete. P04-12/P04-13 are deferred because app-managed persistent personal memory is excluded. P04-15 is deferred while loopback-only. P04-16 integrates opt-in Ollama/Qwen3 0.6B with timeout and no automatic retry, and a live authenticated synthetic API request passed. Network-disabled offline parity remains open. The owner prefers a smaller model first and larger models later.
+- Phase 4 remains 23/26 in the tracker because P04-12/P04-13 are deferred while persistent personal memory is excluded and P04-15 is deferred while the API is loopback-only. Those tasks do not block current local-only Phase 5 work. The offline network-disabled check blocks offline-parity claims but not local synthetic implementation. P05-C01 is documented in `docs/PHASE5_SCOPE_REVIEW.md`.
 
 ## Project decisions and history
 
-- The current local-only/no-persistence Phase 4 scope is clarified in `docs/DECISIONS.md`. P04-12/P04-13 and P04-15 remain deferred. P04-16 implementation is complete, with live runtime and network-disabled verification pending. Provider, spending, integration, and agent-permission decisions remain gates for the features they control.
+- P04-12/P04-13 and P04-15 remain deferred beyond the current Phase 4 boundary. P04-16 has a live synthetic request result. P05-01 records Qwen3 0.6B as an initial development/evaluation model and P05-02 reuses the tested Ollama adapter. Provider, spending, integration, offline-parity, and agent-permission decisions remain gates for the features they control.
 
 - Owner confirmed browser-based web as the first client, later platforms after it, and online/offline feature parity; native Windows is not needed for the initial client.
 - Owner confirmed a browser-first web UI with a distinctive, creative design and explicitly excluded Streamlit. Current frontend/backend options are being compared in `docs/FRAMEWORK_OPTIONS.md`.
