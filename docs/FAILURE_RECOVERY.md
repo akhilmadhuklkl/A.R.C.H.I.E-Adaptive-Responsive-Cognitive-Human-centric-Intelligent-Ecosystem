@@ -8,19 +8,21 @@ Draft behavior for the desktop or web text conversation. v0.1 has no persistent 
 
 Architecture-level review of race conditions, ambiguous dispatch, local-runtime failures, and partial-stream recovery is recorded in [`PHASE2_FAILURE_RECOVERY_REVIEW.md`](PHASE2_FAILURE_RECOVERY_REVIEW.md).
 
+Current local Ollama and API failure mappings, retry limits, privacy-safe recovery guidance, and unverified cancellation/restart cases are recorded in [`PHASE5_FAILURE_RECOVERY_REVIEW.md`](PHASE5_FAILURE_RECOVERY_REVIEW.md).
+
 Repository, developer setup, dependency, CI, Git operation, and tracker failure/recovery guidance for Phase 3 is recorded in [`PHASE3_FAILURE_RECOVERY_REVIEW.md`](PHASE3_FAILURE_RECOVERY_REVIEW.md).
 
 ## Request lifecycle
 
-| State | Expected interface behavior | Recovery |
-|---|---|---|
-| Ready | Accept a text prompt and indicate where the response will appear. | User may submit a request. |
-| Sending or responding | Show that work is in progress and keep controls available where practical. | User may cancel. Do not imply a completed answer until a complete response is received. |
-| Completed | Show the response and return to a ready state. | User may continue in the same active conversation or reset it. |
-| Network or provider error | Show a plain-language error and indicate that no successful answer was received. Do not expose credentials or raw provider diagnostics. | Offer retry when appropriate, or allow the user to revise the request. |
-| Timeout | State that the request took too long and whether the app received a complete response. | Offer an explicit retry. Do not automatically resubmit indefinitely. |
-| Cancelled | Stop displaying new output, clearly mark the response as cancelled, and avoid treating partial text as a completed answer. | User can retry or reset the conversation. |
-| Reset | Clear app-managed active conversation state and visible prior turns. | Start a new context. Verify no old context is included in subsequent requests. |
+| State                     | Expected interface behavior                                                                                                             | Recovery                                                                                |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Ready                     | Accept a text prompt and indicate where the response will appear.                                                                       | User may submit a request.                                                              |
+| Sending or responding     | Show that work is in progress and keep controls available where practical.                                                              | User may cancel. Do not imply a completed answer until a complete response is received. |
+| Completed                 | Show the response and return to a ready state.                                                                                          | User may continue in the same active conversation or reset it.                          |
+| Network or provider error | Show a plain-language error and indicate that no successful answer was received. Do not expose credentials or raw provider diagnostics. | Offer retry when appropriate, or allow the user to revise the request.                  |
+| Timeout                   | State that the request took too long and whether the app received a complete response.                                                  | Offer an explicit retry. Do not automatically resubmit indefinitely.                    |
+| Cancelled                 | Stop displaying new output, clearly mark the response as cancelled, and avoid treating partial text as a completed answer.              | User can retry or reset the conversation.                                               |
+| Reset                     | Clear app-managed active conversation state and visible prior turns.                                                                    | Start a new context. Verify no old context is included in subsequent requests.          |
 
 ## Retry and cancellation rules
 

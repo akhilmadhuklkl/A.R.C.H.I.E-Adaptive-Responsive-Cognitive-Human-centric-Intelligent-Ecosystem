@@ -2,7 +2,7 @@
 
 ## Assessment
 
-This review was first recorded while Phase 4 still had three tracker tasks open. Those tasks are now complete within the local-only/no-personal-persistence boundary. P04-C08 remains the predecessor for P05-01. Phase 5 decisions and open questions were reviewed in P05-C02 and recorded in `DECISIONS.md`. The tracker records eight Phase 5 tasks complete. Physical offline verification remains open and is required before parity claims or real personal-content use.
+This review was first recorded while Phase 4 still had three tracker tasks open. Those tasks are now complete within the local-only/no-personal-persistence boundary. P04-C08 remains the predecessor for P05-01. Phase 5 decisions and open questions were reviewed in P05-C02 and recorded in `DECISIONS.md`. The tracker records nine Phase 5 tasks complete. Physical offline verification remains open and is required before parity claims or real personal-content use.
 
 The local-only path now has two useful checks. An authenticated synthetic request reached the installed Qwen3 0.6B runtime through the `offline_local` route, and a new integration test completed a real HTTP exchange with a loopback-only Ollama-compatible test server. The physical network-disabled check remains open. Windows denied the attempt to disable the Wi-Fi adapter with “Access is denied,” and the adapter was confirmed still up. The local checks do not establish that the full machine is disconnected from the internet, so do not claim verified offline parity or full offline availability yet. This evidence gap does not block local-only Phase 5 work.
 
@@ -26,6 +26,7 @@ The local-only path now has two useful checks. An authenticated synthetic reques
 | P05-C04 security and trust-boundary review                        | Complete.                                                                                                                                          | Recorded in `PHASE5_SECURITY_REVIEW.md`.                                                                                                                     |
 | P05-C05 measurable acceptance checks                              | Complete.                                                                                                                                          | Recorded in `PHASE5_ACCEPTANCE_CRITERIA.md`. P05-C06 implementation notes reconciliation is next.                                                            |
 | P05-C06 implementation notes reconciliation                       | Complete.                                                                                                                                          | `IMPLEMENTATION_NOTES.md` now matches the opt-in Ollama route, current limits, state boundaries, and release gates. P05-C07 failure/recovery review is next. |
+| P05-C07 failure and recovery review                               | Complete.                                                                                                                                          | Recorded in `PHASE5_FAILURE_RECOVERY_REVIEW.md`. P05-C08 completion evidence and lessons are next.                                                           |
 | P05-01 initial model and rationale                                | The owner-approved first evaluation baseline is Qwen3 0.6B, with rationale and preliminary comparison recorded in `LOCAL_INFERENCE_EVALUATION.md`. | P04-C08 is complete. Track as complete for the initial development baseline, with production selection still open.                                           |
 | P05-02 model client adapter                                       | The local Ollama adapter and protected API route are implemented and tested under P04-16.                                                          | Track as complete for the current local adapter. Hosted-provider support remains out of scope.                                                               |
 | P05-03 provider keys                                              | No hosted provider or credential is configured.                                                                                                    | Defer until a hosted provider is selected and its data, security, and cost review is complete.                                                               |
@@ -47,7 +48,7 @@ These boundaries do not block the next local-only Phase 5 task. They do block th
 
 ## Next planned work
 
-P05-C06 is complete. P05-C07, the Phase 5 failure and recovery review, is the next planned task. Keep the initial model choice scoped to development/evaluation and do not enable hosted inference.
+P05-C07 is complete. P05-C08, Phase 5 completion evidence and lessons, is the next planned task. Keep the initial model choice scoped to development/evaluation and do not enable hosted inference.
 
 ## Related records
 
