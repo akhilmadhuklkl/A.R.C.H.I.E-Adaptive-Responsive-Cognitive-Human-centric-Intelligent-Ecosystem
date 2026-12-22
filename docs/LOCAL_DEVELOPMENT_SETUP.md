@@ -49,10 +49,10 @@ Regenerate a lockfile only when intentionally changing its manifest, then review
 From the repository root, start the local API on loopback with:
 
 ```powershell
-uv run --locked uvicorn archie_api.main:app --app-dir services/api/src --host 127.0.0.1 --port 8000
+uv run --locked python -m archie_api.run
 ```
 
-The initial `GET /health` route returns `{"status":"ok"}` to confirm the process responds. This is a process health check only. It does not indicate that an AI provider, database, authentication, or assistant capability is configured. The API tests exercise the route through FastAPI's in-process test client.
+The runner reads validated settings from process environment variables and the ignored `services/api/.env` file. Its host is restricted to loopback and its log level, port, and local web origins are validated. The `web_origins` list is configuration data only and is not yet connected to CORS enforcement. The initial `GET /health` route returns `{"status":"ok"}` to confirm the process responds. This is a process health check only. It does not indicate that an AI provider, database, authentication, or assistant capability is configured. The API tests exercise the route through FastAPI's in-process test client.
 
 ## Checks available now
 
@@ -60,15 +60,15 @@ The initial `GET /health` route returns `{"status":"ok"}` to confirm the process
 | -------------------------------------------------- | ------------------------------------------------- |
 | `pnpm exec prettier --check <paths>`               | Check formatting for the paths you name           |
 | `pnpm --filter @archie/web lint`                   | Run ESLint for the web package                    |
-| `uv run --locked ruff check services/api`          | Lint API Python files, if present                 |
-| `uv run --locked ruff format --check services/api` | Check API Python formatting, if present           |
+| `uv run --locked ruff check services/api`          | Lint API Python files                             |
+| `uv run --locked ruff format --check services/api` | Check API Python formatting                       |
 | `pnpm --filter @archie/web build`                  | Build once the Next.js app source scaffold exists |
 | `pnpm --filter @archie/web typecheck`              | Type-check once TypeScript app source exists      |
-| `pnpm typecheck:api`                               | Type-check once API Python source exists          |
+| `pnpm typecheck:api`                               | Type-check API Python source                      |
 | `pnpm --filter @archie/web test`                   | Run once frontend tests exist                     |
 | `uv run --locked pytest`                           | Run the API foundation tests and later API tests  |
 
-GitHub Actions currently runs locked installs, formatting checks, web lint, and Ruff checks. Python type checks and API tests now run against the API foundation. The web build and TypeScript checks are deferred until the Next.js scaffold is present. Some empty-directory checks may report that no Python files were found while exiting successfully.
+GitHub Actions runs locked installs, formatting checks, web lint, Ruff, Pyright, and API tests. The web build and TypeScript checks are deferred until the Next.js scaffold is present.
 
 ## Environment files and secrets
 

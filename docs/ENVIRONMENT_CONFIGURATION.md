@@ -2,7 +2,7 @@
 
 ## Scope
 
-The committed examples under `apps/web/.env.example` and `services/api/.env.example` contain non-secret local development values only. They document a proposed interface for the future scaffold. No application code currently reads these variables, and the names must be implemented and validated before they are treated as a runtime contract.
+The committed examples under `apps/web/.env.example` and `services/api/.env.example` contain non-secret local development values only. They document a proposed interface for the future scaffold. The API scaffold now reads and validates the API variables described below. The web variables remain a future client contract.
 
 ## Web client example
 
@@ -10,7 +10,7 @@ The committed examples under `apps/web/.env.example` and `services/api/.env.exam
 
 ## API example
 
-The FastAPI example contains only non-secret settings for a future local development server. Binding to `127.0.0.1` limits the intended listener to the local machine. The configured origin list is a development proposal and must be enforced by the API. It is not authorization by itself. Log level and origin parsing need validation in the scaffold.
+The FastAPI example contains only non-secret settings for the local development server. `ApiSettings` reads process environment variables and `services/api/.env`, with process variables taking priority. It validates the environment name, a loopback-only host, a port from 1024 through 65535, local HTTP(S) web origins, and the log level. The origin list is validated data for later CORS configuration. It does not currently enforce CORS or authorize requests.
 
 ## Local use
 
@@ -24,6 +24,6 @@ The FastAPI example contains only non-secret settings for a future local develop
 
 There is no provider key, authentication secret, signing key, database URL, hosted API URL, production origin, model name, or spending configuration in these examples. The owner has not selected a hosted provider, deployment topology, authentication mechanism, model, or monthly spending limit. Add a variable only when the related design and handling requirements are decided.
 
-## Validation after scaffold
+## Validation and current status
 
-The application setup task must confirm the framework reads the intended local file, rejects invalid host/origin/port values, and fails safely when required configuration is absent. Tests and logs must confirm secrets and conversation text are not exposed. These checks are not yet possible because the application scaffold does not exist.
+P04-02 verifies `.env` and process-environment loading and rejects invalid host/origin/port settings. The current settings contain no secret or conversation fields. Future changes that add secret settings must review their storage and ensure values are never logged.

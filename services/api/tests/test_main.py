@@ -1,5 +1,6 @@
 """Tests for the API application foundation."""
 
+from archie_api.config import ApiSettings
 from archie_api.main import create_app
 from fastapi.testclient import TestClient
 
@@ -20,3 +21,11 @@ def test_health_route_is_documented_in_openapi() -> None:
 
     assert response.status_code == 200  # pyright: ignore[reportUnknownMemberType]
     assert "/health" in response.json()["paths"]  # pyright: ignore[reportUnknownMemberType]
+
+
+def test_app_uses_injected_settings() -> None:
+    settings = ApiSettings(_env_file=None)  # pyright: ignore[reportCallIssue]
+
+    app = create_app(settings)
+
+    assert app.state.settings is settings

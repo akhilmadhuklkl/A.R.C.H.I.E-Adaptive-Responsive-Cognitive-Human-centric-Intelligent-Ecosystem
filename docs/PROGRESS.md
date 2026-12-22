@@ -7,6 +7,7 @@
 ## Completed
 
 - Completed Phase 4 task P04-01 by adding the FastAPI entry point, a process health route, two API tests, and documented local startup in `services/api/src/archie_api` and `docs/LOCAL_DEVELOPMENT_SETUP.md`. Ruff, pytest, and Pyright pass. Live HTTP access through the managed environment timed out and is recorded as unverified.
+- Completed Phase 4 task P04-02 by adding Pydantic Settings 2.16.4, loading process environment and the ignored API .env file, validating loopback hosts, port bounds, local web origins, environment, and log level, and documenting that origins are not yet CORS enforcement. The frozen lockfile is updated and validated; all 22 API tests, Ruff, and Pyright pass.
 
 - Completed P03-C08 by consolidating Phase 3 evidence, lessons, remaining follow-up gates, and a bounded transition recommendation in [PHASE3_COMPLETION_EVIDENCE.md](PHASE3_COMPLETION_EVIDENCE.md). All 26 Phase 3 initialization tasks are complete, with no product-readiness claim.
 
@@ -39,11 +40,11 @@
 
 ## In progress
 
-- P04-01 is complete. No Phase 4 task is currently active.
+- P04-01 and P04-02 are complete. No Phase 4 task is currently active.
 
 ## Next
 
-- Begin Phase 4 task P04-02, adding validated non-secret development configuration only.
+- Begin Phase 4 task P04-03, adding readiness reporting distinct from process liveness.
 
 - Resolve identity, authentication, and session decisions before the corresponding later tasks. Provider, local inference, spending, deployment, integration, and agent-permission decisions remain gates for the features they control.
 - Owner confirmed browser-based web as the first client, later platforms after it, and online/offline feature parity; native Windows is not needed for the initial client.
