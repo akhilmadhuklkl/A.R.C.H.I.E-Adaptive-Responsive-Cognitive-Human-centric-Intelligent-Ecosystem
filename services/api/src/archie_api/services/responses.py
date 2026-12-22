@@ -1,11 +1,13 @@
 """Application boundary and local Ollama response service."""
 
 import json
+from collections.abc import Sequence
 from typing import NoReturn, Protocol, cast
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from archie_api.config import ApiSettings
+from archie_api.schemas.conversations import ConversationContextMessage
 from archie_api.schemas.requests import ResponseRequest
 from archie_api.schemas.responses import AssistantResponse
 
@@ -13,7 +15,11 @@ from archie_api.schemas.responses import AssistantResponse
 class ResponseService(Protocol):
     """Own response execution without exposing runtime details to routes."""
 
-    def create_response(self, request: ResponseRequest) -> AssistantResponse:
+    def create_response(
+        self,
+        request: ResponseRequest,
+        context: Sequence[ConversationContextMessage] = (),
+    ) -> AssistantResponse:
         """Execute a validated request or report a safe service failure."""
         ...
 
@@ -49,9 +55,14 @@ class _NoRedirectHandler(HTTPRedirectHandler):
 class UnconfiguredResponseService:
     """Explicit placeholder until local inference is enabled in settings."""
 
-    def create_response(self, request: ResponseRequest) -> AssistantResponse:
+    def create_response(
+        self,
+        request: ResponseRequest,
+        context: Sequence[ConversationContextMessage] = (),
+    ) -> AssistantResponse:
         """Decline execution without storing or forwarding the request content."""
         del request
+        del context
         _unavailable()
 
 
@@ -61,7 +72,11 @@ class OllamaResponseService:
     def __init__(self, settings: ApiSettings) -> None:
         self._settings = settings
 
-    def create_response(self, request: ResponseRequest) -> AssistantResponse:
+    def create_response(
+        self,
+        request: ResponseRequest,
+        context: Sequence[ConversationContextMessage] = (),
+    ) -> AssistantResponse:
         """Generate a local response without hosted fallback or automatic retry."""
         if not self._settings.inference_enabled:
             _unavailable()
@@ -69,7 +84,10 @@ class OllamaResponseService:
             return _unavailable()
         payload = {
             "model": self._settings.ollama_model,
-            "messages": [{"role": "user", "content": request.prompt}],
+            "messages": [
+                *({"role": message.role, "content": message.content} for message in context),
+                {"role": "user", "content": request.prompt},
+            ],
             "stream": False,
             "think": False,
             "options": {"num_predict": self._settings.inference_max_output_tokens},

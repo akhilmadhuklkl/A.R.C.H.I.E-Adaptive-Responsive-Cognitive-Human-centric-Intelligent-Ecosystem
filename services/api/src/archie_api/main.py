@@ -7,6 +7,7 @@ from fastapi import FastAPI
 from sqlalchemy.exc import SQLAlchemyError
 
 from archie_api.config import ApiSettings, get_settings
+from archie_api.conversations import InMemoryConversationStore
 from archie_api.database import (
     check_database_connection,
     close_database_engine,
@@ -47,6 +48,7 @@ def create_app(settings: ApiSettings | None = None) -> FastAPI:
     app.state.settings = app_settings
     app.state.database_engine = create_database_engine(app_settings)
     app.state.session_store = InMemorySessionStore()
+    app.state.conversation_store = InMemoryConversationStore()
     app.state.response_service = (
         OllamaResponseService(app_settings)
         if app_settings.inference_enabled

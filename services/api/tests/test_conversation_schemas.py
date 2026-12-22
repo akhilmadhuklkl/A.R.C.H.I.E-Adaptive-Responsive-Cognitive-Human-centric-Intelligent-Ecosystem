@@ -74,6 +74,7 @@ def test_conversation_turn_response_contains_completed_content_and_request_id() 
     response = ConversationTurnResponse(
         conversation_id="conversation_123456",
         request_id=request_id,
+        expires_at=datetime(2026, 12, 22, 12, 0, tzinfo=UTC),
         content="A complete answer.",
         model="qwen3:0.6b",
     )

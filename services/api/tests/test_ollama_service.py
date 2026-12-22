@@ -9,6 +9,7 @@ from urllib.request import Request
 
 import pytest
 from archie_api.config import ApiSettings
+from archie_api.schemas.conversations import ConversationContextMessage
 from archie_api.schemas.requests import ResponseRequest
 from archie_api.services import responses as response_service
 from archie_api.services.responses import (
@@ -71,7 +72,11 @@ def test_ollama_service_sends_one_bounded_local_non_streaming_request(
     _install_opener(monkeypatch, opener)
     settings = ApiSettings(inference_enabled=True, _env_file=None)  # pyright: ignore[reportCallIssue]
 
-    result = OllamaResponseService(settings).create_response(_request())
+    context = (
+        ConversationContextMessage(role="user", content="A prior detail."),
+        ConversationContextMessage(role="assistant", content="A prior answer."),
+    )
+    result = OllamaResponseService(settings).create_response(_request(), context=context)
 
     assert result.content == "Synthetic answer."
     assert result.model == "qwen3:0.6b"
@@ -83,7 +88,11 @@ def test_ollama_service_sends_one_bounded_local_non_streaming_request(
     payload = json.loads(cast(bytes, outgoing.data))
     assert payload == {
         "model": "qwen3:0.6b",
-        "messages": [{"role": "user", "content": "synthetic prompt only"}],
+        "messages": [
+            {"role": "user", "content": "A prior detail."},
+            {"role": "assistant", "content": "A prior answer."},
+            {"role": "user", "content": "synthetic prompt only"},
+        ],
         "stream": False,
         "think": False,
         "options": {"num_predict": 512},

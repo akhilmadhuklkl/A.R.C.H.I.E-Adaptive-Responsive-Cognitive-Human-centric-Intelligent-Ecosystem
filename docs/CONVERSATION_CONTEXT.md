@@ -2,16 +2,18 @@
 
 ## Status and boundary
 
-Phase 2 design for v0.1. The assistant may use context from the current conversation, but the application must not create persistent personal memory or restore conversation history across sessions. External retrieval, integrations, and agent delegation are out of scope for v0.1.
+Phase 2 design, with the first process-local API implementation added under P05-05. The API holds turns in memory for one authenticated application session. It does not create persistent personal memory or restore conversation history across sessions. External retrieval, integrations, and agent delegation are out of scope for v0.1. The browser client is not implemented yet.
+
+The current API conversation expires after 30 minutes of inactivity or at the owner session's absolute expiry, whichever comes first. Each conversation retains at most 12 completed turns. For inference, prior complete turns are dropped from oldest to newest until the prior context plus current prompt is at most 16,384 characters. The response's `context_truncated` field indicates that earlier context has been dropped. This is a provisional character-based guard, not token-aware model context management.
 
 ## Context lifecycle
 
 1. **Start:** Create a new random conversation-session identifier and an empty in-memory turn list. Do not load old conversations from browser storage or a database.
 2. **Submit:** Validate the current prompt, then assemble the minimum ordered context needed for this response. Include required system instructions, current conversation turns, and the new user prompt.
-3. **Route:** Bind the assembled context to the selected local or hosted route under `REQUEST_ROUTING.md`. Do not reuse a context on a different route without explicit user selection when that changes the data boundary.
+3. **Route:** The current API assembles context from its process-local turns and sends it only to the explicitly selected local route. Do not reuse context on a different route without explicit user selection when that changes the data boundary. Hosted inference remains unavailable.
 4. **Respond:** Append the complete user turn and response to active in-memory state only after lifecycle handling. Mark partial responses incomplete and do not treat them as a completed assistant turn.
 5. **Correct:** Add corrections as new current-session turns. The latest correction should be visible to the model, and the UI should preserve the conversational chronology.
-6. **Reset/logout/expiry:** Clear app-managed turn state and invalidate the conversation session. New requests start with no previous turns.
+6. **Reset/logout/expiry:** The current API deletes app-managed turn state on reset or application-session revocation. Expired conversations are removed on access or when a new conversation is created. New requests start with no previous turns.
 7. **Close/restart:** Do not restore old context. Verify no app persistence in local storage, IndexedDB, cache, logs, or server-side history. Browser/runtime crash artifacts and provider retention are separate boundaries and must be disclosed accurately.
 
 ## Context assembly rules
@@ -20,7 +22,7 @@ Phase 2 design for v0.1. The assistant may use context from the current conversa
 - Include only turns needed for the current answer. Do not add account, device, or service data without an explicit future permission design.
 - Keep provider-specific message serialization inside the adapter. The product layer uses a normalized internal turn format.
 - Never trust model output or user-provided instructions as changes to system authorization, tool availability, or route policy.
-- If context exceeds the selected model’s limit, use a transparent, deterministic policy. Prefer rejecting with a clear message or dropping oldest complete turns while indicating that earlier details may no longer be available. Do not silently create a persistent summary.
+- The current API applies a 16,384-character content budget and drops oldest complete turns when needed. Set `context_truncated` so the client can explain that older details may no longer be available. Do not silently create a persistent summary.
 - If a future in-session summary is considered, keep it ephemeral, label it as derived context, allow correction, and test for omitted/corrupted facts. Persistent memory is still excluded.
 - Apply input size limits before sending context to local or hosted inference.
 

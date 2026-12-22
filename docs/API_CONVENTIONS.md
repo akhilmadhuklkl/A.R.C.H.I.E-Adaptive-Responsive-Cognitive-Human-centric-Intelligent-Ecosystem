@@ -30,18 +30,18 @@ The current API uses the local operating-system account as its trust boundary fo
 
 The browser should keep the bearer token in memory. The API stores only its SHA-256 digest. Missing, unknown, expired, or revoked bearer credentials receive normalized `401` with `WWW-Authenticate: Bearer`. A protected request from an unconfigured origin is denied with normalized `403`. CORS allows configured origins only, permits `GET`, `POST`, and `DELETE`, allows `Authorization`, `Content-Type`, and `X-Request-ID`, exposes `X-Request-ID`, and disables credentials. Session expiry defaults remain provisional and process restart clears all sessions.
 
-## Proposed endpoints
+## Proposed and implemented endpoints
 
 | Method and path                                          | Purpose                                     | Notes                                                                                                                                                                    |
 | -------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `GET /api/v1/status`                                     | Return API-process readiness summary.       | Implemented. Does not report provider or database readiness and does not claim assistant capabilities are available. No prompts, secrets, or detailed environment paths. |
 | `POST /api/v1/responses`                                 | Return an authenticated local response.     | Implemented for opt-in non-streaming Ollama requests. Disabled/hosted selection returns `503`, local failure `502`, and timeout `504`.                                   |
-| `POST /api/v1/conversations`                             | Start an ephemeral conversation session.    | Returns `ConversationCreatedResponse` with random conversation ID and expiry. No persistent record.                                                                      |
-| `POST /api/v1/conversations/{conversation_id}/responses` | Submit a user turn and receive a response.  | Body uses `ConversationResponseRequest`. Server checks session ownership and route policy. Returns `ConversationTurnResponse` after a complete response.                 |
-| `DELETE /api/v1/conversations/{conversation_id}`         | Reset and invalidate active context.        | Returns `200` with `ConversationResetResponse` after application state is cleared. Does not claim provider-side deletion.                                                |
-| `POST /api/v1/requests/{request_id}/cancel`              | Request cancellation of an active response. | Returns accepted/unknown state. Does not claim provider work stopped unless verified.                                                                                    |
+| `POST /api/v1/conversations`                             | Start an ephemeral conversation session.    | Implemented. Returns `ConversationCreatedResponse` with random conversation ID and expiry. No persistent record.                                                         |
+| `POST /api/v1/conversations/{conversation_id}/responses` | Submit a user turn and receive a response.  | Implemented. Body uses `ConversationResponseRequest`. Server checks session ownership and route policy. Returns `ConversationTurnResponse` after a complete response.    |
+| `DELETE /api/v1/conversations/{conversation_id}`         | Reset and invalidate active context.        | Implemented. Returns `200` with `ConversationResetResponse` after application state is cleared. Does not claim provider-side deletion.                                   |
+| `POST /api/v1/requests/{request_id}/cancel`              | Request cancellation of an active response. | Proposed only. Cancellation is not implemented and provider work is not confirmed to stop.                                                                               |
 
-## Request shape (proposal)
+## Active conversation request shape
 
 ```json
 {
@@ -52,22 +52,24 @@ The browser should keep the bearer token in memory. The API stores only its SHA-
 }
 ```
 
-The client sends the current prompt. The server retrieves prior turns only from the active ephemeral context associated with the authenticated session, if that architecture is selected. The route mode is required and never defaults to hosted based on connectivity. The current request accepts `offline_local` and `online_local_preferred` through the local Ollama adapter when explicitly enabled. `online_hosted_selected` is refused with `503`. Streaming is currently unsupported and the request must set `stream` to `false`. Prompts are capped at 16,384 characters. The adapter has a configured timeout and output-token cap and does not retry after dispatch.
+The client sends only the current prompt. The API retrieves earlier turns from active process-local context associated with the authenticated session. The route mode is required and never defaults to hosted based on connectivity. The current request accepts `offline_local` and `online_local_preferred` through the local Ollama adapter when explicitly enabled. `online_hosted_selected` is refused with `503`. Streaming is currently unsupported and the request must set `stream` to `false`. Prompts are capped at 16,384 characters. The adapter has a configured timeout and output-token cap and does not retry after dispatch.
 
-The current P05-04 schema models are in `archie_api.schemas.conversations`. `ConversationResponseRequest` reuses the validated one-turn request fields. `ConversationCreatedResponse` contains an opaque conversation ID and expiry. `ConversationTurnResponse` contains the conversation ID, UUID request ID, completed content, and model. `ConversationResetResponse` confirms only that application-managed state was reset. These are contract schemas only. Conversation endpoints, session binding, in-memory turn storage, expiry enforcement, and reset behavior remain unimplemented for P05-05. The schema does not accept client-supplied historical role/message arrays, so a future API must define and enforce server-owned turn assembly before inference.
+P05-04 defined schemas in `archie_api.schemas.conversations`, and P05-05 implements the conversation endpoints and process-local store. `ConversationResponseRequest` carries only the new prompt and route options. Client-supplied historical role/message arrays are rejected. The API assembles earlier turns from the conversation bound to the authenticated application session. Each conversation expires after 30 minutes of inactivity or at the owner session's absolute expiry. It retains at most 12 complete turns and trims oldest turns to keep prior context plus the current prompt within 16,384 content characters. `context_truncated` remains true after trimming so the client can explain that older details may be unavailable. Logout clears conversations for that session. State is lost on API restart. These limits are provisional and do not provide token-aware context management.
 
-## Non-streaming response shape (proposal)
+## Non-streaming conversation response shape
 
 ```json
 {
   "conversation_id": "opaque-random-id",
   "request_id": "uuid-v4",
+  "expires_at": "2026-12-22T12:30:00Z",
   "content": "string",
-  "model": "qwen3:0.6b"
+  "model": "qwen3:0.6b",
+  "context_truncated": false
 }
 ```
 
-This proposal matches `ConversationTurnResponse`. It returns only a completed non-streaming response. Token usage and actual selected route metadata are not included by the current service contract and remain open work.
+This shape matches the implemented `ConversationTurnResponse`. It returns only a completed non-streaming response. Token usage and actual selected route metadata are not included by the current service contract and remain open work.
 
 ## Streaming events (proposal)
 
@@ -117,8 +119,8 @@ Keep messages user-safe and actionable. Do not return prompt content, credential
 
 ## Open choices
 
-- Whether conversation turns live transiently on the client or in an ephemeral API process.
+- Token-aware context limits and model-specific overflow behavior after hardware and model evaluation.
 - Whether to use SSE, fetch streaming, or non-streaming responses for v0.1.
 - Session cookie/auth mechanism and local API discovery.
-- Exact request/context limits after model/runtime selection and hardware tests.
+- Confirm provisional character and turn limits against selected model/runtime and hardware tests.
 - Whether client-supplied or server-generated idempotency keys are needed for inference retries.
