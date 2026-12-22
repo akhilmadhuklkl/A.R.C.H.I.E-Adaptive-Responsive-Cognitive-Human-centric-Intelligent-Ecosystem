@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Phase 4 Core Backend is underway. P04-01, P04-02, P04-03, P04-07, P04-C02, P04-04, P04-05, and P04-06 are complete under the owner-confirmed local-only v0.1 access boundary. P04-08 request validation is complete at the protected API boundary. P04-09 normalized errors is complete. P04-10 structured logging is ready.**
+**Phase 4 Core Backend is underway. P04-01, P04-02, P04-03, P04-07, P04-C02, P04-04, P04-05, and P04-06 are complete under the owner-confirmed local-only v0.1 access boundary. P04-08 request validation is complete at the protected API boundary. P04-09 normalized errors is complete. P04-10 structured logging is complete. P04-11 request correlation IDs is ready.**
 
 ## Completed
 
@@ -46,11 +46,11 @@
 
 ## In progress
 
-- P04-01, P04-02, P04-03, P04-07, P04-C01, P04-C02, P04-04, P04-05, P04-06, P04-08, and P04-09 are complete. P04-10 is ready.
+- P04-01, P04-02, P04-03, P04-07, P04-C01, P04-C02, P04-04, P04-05, P04-06, P04-08, P04-09, and P04-10 are complete. P04-11 is ready.
 
 ## Next
 
-- Implement P04-10 structured logging with redaction. P04-11 request-wide correlation IDs remain a separate task. Valid authenticated response requests still receive a documented 503 because no inference runtime is configured.
+- Implement P04-11 request-wide correlation IDs. P04-10 now emits structured content-free request metadata without correlation IDs. Valid authenticated response requests still receive a documented 503 because no inference runtime is configured.
 
 - Resolve identity, authentication, and session decisions before the corresponding later tasks. Provider, local inference, spending, deployment, integration, and agent-permission decisions remain gates for the features they control.
 - Owner confirmed browser-based web as the first client, later platforms after it, and online/offline feature parity; native Windows is not needed for the initial client.
@@ -113,3 +113,5 @@
 - Completed Phase 4 task P04-09 with a shared JSON error envelope for request validation, HTTP exceptions, origin rejection, denied CORS preflights, and unexpected failures. Errors use safe status-specific codes and fixed messages, carry a generated request ID in the body and `X-Request-ID` response header, preserve headers such as `WWW-Authenticate` and `Retry-After`, and never return prompts, raw exception details, or stack traces. All 70 API tests, Ruff, and Pyright pass.
 
 - Resolved the Starlette test-client deprecation follow-up by replacing the test-only `httpx` dependency with Starlette-recommended `httpx2`, updating test response imports, and regenerating `uv.lock`. The test suite now runs without the previous deprecation warning. Pyright, Ruff, and all 70 API tests pass.
+
+- Completed Phase 4 task P04-10 with an allowlisted JSON logger and API request middleware. Each versioned API request logs its method, matched route template, status code, duration, timestamp, log level, and fixed event name. User-controlled method values are reduced to `OTHER`, unmatched paths are logged as `/unmatched`, and prompt/response bodies, tokens, authorization headers, query strings, client IPs, and arbitrary log messages are excluded. Uvicorn access logging is disabled to prevent duplicate unstructured request logs. Tests verify field allowlisting and a live request log has no prompt or bearer token. All 72 API tests, Ruff, and Pyright pass. P04-11 will add request-wide correlation IDs.

@@ -4,8 +4,10 @@ from fastapi import FastAPI
 
 from archie_api.config import ApiSettings, get_settings
 from archie_api.error_handling import install_error_handlers
+from archie_api.logging_middleware import ApiRequestLoggingMiddleware
 from archie_api.middleware import LocalOriginMiddleware, NormalizedCORSMiddleware
 from archie_api.routes.v1 import router as api_v1_router
+from archie_api.safe_logging import configure_api_logger
 from archie_api.schemas.system import ReadinessChecks, ReadinessResponse
 from archie_api.sessions import InMemorySessionStore
 
@@ -13,6 +15,7 @@ from archie_api.sessions import InMemorySessionStore
 def create_app(settings: ApiSettings | None = None) -> FastAPI:
     """Create the API application with its foundational health route."""
     app_settings = settings or get_settings()
+    configure_api_logger(app_settings.log_level)
     app = FastAPI(
         title="A.R.C.H.I.E. API",
         description="Local development API foundation for A.R.C.H.I.E.",
@@ -32,6 +35,7 @@ def create_app(settings: ApiSettings | None = None) -> FastAPI:
         allow_methods=["GET", "POST", "DELETE"],
         allow_headers=["Authorization", "Content-Type"],
     )
+    app.add_middleware(ApiRequestLoggingMiddleware)
 
     @app.get("/health", tags=["system"])
     def health() -> dict[str, str]:

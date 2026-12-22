@@ -101,8 +101,14 @@ def test_runner_uses_validated_server_settings(
     monkeypatch.setenv("ARCHIE_LOG_LEVEL", "DEBUG")
     run.get_settings.cache_clear()
 
-    def capture_run(app: object, host: str, port: int, log_level: str) -> None:
-        captured.update(app=app, host=host, port=port, log_level=log_level)
+    def capture_run(
+        app: object,
+        host: str,
+        port: int,
+        log_level: str,
+        access_log: bool,
+    ) -> None:
+        captured.update(app=app, host=host, port=port, log_level=log_level, access_log=access_log)
 
     monkeypatch.setattr(run.uvicorn, "run", capture_run)
 
@@ -114,4 +120,5 @@ def test_runner_uses_validated_server_settings(
         "host": "127.0.0.1",
         "port": 8126,
         "log_level": "debug",
+        "access_log": False,
     }

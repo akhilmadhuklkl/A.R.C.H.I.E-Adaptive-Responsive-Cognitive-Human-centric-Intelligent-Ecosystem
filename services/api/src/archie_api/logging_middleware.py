@@ -1,0 +1,47 @@
+"""Emit structured metadata for versioned API requests."""
+
+import logging
+from time import perf_counter
+
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
+
+
+class ApiRequestLoggingMiddleware:
+    """Log API method, route template, status, and duration without request data."""
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+        self.logger = logging.getLogger("archie.api")
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http" or not scope.get("path", "").startswith("/api/v1/"):
+            await self.app(scope, receive, send)
+            return
+
+        started = perf_counter()
+        response_status = 500
+
+        async def capture_response_start(message: Message) -> None:
+            nonlocal response_status
+            if message["type"] == "http.response.start":
+                response_status = int(message["status"])
+            await send(message)
+
+        try:
+            await self.app(scope, receive, capture_response_start)
+        finally:
+            route = scope.get("route")
+            route_template = getattr(route, "path", None)
+            if not isinstance(route_template, str):
+                route_template = "/unmatched"
+            duration_ms = round((perf_counter() - started) * 1000, 2)
+            self.logger.info(
+                "api_request_completed",
+                extra={
+                    "archie_event": "api_request_completed",
+                    "archie_method": str(scope.get("method", "UNKNOWN")).upper(),
+                    "archie_route": route_template,
+                    "archie_status_code": response_status,
+                    "archie_duration_ms": duration_ms,
+                },
+            )
