@@ -172,3 +172,12 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Reason:** The existing v0.1 boundary is active-conversation context, no persistent personal memory, and local-only single-user API access. Adding storage or remote access would expand the data and threat boundary.
 - **Owner preference:** Test a smaller model first and consider larger models later.
 - **Evaluation preference:** Start with the smallest practical local model and compare larger models later. The preliminary Ollama smoke test found Qwen3 0.6B to be the recommended first evaluation baseline, with Qwen3 1.7B as a later comparison. No hosted provider, paid use, production model, or connection to the A.R.C.H.I.E. API is approved by this evaluation. See `LOCAL_INFERENCE_EVALUATION.md`.
+
+## 2026-12-22 — Phase 5 decisions and open questions review
+
+- **Status:** P05-C02 review recorded.
+- **Confirmed baseline:** Keep Qwen3 0.6B through Ollama as the initial local development and evaluation path. This does not select a production model or hosted provider. The API remains loopback-only, local-first, single-user, and without persistent personal memory.
+- **Current evidence:** An authenticated synthetic API request succeeded through `offline_local`, and a loopback-only runtime integration test passed. The physical network-disabled check remains open because Windows denied disabling the Wi-Fi adapter. Full online/offline feature parity is not yet verified.
+- **Open decisions:** Define the representative browser chat workflow, conversation context and reset behavior, whether streaming is needed, supported browser/OS targets, and quality measures before implementing those features. Token-usage reporting and cancellation also need requirements. Keep hosting, hosted-provider credentials, paid use, integrations, persistent memory, and agent/tool execution behind their existing privacy, cost, security, and permission reviews.
+- **Next review points:** Close workflow, context, and acceptance choices before P05-04 through P05-06. Revisit model/provider selection and cost before hosted use. Complete offline capability testing before claiming parity or using real personal content.
+- **Evidence:** `PHASE5_SCOPE_REVIEW.md`, `LOCAL_INFERENCE_EVALUATION.md`, and the current API tests.
