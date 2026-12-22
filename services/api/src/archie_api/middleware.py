@@ -1,8 +1,26 @@
 """Browser-origin safeguards for the local API."""
 
 from starlette.datastructures import Headers
-from starlette.responses import JSONResponse
+from starlette.middleware.cors import CORSMiddleware
+from starlette.responses import Response
 from starlette.types import ASGIApp, Receive, Scope, Send
+
+from archie_api.error_handling import make_error_response
+
+
+class NormalizedCORSMiddleware(CORSMiddleware):
+    """Keep CORS preflight failures in the API's JSON error format."""
+
+    def preflight_response(self, request_headers: Headers) -> Response:
+        response = super().preflight_response(request_headers)
+        if response.status_code >= 400:
+            headers = {
+                name: value
+                for name, value in response.headers.items()
+                if name.lower() not in {"content-length", "content-type"}
+            }
+            return make_error_response(response.status_code, headers)
+        return response
 
 
 class LocalOriginMiddleware:
@@ -25,10 +43,7 @@ class LocalOriginMiddleware:
         if is_api and (is_session_route or is_write):
             origin = Headers(scope=scope).get("origin")
             if origin not in self.allowed_origins:
-                response = JSONResponse(
-                    status_code=403,
-                    content={"detail": "Request origin is not allowed."},
-                )
+                response = make_error_response(403)
                 await response(scope, receive, send)
                 return
 

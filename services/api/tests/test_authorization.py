@@ -94,6 +94,10 @@ def test_session_route_rejects_disallowed_origin_even_with_valid_token() -> None
     )
 
     assert response.status_code == 403
+    body = cast(dict[str, object], response.json())  # pyright: ignore[reportUnknownMemberType, reportUnknownArgumentType]
+    error = cast(dict[str, str], body["error"])
+    assert error["code"] == "permission_denied"
+    assert response.headers["x-request-id"] == error["request_id"]
 
 
 def test_cors_preflight_allows_only_configured_local_origin() -> None:
@@ -120,4 +124,8 @@ def test_cors_preflight_allows_only_configured_local_origin() -> None:
     assert allowed.status_code == 200
     assert allowed.headers["access-control-allow-origin"] == _ALLOWED_ORIGIN
     assert denied.status_code == 400
+    assert denied.headers["content-type"].startswith("application/json")
+    assert int(denied.headers["content-length"]) == len(denied.content)
+    assert denied.json()["error"]["code"] == "invalid_request"
+    assert denied.headers["x-request-id"] == denied.json()["error"]["request_id"]
     assert "access-control-allow-origin" not in denied.headers

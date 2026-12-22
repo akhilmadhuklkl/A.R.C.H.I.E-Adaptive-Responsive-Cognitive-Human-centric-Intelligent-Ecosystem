@@ -33,6 +33,9 @@ def test_response_route_requires_a_valid_local_session() -> None:
     response = _post(client, {"Origin": _ORIGIN}, _VALID_REQUEST)
 
     assert response.status_code == 401
+    assert response.headers["www-authenticate"] == "Bearer"
+    assert response.json()["error"]["code"] == "authentication_required"
+    assert response.json()["error"]["request_id"] == response.headers["x-request-id"]
 
 
 def test_response_route_validates_request_at_the_api_boundary() -> None:
@@ -42,7 +45,8 @@ def test_response_route_validates_request_at_the_api_boundary() -> None:
 
     response = _post(client, headers, invalid_request)
 
-    assert response.status_code == 422
+    assert response.status_code == 400
+    assert response.json()["error"]["code"] == "invalid_request"
     assert sensitive_prompt not in response.text
 
 
@@ -52,7 +56,9 @@ def test_valid_response_request_reaches_boundary_without_inference_dispatch() ->
     response = _post(client, headers, _VALID_REQUEST)
 
     assert response.status_code == 503
-    assert response.json() == {"detail": "Inference is not configured for this API process."}
+    assert response.json()["error"]["code"] == "route_unavailable"
+    assert response.json()["error"]["retryable"] is False
+    assert response.json()["error"]["request_id"] == response.headers["x-request-id"]
 
 
 def test_response_route_openapi_declares_request_schema_and_session_auth() -> None:
@@ -65,3 +71,14 @@ def test_response_route_openapi_declares_request_schema_and_session_auth() -> No
         == "#/components/schemas/ResponseRequest"
     )
     assert operation["security"] == [{"HTTPBearer": []}]
+
+
+def test_unknown_api_path_uses_normalized_not_found_error() -> None:
+    client = TestClient(create_app())  # pyright: ignore[reportUnknownMemberType]
+
+    response = client.get("/api/v1/not-a-route", headers={"Origin": _ORIGIN})  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
+    result = cast(Response, response)
+
+    assert result.status_code == 404
+    assert result.json()["error"]["code"] == "not_found"
+    assert result.headers["x-request-id"] == result.json()["error"]["request_id"]

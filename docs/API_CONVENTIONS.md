@@ -2,7 +2,7 @@
 
 ## Status
 
-Phase 2 contract draft for the browser client and FastAPI boundary. `/api/v1/status` reports API-process readiness only. P04-08 attaches the reusable response-request schema to the protected `POST /api/v1/responses` route. A valid authenticated request is validated, then receives HTTP 503 because inference is not configured. The endpoint does not dispatch to a provider or produce an assistant response. P04-09 will add normalized error envelopes. Other endpoint paths and transport remain proposals to validate when local-service discovery and hosting are selected. No provider-specific schema is exposed to the client.
+Phase 2 contract draft for the browser client and FastAPI boundary. `/api/v1/status` reports API-process readiness only. P04-08 attaches the reusable response-request schema to the protected `POST /api/v1/responses` route. A valid authenticated request is validated, then receives HTTP 503 because inference is not configured. The endpoint does not dispatch to a provider or produce an assistant response. P04-09 returns normalized JSON error envelopes for API errors, validation failures, origin rejections, CORS preflight denials, and unexpected exceptions. Each error carries a generated opaque request ID in both the body and `X-Request-ID` header. These IDs identify an individual error response and are not yet end-to-end correlation IDs. Other endpoint paths and transport remain proposals to validate when local-service discovery and hosting are selected. No provider-specific schema is exposed to the client.
 
 ## General conventions
 
@@ -20,6 +20,7 @@ Phase 2 contract draft for the browser client and FastAPI boundary. `/api/v1/sta
 | Method and path                                          | Purpose                                     | Notes                                                                                                                                                                    |
 | -------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `GET /api/v1/status`                                     | Return API-process readiness summary.       | Implemented. Does not report provider or database readiness and does not claim assistant capabilities are available. No prompts, secrets, or detailed environment paths. |
+| `POST /api/v1/responses`                                 | Validate an authenticated response request. | Implemented. Validation and application errors use the normalized envelope. Valid requests receive a 503 because inference is not configured, with no dispatch.          |
 | `POST /api/v1/conversations`                             | Start an ephemeral conversation session.    | Returns random conversation ID and expiry/state. No persistent record.                                                                                                   |
 | `POST /api/v1/conversations/{conversation_id}/responses` | Submit a user turn and receive a response.  | Body includes prompt, explicit route mode, and response options. Server checks session ownership and route policy.                                                       |
 | `DELETE /api/v1/conversations/{conversation_id}`         | Reset and invalidate active context.        | Idempotent from the client’s perspective; response confirms application state was cleared. Does not claim provider-side deletion.                                        |
@@ -36,7 +37,7 @@ Phase 2 contract draft for the browser client and FastAPI boundary. `/api/v1/sta
 }
 ```
 
-The client sends the current prompt. The server retrieves prior turns only from the active ephemeral context associated with the authenticated session, if that architecture is selected. If context is client-held, the body includes only the validated current-session turns needed for the answer. That placement remains an architecture choice. The route mode is required and must never default to hosted based on connectivity. P04-08 implements this shape as a reusable Pydantic request schema and attaches it to `POST /api/v1/responses`. This route authenticates and validates the request but does not dispatch inference. It returns HTTP 503 until an inference route is implemented. The response envelope and error normalization remain in P04-09. The initial request schema accepts only `offline_local`, `online_local_preferred`, or `online_hosted_selected`, requires an explicit boolean `stream` value, rejects unknown fields and whitespace-only prompts, and provisionally limits prompts to 16,384 characters. The prompt ceiling is an implementation guard pending model-context and hardware validation. No inference route is dispatched by this schema.
+The client sends the current prompt. The server retrieves prior turns only from the active ephemeral context associated with the authenticated session, if that architecture is selected. If context is client-held, the body includes only the validated current-session turns needed for the answer. That placement remains an architecture choice. The route mode is required and must never default to hosted based on connectivity. P04-08 implements this shape as a reusable Pydantic request schema and attaches it to `POST /api/v1/responses`. This route authenticates and validates the request but does not dispatch inference. It returns HTTP 503 until an inference route is implemented. P04-09 applies the normalized error envelope to failures, while the proposed success response remains unimplemented. The initial request schema accepts only `offline_local`, `online_local_preferred`, or `online_hosted_selected`, requires an explicit boolean `stream` value, rejects unknown fields and whitespace-only prompts, and provisionally limits prompts to 16,384 characters. The prompt ceiling is an implementation guard pending model-context and hardware validation. No inference route is dispatched by this schema.
 
 ## Non-streaming response shape (proposal)
 
@@ -51,7 +52,7 @@ The client sends the current prompt. The server retrieves prior turns only from 
 }
 ```
 
-`usage` is optional and must be `null` when accurate usage is unavailable. It must not imply a billing guarantee.
+`usage` is optional and must be `null` when accurate usage is unavailable. It must not imply a billing guarantee. This is a proposed success shape and is not returned by the current validation-only route.
 
 ## Streaming events (proposal)
 
@@ -63,8 +64,8 @@ If server-sent events are selected, emit a small documented event set: `request_
 {
   "error": {
     "code": "route_unavailable",
-    "message": "Local inference is unavailable right now.",
-    "retryable": true,
+    "message": "The selected inference route is not available.",
+    "retryable": false,
     "request_id": "opaque-random-id"
   }
 }
@@ -74,18 +75,21 @@ Keep messages user-safe and actionable. Do not return prompt content, credential
 
 ## Error code and HTTP mapping
 
-| HTTP | Code                      | Meaning/recovery                                                                                  |
-| ---- | ------------------------- | ------------------------------------------------------------------------------------------------- |
-| 400  | `invalid_request`         | Missing or invalid fields. Client may correct the request.                                        |
-| 401  | `authentication_required` | Missing/expired authentication for a deployment that requires it.                                 |
-| 403  | `permission_denied`       | Session lacks permission for route/capability. Do not retry unchanged.                            |
-| 404  | `conversation_not_found`  | Unknown, expired, reset, or session-mismatched conversation. Start a new conversation.            |
-| 409  | `request_state_conflict`  | Request already terminal or conflicting state. Fetch/reconcile state before retry.                |
-| 413  | `request_too_large`       | Context exceeds configured limits. Reduce prompt or begin a new conversation.                     |
-| 429  | `rate_limited`            | Request limit reached. Return `Retry-After` when safe.                                            |
-| 503  | `route_unavailable`       | Selected local/hosted route is not ready. Do not switch route silently.                           |
-| 504  | `inference_timeout`       | Request timed out. Outcome may be unknown if dispatch occurred; avoid blind duplicate submission. |
-| 500  | `internal_error`          | Unexpected failure. Return generic message and request ID only.                                   |
+| HTTP | Code                      | Meaning/recovery                                                                                   |
+| ---- | ------------------------- | -------------------------------------------------------------------------------------------------- |
+| 400  | `invalid_request`         | Missing or invalid fields. Client may correct the request.                                         |
+| 422  | `invalid_request`         | Compatibility mapping for validation failures that originate outside request parsing.              |
+| 401  | `authentication_required` | Missing/expired authentication for a deployment that requires it.                                  |
+| 403  | `permission_denied`       | Session lacks permission for route/capability. Do not retry unchanged.                             |
+| 404  | `not_found`               | The requested resource was not found. Verify the path or start a new conversation when applicable. |
+| 405  | `method_not_allowed`      | The requested HTTP method is not supported for this path.                                          |
+| 409  | `request_state_conflict`  | Request already terminal or conflicting state. Fetch/reconcile state before retry.                 |
+| 413  | `request_too_large`       | Context exceeds configured limits. Reduce prompt or begin a new conversation.                      |
+| 415  | `unsupported_media_type`  | Send a supported request content type.                                                             |
+| 429  | `rate_limited`            | Request limit reached. Return `Retry-After` when safe.                                             |
+| 503  | `route_unavailable`       | Selected local/hosted route is not ready. Do not switch route silently.                            |
+| 504  | `inference_timeout`       | Request timed out. Outcome may be unknown if dispatch occurred; reconcile before retrying.         |
+| 500  | `internal_error`          | Unexpected failure. Return a generic message and request ID only.                                  |
 
 ## Security and privacy requirements
 

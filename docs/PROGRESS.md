@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Phase 4 Core Backend is underway. P04-01, P04-02, P04-03, P04-07, P04-C02, P04-04, P04-05, and P04-06 are complete under the owner-confirmed local-only v0.1 access boundary. P04-08 request validation is complete at the protected API boundary. P04-09 normalized errors is ready.**
+**Phase 4 Core Backend is underway. P04-01, P04-02, P04-03, P04-07, P04-C02, P04-04, P04-05, and P04-06 are complete under the owner-confirmed local-only v0.1 access boundary. P04-08 request validation is complete at the protected API boundary. P04-09 normalized errors is complete. P04-10 structured logging is ready.**
 
 ## Completed
 
@@ -46,11 +46,11 @@
 
 ## In progress
 
-- P04-01, P04-02, P04-03, P04-07, P04-C01, P04-C02, P04-04, P04-05, and P04-06 and P04-08 are complete. P04-09 is ready.
+- P04-01, P04-02, P04-03, P04-07, P04-C01, P04-C02, P04-04, P04-05, P04-06, P04-08, and P04-09 are complete. P04-10 is ready.
 
 ## Next
 
-- Implement P04-09 normalized error responses. Valid authenticated response requests currently receive a documented 503 because no inference runtime is configured.
+- Implement P04-10 structured logging with redaction. P04-11 request-wide correlation IDs remain a separate task. Valid authenticated response requests still receive a documented 503 because no inference runtime is configured.
 
 - Resolve identity, authentication, and session decisions before the corresponding later tasks. Provider, local inference, spending, deployment, integration, and agent-permission decisions remain gates for the features they control.
 - Owner confirmed browser-based web as the first client, later platforms after it, and online/offline feature parity; native Windows is not needed for the initial client.
@@ -109,3 +109,5 @@
 - Completed Phase 4 task P04-06 with bearer-session enforcement on session routes and exact configured-origin checks for session and state-changing API requests. CORS is restricted to configured local web origins and does not allow credentials. Tests cover creation, inspection, revocation, invalid tokens, disallowed origins, and preflight. All 50 API tests, Ruff, formatting, and Pyright pass. The local boundary assumes the owner OS account is trusted and does not isolate same-account processes.
 
 - Completed Phase 4 task P04-08 by attaching the provider-neutral `ResponseRequest` schema to the bearer-protected `POST /api/v1/responses` route. Tests verify authentication, request validation, prompt-content redaction in validation errors, and the OpenAPI request-body/security contract. Valid requests receive HTTP 503 with a clear message because inference dispatch has not been implemented. No provider or model is selected, and no request is sent to inference. All 54 API tests, Ruff, and Pyright pass.
+
+- Completed Phase 4 task P04-09 with a shared JSON error envelope for request validation, HTTP exceptions, origin rejection, denied CORS preflights, and unexpected failures. Errors use safe status-specific codes and fixed messages, carry a generated request ID in the body and `X-Request-ID` response header, preserve headers such as `WWW-Authenticate` and `Retry-After`, and never return prompts, raw exception details, or stack traces. All 70 API tests, Ruff, and Pyright pass.
