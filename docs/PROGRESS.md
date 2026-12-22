@@ -48,11 +48,11 @@ The authenticated synthetic `offline_local` request also passed against the inst
 
 ## In progress
 
-- No task is currently in progress. Phase 4 is complete for its recorded local-only/no-personal-persistence boundary. P05-C03 privacy review is complete, and P05-C04 security and trust-boundary review is the next planned task.
+- No task is currently in progress. P05-C04 security and trust-boundary review is complete. P05-C05 measurable acceptance checks are next.
 
 ## Next
 
-- Phase 4 is 26/26 complete in the tracker. P04-12/P04-13 provide local SQLite connection and empty migration infrastructure without personal-data tables. P04-15 provides process-local rate limiting for the current API. Physical network-disabled verification remains open and blocks offline-parity claims. Windows denied disabling Wi-Fi. The loopback integration and live synthetic model request passed. P05-C02 and P05-C03 are recorded complete in the tracker.
+- Phase 4 is 26/26 complete in the tracker. P04-12/P04-13 provide local SQLite connection and empty migration infrastructure without personal-data tables. P04-15 provides process-local rate limiting for the current API. Physical network-disabled verification remains open and blocks offline-parity claims. Windows denied disabling Wi-Fi. The loopback integration and live synthetic model request passed. P05-C02, P05-C03, and P05-C04 are recorded complete in the tracker.
 
 ## Project decisions and history
 

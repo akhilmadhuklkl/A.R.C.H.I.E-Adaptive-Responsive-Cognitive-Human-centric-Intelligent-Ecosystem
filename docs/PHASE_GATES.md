@@ -90,7 +90,7 @@ The local API includes health/readiness, versioned status, process-local session
 
 ## Phase 5 Assistant Intelligence scope review
 
-The scope and dependency review is recorded in [`PHASE5_SCOPE_REVIEW.md`](PHASE5_SCOPE_REVIEW.md). Earlier Phase 5 planning and local inference groundwork preceded clear communication that Phase 4 was still open. Phase 4 is now complete for its recorded boundary. The tracker records five Phase 5 tasks complete, including the P05-C03 privacy review in [`PHASE5_PRIVACY_REVIEW.md`](PHASE5_PRIVACY_REVIEW.md). P05-C04 is next. Offline-parity verification remains required before parity claims or real personal-content use.
+The scope and dependency review is recorded in [`PHASE5_SCOPE_REVIEW.md`](PHASE5_SCOPE_REVIEW.md). Earlier Phase 5 planning and local inference groundwork preceded clear communication that Phase 4 was still open. Phase 4 is now complete for its recorded boundary. The tracker records six Phase 5 tasks complete, including the P05-C03 privacy review and P05-C04 security review. P05-C05 is next. Offline-parity verification remains required before parity claims or real personal-content use.
 
 ## Review rule
 

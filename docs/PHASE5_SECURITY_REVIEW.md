@@ -1,0 +1,36 @@
+# Phase 5 Assistant Intelligence Security and Trust Review
+
+## Scope
+
+This review covers the current local-only API, opt-in Ollama adapter, SQLite connection foundation, empty Alembic baseline, and in-memory request limiter. It uses synthetic requests. It does not approve hosted inference, remote access, integrations, personal-data storage, or real personal-content use.
+
+## Trust boundaries and controls
+
+| Boundary                           | Current control                                                                                                                                                                       | Remaining risk or gate                                                                                                                                                                     |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Browser to API                     | Loopback bind, exact configured origin checks, CORS allowlist, bearer-session authorization, 128 KiB API body cap.                                                                    | Another local process under the same OS account can reach loopback. Origin is not OS identity. No browser client is present yet.                                                           |
+| API to local model                 | Inference disabled by default. Explicit `offline_local` route, loopback-only Ollama URL validation, bounded timeout/output, redirect refusal, no hosted fallback, no automatic retry. | Ollama and model files are separate local processes. Their update, telemetry, and file-integrity behavior needs review before real content. Physical offline operation remains unverified. |
+| API to database                    | SQLite URL is restricted to local SQLite. Engine connection is checked and disposed with application lifespan. Alembic baseline is empty.                                             | No personal data is stored. Future schema changes require separate data purpose, retention, export/deletion, backup, and migration rollback review.                                        |
+| API request limiting               | Process-local sliding window, 120 requests per 60 seconds per client address, normalized 429 with `Retry-After`.                                                                      | State resets on restart, is not shared across workers, and the client address is not authenticated identity. Revisit before multi-worker or remote exposure.                               |
+| API logs and errors                | Allowlisted operational fields, request ID, fixed error messages, no prompt, response, bearer token, headers, query, or client address in explicit API logs.                          | Host and runtime diagnostics are outside this application logger. Review any new logging or provider library.                                                                              |
+| Dependencies and migration scripts | Locked SQLAlchemy, aiosqlite, and Alembic dependencies. Migration code is versioned and tested against temporary SQLite.                                                              | Re-run dependency and migration review on upgrades. Do not autogenerate and apply migrations without review.                                                                               |
+
+## Threat assessment
+
+- Invalid, oversized, unauthenticated, or disallowed-origin requests are rejected before protected work.
+- Local inference failures are normalized. The adapter does not silently send prompts to a hosted provider.
+- A malicious local process running as the same trusted OS user is outside the isolation provided by loopback and remains a local threat.
+- SQLite is local and currently stores no personal content. The ignored database file must remain excluded from Git and CI artifacts.
+- The in-memory limiter provides basic abuse control for the current single-process local service. It is not a distributed or remote perimeter control.
+- Synthetic tests and loopback checks pass. Network-disabled and full online/offline parity checks remain open. No release-readiness or real-user-data approval is made.
+
+## Evidence
+
+The 116-test API suite passes, including authorization, body limit, rate limit, database lifecycle, empty migration, safe logging, and local inference adapter tests. Ruff, Pyright, formatting, and lockfile checks pass. See `PHASE5_PRIVACY_REVIEW.md` and `PHASE4_SECURITY_RECOVERY_REVIEW.md` for related evidence.
+
+## Reopen this review before
+
+1. Adding persistent personal data, conversation history, or account tokens.
+2. Enabling hosted inference, external integrations, remote API access, or multiple workers.
+3. Enabling real personal-content processing before local model/runtime and offline behavior reviews are complete.
+4. Changing authorization, request-size, logging, rate-limit, or migration behavior.
