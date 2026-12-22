@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Phase 4 Core Backend is underway. P04-01, P04-02, P04-03, P04-07, P04-C02, P04-04, P04-05, and P04-06 are complete under the owner-confirmed local-only v0.1 access boundary. P04-08 request validation is complete at the protected API boundary. P04-09 normalized errors is complete. P04-10 structured logging is complete. P04-11 request correlation IDs is complete. P04-14 repository/service boundaries is complete. P04-17 local API authentication behavior is documented. P04-18 backend security and recovery review is complete.**
+**Phase 4 Core Backend is underway. P04-01, P04-02, P04-03, P04-07, P04-C02, P04-04, P04-05, and P04-06 are complete under the owner-confirmed local-only v0.1 access boundary. P04-08 request validation is complete at the protected API boundary. P04-09 normalized errors is complete. P04-10 structured logging is complete. P04-11 request correlation IDs is complete. P04-14 repository/service boundaries is complete. P04-17 local API authentication behavior is documented. P04-18 backend security and recovery review and P04-C03 current-boundary privacy review are complete.**
 
 ## Completed
 
@@ -46,7 +46,7 @@
 
 ## In progress
 
-- No implementation task is currently in progress. P04-14, P04-17, and P04-18 are complete.
+- No implementation task is currently in progress. P04-14, P04-17, P04-18, and P04-C03 are complete.
 
 ## Next
 
@@ -123,3 +123,5 @@
 - Completed P04-17 by documenting the implemented local API authentication contract for status, session creation, session inspection/revocation, and protected response requests. The docs specify exact configured-origin checks, bearer token handling, normalized 401/403 behavior, CORS restrictions, provisional session expiry, and the remote-authentication gate. Existing authorization, session lifecycle, and response-route tests provide implementation evidence.
 
 - Completed P04-18 with a bounded review of current local API security and recovery paths in `docs/PHASE4_SECURITY_RECOVERY_REVIEW.md`. It records implemented controls and test evidence, confirms that inference and external actions remain unavailable, and identifies the missing total request-body limit plus runtime/provider checks as release gates.
+
+- Completed P04-C03 with a privacy review of the current local-only API data boundary in `docs/PHASE4_PRIVACY_REVIEW.md`. It inventories transient request content, in-memory sessions, request metadata, errors, logs, and repository/CI data. It confirms no configured external disclosure path or app-managed conversation persistence and records required reassessment triggers before inference, persistence, integrations, real personal content, or remote access.
