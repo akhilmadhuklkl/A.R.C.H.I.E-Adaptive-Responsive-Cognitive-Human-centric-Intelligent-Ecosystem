@@ -5,7 +5,7 @@ from typing import cast
 
 from archie_api.main import create_app
 from fastapi.testclient import TestClient
-from httpx import Response
+from httpx2 import Response
 
 _ORIGIN = "http://127.0.0.1:3000"
 _VALID_REQUEST = {
@@ -17,7 +17,7 @@ _VALID_REQUEST = {
 
 def _post(client: TestClient, headers: dict[str, str], payload: Mapping[str, object]) -> Response:
     response = client.post("/api/v1/responses", headers=headers, json=payload)  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
-    return cast(Response, response)
+    return response
 
 
 def _client_with_session() -> tuple[TestClient, dict[str, str]]:
@@ -77,8 +77,7 @@ def test_unknown_api_path_uses_normalized_not_found_error() -> None:
     client = TestClient(create_app())  # pyright: ignore[reportUnknownMemberType]
 
     response = client.get("/api/v1/not-a-route", headers={"Origin": _ORIGIN})  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
-    result = cast(Response, response)
 
-    assert result.status_code == 404
-    assert result.json()["error"]["code"] == "not_found"
-    assert result.headers["x-request-id"] == result.json()["error"]["request_id"]
+    assert response.status_code == 404
+    assert response.json()["error"]["code"] == "not_found"
+    assert response.headers["x-request-id"] == response.json()["error"]["request_id"]

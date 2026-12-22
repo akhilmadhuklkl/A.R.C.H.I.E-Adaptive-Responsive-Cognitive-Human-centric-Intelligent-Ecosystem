@@ -4,29 +4,29 @@ from typing import cast
 
 from archie_api.main import create_app
 from fastapi.testclient import TestClient
-from httpx import Response
+from httpx2 import Response
 
 _ALLOWED_ORIGIN = "http://127.0.0.1:3000"
 
 
 def _post(client: TestClient, path: str, headers: dict[str, str]) -> Response:
     response = client.post(path, headers=headers)  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
-    return cast(Response, response)
+    return response
 
 
 def _get(client: TestClient, path: str, headers: dict[str, str]) -> Response:
     response = client.get(path, headers=headers)  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
-    return cast(Response, response)
+    return response
 
 
 def _delete(client: TestClient, path: str, headers: dict[str, str]) -> Response:
     response = client.delete(path, headers=headers)  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
-    return cast(Response, response)
+    return response
 
 
 def _options(client: TestClient, path: str, headers: dict[str, str]) -> Response:
     response = client.options(path, headers=headers)  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
-    return cast(Response, response)
+    return response
 
 
 def _json(response: Response) -> dict[str, str]:

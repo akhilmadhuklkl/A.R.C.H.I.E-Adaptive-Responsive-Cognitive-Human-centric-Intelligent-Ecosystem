@@ -7,7 +7,6 @@ import pytest
 from archie_api.error_handling import make_error_response
 from archie_api.main import create_app
 from fastapi.testclient import TestClient
-from httpx import Response
 
 
 @pytest.mark.parametrize(
@@ -56,12 +55,11 @@ def test_unexpected_exception_is_redacted_and_has_request_id() -> None:
 
     client = TestClient(app, raise_server_exceptions=False)  # pyright: ignore[reportUnknownMemberType]
     response = client.get("/api/v1/test-failure")  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
-    result = cast(Response, response)
 
-    assert result.status_code == 500
-    assert "private internal diagnostic" not in result.text
-    assert result.json()["error"]["code"] == "internal_error"
-    assert result.json()["error"]["request_id"] == result.headers["x-request-id"]
+    assert response.status_code == 500
+    assert "private internal diagnostic" not in response.text
+    assert response.json()["error"]["code"] == "internal_error"
+    assert response.json()["error"]["request_id"] == response.headers["x-request-id"]
 
 
 def test_unrecognized_http_status_is_replaced_with_safe_internal_error() -> None:
