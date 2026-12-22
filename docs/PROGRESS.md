@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Phase 4 Core Backend is underway. P04-01, P04-02, P04-03, P04-07, P04-C02, P04-04, and P04-05 are complete under the owner-confirmed local-only v0.1 access boundary. P04-06 is next. P04-08 is in progress because its schema is not yet attached to a response endpoint. P04-09 is queued behind P04-08.**
+**Phase 4 Core Backend is underway. P04-01, P04-02, P04-03, P04-07, P04-C02, P04-04, P04-05, and P04-06 are complete under the owner-confirmed local-only v0.1 access boundary. P04-08 is in progress because its schema is not yet attached to a response endpoint. P04-09 is queued behind P04-08.**
 
 ## Completed
 
@@ -46,11 +46,11 @@
 
 ## In progress
 
-- P04-01, P04-02, P04-03, P04-07, P04-C01, P04-C02, P04-04, and P04-05 are complete. P04-06 is ready to begin. P04-08 is in progress. Its reusable request schema and synthetic tests are done, while attaching it to a response endpoint awaits implementation of local identity, sessions, and authorization in P04-04 through P04-06.
+- P04-01, P04-02, P04-03, P04-07, P04-C01, P04-C02, P04-04, P04-05, and P04-06 are complete. P04-08 is in progress. Its reusable request schema and synthetic tests are done, while attaching it to a protected response endpoint remains open.
 
 ## Next
 
-- Complete P04-06 authorization/origin controls. Then attach P04-08 validation to the response endpoint. Keep P04-09 queued until P04-08 meets its API-boundary acceptance criteria.
+- Attach P04-08 validation to the protected response endpoint. Keep P04-09 queued until P04-08 meets its API-boundary acceptance criteria.
 
 - Resolve identity, authentication, and session decisions before the corresponding later tasks. Provider, local inference, spending, deployment, integration, and agent-permission decisions remain gates for the features they control.
 - Owner confirmed browser-based web as the first client, later platforms after it, and online/offline feature parity; native Windows is not needed for the initial client.
@@ -105,3 +105,5 @@
 - Defined measurable Phase 3 project-initialization acceptance checks in `docs/PHASE3_ACCEPTANCE_CRITERIA.md`, separating verified repository/setup gates from source-dependent work and product-release gates. Document formatting/link checks pass locally; automated root-doc formatting and secret/dependency scanning remain explicit follow-ups.
 - Updated `docs/IMPLEMENTATION_NOTES.md` for P03-C06 to match the confirmed browser-first Next.js/FastAPI baseline, clarify server/client and offline/cache boundaries, and record current official framework, PWA, WCAG, and OWASP references checked on 2026-12-22. Open decisions and their closure points remain explicit.
 - Completed the Phase 3 failure/recovery review in `docs/PHASE3_FAILURE_RECOVERY_REVIEW.md` and linked it from `docs/FAILURE_RECOVERY.md`. It covers pinned-tool and locked-install failures, CI skips/failures, GitHub connectivity, documentation, workbook integrity, and privacy-safe recovery evidence; application runtime recovery remains for implementation.
+
+- Completed Phase 4 task P04-06 with bearer-session enforcement on session routes and exact configured-origin checks for session and state-changing API requests. CORS is restricted to configured local web origins and does not allow credentials. Tests cover creation, inspection, revocation, invalid tokens, disallowed origins, and preflight. All 50 API tests, Ruff, formatting, and Pyright pass. The local boundary assumes the owner OS account is trusted and does not isolate same-account processes.

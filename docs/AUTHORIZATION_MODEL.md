@@ -74,3 +74,7 @@ Detailed previews, confirmation binding, execution states, and retry safeguards 
 ## Open design details
 
 Exact permission names, token formats, identity provider, storage for grants, and confirmation UI depend on deployment and integration choices. No service permissions are approved by this architecture document.
+
+## Implemented local v0.1 boundary
+
+Session-bound routes require an active bearer token issued by the process-local session store. Session routes and state-changing `/api/v1` requests require an exact configured browser origin. CORS is restricted to those origins and does not allow credentials. These controls defend the intended browser/API boundary. They do not provide isolation from another process running under the same trusted operating-system account, and browser Origin values are not operating-system identity proof. The API is intended to bind to loopback only. Remote exposure remains out of scope and requires a separate identity and threat design.

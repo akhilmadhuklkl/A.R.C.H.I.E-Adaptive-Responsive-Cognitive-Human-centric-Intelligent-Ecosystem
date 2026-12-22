@@ -1,10 +1,13 @@
 """FastAPI application entry point for the A.R.C.H.I.E. backend."""
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from archie_api.config import ApiSettings, get_settings
+from archie_api.middleware import LocalOriginMiddleware
 from archie_api.routes.v1 import router as api_v1_router
 from archie_api.schemas.system import ReadinessChecks, ReadinessResponse
+from archie_api.sessions import InMemorySessionStore
 
 
 def create_app(settings: ApiSettings | None = None) -> FastAPI:
@@ -16,6 +19,18 @@ def create_app(settings: ApiSettings | None = None) -> FastAPI:
         version="0.1.0",
     )
     app.state.settings = app_settings
+    app.state.session_store = InMemorySessionStore()
+    app.add_middleware(
+        LocalOriginMiddleware,
+        allowed_origins=app_settings.web_origins,
+    )
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=app_settings.web_origins,
+        allow_credentials=False,
+        allow_methods=["GET", "POST", "DELETE"],
+        allow_headers=["Authorization", "Content-Type"],
+    )
 
     @app.get("/health", tags=["system"])
     def health() -> dict[str, str]:
