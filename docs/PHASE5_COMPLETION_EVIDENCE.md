@@ -2,7 +2,7 @@
 
 ## What this record closes
 
-This record closes the Phase 5 planning and governance sequence P05-C01 through P05-C08, alongside the first development/evaluation model baseline (P05-01), local model adapter (P05-02), and conversation contract/orchestration tasks (P05-04/P05-05). It does **not** declare the full Assistant Intelligence phase complete. The tracker still contains 14 incomplete Phase 5 implementation and release tasks, and key capabilities remain unbuilt or unverified.
+This record closes the Phase 5 planning and governance sequence P05-C01 through P05-C08, alongside the first development/evaluation model baseline (P05-01), local model adapter (P05-02), conversation contract/orchestration tasks (P05-04/P05-05), and the P05-06 streaming decision. It does **not** declare the full Assistant Intelligence phase complete. The tracker still contains 13 incomplete Phase 5 implementation and release tasks, and key capabilities remain unbuilt or unverified.
 
 ## Evidence completed
 
@@ -28,16 +28,16 @@ This record closes the Phase 5 planning and governance sequence P05-C01 through 
 
 ## Remaining Phase 5 tracker work
 
-| Tracker tasks                                                     | Current disposition                                                                                                                            |
-| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| P05-03 provider keys                                              | Deferred until a hosted provider is selected and its data, security, and cost review is complete.                                              |
-| P05-04/P05-05 conversation schema and orchestration               | Complete for the current local API boundary. Hosted history, persistence, browser UI, streaming, and cancellation are not included.            |
-| P05-06 streaming                                                  | Open. Decide whether v0.1 needs streaming and define interrupted-response behavior before implementation.                                      |
-| P05-07 through P05-10 usage, cancellation, failures, and metadata | Partly covered by current foundation. Token usage, client cancellation, end-to-end recovery, and richer metadata remain open.                  |
-| P05-11 through P05-13 prompts and context                         | Open. Define trusted prompt ownership and token-aware context management before expanding beyond current bounded user/assistant history.       |
-| P05-14 cost visibility                                            | No paid route exists. Reopen if a hosted or paid path is proposed.                                                                             |
-| P05-15/P05-16 examples and quality                                | Open. Build a synthetic representative set, rubric, and thresholds, then obtain owner review.                                                  |
-| P05-17/P05-18 data handling and pre-user-data review              | Existing reviews cover the current synthetic local path. Reassess and complete required review before any real personal content is introduced. |
+| Tracker tasks                                                     | Current disposition                                                                                                                                      |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P05-03 provider keys                                              | Deferred until a hosted provider is selected and its data, security, and cost review is complete.                                                        |
+| P05-04/P05-05 conversation schema and orchestration               | Complete for the current local API boundary. Hosted history, persistence, browser UI, streaming, and cancellation are not included.                      |
+| P05-06 streaming                                                  | Decision complete. Keep v0.1 non-streaming until browser workflow and local latency are measured. Revisit with cancellation and partial-output recovery. |
+| P05-07 through P05-10 usage, cancellation, failures, and metadata | Partly covered by current foundation. Token usage, client cancellation, end-to-end recovery, and richer metadata remain open.                            |
+| P05-11 through P05-13 prompts and context                         | Open. Define trusted prompt ownership and token-aware context management before expanding beyond current bounded user/assistant history.                 |
+| P05-14 cost visibility                                            | No paid route exists. Reopen if a hosted or paid path is proposed.                                                                                       |
+| P05-15/P05-16 examples and quality                                | Open. Build a synthetic representative set, rubric, and thresholds, then obtain owner review.                                                            |
+| P05-17/P05-18 data handling and pre-user-data review              | Existing reviews cover the current synthetic local path. Reassess and complete required review before any real personal content is introduced.           |
 
 ## Lessons
 
@@ -48,4 +48,4 @@ This record closes the Phase 5 planning and governance sequence P05-C01 through 
 
 ## Next recommended task
 
-Proceed with P05-06 to decide whether v0.1 needs streaming and define interrupted-response behavior if it does. P05-03 remains gated on a hosted-provider decision. Keep persistence, hosted fallback, and external actions out of scope unless separately reviewed and approved.
+P05-06 decision is recorded in `DECISIONS.md`. The next implementation task should establish the browser conversation workflow and measure response timing before reconsidering streaming. P05-03 remains gated on a hosted-provider decision. Keep persistence, hosted fallback, and external actions out of scope unless separately reviewed and approved.

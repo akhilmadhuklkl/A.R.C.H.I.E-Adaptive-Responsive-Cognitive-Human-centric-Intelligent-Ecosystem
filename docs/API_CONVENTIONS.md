@@ -71,9 +71,9 @@ P05-04 defined schemas in `archie_api.schemas.conversations`, and P05-05 impleme
 
 This shape matches the implemented `ConversationTurnResponse`. It returns only a completed non-streaming response. Token usage and actual selected route metadata are not included by the current service contract and remain open work.
 
-## Streaming events (proposal)
+## Streaming events (deferred proposal)
 
-If server-sent events are selected, emit a small documented event set: `request_started`, `response_delta`, `completed`, `cancelled`, and `error`. Every event contains a request ID and status metadata; only response deltas contain response text. End the stream after one terminal event. Partial output followed by an error must remain marked incomplete. The client must be able to stop rendering immediately after cancel/reset.
+Streaming is deferred for v0.1. Revisit the transport after the browser interaction exists and local first-visible-response latency is measured. If server-sent events are selected then, emit a small documented event set: `request_started`, `response_delta`, `completed`, `cancelled`, and `error`. Every event contains a request ID and status metadata; only response deltas contain response text. End the stream after one terminal event. Partial output followed by an error must remain marked incomplete. The client must be able to stop rendering immediately after cancel/reset. These event names are a proposal, not an implemented contract.
 
 ## Error envelope
 
@@ -120,7 +120,7 @@ Keep messages user-safe and actionable. Do not return prompt content, credential
 ## Open choices
 
 - Token-aware context limits and model-specific overflow behavior after hardware and model evaluation.
-- Whether to use SSE, fetch streaming, or non-streaming responses for v0.1.
+- Whether measured browser latency warrants revisiting the deferred v0.1 streaming decision, and which transport to use if so.
 - Session cookie/auth mechanism and local API discovery.
 - Confirm provisional character and turn limits against selected model/runtime and hardware tests.
 - Whether client-supplied or server-generated idempotency keys are needed for inference retries.

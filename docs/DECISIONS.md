@@ -195,3 +195,12 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Open decisions:** Define the representative browser chat workflow, conversation context and reset behavior, whether streaming is needed, supported browser/OS targets, and quality measures before implementing those features. Token-usage reporting and cancellation also need requirements. Keep hosting, hosted-provider credentials, paid use, integrations, persistent memory, and agent/tool execution behind their existing privacy, cost, security, and permission reviews.
 - **Next review points:** Close workflow, context, and acceptance choices before P05-04 through P05-06. Revisit model/provider selection and cost before hosted use. Complete offline capability testing before claiming parity or using real personal content.
 - **Evidence:** `PHASE5_SCOPE_REVIEW.md`, `LOCAL_INFERENCE_EVALUATION.md`, and the current API tests.
+
+## 2026-12-23 — P05-06 streaming decision
+
+- **Status:** Decision recorded; streaming implementation deferred.
+- **Decision:** Keep the v0.1 API non-streaming for now. Reconsider incremental response delivery after the browser conversation UI exists and first-visible-response latency has been measured on the supported local setup.
+- **Reason:** The current implementation has no browser chat client, so transport and perceived responsiveness cannot be evaluated end to end. Cancellation and partial-output recovery also lack an implementation and verification path. Streaming adds partial-response states that must be handled accurately and accessibly.
+- **Revisit when:** The browser UI baseline is in place, measured local response timing indicates that waiting for a complete response is a material usability problem, and request cancellation plus incomplete-output handling can be tested together. Keep a single terminal result, never present partial output as a completed answer, and do not claim provider work or billing stops when the client disconnects unless verified.
+- **Boundary:** This decision does not implement streaming, cancellation, or the browser UI, and does not close their release acceptance checks. The API remains `stream=false`.
+- **Evidence:** `PHASE5_SCOPE_REVIEW.md`, `PHASE5_FAILURE_RECOVERY_REVIEW.md`, `ACCEPTANCE.md`, and `API_CONVENTIONS.md`.

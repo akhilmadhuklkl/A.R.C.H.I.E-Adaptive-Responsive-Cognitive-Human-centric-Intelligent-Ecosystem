@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Phase 4 Core Backend is complete for the current local-only, no-personal-persistence boundary. All 26 Phase 4 tracker tasks are complete. Twelve of 26 Phase 5 tasks are complete, including the initial local model baseline, adapter, ephemeral conversation orchestration, and P05-C01 through P05-C08 governance sequence. Phase 5 remains in progress.**
+**Phase 4 Core Backend is complete for the current local-only, no-personal-persistence boundary. All 26 Phase 4 tracker tasks are complete. The P05-06 streaming decision is recorded, with v0.1 remaining non-streaming until browser workflow and latency evidence exist. Phase 5 remains in progress.**
 
 The authenticated synthetic `offline_local` request also passed against the installed Qwen3 0.6B model, and a loopback-only runtime integration test passes. A physical network-off check remains blocked because Windows denied disabling the Wi-Fi adapter. No network-setting change was made.
 
@@ -48,11 +48,11 @@ The authenticated synthetic `offline_local` request also passed against the inst
 
 ## In progress
 
-- No task is currently in progress. P05-05 ephemeral conversation orchestration is complete. P05-06, deciding whether v0.1 needs streaming, is next. P05-03 hosted credentials remain gated on provider selection and review.
+- No task is currently in progress. P05-05 conversation orchestration is complete and the P05-06 streaming decision is recorded. Browser workflow and local response-timing evidence are the next useful inputs before implementation. P05-03 hosted credentials remain gated on provider selection and review.
 
 ## Next
 
-- Phase 4 is 26/26 complete in the tracker. P04-12/P04-13 provide local SQLite connection and empty migration infrastructure without personal-data tables. P04-15 provides process-local rate limiting for the current API. Physical network-disabled verification remains open and blocks offline-parity claims. Windows denied disabling Wi-Fi. The loopback integration and live synthetic model request passed. P05-01, P05-02, P05-04, P05-05, and P05-C01 through P05-C08 are recorded complete. Fourteen Phase 5 tasks remain open.
+- Phase 4 is 26/26 complete in the tracker. P04-12/P04-13 provide local SQLite connection and empty migration infrastructure without personal-data tables. P04-15 provides process-local rate limiting for the current API. Physical network-disabled verification remains open and blocks offline-parity claims. Windows denied disabling Wi-Fi. The loopback integration and live synthetic model request passed. Thirteen of 26 Phase 5 tracker tasks are complete. P05-06's decision is recorded, while actual streaming remains deferred.
 
 ## Project decisions and history
 
