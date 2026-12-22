@@ -196,7 +196,7 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Next review points:** Close workflow, context, and acceptance choices before P05-04 through P05-06. Revisit model/provider selection and cost before hosted use. Complete offline capability testing before claiming parity or using real personal content.
 - **Evidence:** `PHASE5_SCOPE_REVIEW.md`, `LOCAL_INFERENCE_EVALUATION.md`, and the current API tests.
 
-## 2026-12-23 — P05-06 streaming decision
+## 2026-12-22 — P05-06 streaming decision
 
 - **Status:** Decision recorded; streaming implementation deferred.
 - **Decision:** Keep the v0.1 API non-streaming for now. Reconsider incremental response delivery after the browser conversation UI exists and first-visible-response latency has been measured on the supported local setup.
@@ -204,3 +204,11 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Revisit when:** The browser UI baseline is in place, measured local response timing indicates that waiting for a complete response is a material usability problem, and request cancellation plus incomplete-output handling can be tested together. Keep a single terminal result, never present partial output as a completed answer, and do not claim provider work or billing stops when the client disconnects unless verified.
 - **Boundary:** This decision does not implement streaming, cancellation, or the browser UI, and does not close their release acceptance checks. The API remains `stream=false`.
 - **Evidence:** `PHASE5_SCOPE_REVIEW.md`, `PHASE5_FAILURE_RECOVERY_REVIEW.md`, `ACCEPTANCE.md`, and `API_CONVENTIONS.md`.
+
+## 2026-12-22 — P05-11 system prompt ownership and versioning
+
+- **Status** Implemented for the current local API boundary.
+- **Decision** The API owns a source-controlled system instruction at version `0.1.0`. It is sent in a separate `system` message before conversation history and the current user message. The browser cannot provide or replace this instruction.
+- **Reason** A stable owner-controlled instruction gives the local model a consistent identity and response baseline while keeping client content separate from API policy. The current text reflects documented v0.1 expectations for clarity, uncertainty, factual restraint, and the absence of external actions.
+- **Boundary** Prompt instructions are not an enforcement or security boundary, and do not guarantee model compliance. Changes require a version update and regression review. The active version is returned with response metadata. No prompt text or conversation content is logged or persisted.
+- **Evidence** `services/api/src/archie_api/prompts.py`, `API_CONVENTIONS.md`, and the API tests.

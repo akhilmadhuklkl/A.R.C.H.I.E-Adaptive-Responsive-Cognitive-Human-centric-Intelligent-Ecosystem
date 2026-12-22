@@ -67,6 +67,7 @@ P05-04 defined schemas in `archie_api.schemas.conversations`, and P05-05 impleme
   "model": "qwen3:0.6b",
   "metadata": {
     "requested_route_mode": "offline_local",
+    "system_prompt_version": "0.1.0",
     "finish_reason": "stop"
   },
   "metrics": {
@@ -79,7 +80,11 @@ P05-04 defined schemas in `archie_api.schemas.conversations`, and P05-05 impleme
 }
 ```
 
-`metadata` and `metrics` are nullable. Metadata identifies the validated requested route mode and, when Ollama returns a safe completion reason, its finish reason. The response model name uses the runtime-reported name when valid and otherwise the configured model name. Metrics contain only provider-reported local token counts and model duration. Missing or malformed Ollama values remain null. `model_duration_ms` is Ollama's `total_duration` converted from nanoseconds. It does not represent browser time-to-first-token or the full API request duration. These fields are returned with that response and are not stored in SQLite or logged. This shape matches the implemented `ConversationTurnResponse` and `AssistantResponse`.
+`metadata` and `metrics` are nullable. Metadata identifies the validated requested route mode, API-owned system-prompt version, and, when Ollama returns a safe completion reason, its finish reason. The response model name uses the runtime-reported name when valid and otherwise the configured model name. Metrics contain only provider-reported local token counts and model duration. Missing or malformed Ollama values remain null. `model_duration_ms` is Ollama's `total_duration` converted from nanoseconds. It does not represent browser time-to-first-token or the full API request duration. These fields are returned with that response and are not stored in SQLite or logged. This shape matches the implemented `ConversationTurnResponse` and `AssistantResponse`.
+
+## System prompt ownership and versioning
+
+The system instruction is owned by the API in `archie_api.prompts`. Version `0.1.0` is sent as a separate first `system` message on each local model request. API-assembled prior conversation turns and the current user prompt follow as separate messages. The browser request schema does not accept a system prompt. Changes to the instruction require an explicit version update and regression review. The active version is returned in response metadata so test and evaluation results can be tied to the policy used. This does not make the prompt a security boundary or guarantee model compliance.
 
 ## Streaming events (deferred proposal)
 

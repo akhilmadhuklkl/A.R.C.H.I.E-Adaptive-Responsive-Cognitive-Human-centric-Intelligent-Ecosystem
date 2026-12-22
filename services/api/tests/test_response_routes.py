@@ -104,6 +104,7 @@ def test_response_route_returns_service_result() -> None:
                 model="qwen3:0.6b",
                 metadata=ResponseMetadata(
                     requested_route_mode="offline_local",
+                    system_prompt_version="0.1.0",
                     finish_reason="stop",
                 ),
                 metrics=ResponseMetrics(
@@ -121,7 +122,11 @@ def test_response_route_returns_service_result() -> None:
     assert response.json() == {
         "content": "A synthetic answer.",
         "model": "qwen3:0.6b",
-        "metadata": {"requested_route_mode": "offline_local", "finish_reason": "stop"},
+        "metadata": {
+            "requested_route_mode": "offline_local",
+            "system_prompt_version": "0.1.0",
+            "finish_reason": "stop",
+        },
         "metrics": {
             "input_tokens": 23,
             "output_tokens": 7,

@@ -7,6 +7,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from archie_api.config import ApiSettings
+from archie_api.prompts import SYSTEM_PROMPT, SYSTEM_PROMPT_VERSION
 from archie_api.schemas.conversations import ConversationContextMessage
 from archie_api.schemas.requests import ResponseRequest
 from archie_api.schemas.responses import AssistantResponse, ResponseMetadata, ResponseMetrics
@@ -93,6 +94,7 @@ class OllamaResponseService:
         payload = {
             "model": self._settings.ollama_model,
             "messages": [
+                {"role": "system", "content": SYSTEM_PROMPT},
                 *({"role": message.role, "content": message.content} for message in context),
                 {"role": "user", "content": request.prompt},
             ],
@@ -152,6 +154,7 @@ class OllamaResponseService:
         finish_reason = parsed_result.get("done_reason")
         metadata = ResponseMetadata(
             requested_route_mode=request.route_mode,
+            system_prompt_version=SYSTEM_PROMPT_VERSION,
             finish_reason=finish_reason
             if isinstance(finish_reason, str)
             and len(finish_reason) <= 64

@@ -10,6 +10,7 @@ from urllib.request import Request
 
 import pytest
 from archie_api.config import ApiSettings
+from archie_api.prompts import SYSTEM_PROMPT, SYSTEM_PROMPT_VERSION
 from archie_api.schemas.conversations import ConversationContextMessage
 from archie_api.schemas.requests import ResponseRequest
 from archie_api.services import responses as response_service
@@ -91,6 +92,7 @@ def test_ollama_service_sends_one_bounded_local_non_streaming_request(
     assert payload == {
         "model": "qwen3:0.6b",
         "messages": [
+            {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": "A prior detail."},
             {"role": "assistant", "content": "A prior answer."},
             {"role": "user", "content": "synthetic prompt only"},
@@ -121,6 +123,7 @@ def test_ollama_service_parses_token_counts_and_model_duration(
     assert result.metrics.model_duration_ms == 1250
     assert result.metadata is not None
     assert result.metadata.requested_route_mode == "offline_local"
+    assert result.metadata.system_prompt_version == SYSTEM_PROMPT_VERSION
     assert result.metadata.finish_reason == "stop"
 
 

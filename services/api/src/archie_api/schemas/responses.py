@@ -11,6 +11,7 @@ class ResponseMetadata(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     requested_route_mode: RouteMode
+    system_prompt_version: str | None = Field(default=None, min_length=1, max_length=32)
     finish_reason: str | None = Field(default=None, max_length=64, pattern=r"^[A-Za-z0-9_.-]+$")
 
 
