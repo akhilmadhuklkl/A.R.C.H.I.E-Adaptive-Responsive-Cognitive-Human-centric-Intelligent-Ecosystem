@@ -11,6 +11,7 @@ Phase 2 contract draft for the browser client and FastAPI boundary. `/api/v1/sta
 - Use lower_snake_case JSON field names and ISO 8601 UTC timestamps.
 - Generate opaque random request/session identifiers. Do not derive identifiers from user content.
 - Enforce request body, prompt, turn-count, and output limits at the API boundary.
+- Enforce a 128 KiB total body limit for `/api/v1/` requests. Reject oversized declared lengths before downstream work and count streamed chunks so omitting `Content-Length` cannot bypass the limit. Return normalized `413` without parsing or echoing an oversized body.
 - Authenticate and authorize before inference. Validate `Origin`/CSRF controls for cookie-authenticated remote requests.
 - Never return provider keys, stack traces, raw provider payloads, prompts from logs, or internal host paths.
 - Keep API and provider details out of the UI contract. Use typed normalized errors.

@@ -1,6 +1,6 @@
 # Security and Privacy
 
-Phase 4 implementation security and failure-path evidence is recorded in [`PHASE4_SECURITY_RECOVERY_REVIEW.md`](PHASE4_SECURITY_RECOVERY_REVIEW.md). That review is limited to the current local API foundation and records the missing total request-body limit plus runtime/provider checks that remain before release. The matching privacy review is in [`PHASE4_PRIVACY_REVIEW.md`](PHASE4_PRIVACY_REVIEW.md), which inventories current request, session, logging, and repository data handling and defines review triggers for future data flows.
+Phase 4 implementation security and failure-path evidence is recorded in [`PHASE4_SECURITY_RECOVERY_REVIEW.md`](PHASE4_SECURITY_RECOVERY_REVIEW.md). That review is limited to the current local API foundation and records the enforced 128 KiB total request-body limit and runtime/provider checks that remain before release. The matching privacy review is in [`PHASE4_PRIVACY_REVIEW.md`](PHASE4_PRIVACY_REVIEW.md), which inventories current request, session, logging, and repository data handling and defines review triggers for future data flows.
 
 Security and privacy requirements must be designed into each phase. This file is an initial checklist, not a completed security assessment.
 

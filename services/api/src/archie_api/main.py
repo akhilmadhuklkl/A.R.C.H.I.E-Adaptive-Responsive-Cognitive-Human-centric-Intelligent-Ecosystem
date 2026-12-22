@@ -8,6 +8,7 @@ from archie_api.logging_middleware import ApiRequestLoggingMiddleware
 from archie_api.middleware import (
     LocalOriginMiddleware,
     NormalizedCORSMiddleware,
+    RequestBodyLimitMiddleware,
     RequestIdMiddleware,
 )
 from archie_api.routes.v1 import router as api_v1_router
@@ -30,6 +31,7 @@ def create_app(settings: ApiSettings | None = None) -> FastAPI:
     app.state.session_store = InMemorySessionStore()
     app.state.response_service = UnconfiguredResponseService()
     install_error_handlers(app)
+    app.add_middleware(RequestBodyLimitMiddleware)
     app.add_middleware(
         LocalOriginMiddleware,
         allowed_origins=app_settings.web_origins,

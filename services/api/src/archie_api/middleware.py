@@ -10,6 +10,74 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from archie_api.error_handling import make_error_response
 
+MAX_REQUEST_BODY_BYTES = 128 * 1024
+
+
+class RequestBodyLimitMiddleware:
+    """Reject oversized API bodies before downstream parsing or buffering."""
+
+    def __init__(self, app: ASGIApp, max_body_bytes: int = MAX_REQUEST_BODY_BYTES) -> None:
+        if max_body_bytes <= 0:
+            raise ValueError("maximum request body size must be positive")
+        self.app = app
+        self.max_body_bytes = max_body_bytes
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http" or not scope.get("path", "").startswith("/api/v1/"):
+            await self.app(scope, receive, send)
+            return
+
+        headers = Headers(scope=scope)
+        content_length = headers.get("content-length")
+        if content_length is not None:
+            try:
+                declared_size = int(content_length)
+            except ValueError:
+                declared_size = 0
+            if declared_size > self.max_body_bytes:
+                await self._reject(scope, receive, send)
+                return
+
+        messages: list[Message] = []
+        received_size = 0
+        while True:
+            message = await receive()
+            messages.append(message)
+            if message["type"] == "http.disconnect":
+                break
+            if message["type"] != "http.request":
+                continue
+            received_size += len(message.get("body", b""))
+            if received_size > self.max_body_bytes:
+                await self._reject(scope, receive, send)
+                return
+            if not message.get("more_body", False):
+                break
+
+        replay = list(messages)
+
+        async def replay_receive() -> Message:
+            if replay:
+                return replay.pop(0)
+            return await receive()
+
+        await self.app(scope, replay_receive, send)
+
+    @staticmethod
+    async def _reject(scope: Scope, receive: Receive, send: Send) -> None:
+        state_value = scope.get("state", {})
+        request_id: str | None = None
+        if isinstance(state_value, dict):
+            state = cast(dict[str, object], state_value)
+            candidate = state.get("request_id")
+            if isinstance(candidate, str):
+                request_id = candidate
+        response = make_error_response(
+            413,
+            request_id=request_id,
+        )
+        await response(scope, receive, send)
+
 
 class RequestIdMiddleware:
     """Validate or create one request ID and carry it through the API response."""
