@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Phase 4 Core Backend is complete for the current local-only, no-personal-persistence boundary. All 26 Phase 4 tracker tasks are complete. Seven Phase 5 planning and governance tasks are recorded complete, including the Phase 5 privacy and security reviews and measurable acceptance criteria.**
+**Phase 4 Core Backend is complete for the current local-only, no-personal-persistence boundary. All 26 Phase 4 tracker tasks are complete. Eight Phase 5 planning and governance tasks are recorded complete, including the Phase 5 privacy and security reviews, measurable acceptance criteria, and implementation-notes reconciliation.**
 
 The authenticated synthetic `offline_local` request also passed against the installed Qwen3 0.6B model, and a loopback-only runtime integration test passes. A physical network-off check remains blocked because Windows denied disabling the Wi-Fi adapter. No network-setting change was made.
 
@@ -48,11 +48,11 @@ The authenticated synthetic `offline_local` request also passed against the inst
 
 ## In progress
 
-- No task is currently in progress. P05-C05 measurable acceptance checks are complete. P05-C06 implementation notes reconciliation is next.
+- No task is currently in progress. P05-C06 implementation notes reconciliation is complete. P05-C07 Phase 5 failure and recovery review is next.
 
 ## Next
 
-- Phase 4 is 26/26 complete in the tracker. P04-12/P04-13 provide local SQLite connection and empty migration infrastructure without personal-data tables. P04-15 provides process-local rate limiting for the current API. Physical network-disabled verification remains open and blocks offline-parity claims. Windows denied disabling Wi-Fi. The loopback integration and live synthetic model request passed. P05-C02 through P05-C05 are recorded complete in the tracker.
+- Phase 4 is 26/26 complete in the tracker. P04-12/P04-13 provide local SQLite connection and empty migration infrastructure without personal-data tables. P04-15 provides process-local rate limiting for the current API. Physical network-disabled verification remains open and blocks offline-parity claims. Windows denied disabling Wi-Fi. The loopback integration and live synthetic model request passed. P05-C02 through P05-C06 are recorded complete in the tracker.
 
 ## Project decisions and history
 

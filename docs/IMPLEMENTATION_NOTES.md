@@ -15,15 +15,26 @@ The initial product boundary is a text conversation using the active conversatio
 
 ## Implemented Phase 4 API foundation
 
-- `services/api/src/archie_api/main.py` is the application composition point. It wires versioned routes, process-local sessions, the unconfigured response service, normalized error handling, and the request middleware stack.
+- `services/api/src/archie_api/main.py` is the application composition point. It wires versioned routes, process-local sessions, the response service selected by inference settings, normalized error handling, and the request middleware stack.
 - Versioned route handlers live in `services/api/src/archie_api/routes`. Pydantic request and response types live in `services/api/src/archie_api/schemas`. Application behavior belongs behind a service boundary in `services/api/src/archie_api/services` when a route has work to dispatch.
-- The current response service intentionally returns unavailable. Do not introduce provider SDK calls, database repositories, or remote access as incidental details of a route task.
+- The default response service intentionally returns unavailable because `ARCHIE_INFERENCE_ENABLED` defaults to false. When explicitly enabled in ignored local configuration, the current service supports one local Ollama request through the authenticated response route. It refuses hosted routing, does not fall back to a hosted provider, and does not automatically retry. Do not add provider SDK calls, database repositories, or remote access as incidental details of a route task.
 - `/api/v1/` request bodies are capped at 128 KiB before downstream request parsing. The ASGI middleware checks declared lengths and counts streamed chunks, and the normalized `413` error carries the request ID. The prompt field also has a 16,384-character validation limit. Keep the two limits distinct.
 - CORS permits configured local web origins, selected methods and headers, and exposes `X-Request-ID` without allowing credentials. Exact origin checks protect session and state-changing routes. They do not establish operating-system identity or isolate processes under the same account.
-- Middleware that reads or wraps ASGI messages must preserve streamed-body semantics and request IDs. Test both over-limit streams and exact-limit replay. Follow the official [FastAPI middleware guidance](https://fastapi.tiangolo.com/tutorial/middleware/) and [Starlette middleware guidance](https://www.starlette.io/middleware/) for the pinned versions.
+- Middleware that reads or wraps ASGI messages must preserve streamed-body semantics and request IDs. Test both over-limit streams and exact-limit replay. Follow the official [FastAPI middleware guidance](https://fastapi.tiangolo.com/advanced/middleware/) and [Starlette middleware guidance](https://www.starlette.io/middleware/) for the pinned versions.
 - `uv run --locked pytest -W error::DeprecationWarning`, Ruff, Pyright, and focused Prettier checks validate the current foundation. The managed local `pnpm` launcher can report a Node engine mismatch, so record that warning and use CI results before making frontend tooling claims.
 
 The current body cap, local-session behavior, service boundary, and release limitations are recorded in [`PHASE4_ACCEPTANCE_CRITERIA.md`](PHASE4_ACCEPTANCE_CRITERIA.md), [`PHASE4_SECURITY_RECOVERY_REVIEW.md`](PHASE4_SECURITY_RECOVERY_REVIEW.md), and [`PHASE4_PRIVACY_REVIEW.md`](PHASE4_PRIVACY_REVIEW.md).
+
+## Phase 5 local inference foundation
+
+- `ARCHIE_INFERENCE_ENABLED` is false by default. Enabling it selects `OllamaResponseService` at application startup. Readiness reports inference as `configured_unverified`, which means settings select the path, not that Ollama is reachable or that a model is ready.
+- The configured Ollama origin must be plain HTTP on `localhost`, `127.0.0.1`, or `::1`. The adapter posts to `/api/chat` with one user message, `stream=false`, thinking disabled, and the configured output-token cap. The default model is `qwen3:0.6b`, timeout is 60 seconds, and output cap is 512 tokens. These are development defaults, not production choices.
+- A response request must have a valid bearer session and permitted local origin. Prompt content is limited to 16,384 characters, and all versioned API request bodies are limited to 128 KiB. The inference service makes one request, rejects redirects, and has no hosted fallback or automatic retry. HTTP/runtime failures are mapped to normalized API errors.
+- The current request contract is a single prompt and single non-streaming answer. The adapter does not assemble multi-turn history, persist prompts or responses, or call tools. The SQLite/Alembic foundation has no personal-content tables. Sessions and rate-limit state are process-local and are cleared on restart.
+- Synthetic tests cover service configuration, route behavior, response validation, and a loopback Ollama-compatible HTTP exchange. A live synthetic request has also succeeded against Qwen3 0.6B. Physical network-disabled verification remains incomplete, so this evidence does not establish offline parity or justify using real personal content.
+- Before real personal content or broader distribution, review the installed Ollama version, model license, runtime telemetry, model-file integrity and protection, resource limits, and deletion/update behavior. Reassess the trust boundary if the API becomes remote, multi-user, multi-worker, persistent, or gains tools.
+
+Current Phase 5 security, privacy, and acceptance evidence is recorded in [`PHASE5_SECURITY_REVIEW.md`](PHASE5_SECURITY_REVIEW.md), [`PHASE5_PRIVACY_REVIEW.md`](PHASE5_PRIVACY_REVIEW.md), and [`PHASE5_ACCEPTANCE_CRITERIA.md`](PHASE5_ACCEPTANCE_CRITERIA.md).
 
 ## Client and rendering guidance
 
@@ -52,7 +63,8 @@ The selected first client is a browser app. PWA installability is optional futur
 - Review the [OWASP GenAI LLM Top 10 for 2026](https://genai.owasp.org/top-10-for-llm-applications-2026/) when adding model-backed behavior, and map applicable risks to [`PHASE2_SECURITY_REVIEW.md`](PHASE2_SECURITY_REVIEW.md) and the implementation threat review. This reference does not itself establish security.
 - Use [OWASP ASVS 5.0](https://asvs.owasp.org/) as a candidate web/API verification checklist when source and deployment architecture exist. Select applicable requirements instead of claiming blanket compliance.
 - Consult the [Next.js App Router documentation](https://nextjs.org/docs/app), especially [Server and Client Components](https://nextjs.org/docs/app/getting-started/server-and-client-components), and the [FastAPI tutorial](https://fastapi.tiangolo.com/tutorial/) for framework conventions. Recheck framework guidance against the pinned project version at implementation time.
-- Consult the official [FastAPI middleware guide](https://fastapi.tiangolo.com/tutorial/middleware/), [FastAPI CORS guide](https://fastapi.tiangolo.com/tutorial/cors/), and [Starlette ASGI middleware guide](https://www.starlette.io/middleware/) when changing request-body handling, middleware order, CORS, or response headers. Middleware order is observable behavior and requires integration tests.
+- Consult the official [FastAPI middleware guide](https://fastapi.tiangolo.com/advanced/middleware/), [FastAPI CORS guide](https://fastapi.tiangolo.com/tutorial/cors/), and [Starlette ASGI middleware guide](https://www.starlette.io/middleware/) when changing request-body handling, middleware order, CORS, or response headers. Middleware order is observable behavior and requires integration tests.
+- Follow Ollama's [chat API contract](https://docs.ollama.com/api/chat) when changing local request fields, streaming, thinking, or response parsing. Verify any model-specific options against the selected model's supported capabilities.
 - For future PWA work, consult MDN on [installability](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable), [offline operation](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation), and [caching](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Caching). Browser and platform support varies, and caching must be reviewed against the no-persistent-conversation boundary.
 
 ## Decisions still required before affected work
@@ -71,4 +83,4 @@ No monthly spending limit is set for now. This is not authorization for paid pro
 
 ## Reference review
 
-Official framework, browser-platform, accessibility, and security references above were checked on 2026-12-22. Recheck versioned framework and security guidance when the corresponding implementation work starts. The links provide design input, not proof of compatibility or compliance.
+Official FastAPI advanced middleware and Ollama chat API documentation were rechecked on 2026-12-22. Other framework, browser-platform, accessibility, and security references above were last checked on 2026-12-22. Recheck versioned framework and security guidance when the corresponding implementation work starts. The links provide design input, not proof of compatibility or compliance.
