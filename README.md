@@ -45,6 +45,7 @@ All six areas are required parts of the overall product scope. They will be deli
 - [Decisions](docs/DECISIONS.md)
 - [Tasks and progress](docs/PROGRESS.md)
 - [Phase 4 checkpoint evidence](docs/PHASE4_COMPLETION_EVIDENCE.md)
+- [Local inference evaluation](docs/LOCAL_INFERENCE_EVALUATION.md)
 - [Repository structure](docs/REPOSITORY_STRUCTURE.md)
 - [Contributing](CONTRIBUTING.md)
 - [Coding agent instructions](AGENTS.md)

@@ -50,7 +50,7 @@
 
 ## Next
 
-- Phase 4 has an interim checkpoint record in `docs/PHASE4_COMPLETION_EVIDENCE.md`, but is not complete. P04-12 database connections and P04-13 migrations are deferred beyond the current v0.1 boundary because app-managed persistent personal memory is excluded. P04-15 remote rate limiting is deferred because the API is loopback-only. Neither item blocks the current Phase 4 scope. P04-16 runtime timeout and retry behavior is the remaining implementation gate and requires an approved inference runtime and model evaluation.
+- Phase 4 has an interim checkpoint record in `docs/PHASE4_COMPLETION_EVIDENCE.md`, but is not complete. P04-12 database connections and P04-13 migrations are deferred beyond the current v0.1 boundary because app-managed persistent personal memory is excluded. P04-15 remote rate limiting is deferred because the API is loopback-only. Neither item blocks the current Phase 4 scope. P04-16 runtime timeout and retry behavior is the remaining implementation gate. A local-only Ollama/Qwen3 4B evaluation recommendation and workstation assessment are recorded in `docs/LOCAL_INFERENCE_EVALUATION.md`; installation/download approval is pending.
 
 ## Project decisions and history
 
