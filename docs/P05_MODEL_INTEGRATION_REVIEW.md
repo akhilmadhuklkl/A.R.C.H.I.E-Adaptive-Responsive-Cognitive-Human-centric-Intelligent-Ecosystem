@@ -69,6 +69,8 @@ The live WFP capture showed a block filter with exact Python application ID, des
 
 The elevated audit check found Filtering Platform Connection auditing disabled and no matching 5156/5157 events. No audit setting was modified. Enabling success auditing briefly could produce the missing connection event and filter runtime ID, but would collect broader connection metadata and must be explicitly approved before use.
 
+The approved short success-auditing test produced event 5156 for the permitted external connection. Its Application path was the Python 3.15 base interpreter, while the temporary block filter targeted the project virtual-environment executable. The virtual environment reports the same base interpreter in `sys._base_executable`. This strongly indicates an executable image mismatch caused the rule to miss the actual connection. The event includes filter runtime ID 110308. Audit policy was restored to No Auditing and the rule was removed. Validate the base-interpreter rule next; offline release remains NO-GO.
+
 The release decision remains **NO-GO for real personal-content use and Phase 5 exit** until a valid offline local-inference check and remaining host/runtime diagnostics are complete. API cancellation and follow-up recovery are evidenced. Immediate Ollama computation stop remains unknown. Continue synthetic-only work within Phase 5.
 
 ## Status

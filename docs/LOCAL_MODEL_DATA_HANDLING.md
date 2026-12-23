@@ -51,6 +51,8 @@ That live capture confirmed the exact application/address/protocol/port block fi
 
 The read-only audit query found Filtering Platform Connection set to No Auditing and no matching Security events. The setting remains unchanged. A temporary success-auditing interval would collect connection metadata beyond the test process while active and needs explicit approval. Offline operation remains unverified.
 
+During the approved brief success-auditing test, Windows recorded a permitted connection to `1.1.1.1:443` from the Python 3.15 base executable. The firewall rule targeted the project virtual-environment executable, whose `sys._base_executable` points to that base interpreter. This is the likely rule-path mismatch. The temporary rule was removed, auditing was restored to No Auditing, and the single connection audit entry remains in the Windows Security log. Verify an exact base-interpreter rule before local inference under egress isolation.
+
 ## Review triggers
 
 Revisit this record before real personal data, hosted inference, model changes, persistent storage, browser-side caching, remote access, or new logging/telemetry is introduced. Recheck Ollama's current cloud, keep-alive, logging, cache, and model-storage behavior when the runtime version changes.
