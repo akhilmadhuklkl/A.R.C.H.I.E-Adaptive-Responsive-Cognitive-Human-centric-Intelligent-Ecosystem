@@ -71,6 +71,8 @@ The elevated audit check found Filtering Platform Connection auditing disabled a
 
 The approved short success-auditing test produced event 5156 for the permitted external connection. Its Application path was the Python 3.15 base interpreter, while the temporary block filter targeted the project virtual-environment executable. The virtual environment reports the same base interpreter in `sys._base_executable`. This strongly indicates an executable image mismatch caused the rule to miss the actual connection. The event includes filter runtime ID 110308. Audit policy was restored to No Auditing and the rule was removed. Validate the base-interpreter rule next; offline release remains NO-GO.
 
+A rule targeting the WFP-reported base interpreter then blocked a fresh synthetic connection to `1.1.1.1:443` launched through the virtual-environment executable. Cleanup reported zero rules remaining. This confirms the path mismatch for the tested destination. The remaining runtime test must cover broader external address ranges and complete one synthetic local chat request while retaining loopback access.
+
 The release decision remains **NO-GO for real personal-content use and Phase 5 exit** until a valid offline local-inference check and remaining host/runtime diagnostics are complete. API cancellation and follow-up recovery are evidenced. Immediate Ollama computation stop remains unknown. Continue synthetic-only work within Phase 5.
 
 ## Status
