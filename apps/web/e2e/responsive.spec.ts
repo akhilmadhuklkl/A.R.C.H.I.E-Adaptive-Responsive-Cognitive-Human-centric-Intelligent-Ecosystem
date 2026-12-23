@@ -38,3 +38,54 @@ test("skip link moves keyboard users to the main content", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(page.locator("#main-content")).toBeFocused();
 });
+
+test("primary views retain clear landmarks, headings, and named controls", async ({ page }) => {
+  await page.goto("/");
+  const views = ["Conversation", "Settings and privacy", "Integrations", "Automation"];
+
+  for (const view of views) {
+    if (view !== "Conversation") {
+      await page.getByRole("button", { name: view }).click();
+    }
+
+    await expect(page.getByRole("main")).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "Primary navigation" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+
+    const unnamedButtons = await page.getByRole("button").evaluateAll((buttons) =>
+      buttons
+        .filter((button) => {
+          const style = window.getComputedStyle(button);
+          const visible = style.display !== "none" && style.visibility !== "hidden";
+          return visible && !button.getAttribute("aria-label") && !button.textContent?.trim();
+        })
+        .map((button) => button.outerHTML),
+    );
+    expect(unnamedButtons, `${view} has unnamed visible buttons`).toEqual([]);
+  }
+});
+
+test("initial page does not request third-party resources", async ({ page }) => {
+  const remoteRequests: string[] = [];
+  page.on("request", (request) => {
+    if (new URL(request.url()).origin !== "http://127.0.0.1:3100") {
+      remoteRequests.push(request.url());
+    }
+  });
+
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: /a little more room/i })).toBeVisible();
+  expect(remoteRequests).toEqual([]);
+
+  const timing = await page.evaluate(() => {
+    const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming;
+    return {
+      responseStart: navigation.responseStart,
+      domContentLoaded: navigation.domContentLoadedEventEnd,
+    };
+  });
+  test.info().annotations.push({
+    type: "local navigation timing",
+    description: `Response start ${Math.round(timing.responseStart)} ms, DOMContentLoaded ${Math.round(timing.domContentLoaded)} ms in test server. This is a development-server observation, not a production performance budget.`,
+  });
+});

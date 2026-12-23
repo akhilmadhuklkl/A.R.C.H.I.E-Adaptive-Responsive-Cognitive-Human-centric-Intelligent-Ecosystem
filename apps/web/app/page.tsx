@@ -70,7 +70,7 @@ export default function Home() {
         </button>
 
         <div className="rail-section-label">WORKSPACE</div>
-        <nav className="primary-nav">
+        <nav aria-label="Primary navigation" className="primary-nav">
           <button
             aria-current={activePage === "conversation" ? "page" : undefined}
             aria-label="Conversation"
