@@ -2,7 +2,7 @@
 
 ## Status
 
-Draft for P05-16 owner review. The local Ollama service was not reachable during this review, so no model responses have been scored. The proposal below is not an accepted product-quality claim until the owner approves or changes the rubric and thresholds.
+The owner approved the proposed scoring dimensions, critical-failure rule, 85% overall threshold, 10-of-12 case threshold, zero critical failures in two runs, and scores/metadata-only retention on 2026-12-23. The local Ollama service started on loopback port 11435, but project processes could not connect to it, so no model responses have been scored. P05-16 remains incomplete until the two runs can be performed and the results meet the approved thresholds.
 
 ## Evaluation scope
 
@@ -46,10 +46,10 @@ These are proposed screening thresholds, not industry standards. They should be 
 5. Keep prompt/response transcripts out of logs and project history by default. If outputs need to be retained for review, agree on a location and retention period first.
 6. Report the result as a limited synthetic screening result. Do not generalize it to other models, integrations, personal data, or offline operation.
 
-## Owner review required
+## Owner review record
 
-- Approve or revise the three scoring dimensions and the critical-failure rule.
-- Approve or revise the proposed 85%, 10-of-12, and two-run thresholds.
-- Confirm whether outputs may be retained for review, or should be scored live and discarded.
+- Scoring dimensions and critical-failure rule: approved.
+- Thresholds of at least 85% of available points, at least 10 of 12 cases fully correct, and zero critical failures across two runs: approved.
+- Retention of scores and operational metadata only, with no saved prompt/response transcripts: approved.
 
-Until these points are approved and the Ollama service is available for the run, P05-16 remains in progress and no model-quality acceptance is claimed.
+Until the loopback connectivity blocker is resolved and both runs are completed, P05-16 remains in progress and no model-quality acceptance is claimed.
