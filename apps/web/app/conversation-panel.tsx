@@ -78,6 +78,7 @@ export default function ConversationPanel({
   const [error, setError] = useState("");
   const [safeErrorReport, setSafeErrorReport] = useState<SafeErrorReport | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const abortControllerRef = useRef<AbortController | null>(null);
   const activeConversation =
     conversations.find((conversation) => conversation.id === activeConversationId) ??
     conversations[0];
@@ -129,16 +130,19 @@ export default function ConversationPanel({
     };
   }, []);
 
+  useEffect(() => () => abortControllerRef.current?.abort(), []);
+
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ block: "end", behavior: "smooth" });
   }, [messages, busy]);
 
-  async function getSession(): Promise<string> {
+  async function getSession(signal: AbortSignal): Promise<string> {
     if (sessionToken) return sessionToken;
     const response = await fetch(`${apiBase}/sessions`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: "{}",
+      signal,
     });
     if (!response.ok) throw await readError(response, "Create local session");
     const created = (await response.json()) as SessionResult;
@@ -146,13 +150,18 @@ export default function ConversationPanel({
     return created.bearer_token;
   }
 
-  async function getConversation(token: string, localId: string): Promise<string> {
+  async function getConversation(
+    token: string,
+    localId: string,
+    signal: AbortSignal,
+  ): Promise<string> {
     const current = conversations.find((conversation) => conversation.id === localId);
     if (current?.apiId) return current.apiId;
     const response = await fetch(`${apiBase}/conversations`, {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       body: "{}",
+      signal,
     });
     if (!response.ok) throw await readError(response, "Start conversation");
     const created = (await response.json()) as ConversationResult;
@@ -172,7 +181,10 @@ export default function ConversationPanel({
     setError("");
     setSafeErrorReport(null);
     setNotice("");
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
     const localId = activeConversation.id;
+    const userMessageId = crypto.randomUUID();
     setConversations((items) =>
       items.map((item) =>
         item.id === localId
@@ -180,18 +192,15 @@ export default function ConversationPanel({
               ...item,
               title:
                 item.messages.length === 0 ? prompt.replace(/\s+/g, " ").slice(0, 48) : item.title,
-              messages: [
-                ...item.messages,
-                { id: crypto.randomUUID(), role: "user", content: prompt },
-              ],
+              messages: [...item.messages, { id: userMessageId, role: "user", content: prompt }],
             }
           : item,
       ),
     );
     setBusy(true);
     try {
-      const token = await getSession();
-      const conversation = await getConversation(token, localId);
+      const token = await getSession(controller.signal);
+      const conversation = await getConversation(token, localId, controller.signal);
       const response = await fetch(
         `${apiBase}/conversations/${encodeURIComponent(conversation)}/responses`,
         {
@@ -203,6 +212,7 @@ export default function ConversationPanel({
             stream: false,
             client_request_id: crypto.randomUUID(),
           }),
+          signal: controller.signal,
         },
       );
       if (!response.ok) throw await readError(response, "Generate response");
@@ -224,6 +234,29 @@ export default function ConversationPanel({
         `${result.model} · local route${result.context_truncated ? " · earlier context was shortened" : ""}`,
       );
     } catch (cause) {
+      if (cause instanceof Error && cause.name === "AbortError") {
+        const message =
+          "Response cancelled. No answer was saved. The local model could continue after the request disconnects.";
+        setError(message);
+        setSafeErrorReport({
+          operation: "Generate response",
+          code: "request_cancelled",
+          status: null,
+          requestId: null,
+        });
+        setDraft(prompt);
+        setConversations((items) =>
+          items.map((item) =>
+            item.id === localId
+              ? {
+                  ...item,
+                  messages: item.messages.filter((message) => message.id !== userMessageId),
+                }
+              : item,
+          ),
+        );
+        return;
+      }
       const message =
         cause instanceof LocalApiError
           ? cause.message
@@ -246,6 +279,7 @@ export default function ConversationPanel({
         );
       }
     } finally {
+      if (abortControllerRef.current === controller) abortControllerRef.current = null;
       setBusy(false);
     }
   }
@@ -520,6 +554,15 @@ export default function ConversationPanel({
         <div className="composer-footer">
           <span>Offline local route · Shift + Enter for a new line</span>
           <div className="composer-actions">
+            {busy && (
+              <button
+                className="quiet-button"
+                onClick={() => abortControllerRef.current?.abort()}
+                type="button"
+              >
+                Cancel response
+              </button>
+            )}
             <button
               className="quiet-button"
               disabled={busy || (messages.length === 0 && !activeConversation.apiId)}

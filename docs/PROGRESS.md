@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Current work is in Phase 5. Phase 4 Core Backend is complete for the current local-only, no-personal-persistence boundary. Phase 5 is 25/26 complete, with cancellation/disconnect verification still open. Phase 12 work is paused until Phase 5 is complete.**
+**Phase 5 is complete at 26/26 task items for the current local-only, single-user boundary. Physical offline verification and real-personal-content review gates remain open. Work in later phases is paused pending the owner's next direction.**
 
 The authenticated synthetic `offline_local` request also passed against the installed Qwen3 0.6B model, and a loopback-only runtime integration test passes. A physical network-off check remains blocked because Windows denied disabling the Wi-Fi adapter. No network-setting change was made. P05-16 passed its approved limited synthetic screen on Qwen3 0.6B with prompt 0.7.0 and temperature 0. Two direct-context runs each scored 71/72 (98.6%), 11/12 fully correct, and zero critical failures. SYN-03 (schedule detail) remains a partial follow-up.
 
@@ -12,7 +12,7 @@ The authenticated synthetic `offline_local` request also passed against the inst
 
 - Completed P12-04 with an offline-compatible responsive web application shell in `apps/web/app`. It includes accessible navigation, keyboard focus and skip-link support, reduced-motion handling, desktop/tablet/mobile layouts, and honest local setup status. No remote font or hosted route is used. P12-05 now provides the conversation controls. The web app lint, type-check, and production build were revalidated under the pinned Node 26.15.1 runtime.
 
-- Completed P12-05 with an accessible text conversation interface connected to the local API's readiness, ephemeral session, conversation, response, and reset endpoints. The bearer token stays in React memory, the route is explicitly `offline_local`, and there is no hosted fallback or browser storage. The page distinguishes API readiness from inference configuration and shows safe API errors. It does not provide cancellation yet, so P05-08 still needs disconnect-propagation verification. ESLint, TypeScript, and the optimized Next.js build pass under Node 26.15.1.
+- Completed P12-05 with an accessible text conversation interface connected to the local API's readiness, ephemeral session, conversation, response, and reset endpoints. The bearer token stays in React memory, the route is explicitly `offline_local`, and there is no hosted fallback or browser storage. The page distinguishes API readiness from inference configuration and shows safe API errors. P05-08 later added browser cancellation and request-disconnect handling. ESLint, TypeScript, and the optimized Next.js build pass under Node 26.15.1.
 
 - Completed P12-06 with an accessible assistant activity indicator for API checking, setup, request-in-progress, completed response, and error states. The same screen clearly reports that tools and connected accounts are not enabled in this build. This matches the current API and prevents the interface from implying that an app action took place. ESLint, TypeScript, and the optimized Next.js build pass under Node 26.15.1.
 
@@ -40,6 +40,8 @@ The authenticated synthetic `offline_local` request also passed against the inst
 
 - Completed P05-17 by documenting the local inference data path, in-memory and runtime retention boundaries, log exclusions, model file handling, Ollama cloud-mode requirements, and review triggers in `docs/LOCAL_MODEL_DATA_HANDLING.md`. The API now rejects explicit Ollama cloud model tags, with configuration tests. This does not independently disable or verify cloud features in the separately managed runtime.
 - Completed P05-18 as a pre-user-data integration review in `docs/P05_MODEL_INTEGRATION_REVIEW.md`. The review result is NO-GO for real personal-content use until runtime cloud mode, offline operation, model-file handling, and host/runtime diagnostics are verified or reviewed. Synthetic local work can continue.
+
+- Completed P05-08 with a browser Cancel response control, an asynchronous API request path that cancels on client disconnect, conversation-turn abandonment, and a restored prompt with a clearly labelled cancelled state. The synthetic local server test confirms that cancellation closes the upstream HTTP connection. The API suite passes 158 tests, Ruff passes, and the web lint, type check, optimized production build, and ten Chrome desktop/mobile Playwright checks pass. Ollama was unavailable for a live cancellation run, so whether it stops model computation remains unverified and is not promised. Phase 5's task list is now 26/26 complete, while physical network-off verification and the NO-GO personal-content gates remain open.
 
 - Completed Phase 4 task P04-01 by adding the FastAPI entry point, a process health route, two API tests, and documented local startup in `services/api/src/archie_api` and `docs/LOCAL_DEVELOPMENT_SETUP.md`. Ruff, pytest, and Pyright pass. Live loopback verification was later completed successfully on an isolated temporary port.
 - Completed Phase 4 task P04-02 by adding Pydantic Settings 2.16.4, loading process environment and the ignored API .env file, validating loopback hosts, port bounds, local web origins, environment, and log level, and documenting that origins are not yet CORS enforcement. The frozen lockfile is updated and validated; all 22 API tests, Ruff, and Pyright pass.
@@ -81,11 +83,11 @@ The authenticated synthetic `offline_local` request also passed against the inst
 
 ## In progress
 
-- P05-08 cancellation handling remains open because browser disconnect propagation to Ollama is not verified. P05-03 is complete for the local-only route: no hosted API key is required, the checked-in environment examples contain only non-secret local settings, and the API refuses hosted routing. Future hosted credentials remain gated on provider selection, pricing, data review, and owner approval. P05-05 conversation orchestration, P05-07 local response metrics, P05-09 local failure/rate-limit handling, P05-10 response metadata, P05-11 system prompt ownership/versioning, P05-12 structural user-content separation, P05-13 conservative context budgeting, P05-14 current-route cost visibility, and P05-15 synthetic example creation are complete for the current local boundary. P05-06’s streaming decision remains deferred pending browser workflow and timing evidence. P05-13 uses a byte-based safety guard rather than exact tokenizer counts, which remain an evaluation follow-up. P05-16 passed the approved limited synthetic screening gate with two identical runs at 71/72 (98.6%), 11/12 fully correct, and zero critical failures. The simple clarity proxy and narrow action-claim check are documented. SYN-03 remains a partial quality follow-up.
+- Phase 5's task rows are all complete. Remaining items are release gates and evidence limits: physical network-disabled verification, actual Ollama computation-stop behavior after HTTP disconnect, exact tokenizer accounting, the partial SYN-03 quality case, and the NO-GO review for real personal content. Hosted credentials remain out of scope until a provider, pricing, data handling, security, and owner approval are in place.
 
 ## Next
 
-- Phase 5 next task is P05-08, cancellation and disconnect verification. Phase 12 work stays paused until Phase 5 is complete. The existing physical network-disabled check remains open and blocks offline-parity and real-personal-data claims. Windows previously denied disabling Wi-Fi. No hosted route or credentials are configured.
+- Phase 5 is 26/26 complete for its current task scope. No P12 tracker task was advanced during this Phase 5 continuation. Previously recorded P12-16/P12-17 statuses remain unchanged. Physical network-disabled verification remains open and blocks offline-parity and real-personal-data claims. Windows previously denied disabling Wi-Fi. No hosted route or credentials are configured.
 
 ## Project decisions and history
 

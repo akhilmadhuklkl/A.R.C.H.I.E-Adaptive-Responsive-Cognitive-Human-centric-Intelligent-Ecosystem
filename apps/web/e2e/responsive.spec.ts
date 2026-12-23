@@ -89,3 +89,44 @@ test("initial page does not request third-party resources", async ({ page }) => 
     description: `Response start ${Math.round(timing.responseStart)} ms, DOMContentLoaded ${Math.round(timing.domContentLoaded)} ms in test server. This is a development-server observation, not a production performance budget.`,
   });
 });
+
+test("cancel response restores the prompt and labels the result incomplete", async ({ page }) => {
+  let releaseResponse: (() => void) | undefined;
+  const responseGate = new Promise<void>((resolve) => {
+    releaseResponse = resolve;
+  });
+  await page.route("http://127.0.0.1:8000/api/v1/status", (route) =>
+    route.fulfill({
+      json: { readiness: { status: "ready", checks: { inference: "configured_unverified" } } },
+    }),
+  );
+  await page.route("http://127.0.0.1:8000/api/v1/sessions", (route) =>
+    route.fulfill({ json: { bearer_token: "synthetic-test-token" } }),
+  );
+  await page.route("http://127.0.0.1:8000/api/v1/conversations", (route) =>
+    route.fulfill({ json: { conversation_id: "synthetic-conversation" } }),
+  );
+  await page.route("**/api/v1/conversations/*/responses", async (route) => {
+    await responseGate;
+    try {
+      await route.fulfill({ json: { content: "This answer should not be shown." } });
+    } catch {
+      // The browser may already have closed the request after the user cancelled it.
+    }
+  });
+
+  await page.goto("/");
+  await page.getByLabel("Your message").fill("Synthetic cancellation prompt");
+  await page.getByRole("button", { name: "Send" }).click();
+  const failedRequest = page.waitForEvent("requestfailed", (request) =>
+    request.url().includes("/responses"),
+  );
+  await page.getByRole("button", { name: "Cancel response" }).click();
+  await failedRequest;
+  await expect(page.locator(".conversation-error")).toContainText("Response cancelled");
+  await expect(page.getByLabel("Your message")).toHaveValue("Synthetic cancellation prompt");
+  await expect(
+    page.getByRole("log").getByText("Synthetic cancellation prompt", { exact: true }),
+  ).toHaveCount(0);
+  releaseResponse?.();
+});

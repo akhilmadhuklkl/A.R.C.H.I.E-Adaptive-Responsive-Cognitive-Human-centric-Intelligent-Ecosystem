@@ -32,16 +32,16 @@ The browser should keep the bearer token in memory. The API stores only its SHA-
 
 The web client may show normalized error code, HTTP status, operation label, and request ID as safe diagnostic details. It does not log or report prompt/response content, bearer tokens, raw response bodies, or unfiltered network exceptions. No remote client telemetry endpoint is configured.
 
-## Proposed and implemented endpoints
+## API interactions
 
-| Method and path                                          | Purpose                                     | Notes                                                                                                                                                                    |
+| Interaction or path                                      | Purpose                                     | Notes                                                                                                                                                                    |
 | -------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `GET /api/v1/status`                                     | Return API-process readiness summary.       | Implemented. Does not report provider or database readiness and does not claim assistant capabilities are available. No prompts, secrets, or detailed environment paths. |
 | `POST /api/v1/responses`                                 | Return an authenticated local response.     | Implemented for opt-in non-streaming Ollama requests. Disabled/hosted selection returns `503`, local failure `502`, and timeout `504`.                                   |
 | `POST /api/v1/conversations`                             | Start an ephemeral conversation session.    | Implemented. Returns `ConversationCreatedResponse` with random conversation ID and expiry. No persistent record.                                                         |
 | `POST /api/v1/conversations/{conversation_id}/responses` | Submit a user turn and receive a response.  | Implemented. Body uses `ConversationResponseRequest`. Server checks session ownership and route policy. Returns `ConversationTurnResponse` after a complete response.    |
 | `DELETE /api/v1/conversations/{conversation_id}`         | Reset and invalidate active context.        | Implemented. Returns `200` with `ConversationResetResponse` after application state is cleared. Does not claim provider-side deletion.                                   |
-| `POST /api/v1/requests/{request_id}/cancel`              | Request cancellation of an active response. | Proposed only. Cancellation is not implemented and provider work is not confirmed to stop.                                                                               |
+| Browser abort of an active response request              | Stop waiting for the current non-streaming response. | Implemented through request disconnect. The API abandons the incomplete turn and cancels its asynchronous upstream HTTP request. No dedicated cancel endpoint exists, and provider computation stopping is not confirmed. |
 
 ## Active conversation request shape
 

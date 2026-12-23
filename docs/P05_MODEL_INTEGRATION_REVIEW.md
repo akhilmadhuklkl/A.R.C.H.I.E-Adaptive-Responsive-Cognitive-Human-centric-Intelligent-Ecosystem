@@ -47,4 +47,4 @@ Ollama’s [privacy policy](https://ollama.com/privacy) and [FAQ](https://docs.o
 
 ## Status
 
-P05-18 is complete as a review task, with the NO-GO conditions above. The conditions remain gates for real personal-content use. P05-08 cancellation, P05-03 hosted credentials, and physical offline verification remain separate open tasks or decisions.
+P05-18 is complete as a review task, with the NO-GO conditions above. The conditions remain gates for real personal-content use. P05-08 browser/API cancellation handling and P05-03 local-only credential scope are complete. Actual Ollama computation-stop behavior and physical offline verification remain unverified release evidence.

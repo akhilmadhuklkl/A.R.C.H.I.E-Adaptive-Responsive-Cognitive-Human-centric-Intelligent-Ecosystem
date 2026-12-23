@@ -7,6 +7,8 @@ from typing import NoReturn, Protocol, cast
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from httpx2 import AsyncClient, ConnectError, RequestError, TimeoutException
+
 from archie_api.config import ApiSettings
 from archie_api.prompts import SYSTEM_PROMPT, SYSTEM_PROMPT_VERSION
 from archie_api.schemas.conversations import ConversationContextMessage
@@ -47,6 +49,14 @@ class ResponseService(Protocol):
         context: Sequence[ConversationContextMessage] = (),
     ) -> AssistantResponse:
         """Execute a validated request or report a safe service failure."""
+        ...
+
+    async def create_response_async(
+        self,
+        request: ResponseRequest,
+        context: Sequence[ConversationContextMessage] = (),
+    ) -> AssistantResponse:
+        """Execute a request with cancellation propagated to the local HTTP client."""
         ...
 
 
@@ -95,6 +105,15 @@ class UnconfiguredResponseService:
         context: Sequence[ConversationContextMessage] = (),
     ) -> AssistantResponse:
         """Decline execution without storing or forwarding the request content."""
+        del request
+        del context
+        _unavailable()
+
+    async def create_response_async(
+        self,
+        request: ResponseRequest,
+        context: Sequence[ConversationContextMessage] = (),
+    ) -> AssistantResponse:
         del request
         del context
         _unavailable()
@@ -214,6 +233,110 @@ class OllamaResponseService:
                     total_duration_ns,
                 )
             )
+            else None,
+        )
+
+    async def create_response_async(
+        self,
+        request: ResponseRequest,
+        context: Sequence[ConversationContextMessage] = (),
+    ) -> AssistantResponse:
+        """Call local Ollama asynchronously so client disconnect cancels the HTTP request."""
+        if not self._settings.inference_enabled:
+            _unavailable()
+        if request.route_mode == "online_hosted_selected":
+            return _unavailable()
+        payload = {
+            "model": self._settings.ollama_model,
+            "messages": [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                *({"role": message.role, "content": message.content} for message in context),
+                {"role": "user", "content": request.prompt},
+            ],
+            "stream": False,
+            "think": False,
+            "options": {
+                "num_ctx": 4096,
+                "num_predict": self._settings.inference_max_output_tokens,
+                "temperature": 0,
+            },
+        }
+        try:
+            async with AsyncClient(
+                timeout=self._settings.inference_timeout_seconds,
+                follow_redirects=False,
+                trust_env=False,
+            ) as client:
+                result_response = await client.post(
+                    f"{self._settings.ollama_base_url}/api/chat",
+                    json=payload,
+                    headers={"Accept": "application/json"},
+                )
+        except TimeoutException as error:
+            raise InferenceTimeoutError from error
+        except ConnectError as error:
+            raise InferenceUnavailableError from error
+        except RequestError as error:
+            raise InferenceUnavailableError from error
+
+        if result_response.status_code == 429:
+            retry_after = _retry_after_seconds(result_response.headers.get("Retry-After"))
+            raise InferenceRateLimitError(retry_after)
+        if result_response.status_code == 503:
+            raise InferenceUnavailableError
+        if not 200 <= result_response.status_code < 300:
+            raise InferenceExecutionError
+        try:
+            result = result_response.json()
+        except (ValueError, json.JSONDecodeError) as error:
+            raise InferenceExecutionError from error
+
+        if not isinstance(result, dict):
+            raise InferenceExecutionError
+        parsed_result = cast(dict[str, object], result)
+        message = parsed_result.get("message")
+        if not isinstance(message, dict):
+            raise InferenceExecutionError
+        content = cast(dict[str, object], message).get("content")
+        if not isinstance(content, str) or not content.strip():
+            raise InferenceExecutionError
+
+        input_tokens = _nonnegative_int(parsed_result.get("prompt_eval_count"))
+        output_tokens = _nonnegative_int(parsed_result.get("eval_count"))
+        total_duration_ns = _nonnegative_int(parsed_result.get("total_duration"))
+        returned_model = parsed_result.get("model")
+        model = (
+            returned_model
+            if isinstance(returned_model, str) and 1 <= len(returned_model) <= 128
+            else self._settings.ollama_model
+        )
+        finish_reason = parsed_result.get("done_reason")
+        metadata = ResponseMetadata(
+            requested_route_mode=request.route_mode,
+            system_prompt_version=SYSTEM_PROMPT_VERSION,
+            finish_reason=finish_reason
+            if isinstance(finish_reason, str)
+            and len(finish_reason) <= 64
+            and finish_reason.isascii()
+            and finish_reason.replace("_", "").replace("-", "").replace(".", "").isalnum()
+            else None,
+        )
+        metrics = ResponseMetrics(
+            input_tokens=input_tokens,
+            output_tokens=output_tokens,
+            total_tokens=(input_tokens + output_tokens)
+            if input_tokens is not None and output_tokens is not None
+            else None,
+            model_duration_ms=(total_duration_ns / 1_000_000)
+            if total_duration_ns is not None
+            else None,
+        )
+        return AssistantResponse(
+            content=_guard_unsupported_action_claim(content),
+            model=model,
+            metadata=metadata,
+            metrics=metrics
+            if any(value is not None for value in (input_tokens, output_tokens, total_duration_ns))
             else None,
         )
 

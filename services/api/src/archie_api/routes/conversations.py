@@ -1,11 +1,13 @@
 """Authenticated routes for ephemeral active conversations."""
 
+import asyncio
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 
 from archie_api.authorization import AuthorizedSession, require_local_session
 from archie_api.conversations import ContextBudgetExceededError, ConversationBusyError
+from archie_api.routes.response_execution import ClientDisconnected, execute_response
 from archie_api.schemas.conversations import (
     ConversationCreatedResponse,
     ConversationResetResponse,
@@ -44,12 +46,12 @@ def create_conversation(
     "/{conversation_id}/responses",
     response_model=ConversationTurnResponse,
 )
-def create_conversation_response(
+async def create_conversation_response(
     conversation_id: str,
     request: Request,
     payload: ConversationResponseRequest,
     session: AuthorizedSession = _session_dependency,
-) -> ConversationTurnResponse:
+) -> ConversationTurnResponse | Response:
     """Generate one turn using bounded context owned by this API session."""
     store = request.app.state.conversation_store
     try:
@@ -76,10 +78,17 @@ def create_conversation_response(
         )
 
     try:
-        response: AssistantResponse = request.app.state.response_service.create_response(
+        response: AssistantResponse = await execute_response(
+            request,
             payload,
             context=snapshot.context,
         )
+    except ClientDisconnected:
+        store.abandon_turn(snapshot)
+        return Response(status_code=499)
+    except asyncio.CancelledError:
+        store.abandon_turn(snapshot)
+        raise
     except InferenceRateLimitError as exc:
         store.abandon_turn(snapshot)
         headers = (

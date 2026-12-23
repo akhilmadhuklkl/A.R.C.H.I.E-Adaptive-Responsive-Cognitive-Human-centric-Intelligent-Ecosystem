@@ -1,5 +1,6 @@
 """Tests for the explicitly configured loopback Ollama response service."""
 
+import asyncio
 import json
 from email.message import Message
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -239,6 +240,107 @@ def test_ollama_service_never_falls_back_for_hosted_route(
         OllamaResponseService(settings).create_response(_request("online_hosted_selected"))
 
     assert opener.calls == 0
+
+
+@pytest.mark.anyio
+async def test_async_ollama_service_returns_synthetic_response_from_local_server() -> None:
+    captured_payload: dict[str, object] | None = None
+
+    async def reply_once(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
+        nonlocal captured_payload
+        headers = await reader.readuntil(b"\r\n\r\n")
+        content_length = next(
+            int(line.split(b":", 1)[1].strip())
+            for line in headers.split(b"\r\n")
+            if line.lower().startswith(b"content-length:")
+        )
+        captured_payload = cast(
+            dict[str, object], json.loads(await reader.readexactly(content_length))
+        )
+        response_body = json.dumps(
+            {
+                "model": "qwen3:0.6b",
+                "message": {"content": "Synthetic local answer."},
+                "prompt_eval_count": 8,
+                "eval_count": 4,
+                "total_duration": 12_000_000,
+            }
+        ).encode()
+        writer.write(
+            b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n"
+            + f"Content-Length: {len(response_body)}\r\nConnection: close\r\n\r\n".encode()
+            + response_body
+        )
+        await writer.drain()
+        writer.close()
+        await writer.wait_closed()
+
+    server = await asyncio.start_server(reply_once, "127.0.0.1", 0)
+    port = server.sockets[0].getsockname()[1]
+    settings = ApiSettings(
+        inference_enabled=True,
+        ollama_base_url=f"http://127.0.0.1:{port}",
+        _env_file=None,  # pyright: ignore[reportCallIssue]
+    )
+    try:
+        result = await OllamaResponseService(settings).create_response_async(_request())
+        assert result.content == "Synthetic local answer."
+        assert result.model == "qwen3:0.6b"
+        assert result.metrics is not None and result.metrics.total_tokens == 12
+        assert captured_payload is not None
+        assert captured_payload["stream"] is False
+        assert captured_payload["options"] == {
+            "num_ctx": 4096,
+            "num_predict": 512,
+            "temperature": 0,
+        }
+    finally:
+        server.close()
+        await server.wait_closed()
+
+
+@pytest.mark.anyio
+async def test_async_ollama_request_closes_upstream_connection_when_cancelled() -> None:
+    request_received = asyncio.Event()
+    upstream_closed = asyncio.Event()
+
+    async def hold_request(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
+        try:
+            headers = await reader.readuntil(b"\r\n\r\n")
+            content_length = next(
+                int(line.split(b":", 1)[1].strip())
+                for line in headers.split(b"\r\n")
+                if line.lower().startswith(b"content-length:")
+            )
+            await reader.readexactly(content_length)
+            request_received.set()
+            await reader.read()
+        finally:
+            upstream_closed.set()
+            writer.close()
+            await writer.wait_closed()
+
+    server = await asyncio.start_server(hold_request, "127.0.0.1", 0)
+    port = server.sockets[0].getsockname()[1]
+    settings = ApiSettings(
+        inference_enabled=True,
+        ollama_base_url=f"http://127.0.0.1:{port}",
+        _env_file=None,  # pyright: ignore[reportCallIssue]
+    )
+    service = OllamaResponseService(settings)
+    task = asyncio.create_task(service.create_response_async(_request()))
+    try:
+        await asyncio.wait_for(request_received.wait(), timeout=2)
+        task.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await asyncio.wait_for(task, timeout=2)
+        await asyncio.wait_for(upstream_closed.wait(), timeout=2)
+    finally:
+        if not task.done():
+            task.cancel()
+            await asyncio.gather(task, return_exceptions=True)
+        server.close()
+        await server.wait_closed()
 
 
 def test_disabled_local_inference_fails_closed_without_http_call(

@@ -1,8 +1,11 @@
 """Authenticated response request and local inference boundary."""
 
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+import asyncio
+
+from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 
 from archie_api.authorization import AuthorizedSession, require_local_session
+from archie_api.routes.response_execution import ClientDisconnected, execute_response
 from archie_api.schemas.requests import ResponseRequest
 from archie_api.schemas.responses import AssistantResponse
 from archie_api.services.responses import (
@@ -17,14 +20,18 @@ _session_dependency = Depends(require_local_session)
 
 
 @router.post("", response_model=AssistantResponse)
-def create_response(
+async def create_response(
     request: Request,
     payload: ResponseRequest,
     _session: AuthorizedSession = _session_dependency,
-) -> AssistantResponse:
+) -> AssistantResponse | Response:
     """Return a response through the configured, explicit local inference route."""
     try:
-        return request.app.state.response_service.create_response(payload)
+        return await execute_response(request, payload)
+    except ClientDisconnected:
+        return Response(status_code=499)
+    except asyncio.CancelledError:
+        raise
     except InferenceRateLimitError as exc:
         headers = (
             {"Retry-After": str(exc.retry_after_seconds)}

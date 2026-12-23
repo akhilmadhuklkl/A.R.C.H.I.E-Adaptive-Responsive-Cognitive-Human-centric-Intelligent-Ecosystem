@@ -2,7 +2,7 @@
 
 ## What this record closes
 
-This record closes the Phase 5 planning and governance sequence P05-C01 through P05-C08 and the completed implementation foundations recorded in the tracker. Phase 5 is currently 25/26 complete. It is not release-complete. P05-03 is complete for the selected local-only route because no hosted credential is needed or accepted. P05-08 remains open for browser cancellation and verified disconnect handling.
+This record closes Phase 5 task items P05-01 through P05-18 and the governance sequence P05-C01 through P05-C08 for the current local-only, single-user boundary. The tracker is 26/26 complete. This is task completion, not release approval. Physical network-disabled verification remains open, and the existing review remains NO-GO for real personal content until runtime cloud mode, model files, host diagnostics, and offline behavior are reviewed or verified.
 
 ## Evidence completed
 
@@ -14,8 +14,8 @@ This record closes the Phase 5 planning and governance sequence P05-C01 through 
 | Implementation guidance   | [`IMPLEMENTATION_NOTES.md`](IMPLEMENTATION_NOTES.md) matches the current opt-in Ollama route, request bounds, error handling, ephemeral state, and release limitations.                                                                               |
 | Conversation contract     | P05-04 schemas and P05-05 authenticated endpoints are implemented. Turn state is process-local, session-bound, capped, and removed on reset/logout/expiry. It does not use database storage.                                                          |
 | Failure and recovery      | [`PHASE5_FAILURE_RECOVERY_REVIEW.md`](PHASE5_FAILURE_RECOVERY_REVIEW.md) records API failure mappings, ambiguity around timeout/disconnect, explicit retry rules, and unverified client/runtime behavior.                                             |
-| Implementation evidence   | Recorded API checks cover the local inference contract, usage and duration fields, bounded rate-limit handling, and quality scoring. The browser interface now has passing ESLint, TypeScript, and optimized Next.js build checks under Node 26.15.1. |
-| Tracker                   | The workbook records 25 completed Phase 5 tasks. P05-03 is complete for the local-only route. P05-08 remains open for cancellation and disconnect verification.                                                                                          |
+| Implementation evidence   | Recorded API checks cover the local inference contract, usage and duration fields, bounded rate-limit handling, quality scoring, and cancellation propagation to a synthetic loopback server. The browser Cancel control and its response state pass desktop/mobile Chrome coverage. |
+| Tracker                   | The workbook records 26 completed Phase 5 tasks. P05-03 is complete for the local-only route. P05-08 has cancellation handling and synthetic upstream-disconnect evidence. Actual Ollama computation-stop behavior remains unverified. |
 
 ## Current limits and remaining gates
 
@@ -30,11 +30,11 @@ This record closes the Phase 5 planning and governance sequence P05-C01 through 
 
 | Tracker tasks                                        | Current disposition                                                                                                                                                                             |
 | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| P05-03 provider keys                                 | Deferred until a hosted provider is selected and its data, security, and cost review is complete.                                                                                               |
+| P05-03 provider keys                                 | Complete for the local-only route because no hosted key is required or accepted. Reopen only after a hosted provider and its data, security, and cost reviews are approved.                         |
 | P05-04/P05-05 conversation schema and orchestration  | Complete for the current local API boundary. Hosted history, persistence, streaming, and cancellation are not included.                                                                         |
 | P05-06 streaming                                     | Decision complete. Keep v0.1 non-streaming until browser workflow and local latency are measured. Revisit with cancellation and partial-output recovery.                                        |
 | P05-07 usage and model latency                       | Complete for per-response Ollama token counts and model-reported duration. Metrics are optional and transient. Browser latency and historical aggregation are not included.                     |
-| P05-08 cancellation handling                         | Open. The browser conversation interface is present. Cancellation controls and verified disconnect propagation remain.                                                                          |
+| P05-08 cancellation handling                         | Complete for browser/API cancellation and upstream HTTP disconnect. Actual Ollama computation-stop behavior remains unverified, so no such claim is made.                                        |
 | P05-09 provider failures and rate limits             | Complete for current local behavior. Rate limits are explicit and safe retry intervals are bounded.                                                                                             |
 | P05-10 response metadata                             | Complete for the current local contract. Runtime model name, validated requested route mode, safe finish reason, and optional metrics are returned per response.                                |
 | P05-11 system prompt ownership/versioning            | Complete. API owns version `0.1.0`; it is sent separately from user/context messages and returned in response metadata.                                                                         |
@@ -51,6 +51,6 @@ This record closes the Phase 5 planning and governance sequence P05-C01 through 
 - A timeout or client disconnect can leave inference completion ambiguous. The API must not silently retry, and future clients must label the result incomplete and ask before resubmitting.
 - Privacy and tracker evidence need to state their scope. Completing governance work is not the same as completing the full phase or release gates.
 
-## Next recommended task
+## Remaining release gates
 
-P05-08 is the only open Phase 5 task. The browser conversation interface now exists, but cancellation controls and runtime disconnect verification remain. P05-03 is complete for the local-only route. Reopen hosted credential setup only after provider selection and its required reviews. Keep persistence, hosted fallback, and external actions out of scope unless separately reviewed and approved.
+There are no open Phase 5 task rows for the current boundary. Physical network-disabled verification remains incomplete, so full offline parity is not established. The P05-18 integration review remains NO-GO for real personal content until Ollama cloud mode, model-file handling, host/runtime diagnostics, and network-disabled operation are reviewed or verified. Reopen hosted credential setup only after provider selection and its required reviews. Keep persistence, hosted fallback, and external actions out of scope unless separately reviewed and approved.

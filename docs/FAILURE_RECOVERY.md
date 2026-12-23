@@ -8,7 +8,7 @@ Draft behavior for the desktop or web text conversation. v0.1 has no persistent 
 
 Architecture-level review of race conditions, ambiguous dispatch, local-runtime failures, and partial-stream recovery is recorded in [`PHASE2_FAILURE_RECOVERY_REVIEW.md`](PHASE2_FAILURE_RECOVERY_REVIEW.md).
 
-Current local Ollama and API failure mappings, retry limits, privacy-safe recovery guidance, and unverified cancellation/restart cases are recorded in [`PHASE5_FAILURE_RECOVERY_REVIEW.md`](PHASE5_FAILURE_RECOVERY_REVIEW.md).
+Current local Ollama and API failure mappings, retry limits, privacy-safe recovery guidance, and cancellation evidence are recorded in [`PHASE5_FAILURE_RECOVERY_REVIEW.md`](PHASE5_FAILURE_RECOVERY_REVIEW.md). Browser/API cancellation closes the synthetic upstream request, while actual Ollama computation-stop behavior and restart during inference remain unverified.
 
 Repository, developer setup, dependency, CI, Git operation, and tracker failure/recovery guidance for Phase 3 is recorded in [`PHASE3_FAILURE_RECOVERY_REVIEW.md`](PHASE3_FAILURE_RECOVERY_REVIEW.md).
 

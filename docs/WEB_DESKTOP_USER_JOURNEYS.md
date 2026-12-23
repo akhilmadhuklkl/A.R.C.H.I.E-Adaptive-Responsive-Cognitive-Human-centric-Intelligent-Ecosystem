@@ -49,7 +49,7 @@ The web client will show the selected route clearly. Current implementation supp
 3. The user chooses whether to retry or edit the request.
 4. The app does not automatically resubmit an ambiguous request.
 
-**Success** The user can stop waiting and can distinguish a complete answer from an incomplete attempt. Provider-side work stopping must not be promised until the browser, API, and Ollama disconnect behavior are verified. This journey is the UI dependency for P05-08.
+**Success** The user can stop waiting, the unsent prompt returns to the composer, and no incomplete answer is presented as complete. The browser/API request disconnect is implemented and tested against a synthetic local server. Ollama computation-stop behavior remains unverified and must not be promised. This journey was the UI dependency for P05-08.
 
 ### 6. Reset the active conversation
 
@@ -75,6 +75,6 @@ The web client will show the selected route clearly. Current implementation supp
 - Information architecture and navigation are P12-03.
 - The responsive application shell and initial conversation interface are complete under P12-04 and P12-05.
 - Conversation switching and new-conversation controls are complete under P12-07 and are limited to the current page session.
-- Cancellation UI and end-to-end disconnect evidence remain for P05-08.
+- Cancellation UI and browser/API disconnect handling are implemented under P05-08. Synthetic upstream HTTP cancellation passes. Actual Ollama computation-stop behavior remains unverified.
 - Browser storage and local-runtime security need review before real personal-content use.
 - Offline capability and feature parity remain unverified.
