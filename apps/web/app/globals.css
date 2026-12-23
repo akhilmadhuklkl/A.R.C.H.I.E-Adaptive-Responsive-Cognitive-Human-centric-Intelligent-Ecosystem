@@ -766,6 +766,84 @@ h1 em {
   box-shadow: 0 0 11px rgba(131, 223, 192, 0.4);
 }
 
+.capability-status-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+  background: rgba(3, 9, 13, 0.2);
+}
+
+.activity-status,
+.tool-status {
+  display: flex;
+  min-width: 0;
+  min-height: 58px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+}
+
+.tool-status {
+  border-left: 1px solid var(--line);
+}
+
+.activity-indicator {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: #89969a;
+}
+
+.activity-indicator-busy {
+  background: var(--mint);
+  box-shadow: 0 0 10px rgba(131, 223, 192, 0.45);
+  animation: activity-pulse 1.25s ease-in-out infinite;
+}
+
+@keyframes activity-pulse {
+  50% {
+    opacity: 0.4;
+    transform: scale(0.78);
+  }
+}
+
+.activity-status > span:last-child,
+.tool-status > span:last-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.activity-status small,
+.tool-status small {
+  color: #809195;
+  font-family: var(--mono);
+  font-size: 7px;
+  letter-spacing: 0.1em;
+}
+
+.activity-status strong,
+.tool-status strong {
+  color: #c7d5d3;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.tool-status-icon {
+  width: 25px;
+  height: 25px;
+  display: grid;
+  flex: 0 0 25px;
+  place-items: center;
+  border: 1px solid rgba(197, 216, 216, 0.1);
+  border-radius: 7px;
+  color: #839699;
+  font-size: 12px;
+}
+
 .message-list {
   display: flex;
   min-height: 250px;
@@ -996,6 +1074,23 @@ h1 em {
   .conversation-panel-heading {
     min-height: 68px;
     padding: 12px 14px;
+  }
+
+  .activity-status,
+  .tool-status {
+    min-height: 56px;
+    gap: 7px;
+    padding: 9px 11px;
+  }
+
+  .activity-status small,
+  .tool-status small {
+    font-size: 6px;
+  }
+
+  .activity-status strong,
+  .tool-status strong {
+    font-size: 9px;
   }
 
   .connection-state {

@@ -11,7 +11,8 @@ A.R.C.H.I.E. Web App
 ├── Conversation
 │   ├── New conversation
 │   ├── Active messages
-│   ├── Response status and cancellation
+│   ├── Assistant activity and response status
+│   ├── Tool and connection availability
 │   └── Message composer
 ├── Settings and privacy
 │   ├── Local service status
@@ -27,7 +28,7 @@ A.R.C.H.I.E. Web App
 
 | Area                 | Purpose                                                                 | Main actions                                                                                                   | Important limits                                                                                                          |
 | -------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Conversation         | The primary place to ask, clarify, summarize, plan, explain, and draft. | Start a conversation, send a text request, continue, cancel an active response, reset.                         | Conversation state is temporary. There is no persistent history, connected account, file picker, or external send action. |
+| Conversation         | The primary place to ask, clarify, summarize, plan, explain, and draft. | Start a conversation, send a text request, continue, inspect activity/tool availability, reset.                | Conversation state is temporary. There is no persistent history, connected account, file picker, or external send action. |
 | Settings and privacy | Explain current local configuration and user controls.                  | Check API/runtime status, view local model and route, reset the active conversation, read data-handling notes. | Never show secrets. Do not imply that Ollama cloud mode or offline operation has been verified by the page.               |
 | Help                 | Give the user local setup and capability guidance.                      | Read setup steps, troubleshoot unavailable local inference, understand current boundaries.                     | Do not expose raw provider diagnostics or imply support for future integrations.                                          |
 
@@ -36,7 +37,7 @@ A.R.C.H.I.E. Web App
 - The A.R.C.H.I.E. identity and current service status remain visible across the app.
 - Conversation is the default destination.
 - Settings and privacy, plus Help, are reachable by keyboard and pointer.
-- Loading, response, error, and cancellation status appears in the conversation area.
+- Loading, response, and error status appears in the conversation area. Tool availability is explicit, and no action is implied while tools are disabled.
 - Navigation does not create a stored conversation archive.
 
 ## Current status language
@@ -54,4 +55,4 @@ Do not add clickable destinations for WhatsApp, Instagram, X, Spotify, Strava, Z
 - Announce response progress, failure, completion, and cancellation to assistive technology.
 - At narrow widths, collapse the navigation into an accessible menu while preserving a direct path to the conversation and settings.
 
-The responsive shell and initial conversation interface are implemented under P12-04 and P12-05. Cancellation behavior remains coupled to P05-08 runtime verification.
+The responsive shell, initial conversation interface, assistant activity indicator, and explicit disabled-tool status are implemented under P12-04 through P12-06. Cancellation behavior remains coupled to P05-08 runtime verification.

@@ -40,6 +40,19 @@ export default function ConversationPanel() {
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
+  const activity = busy
+    ? "Waiting for local response"
+    : error
+      ? "Request needs attention"
+      : apiReady === null
+        ? "Checking local API"
+        : !apiReady
+          ? "Local API unavailable"
+          : inferenceState === "not_configured"
+            ? "Local inference needs setup"
+            : messages.some((message) => message.role === "assistant")
+              ? "Response complete"
+              : "Ready for a prompt";
 
   const checkApi = useCallback(async () => {
     try {
@@ -225,6 +238,28 @@ export default function ConversationPanel() {
         </div>
       )}
 
+      <div className="capability-status-row">
+        <div aria-live="polite" className="activity-status" role="status">
+          <span
+            aria-hidden="true"
+            className={`activity-indicator ${busy ? "activity-indicator-busy" : ""}`}
+          />
+          <span>
+            <small>ASSISTANT ACTIVITY</small>
+            <strong>{activity}</strong>
+          </span>
+        </div>
+        <div className="tool-status">
+          <span aria-hidden="true" className="tool-status-icon">
+            ⌘
+          </span>
+          <span>
+            <small>TOOLS &amp; CONNECTED ACCOUNTS</small>
+            <strong>Not enabled in this build</strong>
+          </span>
+        </div>
+      </div>
+
       <div
         aria-label="Conversation messages"
         aria-live="polite"
@@ -253,7 +288,7 @@ export default function ConversationPanel() {
           <div className="message message-assistant" role="status">
             <div className="message-label">A.R.C.H.I.E.</div>
             <p className="thinking-indicator">
-              Thinking locally<span>…</span>
+              Waiting for a local response<span>…</span>
             </p>
           </div>
         )}
