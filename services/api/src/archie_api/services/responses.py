@@ -128,6 +128,7 @@ class OllamaResponseService:
             "options": {
                 "num_ctx": 4096,
                 "num_predict": self._settings.inference_max_output_tokens,
+                "temperature": 0,
             },
         }
         outgoing = Request(

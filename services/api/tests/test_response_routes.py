@@ -104,7 +104,7 @@ def test_response_route_returns_service_result() -> None:
                 model="qwen3:0.6b",
                 metadata=ResponseMetadata(
                     requested_route_mode="offline_local",
-                    system_prompt_version="0.3.0",
+                    system_prompt_version="0.7.0",
                     finish_reason="stop",
                 ),
                 metrics=ResponseMetrics(
@@ -124,7 +124,7 @@ def test_response_route_returns_service_result() -> None:
         "model": "qwen3:0.6b",
         "metadata": {
             "requested_route_mode": "offline_local",
-            "system_prompt_version": "0.3.0",
+            "system_prompt_version": "0.7.0",
             "finish_reason": "stop",
         },
         "metrics": {
