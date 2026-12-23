@@ -2,7 +2,7 @@
 
 ## Current status
 
-The repository has its JavaScript and Python manifests and committed lockfiles. The API now has a FastAPI entry point, readiness and versioned status routes, local bearer sessions, request validation, normalized errors, request IDs, structured logging, and a bounded, opt-in Ollama response service. The default keeps inference disabled. These boundaries have API tests. The browser application scaffold and full assistant capabilities are still pending. This guide describes the current repository state and does not imply that A.R.C.H.I.E. is ready to use.
+The repository has its JavaScript and Python manifests and committed lockfiles. The API has a FastAPI entry point, readiness and versioned status routes, local bearer sessions, request validation, normalized errors, request IDs, structured logging, and a bounded, opt-in Ollama response service. The browser app has a responsive shell and an initial local conversation/reset flow. Inference remains disabled by default. These foundations do not mean that A.R.C.H.I.E. is ready for real personal content or verified offline parity.
 
 ## Supported tools
 
@@ -62,13 +62,13 @@ The runner reads validated settings from process environment variables and the i
 | `pnpm --filter @archie/web lint`                   | Run ESLint for the web package                    |
 | `uv run --locked ruff check services/api`          | Lint API Python files                             |
 | `uv run --locked ruff format --check services/api` | Check API Python formatting                       |
-| `pnpm --filter @archie/web build`                  | Build once the Next.js app source scaffold exists |
-| `pnpm --filter @archie/web typecheck`              | Type-check once TypeScript app source exists      |
+| `pnpm --filter @archie/web build`                  | Build the current Next.js web application         |
+| `pnpm --filter @archie/web typecheck`              | Type-check the current TypeScript web application |
 | `pnpm typecheck:api`                               | Type-check API Python source                      |
 | `pnpm --filter @archie/web test`                   | Run once frontend tests exist                     |
 | `uv run --locked pytest`                           | Run the API foundation tests and later API tests  |
 
-GitHub Actions runs locked installs, formatting checks, web lint, Ruff, Pyright, and API tests. The web build and TypeScript checks are deferred until the Next.js scaffold is present.
+GitHub Actions runs locked installs, formatting checks, web lint, Ruff, Pyright, and API tests. The local web build, lint, and TypeScript checks pass under Node 26.15.1. Browser-to-live-Ollama interaction remains dependent on local runtime configuration and offline verification.
 
 ## Environment files and secrets
 
@@ -83,14 +83,14 @@ No provider, database, remote deployment, or external account is configured by t
 - **Frozen install reports a lockfile mismatch:** Do not remove the frozen flag. Check that the current branch includes both the manifest and its corresponding lockfile, and use the pinned package-manager version.
 - **uv cannot find the project Python:** Run `uv python install` at the repository root, then `uv sync --locked`.
 - **uv reports hardlink limitations:** This can occur when the cache and project virtual environment are on different filesystems. Retry with `uv sync --locked --link-mode copy` if needed.
-- **Build, type-check, or test says files/configuration are missing:** The relevant application scaffold is not yet complete. Keep the command documented and add source-aware validation with the scaffold task.
+- **Build, type-check, or test fails:** Check the pinned Node and pnpm versions, then review the first source or configuration error before changing dependencies.
 - **A local environment value appears ignored:** Confirm the matching code path has been implemented. The example files are templates and currently have no consumer.
 
 ## Verified workstation notes
 
 The setup baseline was verified on the project workstation with fnm 1.39.0, Node.js 26.15.1, pnpm 11.25.0, uv 0.14.0, and Python 3.15.3. pnpm 12's native executable was blocked by the managed execution policy, so the project uses the JavaScript-based pnpm 11.25.0 baseline. No policy bypass was used. This workstation record is evidence for this environment, not a claim that a clean setup on a second machine has been verified.
 
-P03-18 clean-clone verification was completed in a disposable Linux container using the official `node:26.15.1-bookworm-slim` image. A shallow clone of public `main` at `b4621ce43b016af16ce1a60267d7a68f24320feb` reported Node.js 26.15.1, pnpm 11.25.0, uv 0.14.0, and Python 3.15.3. `pnpm install --frozen-lockfile`, `uv sync --locked`, the CI-scoped Prettier check, web ESLint, Ruff lint, and Ruff format check all passed. ESLint emitted its expected notice that the planned Pages source directory is not present, and Ruff reported that no API Python files exist yet. This verifies a clean Linux clone and install. It does not verify a second physical workstation or application build/type/test behavior before source scaffolds exist.
+P03-18 clean-clone verification was completed in a disposable Linux container using the official `node:26.15.1-bookworm-slim` image. A shallow clone of public `main` at `b4621ce43b016af16ce1a60267d7a68f24320feb` reported Node.js 26.15.1, pnpm 11.25.0, uv 0.14.0, and Python 3.15.3. `pnpm install --frozen-lockfile`, `uv sync --locked`, the CI-scoped Prettier check, web ESLint, Ruff lint, and Ruff format checks passed. This verifies that historical clean Linux clone and install. The current app lint, type-check, and build have since passed locally under Node 26.15.1. It does not verify live Ollama availability or offline parity.
 
 ## Official references
 

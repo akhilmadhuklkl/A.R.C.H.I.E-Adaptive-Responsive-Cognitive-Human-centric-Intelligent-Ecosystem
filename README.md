@@ -60,7 +60,7 @@ All six areas are required parts of the overall product scope. They will be deli
 
 ## Development
 
-See [Local Development Setup](docs/LOCAL_DEVELOPMENT_SETUP.md) for the supported Windows toolchain, locked dependency installation, available checks, and current scaffold limitations. Do not put API keys, tokens, credentials, or personal data in the repository. See [`.gitignore`](.gitignore) for excluded local files.
+See [Local Development Setup](docs/LOCAL_DEVELOPMENT_SETUP.md) for the supported Windows toolchain, locked dependency installation, available checks, and current local API/web-app setup. Do not put API keys, tokens, credentials, or personal data in the repository. See [`.gitignore`](.gitignore) for excluded local files.
 
 ## License
 

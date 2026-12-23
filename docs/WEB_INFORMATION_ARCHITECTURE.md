@@ -54,4 +54,4 @@ Do not add clickable destinations for WhatsApp, Instagram, X, Spotify, Strava, Z
 - Announce response progress, failure, completion, and cancellation to assistive technology.
 - At narrow widths, collapse the navigation into an accessible menu while preserving a direct path to the conversation and settings.
 
-Detailed shell and conversation implementation remain P12-04 and P12-05. Cancellation behavior remains coupled to P05-08 runtime verification.
+The responsive shell and initial conversation interface are implemented under P12-04 and P12-05. Cancellation behavior remains coupled to P05-08 runtime verification.

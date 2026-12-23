@@ -71,7 +71,7 @@ The web client will show the selected route clearly. Current implementation supp
 ## Open work
 
 - Information architecture and navigation are P12-03.
-- The responsive application shell and conversation interface are P12-04 and P12-05.
-- Cancellation UI and end-to-end cancellation evidence are needed for P05-08.
+- The responsive application shell and initial conversation interface are complete under P12-04 and P12-05.
+- Cancellation UI and end-to-end disconnect evidence remain for P05-08.
 - Browser storage and local-runtime security need review before real personal-content use.
 - Offline capability and feature parity remain unverified.

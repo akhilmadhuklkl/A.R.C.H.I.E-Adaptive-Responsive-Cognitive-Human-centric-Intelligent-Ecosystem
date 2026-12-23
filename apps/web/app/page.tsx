@@ -1,3 +1,5 @@
+import ConversationPanel from "./conversation-panel";
+
 const capabilities = [
   {
     number: "01",
@@ -47,7 +49,12 @@ export default function Home() {
 
         <div className="rail-section-label">WORKSPACE</div>
         <nav className="primary-nav">
-          <a aria-current="page" aria-label="Conversation" className="nav-item nav-item-active" href="#main-content">
+          <a
+            aria-current="page"
+            aria-label="Conversation"
+            className="nav-item nav-item-active"
+            href="#main-content"
+          >
             <span aria-hidden="true" className="nav-icon">
               ◇
             </span>
@@ -80,7 +87,9 @@ export default function Home() {
             <span className="local-card-foot">No hosted route is selected</span>
           </div>
           <div className="rail-footer">
-            <span className="footer-orbit" aria-hidden="true">◉</span>
+            <span className="footer-orbit" aria-hidden="true">
+              ◉
+            </span>
             <span>Made for your everyday</span>
           </div>
         </div>
@@ -90,7 +99,9 @@ export default function Home() {
         <header className="top-bar">
           <div aria-label="Breadcrumb" className="breadcrumb">
             <span>Workspace</span>
-            <span aria-hidden="true" className="breadcrumb-separator">/</span>
+            <span aria-hidden="true" className="breadcrumb-separator">
+              /
+            </span>
             <strong>Conversation</strong>
           </div>
           <div className="top-bar-right">
@@ -99,7 +110,9 @@ export default function Home() {
               LOCAL ROUTE
             </span>
             <span aria-hidden="true" className="top-bar-divider" />
-            <span aria-label="Single user workspace" className="user-avatar">A</span>
+            <span aria-label="Single user workspace" className="user-avatar">
+              A
+            </span>
           </div>
         </header>
 
@@ -108,8 +121,7 @@ export default function Home() {
             <section aria-labelledby="welcome-title" className="welcome-section">
               <div className="welcome-copy">
                 <div className="eyebrow">
-                  <span className="eyebrow-line" />
-                  A SPACE TO THINK CLEARLY
+                  <span className="eyebrow-line" />A SPACE TO THINK CLEARLY
                 </div>
                 <h1 id="welcome-title">
                   A little more room
@@ -120,13 +132,6 @@ export default function Home() {
                   Questions, plans, half-formed ideas. Start with what is on your mind and work it
                   through at your own pace.
                 </p>
-                <div className="welcome-actions">
-                  <button className="primary-button" disabled type="button">
-                    <span aria-hidden="true">＋</span>
-                    Conversation is coming next
-                  </button>
-                  <span className="action-note">The first screen is taking shape</span>
-                </div>
               </div>
 
               <div aria-hidden="true" className="orbital-art">
@@ -142,6 +147,8 @@ export default function Home() {
                 <span className="orbit-caption orbit-caption-bottom">IN YOUR CONTROL</span>
               </div>
             </section>
+
+            <ConversationPanel />
 
             <section aria-labelledby="capabilities-title" className="capabilities-section">
               <div className="section-heading">
@@ -170,7 +177,9 @@ export default function Home() {
 
             <footer className="content-footer">
               <span>Local first, with you in control.</span>
-              <span className="footer-version">WEB WORKSPACE <span>·</span> EARLY BUILD</span>
+              <span className="footer-version">
+                WEB WORKSPACE <span>·</span> EARLY BUILD
+              </span>
             </footer>
           </div>
         </div>
