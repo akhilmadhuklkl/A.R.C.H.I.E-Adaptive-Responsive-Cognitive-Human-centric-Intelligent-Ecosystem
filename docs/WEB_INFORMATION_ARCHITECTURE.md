@@ -23,6 +23,9 @@ A.R.C.H.I.E. Web App
 ├── Integrations
 │   ├── Connection status
 │   └── Data-access boundary
+├── Automation
+│   ├── Schedule and background-run status
+│   └── Permission boundary
 └── Help
     ├── Local setup guidance
     └── What the current assistant can and cannot access
@@ -35,6 +38,7 @@ A.R.C.H.I.E. Web App
 | Conversation         | The primary place to ask, clarify, summarize, plan, explain, and draft. | Start or switch temporary conversations, send a text request, inspect activity/tool availability, reset.       | Conversation list and messages live in page memory only. There is no persistent history, connected account, file picker, or external send action. |
 | Settings and privacy | Explain current local configuration and user controls.                  | Check API/runtime status, view local model and route, reset the active conversation, read data-handling notes. | Never show secrets. Do not imply that Ollama cloud mode or offline operation has been verified by the page.                                       |
 | Integrations         | Show the current external-account connection state.                     | Review whether any service is connected and what access is configured.                                         | No service is connected. Do not show provider-specific connect controls before workflow and permission review.                                    |
+| Automation           | Show whether scheduled or background actions are available.             | Review current schedules and action status.                                                                    | The automation system is not enabled. Do not imply a background run or external action took place.                                                |
 | Help                 | Give the user local setup and capability guidance.                      | Read setup steps, troubleshoot unavailable local inference, understand current boundaries.                     | Do not expose raw provider diagnostics or imply support for future integrations.                                                                  |
 
 ## Global shell
@@ -60,4 +64,4 @@ Do not add clickable destinations for WhatsApp, Instagram, X, Spotify, Strava, Z
 - Announce response progress, failure, completion, and cancellation to assistive technology.
 - At narrow widths, collapse the navigation into an accessible menu while preserving a direct path to the conversation and settings.
 
-The responsive shell, initial conversation interface, assistant activity indicator, explicit disabled-tool status, page-session conversation controls, settings/privacy view, and general integration status screen are implemented under P12-04 through P12-09. Cancellation behavior remains coupled to P05-08 runtime verification. Provider-specific connections remain deferred until their workflows and permissions are reviewed.
+The responsive shell, initial conversation interface, assistant activity indicator, explicit disabled-tool status, page-session conversation controls, settings/privacy view, general integration status screen, and automation status screen are implemented under P12-04 through P12-10. Cancellation behavior remains coupled to P05-08 runtime verification. Provider-specific connections remain deferred until their workflows and permissions are reviewed.

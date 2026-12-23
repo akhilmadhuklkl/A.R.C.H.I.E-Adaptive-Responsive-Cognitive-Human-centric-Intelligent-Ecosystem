@@ -1383,6 +1383,92 @@ h1 em {
   line-height: 1.6;
 }
 
+.automation-page {
+  max-width: 880px;
+  padding: 16px 2px 20px;
+}
+
+.automation-page-heading {
+  margin: 0 0 26px;
+}
+
+.automation-page-heading h1 {
+  margin: 17px 0 9px;
+  font-size: clamp(38px, 4.6vw, 57px);
+}
+
+.automation-page-heading p {
+  max-width: 520px;
+  margin: 0;
+  color: #a3b1b2;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.automation-empty-card {
+  max-width: 680px;
+  padding: 25px 25px 20px;
+  border: 1px solid rgba(163, 201, 194, 0.13);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(20, 32, 38, 0.83), rgba(14, 22, 28, 0.76));
+}
+
+.automation-empty-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 18px;
+  place-items: center;
+  border: 1px solid rgba(131, 223, 192, 0.18);
+  border-radius: 11px;
+  color: var(--mint);
+  font-size: 20px;
+}
+
+.automation-empty-card h2 {
+  margin: 8px 0;
+  color: #e0e9e7;
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.automation-empty-card > p {
+  max-width: 500px;
+  margin: 0;
+  color: #9eaeae;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.automation-status-line {
+  display: inline-flex;
+  min-height: 31px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 19px;
+  padding: 0 10px;
+  border: 1px solid rgba(197, 216, 216, 0.09);
+  border-radius: 6px;
+  color: #a5b2b2;
+  font-size: 9px;
+}
+
+.automation-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #738186;
+}
+
+.automation-boundary-note {
+  max-width: 680px;
+  margin: 14px 0 0;
+  color: #829294;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
 @media (max-width: 620px) {
   .conversation-panel-heading {
     min-height: 68px;
@@ -1510,6 +1596,22 @@ h1 em {
 
   .integration-state-list > div {
     min-height: 52px;
+  }
+
+  .automation-page {
+    padding: 9px 1px 18px;
+  }
+
+  .automation-page-heading {
+    margin-bottom: 17px;
+  }
+
+  .automation-page-heading h1 {
+    font-size: 40px;
+  }
+
+  .automation-empty-card {
+    padding: 18px 15px 15px;
   }
 }
 

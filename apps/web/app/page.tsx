@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import ConversationPanel from "./conversation-panel";
+import AutomationPanel from "./automation-panel";
 import IntegrationsPanel from "./integrations-panel";
 import SettingsPanel from "./settings-panel";
 
@@ -37,9 +38,9 @@ function ArchieMark() {
 }
 
 export default function Home() {
-  const [activePage, setActivePage] = useState<"conversation" | "settings" | "integrations">(
-    "conversation",
-  );
+  const [activePage, setActivePage] = useState<
+    "conversation" | "settings" | "integrations" | "automation"
+  >("conversation");
 
   return (
     <main className="app-frame">
@@ -104,6 +105,20 @@ export default function Home() {
               <span aria-hidden="true" className="nav-active-indicator" />
             )}
           </button>
+          <button
+            aria-current={activePage === "automation" ? "page" : undefined}
+            className={`nav-item ${activePage === "automation" ? "nav-item-active" : ""}`}
+            onClick={() => setActivePage("automation")}
+            type="button"
+          >
+            <span aria-hidden="true" className="nav-icon">
+              ◷
+            </span>
+            <span>Automation</span>
+            {activePage === "automation" && (
+              <span aria-hidden="true" className="nav-active-indicator" />
+            )}
+          </button>
           <span aria-disabled="true" className="nav-item nav-item-muted">
             <span aria-hidden="true" className="nav-icon">
               ?
@@ -143,7 +158,9 @@ export default function Home() {
                 ? "Settings & privacy"
                 : activePage === "integrations"
                   ? "Integrations"
-                  : "Conversation"}
+                  : activePage === "automation"
+                    ? "Automation"
+                    : "Conversation"}
             </strong>
           </div>
           <div className="top-bar-right">
@@ -236,6 +253,15 @@ export default function Home() {
             </section>
             <section aria-label="Integrations" hidden={activePage !== "integrations"}>
               <IntegrationsPanel />
+              <footer className="content-footer">
+                <span>Local first, with you in control.</span>
+                <span className="footer-version">
+                  WEB WORKSPACE <span>·</span> EARLY BUILD
+                </span>
+              </footer>
+            </section>
+            <section aria-label="Automation" hidden={activePage !== "automation"}>
+              <AutomationPanel />
               <footer className="content-footer">
                 <span>Local first, with you in control.</span>
                 <span className="footer-version">
