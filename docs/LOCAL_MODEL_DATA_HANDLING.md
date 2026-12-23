@@ -39,6 +39,8 @@ The user-level Ollama server configuration was found with `disable_ollama_cloud:
 
 A process-scoped outbound firewall test was denied by Windows, so no network-disabled inference test passed. The default GPU startup path stalled during discovery/warm-up. A CPU-forced local synthetic inference request completed successfully. With the Qwen model loaded in Ollama, a client abort reached the API cancellation handler and produced HTTP 499, followed by a successful HTTP 200 response in the same conversation. This verifies API cancellation and recovery against a live runtime, while immediate model-computation stop remains unknown. Keep synthetic-only use and the NO-GO release decision until offline and host/runtime checks pass.
 
+In a later Administrator PowerShell retry, two enabled outbound rules scoped to the API and Ollama were created, but the Python probe still connected to `1.1.1.1:443`. The test stopped before local inference and removed both rules. This confirms the rule setup did not isolate egress. Wi-Fi stayed connected, and the offline check remains incomplete.
+
 ## Review triggers
 
 Revisit this record before real personal data, hosted inference, model changes, persistent storage, browser-side caching, remote access, or new logging/telemetry is introduced. Recheck Ollama's current cloud, keep-alive, logging, cache, and model-storage behavior when the runtime version changes.
