@@ -55,6 +55,8 @@ During the approved brief success-auditing test, Windows recorded a permitted co
 
 A subsequent temporary rule targeting the base Python executable blocked the same synthetic destination when invoked through the virtual environment. Cleanup reported zero rules remaining. This confirms the executable-path mismatch for one destination. It does not establish general offline operation; broad external-range isolation plus successful loopback local inference remains the next gate.
 
+The latest synthetic check added temporary outbound rules for all non-loopback IPv4 and IPv6 ranges to the WFP-reported base Python executable, Ollama server, and `llama-server.exe`. WFP confirmed each block filter, the external Python probe received `PermissionError`, Ollama and API loopback health passed, and the local API returned HTTP 200 with non-empty `qwen3:0.6b` output. All temporary rules were removed. The Wi-Fi adapter remained enabled, and this single local-chat flow does not establish whole-machine offline operation or full product parity.
+
 ## Review triggers
 
 Revisit this record before real personal data, hosted inference, model changes, persistent storage, browser-side caching, remote access, or new logging/telemetry is introduced. Recheck Ollama's current cloud, keep-alive, logging, cache, and model-storage behavior when the runtime version changes.
