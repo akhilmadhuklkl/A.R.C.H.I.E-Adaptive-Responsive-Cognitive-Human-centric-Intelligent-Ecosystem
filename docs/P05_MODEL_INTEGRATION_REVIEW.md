@@ -61,6 +61,8 @@ The first elevated retry after this review table created and verified two enable
 
 A subsequent narrow rule explicitly targeted the API Python executable, remote address `1.1.1.1`, TCP, and remote port 443. The reported rule filters matched those values, but the external connection still succeeded. Cleanup reported no targeted rules remaining. Local inference was not attempted during this failed isolation check. Next, inspect read-only Windows Filtering Platform filters for the exact Python and Ollama paths.
 
+That inventory completed after cleanup and returned 142 filters for each executable query, including Codex-owned outbound and loopback filters scoped to a user identifier. The elevated test shell’s SID has not yet been checked, and the post-cleanup snapshot cannot identify the filter that applied during the probe. Verify the elevated account identity before attributing the user-scoped entries.
+
 The release decision remains **NO-GO for real personal-content use and Phase 5 exit** until a valid offline local-inference check and remaining host/runtime diagnostics are complete. API cancellation and follow-up recovery are evidenced. Immediate Ollama computation stop remains unknown. Continue synthetic-only work within Phase 5.
 
 ## Status

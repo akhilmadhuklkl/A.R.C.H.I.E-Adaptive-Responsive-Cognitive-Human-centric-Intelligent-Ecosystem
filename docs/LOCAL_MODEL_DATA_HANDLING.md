@@ -43,6 +43,8 @@ In a later Administrator PowerShell retry, two enabled outbound rules scoped to 
 
 A narrower rule for the exact API Python executable, `1.1.1.1`, TCP, and port 443 also failed to block the probe despite PowerShell reporting the expected enabled Block filters. The test removed the rule and reported zero temporary rules remaining. No local inference was attempted. A read-only Windows Filtering Platform filter inventory is the next diagnostic; the offline check remains incomplete.
 
+The read-only inventory later returned 142 filters for each executable query after cleanup. It included Codex-owned outbound and loopback filters associated with a user identifier, but the elevated test account has not been matched to that identifier. This post-cleanup inventory does not determine why the probe succeeded. Offline operation remains unverified.
+
 ## Review triggers
 
 Revisit this record before real personal data, hosted inference, model changes, persistent storage, browser-side caching, remote access, or new logging/telemetry is introduced. Recheck Ollama's current cloud, keep-alive, logging, cache, and model-storage behavior when the runtime version changes.
