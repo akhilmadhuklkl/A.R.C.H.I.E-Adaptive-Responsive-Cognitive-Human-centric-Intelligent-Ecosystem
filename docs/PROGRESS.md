@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Phase 4 Core Backend is complete for the current local-only, no-personal-persistence boundary. Phase 5 is 24/26 complete, with hosted-provider setup deferred and cancellation/disconnect verification still open. Phase 12 Web Desktop is in progress, with P12-01 through P12-15 complete.**
+**Phase 4 Core Backend is complete for the current local-only, no-personal-persistence boundary. Phase 5 is 24/26 complete, with hosted-provider setup deferred and cancellation/disconnect verification still open. Phase 12 Web Desktop is in progress, with P12-01 through P12-16 complete.**
 
 The authenticated synthetic `offline_local` request also passed against the installed Qwen3 0.6B model, and a loopback-only runtime integration test passes. A physical network-off check remains blocked because Windows denied disabling the Wi-Fi adapter. No network-setting change was made. P05-16 passed its approved limited synthetic screen on Qwen3 0.6B with prompt 0.7.0 and temperature 0. Two direct-context runs each scored 71/72 (98.6%), 11/12 fully correct, and zero critical failures. SYN-03 (schedule detail) remains a partial follow-up.
 
@@ -33,6 +33,8 @@ The authenticated synthetic `offline_local` request also passed against the inst
 - Completed P12-14 by checking the browser source and public environment template for storage of credentials and conversation content. The bearer token and conversation content remain in React page memory, no browser storage API is used, and `NEXT_PUBLIC_ARCHIE_API_BASE_URL` is the only public variable in the web template. Findings are recorded in `docs/CONFIGURATION_SECRETS.md`.
 
 - Completed P12-15 with user-visible safe diagnostics for failed local API operations. The client shows only a fixed operation name, sanitized error code, HTTP status, and validated request ID. Non-API failures use a generic network code and do not display raw exceptions. Prompt/response text, tokens, and raw bodies are excluded, and no remote telemetry endpoint is configured. ESLint, TypeScript, and the optimized Next.js build pass under Node 26.15.1.
+
+- Completed P12-16 with Playwright coverage for desktop (1440x960) and mobile-sized (390x844) Chrome layouts. Automated checks verify primary navigation, page headings, no horizontal document overflow, and keyboard skip-link behavior. Chrome passed at both viewport sizes. Edge, Firefox, and WebKit remain unverified because Edge launch hit a browser-profile pipe permission failure and the sandbox could not launch Playwright's bundled Chromium. ESLint and TypeScript checks pass for the new test configuration and spec. This evidence does not claim full supported-browser coverage.
 
 - Completed P05-17 by documenting the local inference data path, in-memory and runtime retention boundaries, log exclusions, model file handling, Ollama cloud-mode requirements, and review triggers in `docs/LOCAL_MODEL_DATA_HANDLING.md`. The API now rejects explicit Ollama cloud model tags, with configuration tests. This does not independently disable or verify cloud features in the separately managed runtime.
 - Completed P05-18 as a pre-user-data integration review in `docs/P05_MODEL_INTEGRATION_REVIEW.md`. The review result is NO-GO for real personal-content use until runtime cloud mode, offline operation, model-file handling, and host/runtime diagnostics are verified or reviewed. Synthetic local work can continue.
