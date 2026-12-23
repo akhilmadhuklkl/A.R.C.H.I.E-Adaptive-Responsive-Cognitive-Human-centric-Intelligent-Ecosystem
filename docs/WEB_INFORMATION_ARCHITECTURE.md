@@ -10,6 +10,7 @@ This information layout supports the initial browser desktop journeys in [`WEB_D
 A.R.C.H.I.E. Web App
 ├── Conversation
 │   ├── New conversation
+│   ├── Page-session conversation list
 │   ├── Active messages
 │   ├── Assistant activity and response status
 │   ├── Tool and connection availability
@@ -26,11 +27,11 @@ A.R.C.H.I.E. Web App
 
 ## Page responsibilities
 
-| Area                 | Purpose                                                                 | Main actions                                                                                                   | Important limits                                                                                                          |
-| -------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Conversation         | The primary place to ask, clarify, summarize, plan, explain, and draft. | Start a conversation, send a text request, continue, inspect activity/tool availability, reset.                | Conversation state is temporary. There is no persistent history, connected account, file picker, or external send action. |
-| Settings and privacy | Explain current local configuration and user controls.                  | Check API/runtime status, view local model and route, reset the active conversation, read data-handling notes. | Never show secrets. Do not imply that Ollama cloud mode or offline operation has been verified by the page.               |
-| Help                 | Give the user local setup and capability guidance.                      | Read setup steps, troubleshoot unavailable local inference, understand current boundaries.                     | Do not expose raw provider diagnostics or imply support for future integrations.                                          |
+| Area                 | Purpose                                                                 | Main actions                                                                                                   | Important limits                                                                                                                                  |
+| -------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Conversation         | The primary place to ask, clarify, summarize, plan, explain, and draft. | Start or switch temporary conversations, send a text request, inspect activity/tool availability, reset.       | Conversation list and messages live in page memory only. There is no persistent history, connected account, file picker, or external send action. |
+| Settings and privacy | Explain current local configuration and user controls.                  | Check API/runtime status, view local model and route, reset the active conversation, read data-handling notes. | Never show secrets. Do not imply that Ollama cloud mode or offline operation has been verified by the page.                                       |
+| Help                 | Give the user local setup and capability guidance.                      | Read setup steps, troubleshoot unavailable local inference, understand current boundaries.                     | Do not expose raw provider diagnostics or imply support for future integrations.                                                                  |
 
 ## Global shell
 
@@ -38,7 +39,7 @@ A.R.C.H.I.E. Web App
 - Conversation is the default destination.
 - Settings and privacy, plus Help, are reachable by keyboard and pointer.
 - Loading, response, and error status appears in the conversation area. Tool availability is explicit, and no action is implied while tools are disabled.
-- Navigation does not create a stored conversation archive.
+- Conversation switching uses a page-memory list only. It does not create a stored conversation archive.
 
 ## Current status language
 
@@ -55,4 +56,4 @@ Do not add clickable destinations for WhatsApp, Instagram, X, Spotify, Strava, Z
 - Announce response progress, failure, completion, and cancellation to assistive technology.
 - At narrow widths, collapse the navigation into an accessible menu while preserving a direct path to the conversation and settings.
 
-The responsive shell, initial conversation interface, assistant activity indicator, and explicit disabled-tool status are implemented under P12-04 through P12-06. Cancellation behavior remains coupled to P05-08 runtime verification.
+The responsive shell, initial conversation interface, assistant activity indicator, explicit disabled-tool status, and page-session conversation controls are implemented under P12-04 through P12-07. Cancellation behavior remains coupled to P05-08 runtime verification.

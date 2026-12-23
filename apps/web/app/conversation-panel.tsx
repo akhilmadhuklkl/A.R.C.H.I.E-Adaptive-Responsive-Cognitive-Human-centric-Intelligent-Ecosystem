@@ -4,6 +4,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 
 type ChatMessage = { id: string; role: "user" | "assistant"; content: string };
+type ActiveConversation = {
+  id: string;
+  apiId: string | null;
+  title: string;
+  messages: ChatMessage[];
+};
 type SessionResult = { bearer_token: string };
 type ConversationResult = { conversation_id: string };
 type TurnResult = {
@@ -32,14 +38,20 @@ async function readError(response: Response): Promise<string> {
 export default function ConversationPanel() {
   const [apiReady, setApiReady] = useState<boolean | null>(null);
   const [inferenceState, setInferenceState] = useState<string | null>(null);
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [conversations, setConversations] = useState<ActiveConversation[]>([
+    { id: "initial", apiId: null, title: "New conversation", messages: [] },
+  ]);
+  const [activeConversationId, setActiveConversationId] = useState("initial");
   const [draft, setDraft] = useState("");
   const [sessionToken, setSessionToken] = useState<string | null>(null);
-  const [conversationId, setConversationId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
+  const activeConversation =
+    conversations.find((conversation) => conversation.id === activeConversationId) ??
+    conversations[0];
+  const messages = activeConversation.messages;
   const activity = busy
     ? "Waiting for local response"
     : error
@@ -104,8 +116,9 @@ export default function ConversationPanel() {
     return created.bearer_token;
   }
 
-  async function getConversation(token: string): Promise<string> {
-    if (conversationId) return conversationId;
+  async function getConversation(token: string, localId: string): Promise<string> {
+    const current = conversations.find((conversation) => conversation.id === localId);
+    if (current?.apiId) return current.apiId;
     const response = await fetch(`${apiBase}/conversations`, {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
@@ -113,7 +126,11 @@ export default function ConversationPanel() {
     });
     if (!response.ok) throw new Error(await readError(response));
     const created = (await response.json()) as ConversationResult;
-    setConversationId(created.conversation_id);
+    setConversations((items) =>
+      items.map((item) =>
+        item.id === localId ? { ...item, apiId: created.conversation_id } : item,
+      ),
+    );
     return created.conversation_id;
   }
 
@@ -124,14 +141,26 @@ export default function ConversationPanel() {
     setDraft("");
     setError("");
     setNotice("");
-    setMessages((current) => [
-      ...current,
-      { id: crypto.randomUUID(), role: "user", content: prompt },
-    ]);
+    const localId = activeConversation.id;
+    setConversations((items) =>
+      items.map((item) =>
+        item.id === localId
+          ? {
+              ...item,
+              title:
+                item.messages.length === 0 ? prompt.replace(/\s+/g, " ").slice(0, 48) : item.title,
+              messages: [
+                ...item.messages,
+                { id: crypto.randomUUID(), role: "user", content: prompt },
+              ],
+            }
+          : item,
+      ),
+    );
     setBusy(true);
     try {
       const token = await getSession();
-      const conversation = await getConversation(token);
+      const conversation = await getConversation(token, localId);
       const response = await fetch(
         `${apiBase}/conversations/${encodeURIComponent(conversation)}/responses`,
         {
@@ -147,10 +176,19 @@ export default function ConversationPanel() {
       );
       if (!response.ok) throw new Error(await readError(response));
       const result = (await response.json()) as TurnResult;
-      setMessages((current) => [
-        ...current,
-        { id: crypto.randomUUID(), role: "assistant", content: result.content },
-      ]);
+      setConversations((items) =>
+        items.map((item) =>
+          item.id === localId
+            ? {
+                ...item,
+                messages: [
+                  ...item.messages,
+                  { id: crypto.randomUUID(), role: "assistant", content: result.content },
+                ],
+              }
+            : item,
+        ),
+      );
       setNotice(
         `${result.model} · local route${result.context_truncated ? " · earlier context was shortened" : ""}`,
       );
@@ -162,7 +200,7 @@ export default function ConversationPanel() {
       setError(message);
       if (message.toLowerCase().includes("session") || message.includes("401")) {
         setSessionToken(null);
-        setConversationId(null);
+        setConversations((items) => items.map((item) => ({ ...item, apiId: null })));
       }
     } finally {
       setBusy(false);
@@ -172,10 +210,10 @@ export default function ConversationPanel() {
   async function resetConversation() {
     setError("");
     setNotice("");
-    if (sessionToken && conversationId) {
+    if (sessionToken && activeConversation.apiId) {
       try {
         const response = await fetch(
-          `${apiBase}/conversations/${encodeURIComponent(conversationId)}`,
+          `${apiBase}/conversations/${encodeURIComponent(activeConversation.apiId)}`,
           {
             method: "DELETE",
             headers: { Authorization: `Bearer ${sessionToken}` },
@@ -191,9 +229,24 @@ export default function ConversationPanel() {
         return;
       }
     }
-    setMessages([]);
-    setConversationId(null);
-    setNotice("The active conversation was reset.");
+    setConversations((items) =>
+      items.map((item) =>
+        item.id === activeConversation.id
+          ? { ...item, apiId: null, title: "New conversation", messages: [] }
+          : item,
+      ),
+    );
+    setNotice("This conversation was reset.");
+  }
+
+  function startConversation() {
+    if (busy) return;
+    const next = { id: crypto.randomUUID(), apiId: null, title: "New conversation", messages: [] };
+    setConversations((items) => [...items, next]);
+    setActiveConversationId(next.id);
+    setError("");
+    setNotice("");
+    setDraft("");
   }
 
   return (
@@ -259,6 +312,38 @@ export default function ConversationPanel() {
           </span>
         </div>
       </div>
+
+      <nav aria-label="Conversations in this browser session" className="conversation-history">
+        <button
+          className="new-conversation-button"
+          disabled={busy}
+          onClick={startConversation}
+          type="button"
+        >
+          <span aria-hidden="true">＋</span> New
+        </button>
+        <div className="conversation-history-list">
+          {conversations.map((conversation, index) => (
+            <button
+              aria-current={conversation.id === activeConversation.id ? "page" : undefined}
+              className={`history-item ${conversation.id === activeConversation.id ? "history-item-active" : ""}`}
+              disabled={busy}
+              key={conversation.id}
+              onClick={() => {
+                setActiveConversationId(conversation.id);
+                setError("");
+                setNotice("");
+                setDraft("");
+              }}
+              title={conversation.title}
+              type="button"
+            >
+              <span className="history-index">{String(index + 1).padStart(2, "0")}</span>
+              <span className="history-title">{conversation.title}</span>
+            </button>
+          ))}
+        </div>
+      </nav>
 
       <div
         aria-label="Conversation messages"
@@ -329,7 +414,7 @@ export default function ConversationPanel() {
           <div className="composer-actions">
             <button
               className="quiet-button"
-              disabled={busy || (messages.length === 0 && !conversationId)}
+              disabled={busy || (messages.length === 0 && !activeConversation.apiId)}
               onClick={() => void resetConversation()}
               type="button"
             >

@@ -56,6 +56,7 @@ The web client will show the selected route clearly. Current implementation supp
 1. The user selects Reset or starts a new conversation.
 2. The app clears visible active conversation content and calls the API reset path.
 3. The next request contains no previous conversation context.
+4. During the current page session, the user can switch among temporary conversations or start another. The list and displayed turns are held in page memory and disappear when the page is refreshed or closed.
 
 **Success** The user can see that the active conversation was cleared. Reset does not claim to erase operating-system, runtime, backup, or diagnostic records outside A.R.C.H.I.E.
 
@@ -65,6 +66,7 @@ The web client will show the selected route clearly. Current implementation supp
 - Status, errors, cancellation, and completion are announced accessibly.
 - The user can identify loading, completed, failed, and cancelled states.
 - No prompt, response, bearer token, or provider secret is stored in browser local storage or IndexedDB.
+- Conversation titles, messages, and the page-session conversation list are held in memory only and do not survive a page refresh.
 - Errors use plain language and do not expose raw provider details.
 - The app does not show connected-account controls until a service integration and its permissions are designed and reviewed.
 
@@ -72,6 +74,7 @@ The web client will show the selected route clearly. Current implementation supp
 
 - Information architecture and navigation are P12-03.
 - The responsive application shell and initial conversation interface are complete under P12-04 and P12-05.
+- Conversation switching and new-conversation controls are complete under P12-07 and are limited to the current page session.
 - Cancellation UI and end-to-end disconnect evidence remain for P05-08.
 - Browser storage and local-runtime security need review before real personal-content use.
 - Offline capability and feature parity remain unverified.
