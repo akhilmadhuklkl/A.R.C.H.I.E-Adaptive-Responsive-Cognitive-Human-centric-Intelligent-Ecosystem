@@ -2,7 +2,7 @@
 
 ## What this record closes
 
-This record closes the Phase 5 planning and governance sequence P05-C01 through P05-C08 and the completed implementation foundations recorded in the tracker. Phase 5 is currently 24/26 complete. It is not release-complete. P05-03 remains deferred until a hosted provider is selected. P05-08 remains open for browser cancellation and verified disconnect handling.
+This record closes the Phase 5 planning and governance sequence P05-C01 through P05-C08 and the completed implementation foundations recorded in the tracker. Phase 5 is currently 25/26 complete. It is not release-complete. P05-03 is complete for the selected local-only route because no hosted credential is needed or accepted. P05-08 remains open for browser cancellation and verified disconnect handling.
 
 ## Evidence completed
 
@@ -15,7 +15,7 @@ This record closes the Phase 5 planning and governance sequence P05-C01 through 
 | Conversation contract     | P05-04 schemas and P05-05 authenticated endpoints are implemented. Turn state is process-local, session-bound, capped, and removed on reset/logout/expiry. It does not use database storage.                                                          |
 | Failure and recovery      | [`PHASE5_FAILURE_RECOVERY_REVIEW.md`](PHASE5_FAILURE_RECOVERY_REVIEW.md) records API failure mappings, ambiguity around timeout/disconnect, explicit retry rules, and unverified client/runtime behavior.                                             |
 | Implementation evidence   | Recorded API checks cover the local inference contract, usage and duration fields, bounded rate-limit handling, and quality scoring. The browser interface now has passing ESLint, TypeScript, and optimized Next.js build checks under Node 26.15.1. |
-| Tracker                   | The workbook records 24 completed Phase 5 tasks. P05-03 and P05-08 remain open with their separate dependencies.                                                                                                                                      |
+| Tracker                   | The workbook records 25 completed Phase 5 tasks. P05-03 is complete for the local-only route. P05-08 remains open for cancellation and disconnect verification.                                                                                          |
 
 ## Current limits and remaining gates
 
@@ -53,4 +53,4 @@ This record closes the Phase 5 planning and governance sequence P05-C01 through 
 
 ## Next recommended task
 
-P05-08 is the next Phase 5 follow-up. The browser conversation interface now exists, but cancellation controls and runtime disconnect verification remain. P05-03 stays deferred until a hosted-provider decision and its reviews. Keep persistence, hosted fallback, and external actions out of scope unless separately reviewed and approved.
+P05-08 is the only open Phase 5 task. The browser conversation interface now exists, but cancellation controls and runtime disconnect verification remain. P05-03 is complete for the local-only route. Reopen hosted credential setup only after provider selection and its required reviews. Keep persistence, hosted fallback, and external actions out of scope unless separately reviewed and approved.
