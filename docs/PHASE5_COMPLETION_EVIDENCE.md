@@ -67,6 +67,8 @@ A follow-up used a narrower rule for the API Python executable, remote address `
 
 The read-only WFP query completed for both executable paths after the temporary rules had already been removed. Each output contained 142 filters, including Codex-owned outbound and loopback filters scoped to a user identifier whose relationship to the elevated test account is not yet verified. Because this was a post-cleanup snapshot, it cannot show how the targeted rule was represented while the probe ran or explain the successful connection. Confirm the elevated PowerShell account SID before interpreting those account-scoped filters. The offline gate remains open.
 
+The user confirmed the elevated PowerShell account SID ends in `1001`; the Codex-owned filters in the snapshot are scoped to a SID ending in `1003`, so those entries do not account for the probe result. The next diagnostic captures matching WFP filters while the temporary Python rule is active, runs the same synthetic egress probe, and removes the rule in a `finally` block. No inference request is included.
+
 **Phase 5 exit and real personal-content use remain NO-GO.** Keep testing synthetic and stay in Phase 5 until a valid offline test and host/runtime diagnostics are complete. Live API cancellation and recovery against Ollama are evidenced, while immediate model-computation stop remains unknown. This does not change task-row completion counts and does not authorize Phase 6 work.
 
 ## Remaining release gates

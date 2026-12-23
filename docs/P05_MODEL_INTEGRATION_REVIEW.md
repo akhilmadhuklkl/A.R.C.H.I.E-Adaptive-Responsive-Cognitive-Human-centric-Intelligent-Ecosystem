@@ -63,6 +63,8 @@ A subsequent narrow rule explicitly targeted the API Python executable, remote a
 
 That inventory completed after cleanup and returned 142 filters for each executable query, including Codex-owned outbound and loopback filters scoped to a user identifier. The elevated test shell’s SID has not yet been checked, and the post-cleanup snapshot cannot identify the filter that applied during the probe. Verify the elevated account identity before attributing the user-scoped entries.
 
+The elevated test shell was confirmed as SID suffix `1001`, whereas the Codex-owned filters use SID suffix `1003`; those filters do not apply to the elevated shell. The failed egress block remains unexplained. The next diagnostic captures the matching WFP state while the targeted rule is active, then removes that rule. It does not run local inference.
+
 The release decision remains **NO-GO for real personal-content use and Phase 5 exit** until a valid offline local-inference check and remaining host/runtime diagnostics are complete. API cancellation and follow-up recovery are evidenced. Immediate Ollama computation stop remains unknown. Continue synthetic-only work within Phase 5.
 
 ## Status

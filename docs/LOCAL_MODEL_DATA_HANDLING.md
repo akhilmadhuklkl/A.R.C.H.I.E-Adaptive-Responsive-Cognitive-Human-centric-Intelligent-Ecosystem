@@ -45,6 +45,8 @@ A narrower rule for the exact API Python executable, `1.1.1.1`, TCP, and port 44
 
 The read-only inventory later returned 142 filters for each executable query after cleanup. It included Codex-owned outbound and loopback filters associated with a user identifier, but the elevated test account has not been matched to that identifier. This post-cleanup inventory does not determine why the probe succeeded. Offline operation remains unverified.
 
+The elevated test shell SID ends in `1001`, while the Codex-owned filters shown in the inventory target SID suffix `1003`. They therefore do not explain the egress result. The next diagnostic will capture the targeted WFP filters while the temporary rule is active. Offline operation remains unverified.
+
 ## Review triggers
 
 Revisit this record before real personal data, hosted inference, model changes, persistent storage, browser-side caching, remote access, or new logging/telemetry is introduced. Recheck Ollama's current cloud, keep-alive, logging, cache, and model-storage behavior when the runtime version changes.
