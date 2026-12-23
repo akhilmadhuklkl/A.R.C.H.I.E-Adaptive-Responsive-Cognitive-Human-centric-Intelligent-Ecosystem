@@ -71,6 +71,8 @@ The user confirmed the elevated PowerShell account SID ends in `1001`; the Codex
 
 The live diagnostic then captured the temporary rule in WFP as an enabled `FWP_ACTION_BLOCK` at `FWPM_LAYER_ALE_AUTH_CONNECT_V4`, with exact conditions for the API Python executable, `1.1.1.1`, TCP, and port 443. Despite that matching live filter, the fresh Python connection succeeded. Cleanup reported zero temporary rules remaining. No local inference ran. The cause remains unresolved; inspect Windows Security WFP connection audit events for this Python-to-`1.1.1.1:443` attempt to determine whether Windows recorded it as allowed or blocked and which filter runtime ID was applied.
 
+The read-only audit check reported `Filtering Platform Connection: No Auditing`, so no matching 5156/5157 Security events were available. No audit policy was changed. To obtain a discriminating event, a short, explicitly approved success-auditing window would be needed, followed by immediate restoration of the original No Auditing setting. This can log other applications’ connection metadata during that brief interval. The offline gate remains open.
+
 **Phase 5 exit and real personal-content use remain NO-GO.** Keep testing synthetic and stay in Phase 5 until a valid offline test and host/runtime diagnostics are complete. Live API cancellation and recovery against Ollama are evidenced, while immediate model-computation stop remains unknown. This does not change task-row completion counts and does not authorize Phase 6 work.
 
 ## Remaining release gates

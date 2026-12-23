@@ -49,6 +49,8 @@ The elevated test shell SID ends in `1001`, while the Codex-owned filters shown 
 
 That live capture confirmed the exact application/address/protocol/port block filter was present at outbound connect authorization, yet Python still reached the external endpoint. The test removed the temporary rule and did not run local inference. The Windows Security WFP connection audit record is needed to determine the action/filter runtime ID seen for the probe. Offline operation remains unverified.
 
+The read-only audit query found Filtering Platform Connection set to No Auditing and no matching Security events. The setting remains unchanged. A temporary success-auditing interval would collect connection metadata beyond the test process while active and needs explicit approval. Offline operation remains unverified.
+
 ## Review triggers
 
 Revisit this record before real personal data, hosted inference, model changes, persistent storage, browser-side caching, remote access, or new logging/telemetry is introduced. Recheck Ollama's current cloud, keep-alive, logging, cache, and model-storage behavior when the runtime version changes.

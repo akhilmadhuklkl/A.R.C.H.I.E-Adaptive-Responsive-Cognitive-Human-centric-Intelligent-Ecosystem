@@ -67,6 +67,8 @@ The elevated test shell was confirmed as SID suffix `1001`, whereas the Codex-ow
 
 The live WFP capture showed a block filter with exact Python application ID, destination address, TCP protocol, and destination port conditions at the outbound connect authorization layer. The independent connection probe nevertheless succeeded. The temporary rule was removed and no inference request was attempted. Query the corresponding Windows Security WFP connection audit events from the elevated account to establish the recorded action and filter runtime ID.
 
+The elevated audit check found Filtering Platform Connection auditing disabled and no matching 5156/5157 events. No audit setting was modified. Enabling success auditing briefly could produce the missing connection event and filter runtime ID, but would collect broader connection metadata and must be explicitly approved before use.
+
 The release decision remains **NO-GO for real personal-content use and Phase 5 exit** until a valid offline local-inference check and remaining host/runtime diagnostics are complete. API cancellation and follow-up recovery are evidenced. Immediate Ollama computation stop remains unknown. Continue synthetic-only work within Phase 5.
 
 ## Status
