@@ -2,9 +2,9 @@
 
 ## Current stage
 
-**Phase 5 is complete at 26/26 task items for the current local-only, single-user boundary. Physical offline verification and real-personal-content review gates remain open. Work in later phases is paused pending the owner's next direction.**
+**Phase 5 has 26/26 task items complete for the current local-only, single-user boundary. Its bounded synthetic local-chat offline check passes under process-scoped external IPv4/IPv6 blocks. Model provenance/backup review and immediate Ollama computation-stop evidence remain open, so Phase 5 exit and real-personal-content use remain NO-GO. Work in later phases remains paused.**
 
-The authenticated synthetic `offline_local` request also passed against the installed Qwen3 0.6B model, and a loopback-only runtime integration test passes. A physical network-off check remains blocked because Windows denied disabling the Wi-Fi adapter. No network-setting change was made. P05-16 passed its approved limited synthetic screen on Qwen3 0.6B with prompt 0.7.0 and temperature 0. Two direct-context runs each scored 71/72 (98.6%), 11/12 fully correct, and zero critical failures. SYN-03 (schedule detail) remains a partial follow-up.
+The authenticated synthetic `offline_local` request passed against the installed Qwen3 0.6B model while process-scoped rules blocked external IPv4/IPv6 for the base Python, Ollama, and model runner. Loopback remained available and temporary rules were removed. Wi-Fi stayed on, so whole-machine disconnection and product-wide parity remain unverified. P05-16 passed its approved limited synthetic screen on Qwen3 0.6B with prompt 0.7.0 and temperature 0. Two direct-context runs each scored 71/72 (98.6%), 11/12 fully correct, and zero critical failures. SYN-03 (schedule detail) remains a partial follow-up.
 
 ## Completed
 
@@ -39,7 +39,7 @@ The authenticated synthetic `offline_local` request also passed against the inst
 - Completed P12-17 with a focused frontend performance and accessibility review. Added an accessible name to the primary navigation landmark and expanded Playwright checks for landmarks, one visible page heading, named visible buttons, and absence of third-party requests on initial load. All eight Chrome checks passed across desktop and mobile-sized viewports. ESLint, TypeScript, and the optimized Next.js production build pass. The local development-server navigation timing is recorded as an observation only. This task did not run a full WCAG audit, Lighthouse, or a production performance budget, and the Edge/Firefox/WebKit coverage gap remains.
 
 - Completed P05-17 by documenting the local inference data path, in-memory and runtime retention boundaries, log exclusions, model file handling, Ollama cloud-mode requirements, and review triggers in `docs/LOCAL_MODEL_DATA_HANDLING.md`. The API now rejects explicit Ollama cloud model tags, with configuration tests. This does not independently disable or verify cloud features in the separately managed runtime.
-- Completed P05-18 as a pre-user-data integration review in `docs/P05_MODEL_INTEGRATION_REVIEW.md`. The review result is NO-GO for real personal-content use until runtime cloud mode, offline operation, model-file handling, and host/runtime diagnostics are verified or reviewed. Synthetic local work can continue.
+- Completed P05-18 as a pre-user-data integration review in `docs/P05_MODEL_INTEGRATION_REVIEW.md`. The synthetic local-chat offline path now passes under process-scoped external IPv4/IPv6 blocks. Host inspection confirmed an automatically managed pagefile, small crash dumps, and enabled Defender real-time protection. Official Ollama update, storage, cloud-disable, and model-removal controls are documented. The NO-GO remains for personal-content use and Phase 5 exit because model provenance/backup handling and immediate computation-stop behavior remain unresolved. Synthetic-only work continues within Phase 5.
 
 - Completed P05-08 with a browser Cancel response control, an asynchronous API request path that cancels on client disconnect, conversation-turn abandonment, and a restored prompt with a clearly labelled cancelled state. The synthetic local server test confirms that cancellation closes the upstream HTTP connection. The API suite passes 158 tests, Ruff passes, and the web lint, type check, optimized production build, and ten Chrome desktop/mobile Playwright checks pass. Ollama was unavailable for a live cancellation run, so whether it stops model computation remains unverified and is not promised. Phase 5's task list is now 26/26 complete, while physical network-off verification and the NO-GO personal-content gates remain open.
 
@@ -83,11 +83,11 @@ The authenticated synthetic `offline_local` request also passed against the inst
 
 ## In progress
 
-- Phase 5's task rows are all complete. Remaining items are release gates and evidence limits: physical network-disabled verification, actual Ollama computation-stop behavior after HTTP disconnect, exact tokenizer accounting, the partial SYN-03 quality case, and the NO-GO review for real personal content. Hosted credentials remain out of scope until a provider, pricing, data handling, security, and owner approval are in place.
+- Phase 5's task rows are all complete. The process-scoped synthetic local-chat offline check passed. Remaining release gates include actual Ollama computation-stop behavior after HTTP disconnect, model provenance and backup handling, exact tokenizer accounting, the partial SYN-03 quality case, and the NO-GO review for real personal content. Whole-machine disconnection and product-wide offline parity remain unverified. Hosted credentials remain out of scope until a provider, pricing, data handling, security, and owner approval are in place.
 
 ## Next
 
-- Phase 5 is 26/26 complete for its current task scope. No P12 tracker task was advanced during this Phase 5 continuation. Previously recorded P12-16/P12-17 statuses remain unchanged. Physical network-disabled verification remains open and blocks offline-parity and real-personal-data claims. Windows previously denied disabling Wi-Fi. No hosted route or credentials are configured.
+- Phase 5 is 26/26 complete for its current task scope. Its bounded synthetic local-chat offline check now passes with process-scoped external IPv4/IPv6 blocks and loopback access. This does not establish whole-machine disconnection or product-wide parity. No P12 tracker task was advanced during this Phase 5 continuation. No hosted route or credentials are configured.
 
 ## Project decisions and history
 
