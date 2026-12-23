@@ -1,0 +1,57 @@
+# A.R.C.H.I.E. Web Information Architecture
+
+## Scope
+
+This information layout supports the initial browser desktop journeys in [`WEB_DESKTOP_USER_JOURNEYS.md`](WEB_DESKTOP_USER_JOURNEYS.md). It is for the local single-user text assistant. It does not expose unimplemented account integrations, automation, persistent memory, or hosted inference.
+
+## Navigation map
+
+```text
+A.R.C.H.I.E. Web App
+├── Conversation
+│   ├── New conversation
+│   ├── Active messages
+│   ├── Response status and cancellation
+│   └── Message composer
+├── Settings and privacy
+│   ├── Local service status
+│   ├── Selected local route and model label
+│   ├── Conversation reset
+│   └── Data handling and offline limitations
+└── Help
+    ├── Local setup guidance
+    └── What the current assistant can and cannot access
+```
+
+## Page responsibilities
+
+| Area                 | Purpose                                                                 | Main actions                                                                                                   | Important limits                                                                                                          |
+| -------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Conversation         | The primary place to ask, clarify, summarize, plan, explain, and draft. | Start a conversation, send a text request, continue, cancel an active response, reset.                         | Conversation state is temporary. There is no persistent history, connected account, file picker, or external send action. |
+| Settings and privacy | Explain current local configuration and user controls.                  | Check API/runtime status, view local model and route, reset the active conversation, read data-handling notes. | Never show secrets. Do not imply that Ollama cloud mode or offline operation has been verified by the page.               |
+| Help                 | Give the user local setup and capability guidance.                      | Read setup steps, troubleshoot unavailable local inference, understand current boundaries.                     | Do not expose raw provider diagnostics or imply support for future integrations.                                          |
+
+## Global shell
+
+- The A.R.C.H.I.E. identity and current service status remain visible across the app.
+- Conversation is the default destination.
+- Settings and privacy, plus Help, are reachable by keyboard and pointer.
+- Loading, response, error, and cancellation status appears in the conversation area.
+- Navigation does not create a stored conversation archive.
+
+## Current status language
+
+Show local API reachability and configured inference state as separate facts. For example, “API available” and “local inference not configured” may be shown together. Do not label the whole device or product “offline ready” from a successful loopback request. The browser must not silently switch routes when local inference fails.
+
+## Deferred destinations
+
+Do not add clickable destinations for WhatsApp, Instagram, X, Spotify, Strava, Zomato, BookMyShow, calendar, email, automation, or memory management until their user workflows, permissions, data handling, and failure behavior have been reviewed. These remain product directions, not implemented capabilities.
+
+## Accessibility and responsive direction
+
+- Use a clear heading structure and visible focus for all navigation and actions.
+- Provide accessible names for icon controls and text labels for service states.
+- Announce response progress, failure, completion, and cancellation to assistive technology.
+- At narrow widths, collapse the navigation into an accessible menu while preserving a direct path to the conversation and settings.
+
+Detailed shell and conversation implementation remain P12-04 and P12-05. Cancellation behavior remains coupled to P05-08 runtime verification.

@@ -8,7 +8,7 @@ The authenticated synthetic `offline_local` request also passed against the inst
 
 ## Completed
 
-- Completed P12-01 and P12-02 by documenting six browser desktop journeys and recording the owner-confirmed browser-first choice in `docs/WEB_DESKTOP_USER_JOURNEYS.md`. Initial client work is the dependency for P05-08 cancellation testing.
+- Completed P12-01 and P12-02 by documenting six browser desktop journeys and recording the owner-confirmed browser-first choice in `docs/WEB_DESKTOP_USER_JOURNEYS.md`. Completed P12-03 with the initial navigation map in `docs/WEB_INFORMATION_ARCHITECTURE.md`. The conversation interface remains the dependency for P05-08 cancellation testing.
 
 - Completed P05-17 by documenting the local inference data path, in-memory and runtime retention boundaries, log exclusions, model file handling, Ollama cloud-mode requirements, and review triggers in `docs/LOCAL_MODEL_DATA_HANDLING.md`. The API now rejects explicit Ollama cloud model tags, with configuration tests. This does not independently disable or verify cloud features in the separately managed runtime.
 - Completed P05-18 as a pre-user-data integration review in `docs/P05_MODEL_INTEGRATION_REVIEW.md`. The review result is NO-GO for real personal-content use until runtime cloud mode, offline operation, model-file handling, and host/runtime diagnostics are verified or reviewed. Synthetic local work can continue.
