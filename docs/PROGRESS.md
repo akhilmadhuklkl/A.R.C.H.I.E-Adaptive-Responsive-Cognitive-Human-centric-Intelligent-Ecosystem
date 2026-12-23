@@ -8,6 +8,8 @@ The authenticated synthetic `offline_local` request also passed against the inst
 
 ## Completed
 
+- Completed P05-17 by documenting the local inference data path, in-memory and runtime retention boundaries, log exclusions, model file handling, Ollama cloud-mode requirements, and review triggers in `docs/LOCAL_MODEL_DATA_HANDLING.md`. The API now rejects explicit Ollama cloud model tags, with configuration tests. This does not independently disable or verify cloud features in the separately managed runtime.
+
 - Completed Phase 4 task P04-01 by adding the FastAPI entry point, a process health route, two API tests, and documented local startup in `services/api/src/archie_api` and `docs/LOCAL_DEVELOPMENT_SETUP.md`. Ruff, pytest, and Pyright pass. Live loopback verification was later completed successfully on an isolated temporary port.
 - Completed Phase 4 task P04-02 by adding Pydantic Settings 2.16.4, loading process environment and the ignored API .env file, validating loopback hosts, port bounds, local web origins, environment, and log level, and documenting that origins are not yet CORS enforcement. The frozen lockfile is updated and validated; all 22 API tests, Ruff, and Pyright pass.
 - Completed Phase 4 task P04-03 by keeping `/health` as process liveness and adding `/ready` with explicit API-process scope, valid configuration, and inference/database marked not configured. In-process route and OpenAPI tests pass. A live loopback smoke check passed on an isolated temporary port. `/health` returned `{"status":"ok"}` and `/ready` reported API-process readiness with inference and database not configured.
@@ -52,7 +54,7 @@ The authenticated synthetic `offline_local` request also passed against the inst
 
 ## Next
 
-- Phase 4 is 26/26 complete in the tracker. P04-12/P04-13 provide local SQLite connection and empty migration infrastructure without personal-data tables. P04-15 provides process-local rate limiting for the current API. Physical network-disabled verification remains open and blocks offline-parity claims. Windows denied disabling Wi-Fi. The loopback integration and live synthetic model request passed. P05-16 runtime access is now verified on loopback port 11437. P05-16 passed its approved synthetic screening thresholds, with one partial case (SYN-03) retained as a follow-up. P05-08 cancellation remains open.
+- Phase 4 is 26/26 complete in the tracker. P04-12/P04-13 provide local SQLite connection and empty migration infrastructure without personal-data tables. P04-15 provides process-local rate limiting for the current API. Physical network-disabled verification remains open and blocks offline-parity claims. Windows denied disabling Wi-Fi. The loopback integration and live synthetic model request passed. P05-16 passed its approved synthetic screening thresholds, with one partial case (SYN-03) retained as a follow-up. P05-17 documented model data handling and added a configuration guard against explicit cloud model tags. P05-08 cancellation and P05-18's pre-user-data review remain open.
 
 ## Project decisions and history
 

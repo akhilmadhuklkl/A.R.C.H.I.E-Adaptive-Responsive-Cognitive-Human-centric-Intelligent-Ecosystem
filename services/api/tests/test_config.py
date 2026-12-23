@@ -104,6 +104,8 @@ def test_settings_reject_unsafe_ollama_urls(monkeypatch: pytest.MonkeyPatch, url
         ("ARCHIE_INFERENCE_MAX_OUTPUT_TOKENS", "513"),
         ("ARCHIE_INFERENCE_MAX_OUTPUT_TOKENS", "4097"),
         ("ARCHIE_OLLAMA_MODEL", "../hosted-model"),
+        ("ARCHIE_OLLAMA_MODEL", "qwen3:0.6b-cloud"),
+        ("ARCHIE_OLLAMA_MODEL", "qwen3:cloud"),
     ],
 )
 def test_settings_reject_unsafe_inference_values(

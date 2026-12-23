@@ -136,12 +136,14 @@ class ApiSettings(BaseSettings):
         if (
             not model
             or len(model) > 128
+            or ":cloud" in model.casefold()
+            or model.casefold().endswith("-cloud")
             or any(
                 char not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._:-"
                 for char in model
             )
         ):
-            raise ValueError("Ollama model must be a simple non-empty model tag")
+            raise ValueError("Ollama model must be a local model tag, not a cloud model")
         return model
 
     @field_validator("database_url")

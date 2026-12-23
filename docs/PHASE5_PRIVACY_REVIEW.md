@@ -25,15 +25,18 @@ This review covers the current Phase 5 local inference groundwork and the Phase 
 - Loopback binding limits network reachability, but does not isolate other processes running as the same operating-system account.
 - A synthetic authenticated API request and loopback runtime test passed. Physical network-disabled behavior remains unverified because Windows denied disabling the Wi-Fi adapter. Full online/offline parity is not established.
 - The current data boundary is suitable for synthetic development checks. Do not use real personal content until the model/runtime review, offline verification, and pre-user-data security review are complete.
+- P05-17's detailed local-model data map is in [`LOCAL_MODEL_DATA_HANDLING.md`](LOCAL_MODEL_DATA_HANDLING.md). It documents in-memory API conversation content, model files/runtime caches, application log boundaries, and operator responsibilities.
+- API configuration rejects explicit Ollama cloud model tags. This does not disable cloud features in an independently managed Ollama server. Before any personal-content test, disable Ollama cloud mode, restart and verify its log, and verify the selected model is present locally. Current offline verification remains open.
 
 ## Controls and evidence
 
 - Bearer authorization and local-origin checks protect session-bound response requests.
 - Request bodies are capped at 128 KiB. Provider selection is explicit, hosted routing is refused, and Ollama calls are bounded with no automatic retry.
+- The configured Ollama model tag is validated against explicit cloud tags. `ARCHIE_INFERENCE_ENABLED` remains false by default. The application cannot independently verify the external runtime's cloud setting or host-level logging.
 - Application sessions and limiter state remain in memory. No personal content is persisted.
 - Conversation turns are process-local, session-bound, idle-expiring, and resettable. Trimming is explicit in the response. No browser client storage is implemented yet.
 - Database baseline and migration tests confirm only the Alembic version table exists.
-- The API suite has 147 passing tests. Ruff, Pyright, formatting, and lockfile checks pass.
+- The API suite has 155 passing tests after P05-17 configuration validation. Ruff, Pyright, and formatting checks pass.
 
 ## Required review triggers
 
@@ -49,4 +52,5 @@ This review covers the current Phase 5 local inference groundwork and the Phase 
 - [`PHASE4_SECURITY_RECOVERY_REVIEW.md`](PHASE4_SECURITY_RECOVERY_REVIEW.md)
 - [`PHASE5_SCOPE_REVIEW.md`](PHASE5_SCOPE_REVIEW.md)
 - [`LOCAL_INFERENCE_EVALUATION.md`](LOCAL_INFERENCE_EVALUATION.md)
+- [`LOCAL_MODEL_DATA_HANDLING.md`](LOCAL_MODEL_DATA_HANDLING.md)
 - [`DATA_LIFECYCLE.md`](DATA_LIFECYCLE.md)

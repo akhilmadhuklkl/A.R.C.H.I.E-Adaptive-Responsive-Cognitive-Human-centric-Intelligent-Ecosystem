@@ -65,3 +65,7 @@ P05-C08 closes the Phase 5 governance sequence, not the full Assistant Intellige
 - [`LOCAL_INFERENCE_EVALUATION.md`](LOCAL_INFERENCE_EVALUATION.md)
 - [`INFERENCE_PROVIDER_ABSTRACTION.md`](INFERENCE_PROVIDER_ABSTRACTION.md)
 - [`PROGRESS.md`](PROGRESS.md)
+
+## Update on 2026-12-23
+
+P05-16 now passes its owner-approved limited synthetic screening thresholds. P05-17 is complete in [`LOCAL_MODEL_DATA_HANDLING.md`](LOCAL_MODEL_DATA_HANDLING.md), and the API rejects explicit Ollama cloud model tags. The application cannot configure or verify cloud mode for a separately managed Ollama server. P05-18 and physical offline verification remain open before real personal-content use. Cancellation under P05-08 still needs a browser client and end-to-end runtime disconnect verification.
