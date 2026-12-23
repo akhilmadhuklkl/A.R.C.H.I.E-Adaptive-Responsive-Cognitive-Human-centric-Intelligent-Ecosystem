@@ -22,6 +22,7 @@ Safe local development examples and the meaning of the browser-public variables 
 
 - Use a documented `.env.example` containing variable names and safe placeholders only.
 - Keep real `.env` files and local secret files ignored by Git. Check tracked files and staged diffs before every commit.
+- The current browser client keeps the bearer token and conversation content in React page memory. A source review found no use of localStorage, sessionStorage, IndexedDB, or Cache Storage in `apps/web`. Its only `NEXT_PUBLIC_*` setting is the non-secret local API base URL from `apps/web/.env.example`.
 - Do not paste secrets into issue descriptions, prompts, test snapshots, or sample config.
 - Use separate development/test credentials if a provider is later approved. Restrict projects, quotas, and scopes.
 - Provide a secret-scanning check in CI before accepting changes that add source files.
