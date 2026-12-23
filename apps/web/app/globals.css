@@ -1127,6 +1127,48 @@ h1 em {
   color: #ffaaa1;
 }
 
+.safe-error-details {
+  margin: 7px 15px 0;
+  color: #a8b6b5;
+  font-size: 9px;
+}
+
+.safe-error-details summary {
+  width: fit-content;
+  cursor: pointer;
+  color: #c0cdca;
+}
+
+.safe-error-details dl {
+  display: grid;
+  gap: 5px;
+  margin: 9px 0 6px;
+}
+
+.safe-error-details dl > div {
+  display: flex;
+  gap: 9px;
+}
+
+.safe-error-details dt {
+  width: 92px;
+  flex: 0 0 92px;
+  color: #819193;
+}
+
+.safe-error-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: #c0cdca;
+  font-family: var(--mono);
+}
+
+.safe-error-details > p {
+  margin: 0;
+  color: #819193;
+  line-height: 1.5;
+}
+
 .conversation-notice {
   color: #9ed8c4;
 }

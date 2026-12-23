@@ -20,20 +20,43 @@ type TurnResult = {
   metadata: { requested_route_mode: string } | null;
 };
 type ApiStatus = { readiness?: { status?: string; checks?: { inference?: string } } };
+type SafeErrorReport = {
+  operation: string;
+  code: string;
+  status: number | null;
+  requestId: string | null;
+};
+
+class LocalApiError extends Error {
+  readonly report: SafeErrorReport;
+
+  constructor(message: string, report: SafeErrorReport) {
+    super(message);
+    this.name = "LocalApiError";
+    this.report = report;
+  }
+}
 
 const apiBase = (
   process.env.NEXT_PUBLIC_ARCHIE_API_BASE_URL ?? "http://127.0.0.1:8000/api/v1"
 ).replace(/\/$/, "");
 
-async function readError(response: Response): Promise<string> {
+async function readError(response: Response, operation: string): Promise<LocalApiError> {
+  let message = "The local API could not complete the request.";
+  let code = "request_failed";
+  let requestId = response.headers.get("X-Request-ID");
   try {
-    const body = (await response.json()) as { error?: { message?: string }; detail?: string };
-    return (
-      body.error?.message ?? body.detail ?? "The local assistant could not complete that request."
-    );
+    const body = (await response.json()) as {
+      error?: { code?: string; message?: string; request_id?: string };
+    };
+    if (body.error?.message) message = body.error.message;
+    if (body.error?.code && /^[A-Za-z0-9_-]{1,64}$/.test(body.error.code)) code = body.error.code;
+    if (body.error?.request_id) requestId = body.error.request_id;
   } catch {
-    return "The local assistant could not complete that request.";
+    // Keep only fixed, content-free diagnostics when the response is not the expected envelope.
   }
+  if (!requestId || !/^[A-Za-z0-9._:-]{1,128}$/.test(requestId)) requestId = null;
+  return new LocalApiError(message, { operation, code, status: response.status, requestId });
 }
 
 export default function ConversationPanel({
@@ -53,6 +76,7 @@ export default function ConversationPanel({
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
+  const [safeErrorReport, setSafeErrorReport] = useState<SafeErrorReport | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const activeConversation =
     conversations.find((conversation) => conversation.id === activeConversationId) ??
@@ -116,7 +140,7 @@ export default function ConversationPanel({
       headers: { "Content-Type": "application/json" },
       body: "{}",
     });
-    if (!response.ok) throw new Error(await readError(response));
+    if (!response.ok) throw await readError(response, "Create local session");
     const created = (await response.json()) as SessionResult;
     onSessionToken(created.bearer_token);
     return created.bearer_token;
@@ -130,7 +154,7 @@ export default function ConversationPanel({
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       body: "{}",
     });
-    if (!response.ok) throw new Error(await readError(response));
+    if (!response.ok) throw await readError(response, "Start conversation");
     const created = (await response.json()) as ConversationResult;
     setConversations((items) =>
       items.map((item) =>
@@ -146,6 +170,7 @@ export default function ConversationPanel({
     if (!prompt || busy || activeConversation.contextExpired) return;
     setDraft("");
     setError("");
+    setSafeErrorReport(null);
     setNotice("");
     const localId = activeConversation.id;
     setConversations((items) =>
@@ -180,7 +205,7 @@ export default function ConversationPanel({
           }),
         },
       );
-      if (!response.ok) throw new Error(await readError(response));
+      if (!response.ok) throw await readError(response, "Generate response");
       const result = (await response.json()) as TurnResult;
       setConversations((items) =>
         items.map((item) =>
@@ -200,10 +225,20 @@ export default function ConversationPanel({
       );
     } catch (cause) {
       const message =
-        cause instanceof Error
+        cause instanceof LocalApiError
           ? cause.message
-          : "The local assistant could not complete that request.";
+          : "The local API request could not be completed. Check the local service and browser origin settings.";
       setError(message);
+      setSafeErrorReport(
+        cause instanceof LocalApiError
+          ? cause.report
+          : {
+              operation: "Local API request",
+              code: "network_unavailable",
+              status: null,
+              requestId: null,
+            },
+      );
       if (message.toLowerCase().includes("session") || message.includes("401")) {
         onSessionToken(null);
         setConversations((items) =>
@@ -218,6 +253,7 @@ export default function ConversationPanel({
   async function resetConversation() {
     setError("");
     setNotice("");
+    setSafeErrorReport(null);
     if (sessionToken && activeConversation.apiId) {
       try {
         const response = await fetch(
@@ -227,13 +263,25 @@ export default function ConversationPanel({
             headers: { Authorization: `Bearer ${sessionToken}` },
           },
         );
-        if (!response.ok && response.status !== 404) throw new Error(await readError(response));
+        if (!response.ok && response.status !== 404) {
+          throw await readError(response, "Reset conversation");
+        }
       } catch (cause) {
         const message =
-          cause instanceof Error
+          cause instanceof LocalApiError
             ? cause.message
-            : "The conversation could not be reset on the local API.";
+            : "The local API request could not be completed. Check the local service and browser origin settings.";
         setError(message);
+        setSafeErrorReport(
+          cause instanceof LocalApiError
+            ? cause.report
+            : {
+                operation: "Reset conversation",
+                code: "network_unavailable",
+                status: null,
+                requestId: null,
+              },
+        );
         if (message.toLowerCase().includes("session") || message.includes("401")) {
           onSessionToken(null);
           setConversations((items) =>
@@ -418,6 +466,32 @@ export default function ConversationPanel({
         <p className="conversation-error" role="alert">
           {error}
         </p>
+      )}
+      {error && safeErrorReport && (
+        <details className="safe-error-details">
+          <summary>Safe diagnostic details</summary>
+          <dl>
+            <div>
+              <dt>Operation</dt>
+              <dd>{safeErrorReport.operation}</dd>
+            </div>
+            <div>
+              <dt>Error code</dt>
+              <dd>{safeErrorReport.code}</dd>
+            </div>
+            <div>
+              <dt>HTTP status</dt>
+              <dd>{safeErrorReport.status ?? "Unavailable"}</dd>
+            </div>
+            {safeErrorReport.requestId && (
+              <div>
+                <dt>Request ID</dt>
+                <dd>{safeErrorReport.requestId}</dd>
+              </div>
+            )}
+          </dl>
+          <p>No prompt, response, bearer token, or raw server content is included.</p>
+        </details>
       )}
       {notice && (
         <p className="conversation-notice" role="status">

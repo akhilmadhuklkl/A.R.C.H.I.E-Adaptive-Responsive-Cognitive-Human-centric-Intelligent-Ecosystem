@@ -30,6 +30,8 @@ The current API uses the local operating-system account as its trust boundary fo
 
 The browser should keep the bearer token in memory. The API stores only its SHA-256 digest. Missing, unknown, expired, or revoked bearer credentials receive normalized `401` with `WWW-Authenticate: Bearer`. A protected request from an unconfigured origin is denied with normalized `403`. CORS allows configured origins only, permits `GET`, `POST`, and `DELETE`, allows `Authorization`, `Content-Type`, and `X-Request-ID`, exposes `X-Request-ID`, and disables credentials. Session expiry defaults remain provisional and process restart clears all sessions.
 
+The web client may show normalized error code, HTTP status, operation label, and request ID as safe diagnostic details. It does not log or report prompt/response content, bearer tokens, raw response bodies, or unfiltered network exceptions. No remote client telemetry endpoint is configured.
+
 ## Proposed and implemented endpoints
 
 | Method and path                                          | Purpose                                     | Notes                                                                                                                                                                    |

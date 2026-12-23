@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Phase 4 Core Backend is complete for the current local-only, no-personal-persistence boundary. Phase 5 is 24/26 complete, with hosted-provider setup deferred and cancellation/disconnect verification still open. Phase 12 Web Desktop is in progress, with P12-01 through P12-14 complete.**
+**Phase 4 Core Backend is complete for the current local-only, no-personal-persistence boundary. Phase 5 is 24/26 complete, with hosted-provider setup deferred and cancellation/disconnect verification still open. Phase 12 Web Desktop is in progress, with P12-01 through P12-15 complete.**
 
 The authenticated synthetic `offline_local` request also passed against the installed Qwen3 0.6B model, and a loopback-only runtime integration test passes. A physical network-off check remains blocked because Windows denied disabling the Wi-Fi adapter. No network-setting change was made. P05-16 passed its approved limited synthetic screen on Qwen3 0.6B with prompt 0.7.0 and temperature 0. Two direct-context runs each scored 71/72 (98.6%), 11/12 fully correct, and zero critical failures. SYN-03 (schedule detail) remains a partial follow-up.
 
@@ -31,6 +31,8 @@ The authenticated synthetic `offline_local` request also passed against the inst
 - Completed P12-13 by keeping the bearer token in the parent page's React memory so the conversation survives view switching without browser storage, adding an End local session control that calls the API's revocation endpoint, and handling expired sessions without silently reusing old server context. Ending a session clears API conversation state and remounts a fresh client conversation. ESLint, TypeScript, and the optimized Next.js build pass under Node 26.15.1.
 
 - Completed P12-14 by checking the browser source and public environment template for storage of credentials and conversation content. The bearer token and conversation content remain in React page memory, no browser storage API is used, and `NEXT_PUBLIC_ARCHIE_API_BASE_URL` is the only public variable in the web template. Findings are recorded in `docs/CONFIGURATION_SECRETS.md`.
+
+- Completed P12-15 with user-visible safe diagnostics for failed local API operations. The client shows only a fixed operation name, sanitized error code, HTTP status, and validated request ID. Non-API failures use a generic network code and do not display raw exceptions. Prompt/response text, tokens, and raw bodies are excluded, and no remote telemetry endpoint is configured. ESLint, TypeScript, and the optimized Next.js build pass under Node 26.15.1.
 
 - Completed P05-17 by documenting the local inference data path, in-memory and runtime retention boundaries, log exclusions, model file handling, Ollama cloud-mode requirements, and review triggers in `docs/LOCAL_MODEL_DATA_HANDLING.md`. The API now rejects explicit Ollama cloud model tags, with configuration tests. This does not independently disable or verify cloud features in the separately managed runtime.
 - Completed P05-18 as a pre-user-data integration review in `docs/P05_MODEL_INTEGRATION_REVIEW.md`. The review result is NO-GO for real personal-content use until runtime cloud mode, offline operation, model-file handling, and host/runtime diagnostics are verified or reviewed. Synthetic local work can continue.
@@ -79,7 +81,7 @@ The authenticated synthetic `offline_local` request also passed against the inst
 
 ## Next
 
-- Phase 4 is 26/26 complete in the tracker. P04-12/P04-13 provide local SQLite connection and empty migration infrastructure without personal-data tables. P04-15 provides process-local rate limiting for the current API. Physical network-disabled verification remains open and blocks offline-parity and real-personal-data claims. Windows denied disabling Wi-Fi. The loopback integration and live synthetic model request passed. P05-16 passed its approved synthetic screening thresholds, with one partial case (SYN-03) retained as a follow-up. P05-17 documented model data handling and added a configuration guard against explicit cloud model tags. P05-18's review is complete with a NO-GO for real personal-content use. P05-03 hosted credentials remain deferred. P05-08 still needs end-to-end cancellation and disconnect verification. P12-01 through P12-14 are complete. Integrations and automation remain informational screens without external actions.
+- Phase 4 is 26/26 complete in the tracker. P04-12/P04-13 provide local SQLite connection and empty migration infrastructure without personal-data tables. P04-15 provides process-local rate limiting for the current API. Physical network-disabled verification remains open and blocks offline-parity and real-personal-data claims. Windows denied disabling Wi-Fi. The loopback integration and live synthetic model request passed. P05-16 passed its approved synthetic screening thresholds, with one partial case (SYN-03) retained as a follow-up. P05-17 documented model data handling and added a configuration guard against explicit cloud model tags. P05-18's review is complete with a NO-GO for real personal-content use. P05-03 hosted credentials remain deferred. P05-08 still needs end-to-end cancellation and disconnect verification. P12-01 through P12-15 are complete. Integrations and automation remain informational screens without external actions.
 
 ## Project decisions and history
 
