@@ -26,6 +26,7 @@ This review covers the current Phase 5 local inference groundwork and the Phase 
 - A synthetic authenticated API request and loopback runtime test passed. Physical network-disabled behavior remains unverified because Windows denied disabling the Wi-Fi adapter. Full online/offline parity is not established.
 - The current data boundary is suitable for synthetic development checks. Do not use real personal content until the model/runtime review, offline verification, and pre-user-data security review are complete.
 - P05-17's detailed local-model data map is in [`LOCAL_MODEL_DATA_HANDLING.md`](LOCAL_MODEL_DATA_HANDLING.md). It documents in-memory API conversation content, model files/runtime caches, application log boundaries, and operator responsibilities.
+- P05-18's integration review is in [`P05_MODEL_INTEGRATION_REVIEW.md`](P05_MODEL_INTEGRATION_REVIEW.md). Its decision is NO-GO for real personal-content use until runtime cloud mode, model file handling, host/runtime diagnostics, and network-disabled operation are reviewed or verified.
 - API configuration rejects explicit Ollama cloud model tags. This does not disable cloud features in an independently managed Ollama server. Before any personal-content test, disable Ollama cloud mode, restart and verify its log, and verify the selected model is present locally. Current offline verification remains open.
 
 ## Controls and evidence
