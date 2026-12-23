@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import ConversationPanel from "./conversation-panel";
+import IntegrationsPanel from "./integrations-panel";
 import SettingsPanel from "./settings-panel";
 
 const capabilities = [
@@ -36,7 +37,9 @@ function ArchieMark() {
 }
 
 export default function Home() {
-  const [activePage, setActivePage] = useState<"conversation" | "settings">("conversation");
+  const [activePage, setActivePage] = useState<"conversation" | "settings" | "integrations">(
+    "conversation",
+  );
 
   return (
     <main className="app-frame">
@@ -82,8 +85,22 @@ export default function Home() {
             <span aria-hidden="true" className="nav-icon">
               ⚙
             </span>
-            <span>Settings & privacy</span>
+            <span>Settings &amp; privacy</span>
             {activePage === "settings" && (
+              <span aria-hidden="true" className="nav-active-indicator" />
+            )}
+          </button>
+          <button
+            aria-current={activePage === "integrations" ? "page" : undefined}
+            className={`nav-item ${activePage === "integrations" ? "nav-item-active" : ""}`}
+            onClick={() => setActivePage("integrations")}
+            type="button"
+          >
+            <span aria-hidden="true" className="nav-icon">
+              ◎
+            </span>
+            <span>Integrations</span>
+            {activePage === "integrations" && (
               <span aria-hidden="true" className="nav-active-indicator" />
             )}
           </button>
@@ -121,7 +138,13 @@ export default function Home() {
             <span aria-hidden="true" className="breadcrumb-separator">
               /
             </span>
-            <strong>{activePage === "settings" ? "Settings & privacy" : "Conversation"}</strong>
+            <strong>
+              {activePage === "settings"
+                ? "Settings & privacy"
+                : activePage === "integrations"
+                  ? "Integrations"
+                  : "Conversation"}
+            </strong>
           </div>
           <div className="top-bar-right">
             <span className="route-label">
@@ -204,6 +227,15 @@ export default function Home() {
             </section>
             <section aria-label="Settings and privacy" hidden={activePage !== "settings"}>
               <SettingsPanel onBack={() => setActivePage("conversation")} />
+              <footer className="content-footer">
+                <span>Local first, with you in control.</span>
+                <span className="footer-version">
+                  WEB WORKSPACE <span>·</span> EARLY BUILD
+                </span>
+              </footer>
+            </section>
+            <section aria-label="Integrations" hidden={activePage !== "integrations"}>
+              <IntegrationsPanel />
               <footer className="content-footer">
                 <span>Local first, with you in control.</span>
                 <span className="footer-version">

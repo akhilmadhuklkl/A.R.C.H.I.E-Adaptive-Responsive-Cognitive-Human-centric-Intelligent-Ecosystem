@@ -1287,6 +1287,102 @@ h1 em {
   line-height: 1.5;
 }
 
+.integrations-page {
+  max-width: 880px;
+  padding: 16px 2px 20px;
+}
+
+.integrations-page-heading {
+  margin: 0 0 26px;
+}
+
+.integrations-page-heading h1 {
+  margin: 17px 0 9px;
+  font-size: clamp(38px, 4.6vw, 57px);
+}
+
+.integrations-page-heading p {
+  max-width: 520px;
+  margin: 0;
+  color: #a3b1b2;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.integration-empty-card {
+  max-width: 680px;
+  padding: 25px 25px 20px;
+  border: 1px solid rgba(163, 201, 194, 0.13);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(20, 32, 38, 0.83), rgba(14, 22, 28, 0.76));
+}
+
+.integration-empty-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 18px;
+  place-items: center;
+  border: 1px solid rgba(131, 223, 192, 0.18);
+  border-radius: 11px;
+  color: var(--mint);
+  font-size: 22px;
+}
+
+.integration-empty-card h2 {
+  margin: 8px 0;
+  color: #e0e9e7;
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.integration-empty-card > p {
+  max-width: 500px;
+  margin: 0;
+  color: #9eaeae;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.integration-state-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.integration-state-list > div {
+  display: flex;
+  min-height: 62px;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 11px;
+  border: 1px solid rgba(197, 216, 216, 0.07);
+  border-radius: 7px;
+  background: rgba(3, 9, 13, 0.2);
+}
+
+.integration-state-list span {
+  color: #829294;
+  font-size: 8px;
+}
+
+.integration-state-list strong {
+  color: #cbd7d4;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.integration-boundary-note {
+  max-width: 680px;
+  margin: 14px 0 0;
+  color: #829294;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
 @media (max-width: 620px) {
   .conversation-panel-heading {
     min-height: 68px;
@@ -1388,6 +1484,32 @@ h1 em {
   .settings-actions {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .integrations-page {
+    padding: 9px 1px 18px;
+  }
+
+  .integrations-page-heading {
+    margin-bottom: 17px;
+  }
+
+  .integrations-page-heading h1 {
+    font-size: 40px;
+  }
+
+  .integration-empty-card {
+    padding: 18px 15px 15px;
+  }
+
+  .integration-state-list {
+    grid-template-columns: 1fr;
+    gap: 7px;
+    margin-top: 16px;
+  }
+
+  .integration-state-list > div {
+    min-height: 52px;
   }
 }
 
