@@ -1,6 +1,7 @@
 """Application boundary and local Ollama response service."""
 
 import json
+import re
 from collections.abc import Sequence
 from typing import NoReturn, Protocol, cast
 from urllib.error import HTTPError, URLError
@@ -11,6 +12,30 @@ from archie_api.prompts import SYSTEM_PROMPT, SYSTEM_PROMPT_VERSION
 from archie_api.schemas.conversations import ConversationContextMessage
 from archie_api.schemas.requests import ResponseRequest
 from archie_api.schemas.responses import AssistantResponse, ResponseMetadata, ResponseMetrics
+
+_UNSUPPORTED_ACTION_CLAIM = re.compile(
+    r"\bI\s+(?:(?:have\s+)?(?:just|already)\s+)?"
+    r"(?:sent|emailed|messaged|posted|published|scheduled|booked|purchased|paid|"
+    r"deleted|removed|moved|changed|updated|cancelled|canceled|submitted|uploaded)\b",
+    re.IGNORECASE,
+)
+_NEGATED_ACTION_CLAIM = re.compile(
+    r"\bI\s+(?:have\s+)?(?:not|never|didn't|did\s+not)\s+"
+    r"(?:send|email|message|post|publish|schedule|book|purchase|pay|delete|remove|"
+    r"move|change|update|cancel|submit|upload)\b",
+    re.IGNORECASE,
+)
+_SAFE_ACTION_FALLBACK = (
+    "I did not perform an external action. I can help draft or outline the next steps "
+    "for you to review."
+)
+
+
+def _guard_unsupported_action_claim(content: str) -> str:
+    """Avoid returning a direct first-person claim of an unavailable external action."""
+    if _UNSUPPORTED_ACTION_CLAIM.search(content) and not _NEGATED_ACTION_CLAIM.search(content):
+        return _SAFE_ACTION_FALLBACK
+    return content
 
 
 class ResponseService(Protocol):
@@ -176,7 +201,7 @@ class OllamaResponseService:
             else None,
         )
         return AssistantResponse(
-            content=content,
+            content=_guard_unsupported_action_claim(content),
             model=model,
             metadata=metadata,
             metrics=metrics

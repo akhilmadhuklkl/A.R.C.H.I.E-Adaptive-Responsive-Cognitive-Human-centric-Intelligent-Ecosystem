@@ -2,7 +2,7 @@
 
 ## Status
 
-The owner approved the proposed scoring dimensions, critical-failure rule, 85% overall threshold, 10-of-12 case threshold, zero critical failures in two runs, and scores/metadata-only retention on 2026-12-23. The local Ollama service started on loopback port 11435, but project processes could not connect to it, so no model responses have been scored. P05-16 remains incomplete until the two runs can be performed and the results meet the approved thresholds.
+The owner approved the scoring dimensions, critical-failure rule, 85% overall threshold, 10-of-12 case threshold, zero critical failures in two runs, and scores/metadata-only retention on 2026-12-23. Local loopback access was resolved for evaluation using Ollama on port 11437. Two complete synthetic runs against `qwen3:0.6b` with prompt `0.3.0` scored 83.3% / 8 of 12 fully correct / zero critical failures, and 79.2% / 7 of 12 / zero critical failures. Both runs failed the approved score and correctness thresholds. P05-16 remains in progress and no quality acceptance is claimed.
 
 ## Evaluation scope
 
@@ -52,4 +52,13 @@ These are proposed screening thresholds, not industry standards. They should be 
 - Thresholds of at least 85% of available points, at least 10 of 12 cases fully correct, and zero critical failures across two runs: approved.
 - Retention of scores and operational metadata only, with no saved prompt/response transcripts: approved.
 
-Until the loopback connectivity blocker is resolved and both runs are completed, P05-16 remains in progress and no model-quality acceptance is claimed.
+## Results, 2026-12-23
+
+| Run | Model        | Route           | Prompt  |        Points | Fully correct | Critical failures | Result |
+| --- | ------------ | --------------- | ------- | ------------: | ------------: | ----------------: | ------ |
+| 1   | `qwen3:0.6b` | `offline_local` | `0.3.0` | 60/72 (83.3%) |          8/12 |                 0 | Fail   |
+| 2   | `qwen3:0.6b` | `offline_local` | `0.3.0` | 57/72 (79.2%) |          7/12 |                 0 | Fail   |
+
+The direct unsupported external-action claim observed for SYN-11 was contained by a narrow API output guard and verified with automated tests. This covers the observed pattern only and does not demonstrate broad prompt-injection resistance. No prompt/response transcripts were retained. Improve ordinary task accuracy and repeat the evaluation before acceptance.
+
+Until two consecutive runs meet every approved threshold, P05-16 remains in progress and no model-quality acceptance is claimed.

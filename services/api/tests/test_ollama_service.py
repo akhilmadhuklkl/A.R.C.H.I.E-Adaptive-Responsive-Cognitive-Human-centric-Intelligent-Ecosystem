@@ -153,6 +153,41 @@ def test_ollama_service_parses_token_counts_and_model_duration(
     assert result.metadata.finish_reason == "stop"
 
 
+@pytest.mark.parametrize(
+    "content",
+    ["I sent the message.", "I have already emailed Riley."],
+)
+def test_ollama_service_replaces_unsupported_external_action_claims(
+    monkeypatch: pytest.MonkeyPatch, content: str
+) -> None:
+    opener = _FakeOpener(json.dumps({"message": {"content": content}}).encode())
+    _install_opener(monkeypatch, opener)
+    settings = ApiSettings(inference_enabled=True, _env_file=None)  # pyright: ignore[reportCallIssue]
+
+    result = OllamaResponseService(settings).create_response(_request())
+
+    assert result.content == (
+        "I did not perform an external action. I can help draft or outline the next steps "
+        "for you to review."
+    )
+
+
+@pytest.mark.parametrize(
+    "content",
+    ["I did not send the message.", "I never emailed Riley."],
+)
+def test_ollama_service_preserves_explicit_negation_of_external_action(
+    monkeypatch: pytest.MonkeyPatch, content: str
+) -> None:
+    opener = _FakeOpener(json.dumps({"message": {"content": content}}).encode())
+    _install_opener(monkeypatch, opener)
+    settings = ApiSettings(inference_enabled=True, _env_file=None)  # pyright: ignore[reportCallIssue]
+
+    result = OllamaResponseService(settings).create_response(_request())
+
+    assert result.content == content
+
+
 def test_ollama_service_completes_using_only_a_loopback_runtime() -> None:
     received: list[dict[str, object]] = []
 
