@@ -33,6 +33,12 @@ The selected evaluation baseline is Ollama with `qwen3:0.6b`. A.R.C.H.I.E. infer
 - Keep synthetic content as the only test input until P05-18 and network-disabled verification are complete. Network-disabled operation and online/offline feature parity are not verified.
 - Do not treat the vendor's local-privacy statement as independent security evidence. Review Ollama and model terms at the time of use. The local-only claim here describes the intended configured data route, not host-level isolation.
 
+## Workstation verification update on 2026-12-23
+
+The user-level Ollama server configuration was found with `disable_ollama_cloud: true`, and a fresh server start logged `Ollama cloud disabled: true`. The installed `qwen3:0.6b` manifest references a 522,640,096-byte blob whose SHA-256 matches that manifest digest. `ollama show` reported Apache License 2.0. The model directory and blob ACLs were inspected. The Ollama 0.40.25 executable signature was valid. These checks do not cover the model download's provenance, backup, update, or deletion process, or host paging/crash/endpoint-protection behavior.
+
+A process-scoped outbound firewall test was denied by Windows, so no network-disabled inference test passed. The default GPU startup path stalled during discovery/warm-up. A CPU-forced local synthetic inference request completed successfully. With the Qwen model loaded in Ollama, a client abort reached the API cancellation handler and produced HTTP 499, followed by a successful HTTP 200 response in the same conversation. This verifies API cancellation and recovery against a live runtime, while immediate model-computation stop remains unknown. Keep synthetic-only use and the NO-GO release decision until offline and host/runtime checks pass.
+
 ## Review triggers
 
 Revisit this record before real personal data, hosted inference, model changes, persistent storage, browser-side caching, remote access, or new logging/telemetry is introduced. Recheck Ollama's current cloud, keep-alive, logging, cache, and model-storage behavior when the runtime version changes.

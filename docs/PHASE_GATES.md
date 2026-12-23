@@ -90,7 +90,7 @@ The local API includes health/readiness, versioned status, process-local session
 
 ## Phase 5 Assistant Intelligence scope review
 
-The scope, dependency review, and governance completion evidence are recorded in [`PHASE5_SCOPE_REVIEW.md`](PHASE5_SCOPE_REVIEW.md) and [`PHASE5_COMPLETION_EVIDENCE.md`](PHASE5_COMPLETION_EVIDENCE.md). Phase 4 is complete for its recorded boundary. Phase 5 is 26/26 complete for the current local-only task scope. Browser/API cancellation closes the synthetic upstream HTTP connection, while actual Ollama computation-stop behavior remains unverified. P05-03 is complete because local Ollama requires no hosted key. Physical offline-parity verification and the NO-GO personal-content review conditions remain release gates.
+The scope, dependency review, and governance completion evidence are recorded in [`PHASE5_SCOPE_REVIEW.md`](PHASE5_SCOPE_REVIEW.md) and [`PHASE5_COMPLETION_EVIDENCE.md`](PHASE5_COMPLETION_EVIDENCE.md). Phase 4 is complete for its recorded boundary. Phase 5 is 26/26 complete for the current local-only task scope, but Phase 5 exit is **NO-GO**. The 2026-12-23 re-verification confirmed Ollama cloud disabled and checked the local model manifest digest, license, ACL, and executable signature. A CPU-forced local inference request and live Ollama API cancellation/recovery check passed. Immediate Ollama computation-stop behavior remains unknown, and the default GPU discovery/warm-up path stalled. A temporary process-scoped outbound firewall test was denied by Windows, so offline behavior remains unverified. Do not begin Phase 6 until offline and host/runtime readiness are resolved and recorded.
 
 ## Review rule
 
