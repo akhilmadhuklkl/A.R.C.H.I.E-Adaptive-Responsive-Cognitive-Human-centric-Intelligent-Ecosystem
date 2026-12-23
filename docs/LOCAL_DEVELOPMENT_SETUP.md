@@ -2,7 +2,7 @@
 
 ## Current status
 
-The repository has its JavaScript and Python manifests and committed lockfiles. The API has a FastAPI entry point, readiness and versioned status routes, local bearer sessions, request validation, normalized errors, request IDs, structured logging, and a bounded, opt-in Ollama response service. The browser app has a responsive shell and an initial local conversation/reset flow. Inference remains disabled by default. These foundations do not mean that A.R.C.H.I.E. is ready for real personal content or verified offline parity.
+The repository has its JavaScript and Python manifests and committed lockfiles. The API has a FastAPI entry point, readiness and versioned status routes, local bearer sessions, request validation, normalized errors, request IDs, structured logging, and a bounded, opt-in Ollama response service. The browser app has a responsive shell, local conversation/reset controls, a page-session conversation list, and a read-only settings/privacy view. Inference remains disabled by default. These foundations do not mean that A.R.C.H.I.E. is ready for real personal content or verified offline parity.
 
 ## Supported tools
 

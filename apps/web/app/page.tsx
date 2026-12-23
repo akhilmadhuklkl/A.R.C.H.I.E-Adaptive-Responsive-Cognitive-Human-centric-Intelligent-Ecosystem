@@ -1,4 +1,8 @@
+"use client";
+
+import { useState } from "react";
 import ConversationPanel from "./conversation-panel";
+import SettingsPanel from "./settings-panel";
 
 const capabilities = [
   {
@@ -32,6 +36,8 @@ function ArchieMark() {
 }
 
 export default function Home() {
+  const [activePage, setActivePage] = useState<"conversation" | "settings">("conversation");
+
   return (
     <main className="app-frame">
       <a className="skip-link" href="#main-content">
@@ -39,35 +45,48 @@ export default function Home() {
       </a>
 
       <aside aria-label="Main navigation" className="side-rail">
-        <a aria-label="A.R.C.H.I.E. home" className="brand-lockup" href="#main-content">
+        <button
+          aria-label="A.R.C.H.I.E. home"
+          className="brand-lockup"
+          onClick={() => setActivePage("conversation")}
+          type="button"
+        >
           <ArchieMark />
           <span className="brand-copy">
             <strong>A.R.C.H.I.E.</strong>
             <small>PERSONAL ASSISTANT</small>
           </span>
-        </a>
+        </button>
 
         <div className="rail-section-label">WORKSPACE</div>
         <nav className="primary-nav">
-          <a
-            aria-current="page"
+          <button
+            aria-current={activePage === "conversation" ? "page" : undefined}
             aria-label="Conversation"
-            className="nav-item nav-item-active"
-            href="#main-content"
+            className={`nav-item ${activePage === "conversation" ? "nav-item-active" : ""}`}
+            onClick={() => setActivePage("conversation")}
+            type="button"
           >
             <span aria-hidden="true" className="nav-icon">
               ◇
             </span>
             <span>Conversation</span>
             <span aria-hidden="true" className="nav-active-indicator" />
-          </a>
-          <span aria-disabled="true" className="nav-item nav-item-muted">
+          </button>
+          <button
+            aria-current={activePage === "settings" ? "page" : undefined}
+            className={`nav-item ${activePage === "settings" ? "nav-item-active" : ""}`}
+            onClick={() => setActivePage("settings")}
+            type="button"
+          >
             <span aria-hidden="true" className="nav-icon">
               ⚙
             </span>
             <span>Settings & privacy</span>
-            <span className="nav-soon">LATER</span>
-          </span>
+            {activePage === "settings" && (
+              <span aria-hidden="true" className="nav-active-indicator" />
+            )}
+          </button>
           <span aria-disabled="true" className="nav-item nav-item-muted">
             <span aria-hidden="true" className="nav-icon">
               ?
@@ -102,7 +121,7 @@ export default function Home() {
             <span aria-hidden="true" className="breadcrumb-separator">
               /
             </span>
-            <strong>Conversation</strong>
+            <strong>{activePage === "settings" ? "Settings & privacy" : "Conversation"}</strong>
           </div>
           <div className="top-bar-right">
             <span className="route-label">
@@ -118,69 +137,80 @@ export default function Home() {
 
         <div className="main-scroll" id="main-content" tabIndex={-1}>
           <div className="content-wrap">
-            <section aria-labelledby="welcome-title" className="welcome-section">
-              <div className="welcome-copy">
-                <div className="eyebrow">
-                  <span className="eyebrow-line" />A SPACE TO THINK CLEARLY
+            <section aria-label="Conversation workspace" hidden={activePage !== "conversation"}>
+              <section aria-labelledby="welcome-title" className="welcome-section">
+                <div className="welcome-copy">
+                  <div className="eyebrow">
+                    <span className="eyebrow-line" />A SPACE TO THINK CLEARLY
+                  </div>
+                  <h1 id="welcome-title">
+                    A little more room
+                    <br />
+                    <em>to think.</em>
+                  </h1>
+                  <p className="welcome-description">
+                    Questions, plans, half-formed ideas. Start with what is on your mind and work it
+                    through at your own pace.
+                  </p>
                 </div>
-                <h1 id="welcome-title">
-                  A little more room
-                  <br />
-                  <em>to think.</em>
-                </h1>
-                <p className="welcome-description">
-                  Questions, plans, half-formed ideas. Start with what is on your mind and work it
-                  through at your own pace.
-                </p>
-              </div>
 
-              <div aria-hidden="true" className="orbital-art">
-                <div className="orbital-halo orbital-halo-outer" />
-                <div className="orbital-halo orbital-halo-inner" />
-                <div className="orbital-core">
-                  <ArchieMark />
+                <div aria-hidden="true" className="orbital-art">
+                  <div className="orbital-halo orbital-halo-outer" />
+                  <div className="orbital-halo orbital-halo-inner" />
+                  <div className="orbital-core">
+                    <ArchieMark />
+                  </div>
+                  <span className="orbit-point orbit-point-one" />
+                  <span className="orbit-point orbit-point-two" />
+                  <span className="orbit-point orbit-point-three" />
+                  <span className="orbit-caption orbit-caption-top">AWARENESS</span>
+                  <span className="orbit-caption orbit-caption-bottom">IN YOUR CONTROL</span>
                 </div>
-                <span className="orbit-point orbit-point-one" />
-                <span className="orbit-point orbit-point-two" />
-                <span className="orbit-point orbit-point-three" />
-                <span className="orbit-caption orbit-caption-top">AWARENESS</span>
-                <span className="orbit-caption orbit-caption-bottom">IN YOUR CONTROL</span>
-              </div>
+              </section>
+
+              <ConversationPanel />
+
+              <section aria-labelledby="capabilities-title" className="capabilities-section">
+                <div className="section-heading">
+                  <div>
+                    <div className="section-kicker">A.R.C.H.I.E. CAN GROW WITH YOU</div>
+                    <h2 id="capabilities-title">Start with the everyday</h2>
+                  </div>
+                  <span className="section-index">01 — 03</span>
+                </div>
+
+                <div className="capability-grid">
+                  {capabilities.map((capability) => (
+                    <article className="capability-card" key={capability.number}>
+                      <div className="capability-card-top">
+                        <span className="capability-number">{capability.number}</span>
+                        <span aria-hidden="true" className="capability-icon">
+                          {capability.icon}
+                        </span>
+                      </div>
+                      <h3>{capability.title}</h3>
+                      <p>{capability.detail}</p>
+                    </article>
+                  ))}
+                </div>
+              </section>
+
+              <footer className="content-footer">
+                <span>Local first, with you in control.</span>
+                <span className="footer-version">
+                  WEB WORKSPACE <span>·</span> EARLY BUILD
+                </span>
+              </footer>
             </section>
-
-            <ConversationPanel />
-
-            <section aria-labelledby="capabilities-title" className="capabilities-section">
-              <div className="section-heading">
-                <div>
-                  <div className="section-kicker">A.R.C.H.I.E. CAN GROW WITH YOU</div>
-                  <h2 id="capabilities-title">Start with the everyday</h2>
-                </div>
-                <span className="section-index">01 — 03</span>
-              </div>
-
-              <div className="capability-grid">
-                {capabilities.map((capability) => (
-                  <article className="capability-card" key={capability.number}>
-                    <div className="capability-card-top">
-                      <span className="capability-number">{capability.number}</span>
-                      <span aria-hidden="true" className="capability-icon">
-                        {capability.icon}
-                      </span>
-                    </div>
-                    <h3>{capability.title}</h3>
-                    <p>{capability.detail}</p>
-                  </article>
-                ))}
-              </div>
+            <section aria-label="Settings and privacy" hidden={activePage !== "settings"}>
+              <SettingsPanel onBack={() => setActivePage("conversation")} />
+              <footer className="content-footer">
+                <span>Local first, with you in control.</span>
+                <span className="footer-version">
+                  WEB WORKSPACE <span>·</span> EARLY BUILD
+                </span>
+              </footer>
             </section>
-
-            <footer className="content-footer">
-              <span>Local first, with you in control.</span>
-              <span className="footer-version">
-                WEB WORKSPACE <span>·</span> EARLY BUILD
-              </span>
-            </footer>
           </div>
         </div>
       </section>
