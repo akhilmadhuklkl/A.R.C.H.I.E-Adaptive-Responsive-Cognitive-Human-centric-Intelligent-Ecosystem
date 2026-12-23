@@ -59,6 +59,8 @@ The earlier findings above describe the initial review. The following evidence s
 
 The first elevated retry after this review table created and verified two enabled rules for the API and Ollama executable paths. However, its Python probe successfully opened TCP to `1.1.1.1:443` while those rules were present. This proves the rules did not isolate outbound traffic. The script stopped before local inference and removed both rules. Wi-Fi stayed connected. The effective firewall profile and policy need diagnosis before another attempt.
 
+A subsequent narrow rule explicitly targeted the API Python executable, remote address `1.1.1.1`, TCP, and remote port 443. The reported rule filters matched those values, but the external connection still succeeded. Cleanup reported no targeted rules remaining. Local inference was not attempted during this failed isolation check. Next, inspect read-only Windows Filtering Platform filters for the exact Python and Ollama paths.
+
 The release decision remains **NO-GO for real personal-content use and Phase 5 exit** until a valid offline local-inference check and remaining host/runtime diagnostics are complete. API cancellation and follow-up recovery are evidenced. Immediate Ollama computation stop remains unknown. Continue synthetic-only work within Phase 5.
 
 ## Status

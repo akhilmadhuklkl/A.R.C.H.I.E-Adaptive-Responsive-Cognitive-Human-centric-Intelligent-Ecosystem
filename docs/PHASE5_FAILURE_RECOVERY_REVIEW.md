@@ -50,3 +50,5 @@ Revisit this review when changing conversation context behavior, streaming, canc
 ### Later firewall-rule test
 
 An elevated rerun created two enabled outbound rules scoped to the A.R.C.H.I.E. API and Ollama executables. A TCP probe from the API’s Python executable still reached `1.1.1.1:443`, so the rules were not effective. The script aborted before testing loopback inference and removed both rules. Wi-Fi remained connected. Diagnose active profile/policy behavior before claiming offline coverage or attempting another test.
+
+A narrower follow-up rule targeted the API Python executable, `1.1.1.1`, TCP, and remote port 443. The rule output showed the expected enabled outbound Block filters, yet the Python probe still connected. Cleanup reported zero temporary rules remaining. No inference request was run. The next diagnostic is a read-only Windows Filtering Platform inventory for the exact Python and Ollama paths.

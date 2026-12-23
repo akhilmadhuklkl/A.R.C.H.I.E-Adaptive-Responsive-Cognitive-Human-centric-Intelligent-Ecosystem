@@ -41,6 +41,8 @@ A process-scoped outbound firewall test was denied by Windows, so no network-dis
 
 In a later Administrator PowerShell retry, two enabled outbound rules scoped to the API and Ollama were created, but the Python probe still connected to `1.1.1.1:443`. The test stopped before local inference and removed both rules. This confirms the rule setup did not isolate egress. Wi-Fi stayed connected, and the offline check remains incomplete.
 
+A narrower rule for the exact API Python executable, `1.1.1.1`, TCP, and port 443 also failed to block the probe despite PowerShell reporting the expected enabled Block filters. The test removed the rule and reported zero temporary rules remaining. No local inference was attempted. A read-only Windows Filtering Platform filter inventory is the next diagnostic; the offline check remains incomplete.
+
 ## Review triggers
 
 Revisit this record before real personal data, hosted inference, model changes, persistent storage, browser-side caching, remote access, or new logging/telemetry is introduced. Recheck Ollama's current cloud, keep-alive, logging, cache, and model-storage behavior when the runtime version changes.

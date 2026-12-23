@@ -63,6 +63,8 @@ This record closes Phase 5 task items P05-01 through P05-18 and the governance s
 
 The subsequent elevated script created two enabled firewall rules scoped to the API and Ollama executable paths. Its Python probe nevertheless opened TCP to `1.1.1.1:443`, proving the rules were ineffective. The script stopped before local inference and removed both rules. Wi-Fi stayed connected. Diagnose the effective firewall profile or policy before another isolation attempt.
 
+A follow-up used a narrower rule for the API Python executable, remote address `1.1.1.1`, TCP, and remote port 443. PowerShell displayed the enabled outbound Block rule with the expected filters, but the Python connection still succeeded. The script removed the temporary rule (`TARGETED_RULES_REMAINING=0`). No local inference request ran during this check, and Wi-Fi remained connected. The read-only next diagnostic is to inspect Windows Filtering Platform filters for the exact Python and Ollama application paths. Offline behavior remains unverified.
+
 **Phase 5 exit and real personal-content use remain NO-GO.** Keep testing synthetic and stay in Phase 5 until a valid offline test and host/runtime diagnostics are complete. Live API cancellation and recovery against Ollama are evidenced, while immediate model-computation stop remains unknown. This does not change task-row completion counts and does not authorize Phase 6 work.
 
 ## Remaining release gates
