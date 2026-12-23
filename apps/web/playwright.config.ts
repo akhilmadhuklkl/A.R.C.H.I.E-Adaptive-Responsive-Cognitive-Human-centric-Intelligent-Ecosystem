@@ -27,8 +27,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command:
-      '"C:/Users/User/AppData/Roaming/fnm/node-versions/v26.15.1/installation/node.exe" node_modules/next/dist/bin/next dev --hostname 127.0.0.1 --port 3100',
+    command: `"${process.execPath}" node_modules/next/dist/bin/next dev --hostname 127.0.0.1 --port 3100`,
     url: "http://127.0.0.1:3100",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
