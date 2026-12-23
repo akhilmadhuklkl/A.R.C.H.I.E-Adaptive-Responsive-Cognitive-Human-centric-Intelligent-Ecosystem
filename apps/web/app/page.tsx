@@ -41,6 +41,13 @@ export default function Home() {
   const [activePage, setActivePage] = useState<
     "conversation" | "settings" | "integrations" | "automation"
   >("conversation");
+  const [sessionToken, setSessionToken] = useState<string | null>(null);
+  const [conversationGeneration, setConversationGeneration] = useState(0);
+
+  function handleSessionEnded() {
+    setSessionToken(null);
+    setConversationGeneration((generation) => generation + 1);
+  }
 
   return (
     <main className="app-frame">
@@ -211,7 +218,11 @@ export default function Home() {
                 </div>
               </section>
 
-              <ConversationPanel />
+              <ConversationPanel
+                key={conversationGeneration}
+                onSessionToken={setSessionToken}
+                sessionToken={sessionToken}
+              />
 
               <section aria-labelledby="capabilities-title" className="capabilities-section">
                 <div className="section-heading">
@@ -246,7 +257,11 @@ export default function Home() {
               </footer>
             </section>
             <section aria-label="Settings and privacy" hidden={activePage !== "settings"}>
-              <SettingsPanel onBack={() => setActivePage("conversation")} />
+              <SettingsPanel
+                onBack={() => setActivePage("conversation")}
+                onSessionEnded={handleSessionEnded}
+                sessionToken={sessionToken}
+              />
               <footer className="content-footer">
                 <span>Local first, with you in control.</span>
                 <span className="footer-version">

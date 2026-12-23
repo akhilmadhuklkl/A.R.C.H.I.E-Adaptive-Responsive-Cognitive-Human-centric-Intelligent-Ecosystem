@@ -7,6 +7,7 @@ type ChatMessage = { id: string; role: "user" | "assistant"; content: string };
 type ActiveConversation = {
   id: string;
   apiId: string | null;
+  contextExpired: boolean;
   title: string;
   messages: ChatMessage[];
 };
@@ -35,15 +36,20 @@ async function readError(response: Response): Promise<string> {
   }
 }
 
-export default function ConversationPanel() {
+export default function ConversationPanel({
+  sessionToken,
+  onSessionToken,
+}: {
+  sessionToken: string | null;
+  onSessionToken: (token: string | null) => void;
+}) {
   const [apiReady, setApiReady] = useState<boolean | null>(null);
   const [inferenceState, setInferenceState] = useState<string | null>(null);
   const [conversations, setConversations] = useState<ActiveConversation[]>([
-    { id: "initial", apiId: null, title: "New conversation", messages: [] },
+    { id: "initial", apiId: null, contextExpired: false, title: "New conversation", messages: [] },
   ]);
   const [activeConversationId, setActiveConversationId] = useState("initial");
   const [draft, setDraft] = useState("");
-  const [sessionToken, setSessionToken] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
@@ -112,7 +118,7 @@ export default function ConversationPanel() {
     });
     if (!response.ok) throw new Error(await readError(response));
     const created = (await response.json()) as SessionResult;
-    setSessionToken(created.bearer_token);
+    onSessionToken(created.bearer_token);
     return created.bearer_token;
   }
 
@@ -137,7 +143,7 @@ export default function ConversationPanel() {
   async function sendMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const prompt = draft.trim();
-    if (!prompt || busy) return;
+    if (!prompt || busy || activeConversation.contextExpired) return;
     setDraft("");
     setError("");
     setNotice("");
@@ -199,8 +205,10 @@ export default function ConversationPanel() {
           : "The local assistant could not complete that request.";
       setError(message);
       if (message.toLowerCase().includes("session") || message.includes("401")) {
-        setSessionToken(null);
-        setConversations((items) => items.map((item) => ({ ...item, apiId: null })));
+        onSessionToken(null);
+        setConversations((items) =>
+          items.map((item) => ({ ...item, apiId: null, contextExpired: true })),
+        );
       }
     } finally {
       setBusy(false);
@@ -221,18 +229,30 @@ export default function ConversationPanel() {
         );
         if (!response.ok && response.status !== 404) throw new Error(await readError(response));
       } catch (cause) {
-        setError(
+        const message =
           cause instanceof Error
             ? cause.message
-            : "The conversation could not be reset on the local API.",
-        );
+            : "The conversation could not be reset on the local API.";
+        setError(message);
+        if (message.toLowerCase().includes("session") || message.includes("401")) {
+          onSessionToken(null);
+          setConversations((items) =>
+            items.map((item) => ({ ...item, apiId: null, contextExpired: true })),
+          );
+        }
         return;
       }
     }
     setConversations((items) =>
       items.map((item) =>
         item.id === activeConversation.id
-          ? { ...item, apiId: null, title: "New conversation", messages: [] }
+          ? {
+              ...item,
+              apiId: null,
+              contextExpired: false,
+              title: "New conversation",
+              messages: [],
+            }
           : item,
       ),
     );
@@ -241,7 +261,13 @@ export default function ConversationPanel() {
 
   function startConversation() {
     if (busy) return;
-    const next = { id: crypto.randomUUID(), apiId: null, title: "New conversation", messages: [] };
+    const next = {
+      id: crypto.randomUUID(),
+      apiId: null,
+      contextExpired: false,
+      title: "New conversation",
+      messages: [],
+    };
     setConversations((items) => [...items, next]);
     setActiveConversationId(next.id);
     setError("");
@@ -287,6 +313,14 @@ export default function ConversationPanel() {
           <p>
             The API is responding, but local inference is not configured yet. Prompts will stay here
             until the local model route is enabled.
+          </p>
+        </div>
+      )}
+      {activeConversation.contextExpired && (
+        <div className="setup-notice" role="alert">
+          <p>
+            The local session expired. Start a new conversation to continue. Earlier server context
+            is no longer available.
           </p>
         </div>
       )}
@@ -423,7 +457,11 @@ export default function ConversationPanel() {
             <button
               className="send-button"
               disabled={
-                busy || !draft.trim() || apiReady !== true || inferenceState === "not_configured"
+                busy ||
+                activeConversation.contextExpired ||
+                !draft.trim() ||
+                apiReady !== true ||
+                inferenceState === "not_configured"
               }
               type="submit"
             >

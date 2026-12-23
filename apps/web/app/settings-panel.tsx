@@ -13,9 +13,20 @@ const apiBase = (
   process.env.NEXT_PUBLIC_ARCHIE_API_BASE_URL ?? "http://127.0.0.1:8000/api/v1"
 ).replace(/\/$/, "");
 
-export default function SettingsPanel({ onBack }: { onBack: () => void }) {
+export default function SettingsPanel({
+  onBack,
+  onSessionEnded,
+  sessionToken,
+}: {
+  onBack: () => void;
+  onSessionEnded: () => void;
+  sessionToken: string | null;
+}) {
   const [readiness, setReadiness] = useState<Readiness | null>(null);
   const [checking, setChecking] = useState(true);
+  const [endingSession, setEndingSession] = useState(false);
+  const [sessionMessage, setSessionMessage] = useState("");
+  const [sessionError, setSessionError] = useState("");
 
   const checkStatus = useCallback(async () => {
     setChecking(true);
@@ -29,6 +40,49 @@ export default function SettingsPanel({ onBack }: { onBack: () => void }) {
       setChecking(false);
     }
   }, []);
+
+  async function endSession() {
+    setSessionMessage("");
+    setSessionError("");
+    if (!sessionToken) {
+      setSessionMessage("There is no active browser session to end.");
+      return;
+    }
+    setEndingSession(true);
+    try {
+      const response = await fetch(`${apiBase}/sessions/current`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${sessionToken}` },
+      });
+      if (response.status === 401) {
+        onSessionEnded();
+        setSessionMessage(
+          "The session had already expired or been revoked. Its local context was cleared.",
+        );
+        return;
+      }
+      if (!response.ok) {
+        let message = "The local session could not be ended.";
+        try {
+          const body = (await response.json()) as { error?: { message?: string } };
+          message = body.error?.message ?? message;
+        } catch {
+          // Keep the fixed, safe message when the server does not return its error envelope.
+        }
+        throw new Error(message);
+      }
+      onSessionEnded();
+      setSessionMessage(
+        "The local session ended, and its active conversation context was cleared.",
+      );
+    } catch (cause) {
+      setSessionError(
+        cause instanceof Error ? cause.message : "The local session could not be ended.",
+      );
+    } finally {
+      setEndingSession(false);
+    }
+  }
 
   useEffect(() => {
     let active = true;
@@ -147,6 +201,32 @@ export default function SettingsPanel({ onBack }: { onBack: () => void }) {
           </button>
           <span>Reset clears the selected active conversation through the local API.</span>
         </div>
+        <div className="settings-session-actions">
+          <div>
+            <strong>
+              {sessionToken ? "A temporary browser session is active" : "No active browser session"}
+            </strong>
+            <span>The bearer token stays in page memory and is never shown here.</span>
+          </div>
+          <button
+            className="quiet-button"
+            disabled={endingSession || !sessionToken}
+            onClick={() => void endSession()}
+            type="button"
+          >
+            {endingSession ? "Ending session…" : "End local session"}
+          </button>
+        </div>
+        {sessionError && (
+          <p className="conversation-error" role="alert">
+            {sessionError}
+          </p>
+        )}
+        {sessionMessage && (
+          <p className="conversation-notice" role="status">
+            {sessionMessage}
+          </p>
+        )}
       </section>
     </section>
   );
