@@ -101,7 +101,7 @@ def test_ollama_service_sends_one_bounded_local_non_streaming_request(
         ],
         "stream": False,
         "think": False,
-        "options": {"num_predict": 512},
+        "options": {"num_ctx": 4096, "num_predict": 512},
     }
 
 

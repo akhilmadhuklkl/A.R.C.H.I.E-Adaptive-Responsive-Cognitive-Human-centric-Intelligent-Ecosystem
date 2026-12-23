@@ -41,7 +41,7 @@ class ApiSettings(BaseSettings):
     ollama_base_url: str = "http://127.0.0.1:11434"
     ollama_model: str = "qwen3:0.6b"
     inference_timeout_seconds: float = Field(default=60, ge=1, le=300)
-    inference_max_output_tokens: int = Field(default=512, ge=1, le=4096)
+    inference_max_output_tokens: int = Field(default=512, ge=1, le=512)
     database_url: str = "sqlite+aiosqlite:///./data/local/archie.db"
     rate_limit_requests: int = Field(default=120, ge=1, le=10000)
     rate_limit_window_seconds: int = Field(default=60, ge=1, le=3600)

@@ -5,15 +5,25 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from threading import RLock
 
+from archie_api.prompts import SYSTEM_PROMPT
 from archie_api.schemas.conversations import ConversationContextMessage
 
 CONVERSATION_IDLE_TIMEOUT = timedelta(minutes=30)
-MAX_CONTEXT_CHARACTERS = 16_384
+MODEL_CONTEXT_WINDOW_TOKENS = 4_096
+MAX_GENERATION_TOKENS = 512
+CONTEXT_SAFETY_RESERVE_TOKENS = 512
+MAX_CONTEXT_UTF8_BYTES = (
+    MODEL_CONTEXT_WINDOW_TOKENS - MAX_GENERATION_TOKENS - CONTEXT_SAFETY_RESERVE_TOKENS
+)
 MAX_STORED_TURNS = 12
 
 
 class ConversationBusyError(Exception):
     """Raised when another response is being generated for this conversation."""
+
+
+class ContextBudgetExceededError(Exception):
+    """Raised when the current prompt cannot fit the conservative input budget."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -108,13 +118,25 @@ class InMemoryConversationStore:
             conversation.in_flight_token = token
 
             prior_turns = list(conversation.turns)
-            total_characters = len(prompt) + sum(
-                len(turn.prompt) + len(turn.response) for turn in prior_turns
+            system_and_format_reserve = len(SYSTEM_PROMPT.encode("utf-8")) + 256
+            prompt_bytes = len(prompt.encode("utf-8"))
+            if prompt_bytes + system_and_format_reserve > MAX_CONTEXT_UTF8_BYTES:
+                conversation.in_flight_token = None
+                raise ContextBudgetExceededError
+            total_bytes = (
+                prompt_bytes
+                + system_and_format_reserve
+                + sum(
+                    len(turn.prompt.encode("utf-8")) + len(turn.response.encode("utf-8")) + 128
+                    for turn in prior_turns
+                )
             )
             truncated = conversation.context_truncated
-            while prior_turns and total_characters > MAX_CONTEXT_CHARACTERS:
+            while prior_turns and total_bytes > MAX_CONTEXT_UTF8_BYTES:
                 oldest = prior_turns.pop(0)
-                total_characters -= len(oldest.prompt) + len(oldest.response)
+                total_bytes -= (
+                    len(oldest.prompt.encode("utf-8")) + len(oldest.response.encode("utf-8")) + 128
+                )
                 truncated = True
 
             context = tuple(

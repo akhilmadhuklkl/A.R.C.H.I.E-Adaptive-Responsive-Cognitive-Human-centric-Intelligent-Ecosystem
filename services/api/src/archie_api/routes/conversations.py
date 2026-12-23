@@ -5,7 +5,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 
 from archie_api.authorization import AuthorizedSession, require_local_session
-from archie_api.conversations import ConversationBusyError
+from archie_api.conversations import ContextBudgetExceededError, ConversationBusyError
 from archie_api.schemas.conversations import (
     ConversationCreatedResponse,
     ConversationResetResponse,
@@ -63,6 +63,11 @@ def create_conversation_response(
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
             detail="A response is already being generated for this conversation.",
+        ) from exc
+    except ContextBudgetExceededError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_413_CONTENT_TOO_LARGE,
+            detail="The prompt exceeds the configured local context budget.",
         ) from exc
     if snapshot is None:
         raise HTTPException(

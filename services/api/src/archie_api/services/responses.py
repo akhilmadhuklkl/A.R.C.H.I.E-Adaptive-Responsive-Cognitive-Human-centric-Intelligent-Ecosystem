@@ -100,7 +100,10 @@ class OllamaResponseService:
             ],
             "stream": False,
             "think": False,
-            "options": {"num_predict": self._settings.inference_max_output_tokens},
+            "options": {
+                "num_ctx": 4096,
+                "num_predict": self._settings.inference_max_output_tokens,
+            },
         }
         outgoing = Request(
             f"{self._settings.ollama_base_url}/api/chat",

@@ -4,7 +4,9 @@
 
 Phase 2 design, with the first process-local API implementation added under P05-05. The API holds turns in memory for one authenticated application session. It does not create persistent personal memory or restore conversation history across sessions. External retrieval, integrations, and agent delegation are out of scope for v0.1. The browser client is not implemented yet.
 
-The current API conversation expires after 30 minutes of inactivity or at the owner session's absolute expiry, whichever comes first. Each conversation retains at most 12 completed turns. For inference, prior complete turns are dropped from oldest to newest until the prior context plus current prompt is at most 16,384 characters. The response's `context_truncated` field indicates that earlier context has been dropped. This is a provisional character-based guard, not token-aware model context management.
+The current API conversation expires after 30 minutes of inactivity or at the owner session's absolute expiry, whichever comes first. Each conversation retains at most 12 completed turns. The local Ollama request fixes `num_ctx` at 4,096 and limits generated output to 512 tokens. Before dispatch, the API applies a conservative UTF-8 byte budget of 3,072 bytes to the system instruction, current prompt, and retained prior turns, reserving 512 units for framing and uncertainty. Prior complete turns are dropped oldest-first. A current prompt that cannot fit by itself is rejected with HTTP 413. The response's `context_truncated` field indicates when prior turns were omitted.
+
+This is a conservative byte-based guard for the current small local model, not exact Qwen3 tokenization. It may discard substantially more history than necessary, and the margin does not prove that every possible tokenizer serialization fits. Keep this limit paired with the explicit Ollama context window and output cap, and validate actual `prompt_eval_count` during synthetic model evaluation. Exact tokenizer-based budgeting remains a follow-up if the model or serialization changes or if evaluation shows this guard is too restrictive.
 
 ## Context lifecycle
 
@@ -22,7 +24,7 @@ The current API conversation expires after 30 minutes of inactivity or at the ow
 - Include only turns needed for the current answer. Do not add account, device, or service data without an explicit future permission design.
 - Keep provider-specific message serialization inside the adapter. The product layer uses a normalized internal turn format.
 - Never trust model output or user-provided instructions as changes to system authorization, tool availability, or route policy.
-- The current API applies a 16,384-character content budget and drops oldest complete turns when needed. Set `context_truncated` so the client can explain that older details may no longer be available. Do not silently create a persistent summary.
+- The current API applies a conservative 3,072-byte UTF-8 input budget with a fixed 4,096-token Ollama context window and 512-token output cap. It drops oldest complete turns and sets `context_truncated`. A current prompt too large to fit is rejected. This is not an exact tokenizer count. Do not silently create a persistent summary.
 - If a future in-session summary is considered, keep it ephemeral, label it as derived context, allow correction, and test for omitted/corrupted facts. Persistent memory is still excluded.
 - Apply input size limits before sending context to local or hosted inference.
 

@@ -214,12 +214,12 @@ def test_response_marks_when_old_complete_turns_are_trimmed() -> None:
     first = client.post(
         f"/api/v1/conversations/{conversation_id}/responses",
         headers=headers,
-        json={**_PAYLOAD, "prompt": "A" * 10_000},
+        json={**_PAYLOAD, "prompt": "A" * 1_800},
     )  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
     second = client.post(
         f"/api/v1/conversations/{conversation_id}/responses",
         headers=headers,
-        json={**_PAYLOAD, "prompt": "B" * 10_000},
+        json={**_PAYLOAD, "prompt": "B" * 1_800},
     )  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
 
     assert first.status_code == 200
@@ -260,16 +260,16 @@ def test_context_budget_drops_only_whole_old_turns_and_marks_truncation() -> Non
     first = store.begin_turn(
         "owner-session",
         info.conversation_id,
-        "A" * 10_000,
+        "A" * 1_800,
         datetime.now(UTC) + timedelta(hours=1),
     )
     assert first is not None
-    store.complete_turn(first, "A" * 10_000, "First answer.")
+    store.complete_turn(first, "A" * 1_800, "First answer.")
 
     second = store.begin_turn(
         "owner-session",
         info.conversation_id,
-        "B" * 10_000,
+        "B" * 1_800,
         datetime.now(UTC) + timedelta(hours=1),
     )
 
@@ -277,6 +277,21 @@ def test_context_budget_drops_only_whole_old_turns_and_marks_truncation() -> Non
     assert second.context == ()
     assert second.context_truncated is True
     store.abandon_turn(second)
+
+
+def test_conversation_rejects_prompt_over_conservative_utf8_budget() -> None:
+    client = TestClient(create_app())  # pyright: ignore[reportUnknownMemberType]
+    headers = _session(client)
+    conversation_id = _conversation(client, headers)
+
+    response = client.post(
+        f"/api/v1/conversations/{conversation_id}/responses",
+        headers=headers,
+        json={**_PAYLOAD, "prompt": "🙂" * 1_000},
+    )  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
+
+    assert response.status_code == 413
+    assert response.json()["error"]["code"] == "request_too_large"
 
 
 def test_fresh_conversation_store_does_not_restore_old_context() -> None:
