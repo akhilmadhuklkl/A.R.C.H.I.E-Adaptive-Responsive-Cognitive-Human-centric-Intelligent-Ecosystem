@@ -45,7 +45,7 @@ A.R.C.H.I.E. Web App
 
 - The A.R.C.H.I.E. identity and current service status remain visible across the app.
 - Conversation is the default destination.
-- Settings and privacy, plus Help, are reachable by keyboard and pointer.
+- Conversation, settings/privacy, integrations, and automation are reachable by keyboard and pointer. Help remains visibly deferred.
 - Loading, response, and error status appears in the conversation area. Tool availability is explicit, and no action is implied while tools are disabled.
 - Conversation switching uses a page-memory list only. It does not create a stored conversation archive.
 
@@ -60,8 +60,8 @@ Do not add clickable destinations for WhatsApp, Instagram, X, Spotify, Strava, Z
 ## Accessibility and responsive direction
 
 - Use a clear heading structure and visible focus for all navigation and actions.
-- Provide accessible names for icon controls and text labels for service states.
+- Give navigation buttons accessible names when their text labels collapse at narrow widths, and keep service states as readable text.
 - Announce response progress, failure, completion, and cancellation to assistive technology.
-- At narrow widths, collapse the navigation into an accessible menu while preserving a direct path to the conversation and settings.
+- At narrow widths, collapse navigation labels visually while preserving accessible button names and direct access to the conversation and settings.
 
 The responsive shell, initial conversation interface, assistant activity indicator, explicit disabled-tool status, page-session conversation controls, settings/privacy view, general integration status screen, and automation status screen are implemented under P12-04 through P12-10. Cancellation behavior remains coupled to P05-08 runtime verification. Provider-specific connections remain deferred until their workflows and permissions are reviewed.

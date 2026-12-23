@@ -79,6 +79,7 @@ export default function Home() {
           </button>
           <button
             aria-current={activePage === "settings" ? "page" : undefined}
+            aria-label="Settings and privacy"
             className={`nav-item ${activePage === "settings" ? "nav-item-active" : ""}`}
             onClick={() => setActivePage("settings")}
             type="button"
@@ -93,6 +94,7 @@ export default function Home() {
           </button>
           <button
             aria-current={activePage === "integrations" ? "page" : undefined}
+            aria-label="Integrations"
             className={`nav-item ${activePage === "integrations" ? "nav-item-active" : ""}`}
             onClick={() => setActivePage("integrations")}
             type="button"
@@ -107,6 +109,7 @@ export default function Home() {
           </button>
           <button
             aria-current={activePage === "automation" ? "page" : undefined}
+            aria-label="Automation"
             className={`nav-item ${activePage === "automation" ? "nav-item-active" : ""}`}
             onClick={() => setActivePage("automation")}
             type="button"
