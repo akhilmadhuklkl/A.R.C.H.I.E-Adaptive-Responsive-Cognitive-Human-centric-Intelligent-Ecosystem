@@ -69,6 +69,8 @@ The read-only WFP query completed for both executable paths after the temporary 
 
 The user confirmed the elevated PowerShell account SID ends in `1001`; the Codex-owned filters in the snapshot are scoped to a SID ending in `1003`, so those entries do not account for the probe result. The next diagnostic captures matching WFP filters while the temporary Python rule is active, runs the same synthetic egress probe, and removes the rule in a `finally` block. No inference request is included.
 
+The live diagnostic then captured the temporary rule in WFP as an enabled `FWP_ACTION_BLOCK` at `FWPM_LAYER_ALE_AUTH_CONNECT_V4`, with exact conditions for the API Python executable, `1.1.1.1`, TCP, and port 443. Despite that matching live filter, the fresh Python connection succeeded. Cleanup reported zero temporary rules remaining. No local inference ran. The cause remains unresolved; inspect Windows Security WFP connection audit events for this Python-to-`1.1.1.1:443` attempt to determine whether Windows recorded it as allowed or blocked and which filter runtime ID was applied.
+
 **Phase 5 exit and real personal-content use remain NO-GO.** Keep testing synthetic and stay in Phase 5 until a valid offline test and host/runtime diagnostics are complete. Live API cancellation and recovery against Ollama are evidenced, while immediate model-computation stop remains unknown. This does not change task-row completion counts and does not authorize Phase 6 work.
 
 ## Remaining release gates

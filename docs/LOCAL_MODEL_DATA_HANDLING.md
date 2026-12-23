@@ -47,6 +47,8 @@ The read-only inventory later returned 142 filters for each executable query aft
 
 The elevated test shell SID ends in `1001`, while the Codex-owned filters shown in the inventory target SID suffix `1003`. They therefore do not explain the egress result. The next diagnostic will capture the targeted WFP filters while the temporary rule is active. Offline operation remains unverified.
 
+That live capture confirmed the exact application/address/protocol/port block filter was present at outbound connect authorization, yet Python still reached the external endpoint. The test removed the temporary rule and did not run local inference. The Windows Security WFP connection audit record is needed to determine the action/filter runtime ID seen for the probe. Offline operation remains unverified.
+
 ## Review triggers
 
 Revisit this record before real personal data, hosted inference, model changes, persistent storage, browser-side caching, remote access, or new logging/telemetry is introduced. Recheck Ollama's current cloud, keep-alive, logging, cache, and model-storage behavior when the runtime version changes.

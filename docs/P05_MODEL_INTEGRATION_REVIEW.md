@@ -65,6 +65,8 @@ That inventory completed after cleanup and returned 142 filters for each executa
 
 The elevated test shell was confirmed as SID suffix `1001`, whereas the Codex-owned filters use SID suffix `1003`; those filters do not apply to the elevated shell. The failed egress block remains unexplained. The next diagnostic captures the matching WFP state while the targeted rule is active, then removes that rule. It does not run local inference.
 
+The live WFP capture showed a block filter with exact Python application ID, destination address, TCP protocol, and destination port conditions at the outbound connect authorization layer. The independent connection probe nevertheless succeeded. The temporary rule was removed and no inference request was attempted. Query the corresponding Windows Security WFP connection audit events from the elevated account to establish the recorded action and filter runtime ID.
+
 The release decision remains **NO-GO for real personal-content use and Phase 5 exit** until a valid offline local-inference check and remaining host/runtime diagnostics are complete. API cancellation and follow-up recovery are evidenced. Immediate Ollama computation stop remains unknown. Continue synthetic-only work within Phase 5.
 
 ## Status
