@@ -15,7 +15,7 @@ The limits cap orchestration work within one accepted top-level request. They do
 | Tool calls per specialist task         |                      3 total | Count each adapter invocation before dispatch, including denied attempts, retries, and calls with uncertain outcomes.                           |
 | Tool calls per top-level request       |                      6 total | Count all adapter invocations across the request, using one coordinator-owned counter.                                                          |
 
-These small caps are a starting design choice. Synthetic evaluation in P06-16 should check whether representative tasks can finish within them. Changes should be based on measured need, resource use, failure behavior, and the applicable privacy and security reviews. Raising a cap must not bypass the other controls.
+These small caps are a starting design choice. P06-16 reviewed representative routing decisions but did not measure task completion or cap use because no multi-agent runtime exists. Changes should be based on measured need, resource use, failure behavior, and the applicable privacy and security reviews. Raising a cap must not bypass the other controls.
 
 ## Enforcement rules
 
@@ -36,7 +36,7 @@ If a task needs a second specialist to build on the first task’s result, the s
 
 ## Measurement and later review
 
-P06-15 and P06-16 should evaluate task completion, useful partial results, cap-hit frequency, latency, and resource use using synthetic cases. P06-08 separately defines timeouts and cancellation. `PHASE6_INTER_AGENT_MESSAGES.md` defines the message envelope, and `PHASE6_LOOP_PREVENTION.md` defines duplicate and cycle checks. `PHASE6_AGENT_PERMISSION_BOUNDARIES.md` defines per-agent capability boundaries. P06-12 defines consequential-action approval. These limits remain provisional until implementation tests exercise budget reservation, concurrent requests, retries, denied calls, and unknown outcomes.
+P06-15 defines synthetic behavior scenarios, and P06-16 reviews representative routing design. Neither measures runtime task completion, useful partial-result rates, cap-hit frequency, latency, or resource use. Those measurements remain future implementation work. P06-08 separately defines timeouts and cancellation. `PHASE6_INTER_AGENT_MESSAGES.md` defines the message envelope, and `PHASE6_LOOP_PREVENTION.md` defines duplicate and cycle checks. `PHASE6_AGENT_PERMISSION_BOUNDARIES.md` defines per-agent capability boundaries. P06-12 defines consequential-action approval. These limits remain provisional until implementation tests exercise budget reservation, concurrent requests, retries, denied calls, and unknown outcomes.
 
 ## Acceptance evidence
 

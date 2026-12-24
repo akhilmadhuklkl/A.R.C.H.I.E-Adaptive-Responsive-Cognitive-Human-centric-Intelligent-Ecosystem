@@ -61,7 +61,7 @@ The routing decision has one of these outcomes:
 - `clarify`: missing intent or a material ambiguity needs the user’s answer.
 - `blocked`: no permitted route or prerequisite is available.
 
-These are design outcomes, not implemented API status codes. A failed or unavailable specialist does not silently trigger another data route. Recovery and retry behavior are assigned to P06-17.
+These are design outcomes, not implemented API status codes. A failed or unavailable specialist does not silently trigger another data route. Recovery and retry behavior are defined in `PHASE6_FAILURE_RECOVERY.md` under P06-17.
 
 ## Acceptance evidence
 
