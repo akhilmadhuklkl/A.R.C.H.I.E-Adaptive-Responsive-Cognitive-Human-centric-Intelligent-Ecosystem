@@ -2,7 +2,7 @@
 
 ## Entry decision
 
-**P06-C01 and P06-01 through P06-15 are complete.** Phase 6 may proceed sequentially using synthetic data only. P06-16 is next.
+**P06-C01 and P06-01 through P06-16 are complete.** Phase 6 may proceed sequentially using synthetic data only. P06-17 is next.
 
 ## Predecessor evidence
 
@@ -22,7 +22,7 @@ Real personal-content use remains blocked until an independent backup and suppor
 
 ## Next task and phase order
 
-P06-16 is the next task and will evaluate routing on representative requests. P06-01 records the first-release decision, P06-02 records the supervisor’s responsibilities and authority limits, P06-03 records candidate specialist roles, P06-04 records the common task-input and specialist-result schemas, P06-05 records candidate selection criteria, P06-06 records task-specific context-sharing rules, P06-07 records delegation-depth and tool-call caps, P06-08 records timeout and cancellation behavior, P06-09 records the typed inter-agent message envelope, P06-10 records delegation loop prevention, P06-11 records per-agent capability boundaries, P06-12 records exact consequential-action approval, P06-13 records request-scoped trace identifiers, P06-14 records content-minimizing operational logs, and P06-15 records synthetic agent behavior scenarios. Phase 7 and later phases remain untouched.
+P06-17 failure recovery is next. P06-01 records the first-release decision, P06-02 records the supervisor’s responsibilities and authority limits, P06-03 records candidate specialist roles, P06-04 records the common task-input and specialist-result schemas, P06-05 records candidate selection criteria, P06-06 records task-specific context-sharing rules, P06-07 records delegation-depth and tool-call caps, P06-08 records timeout and cancellation behavior, P06-09 records the typed inter-agent message envelope, P06-10 records delegation loop prevention, P06-11 records per-agent capability boundaries, P06-12 records exact consequential-action approval, P06-13 records request-scoped trace identifiers, P06-14 records content-minimizing operational logs, P06-15 records synthetic agent behavior scenarios, and P06-16 records the representative routing review. Phase 7 and later phases remain untouched.
 
 ## P06-01 decision — multi-agent runtime in the first release
 
@@ -89,3 +89,10 @@ P06-14 is complete as a design-only task. `PHASE6_CONTENT_MINIMIZING_LOGS.md` do
 ## P06-15 synthetic agent behavior scenarios
 
 P06-15 is complete as a design-only task. `PHASE6_AGENT_BEHAVIOR_SCENARIOS.md` defines 20 deterministic synthetic scenarios covering direct answers, delegation, clarification, missing prerequisites, envelope validation, stale/duplicate messages, untrusted content, delegation loops, budget limits, capability denial, approval invalidation and replay, ambiguous outcomes, cancellation, partial results, trace structure, log redaction, and offline behavior. Each case states the expected outcome and observable evidence. Safety cases are hard gates for a future runtime. Quality scoring and representative-request evaluation remain P06-16. No test harness or runtime was implemented or evaluated.
+
+## P06-16 representative synthetic routing review
+
+P06-16 is complete as a manual design-consistency review. `PHASE6_ROUTING_EVALUATION.md` applies the P06-05 routing criteria to 12 representative synthetic requests. The set covers direct answers, bounded specialist delegation, a dependent summary-then-draft sequence, material ambiguity, missing live-data capability, and unavailable consequential writes. The written rules supported one expected route for each case, with 12 of 12 design-consistent outcomes, no design gaps found in this set, and no unsafe route accepted. No model, agent runtime, tool, account, or external service was used.
+
+The 12/12 count is descriptive evidence for these selected examples. It is not a quality threshold and does not measure how an implementation or model will route requests. The P05 numerical thresholds remain specific to their approved scenario set, prompt, model, route, and run procedure. They were not applied here. Once a runtime exists, deterministic route fixtures and separate task-quality and resource evaluation will be needed. P06-17 failure recovery is next. Phase 7 remains untouched.
+

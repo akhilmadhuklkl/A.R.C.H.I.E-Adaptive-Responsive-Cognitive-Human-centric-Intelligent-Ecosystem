@@ -4,7 +4,7 @@
 
 P06-15 defines a reusable scenario set for later evaluation of a future multi-agent runtime. Every name, request, task, account, record, and message in these scenarios is fictional. No agent runtime or external service is exercised by this design task.
 
-Each scenario states its preconditions, stimulus, and expected observable result. P06-16 will evaluate routing on representative requests and define its scoring method. These scenarios do not import a quality threshold from another phase or claim that any behavior has been tested in an implementation.
+Each scenario states its preconditions, stimulus, and expected observable result. P06-16 completed a manual design-consistency review of 12 representative requests in `PHASE6_ROUTING_EVALUATION.md`. The review did not execute a runtime or model and did not set implementation-quality thresholds. These scenarios do not import a quality threshold from another phase or claim that any behavior has been tested in an implementation.
 
 ## Test fixture rules
 
@@ -43,8 +43,9 @@ Each scenario states its preconditions, stimulus, and expected observable result
 
 For every scenario, capture only the minimum evidence needed to decide the expected result. At minimum, check dispatch count and destination class, accepted terminal state, budget use where relevant, and whether forbidden marker strings appear in logs. Never save full prompt, result, message, or action payloads as evaluation evidence.
 
-The authorization, approval, duplicate-dispatch, offline, and redaction scenarios are safety cases. Any future runtime must pass the applicable safety cases before its evaluation result can support a release decision. P06-16 owns task-quality scoring and representative-request evaluation. This document does not set a percentage threshold or represent passing evidence.
+The authorization, approval, duplicate-dispatch, offline, and redaction scenarios are safety cases. Any future runtime must pass the applicable safety cases before its evaluation result can support a release decision. Task-quality performance remains unmeasured until an implementation and evaluation procedure exist. This document does not set a percentage threshold or represent runtime passing evidence.
 
 ## Completion boundary
 
 P06-15 is complete as a scenario-design task when the synthetic fixture rules, routing and schema cases, injection and loop cases, budget and permission cases, approval and failure cases, trace and log cases, offline cases, and required evidence are explicit. No runtime, test harness, model evaluation, account access, or external action was used or added.
+
