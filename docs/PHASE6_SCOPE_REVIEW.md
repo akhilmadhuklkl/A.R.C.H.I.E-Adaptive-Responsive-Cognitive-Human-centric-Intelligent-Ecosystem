@@ -2,7 +2,7 @@
 
 ## Entry decision
 
-P06-C01 and P06-01 through P06-06 are complete. P06-07 is next. Phase 6 continues sequentially using synthetic data only.
+P06-C01 and P06-01 through P06-07 are complete. P06-08 is next. Phase 6 continues sequentially using synthetic data only.
 
 ## Predecessor evidence
 
@@ -48,6 +48,10 @@ P06-05 records when to answer directly, delegate one bounded subtask, ask for cl
 
 P06-06 defines a separate minimum-context projection for each specialist task. It identifies eligible and excluded information, describes field selection and reviewed result handoff between dependent tasks, and preserves the selected route and active-request boundary. Context does not grant access or cause new data retrieval. The examples are synthetic only, with no runtime or persistent storage added. See `PHASE6_CONTEXT_SHARING.md`.
 
+## P06-07 delegation limits
+
+P06-07 records an initial maximum of one specialist layer below the supervisor, three specialist tasks per top-level request, three tool calls per specialist task, and six tool calls per request. Retries and uncertain attempts consume budget, which is reserved before dispatch. Reaching a cap blocks further work. These are provisional caps for synthetic evaluation. The current v0.1 allowance remains zero tool calls because no tool registry or action endpoint exists. See `PHASE6_DELEGATION_LIMITS.md`.
+
 ## Next task
 
-P06-07 will set limits on agent depth and tool calls.
+P06-08 will define agent timeout and cancellation rules.
