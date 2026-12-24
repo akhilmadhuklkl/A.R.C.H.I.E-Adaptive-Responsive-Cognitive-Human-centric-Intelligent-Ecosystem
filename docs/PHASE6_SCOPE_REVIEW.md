@@ -2,7 +2,7 @@
 
 ## Entry decision
 
-P06-C01, P06-01, P06-02, and P06-03 are complete. P06-04 is next. Phase 6 continues sequentially using synthetic data only.
+P06-C01 and P06-01 through P06-04 are complete. P06-05 is next. Phase 6 continues sequentially using synthetic data only.
 
 ## Predecessor evidence
 
@@ -36,6 +36,10 @@ Work must use synthetic examples. No real personal content, connected service ac
 
 Real personal-content use remains blocked until an independent backup and supported at-rest protection are implemented and verified, including safe recovery-key handling. Product-wide online/offline parity remains unverified. Phase 6 progress cannot be used to imply that either gate has closed.
 
+## P06-04 schemas
+
+P06-04 records common task-input and specialist-result envelopes with role-specific payload extensions for the six core candidate roles. The schemas include task identifiers, goals, constraints, acceptance criteria, task-scoped context, existing capability references, task-level status, findings, evidence, confidence, artifacts, and limitations. Synthetic examples demonstrate draft-only behavior. Specialist output remains untrusted, and a specialist completion status does not prove top-level or external-action success. No runtime, integration, or permission was enabled. See `PHASE6_AGENT_IO_SCHEMAS.md`.
+
 ## Next task
 
-P06-04 will define agent input and output schemas.
+P06-05 will define when a candidate may be selected for a request.
