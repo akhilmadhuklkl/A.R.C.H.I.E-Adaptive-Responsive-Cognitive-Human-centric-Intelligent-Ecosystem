@@ -2,7 +2,7 @@
 
 ## Entry decision
 
-**P06-C01 and P06-01 through P06-12 are complete.** Phase 6 may proceed sequentially using synthetic data only. P06-13 is next.
+**P06-C01 and P06-01 through P06-13 are complete.** Phase 6 may proceed sequentially using synthetic data only. P06-14 is next.
 
 ## Predecessor evidence
 
@@ -22,7 +22,7 @@ Real personal-content use remains blocked until an independent backup and suppor
 
 ## Next task and phase order
 
-P06-13 is the next task and will define trace IDs across orchestration steps. P06-01 records the first-release decision, P06-02 records the supervisor’s responsibilities and authority limits, P06-03 records candidate specialist roles, P06-04 records the common task-input and specialist-result schemas, P06-05 records candidate selection criteria, P06-06 records task-specific context-sharing rules, P06-07 records delegation-depth and tool-call caps, P06-08 records timeout and cancellation behavior, P06-09 records the typed inter-agent message envelope, P06-10 records delegation loop prevention, P06-11 records per-agent capability boundaries, and P06-12 records exact consequential-action approval. Phase 7 and later phases remain untouched.
+P06-14 is the next task and will define content-minimizing operational logs. P06-01 records the first-release decision, P06-02 records the supervisor’s responsibilities and authority limits, P06-03 records candidate specialist roles, P06-04 records the common task-input and specialist-result schemas, P06-05 records candidate selection criteria, P06-06 records task-specific context-sharing rules, P06-07 records delegation-depth and tool-call caps, P06-08 records timeout and cancellation behavior, P06-09 records the typed inter-agent message envelope, P06-10 records delegation loop prevention, P06-11 records per-agent capability boundaries, P06-12 records exact consequential-action approval, and P06-13 records request-scoped trace identifiers. Phase 7 and later phases remain untouched.
 
 ## P06-01 decision — multi-agent runtime in the first release
 
@@ -77,3 +77,7 @@ P06-11 is complete as a design-only task. `PHASE6_AGENT_PERMISSION_BOUNDARIES.md
 ## P06-12 consequential-action owner approval
 
 P06-12 is complete as a design-only task. `PHASE6_CONSEQUENTIAL_ACTION_APPROVAL.md` requires a final owner-visible preview of the exact operation, target, material content/parameters, expected effects, cost or commitment, disclosure, and active route. Approval is explicit, bound server-side to the owner session, request/task, grant, operation, target, route, and material-parameter digest, and provisionally expires after five minutes. The trusted executor atomically consumes it and rechecks authorization immediately before dispatch; any material change or revocation invalidates it. Duplicate submissions cannot cause duplicate dispatch, and uncertain post-dispatch outcomes do not trigger blind retries. No implementation, account connection, or external action was added. P06-13 is next.
+
+## P06-13 trace identifiers across orchestration
+
+P06-13 is complete as a design-only task. `PHASE6_TRACE_IDENTIFIERS.md` defines trusted generation of a fresh opaque trace ID per accepted top-level request and unique span IDs for meaningful internal operations, with explicit parent links and cycle/foreign-parent rejection. Request, task, message, trace, and span identifiers remain distinct. Retries receive new span IDs; client and model output cannot set trace context. IDs contain random data only, remain internal by default, and are not forwarded to external services. Trace trees are request-scoped in memory; retention and log contents remain P06-14. No collector, storage, telemetry, or runtime was implemented. P06-14 is next.

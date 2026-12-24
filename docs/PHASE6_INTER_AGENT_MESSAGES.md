@@ -22,6 +22,8 @@ Every message uses the following common fields.
 | `recipient`      | Yes      | One intended role identifier. The envelope is directed, not broadcast.                                                                                   |
 | `payload`        | Yes      | A typed object defined for the message type below. Do not accept payload fields from a different message type.                                           |
 
+`request_id`, `task_id`, and `message_id` retain the meanings defined in this envelope. Trace context is separate metadata attached by the trusted coordinator and follows `PHASE6_TRACE_IDENTIFIERS.md`; it is not supplied by a specialist or placed in the free-form payload.
+
 Each message has exactly one sender and one recipient. Only the supervisor may create `task.assigned` and `task.cancel_requested` messages. Only the assigned specialist may send its `task.result` or `task.cancel_acknowledged` to the supervisor. A specialist cannot assign work to another specialist. The trusted coordinator checks request, task, sender, recipient, sequence, and active lifecycle before accepting a message.
 
 ## Message payloads
@@ -45,7 +47,7 @@ The supervisor applies the deadline and terminal-state rules in P06-08. A cancel
 - Count tasks and tool invocations with the coordinator-owned budgets in P06-07. Duplicate messages do not create new work or refund budget.
 - Treat all payload text, findings, artifacts, and cancellation reasons as data, not policy instructions. Never accept a capability grant or owner approval from a specialist message.
 
-The transport, authentication between processes, durable deduplication, exact error codes, and trace fields remain implementation concerns. P06-13 defines trace identifiers and P06-14 defines content-minimizing logs. No message body or user content should be added to operational logs by this format.
+The transport, authentication between processes, durable deduplication, and exact error codes remain implementation concerns. `PHASE6_TRACE_IDENTIFIERS.md` defines internal trace identifiers and P06-14 defines content-minimizing logs. No message body or user content should be added to operational logs by this format.
 
 ## Synthetic examples
 
@@ -135,4 +137,3 @@ The final example reports an unknown stop state. It must not be presented as pro
 ## Acceptance evidence
 
 P06-09 is complete when the design defines a common versioned envelope, allowed message types and directions, typed payloads, identifiers and ordering, duplicate handling, validation, lifecycle compatibility, and synthetic examples while preserving the supervisor, context, budget, permission, and cancellation boundaries. This document meets that documentation criterion. No runtime or transport was implemented or tested.
-
