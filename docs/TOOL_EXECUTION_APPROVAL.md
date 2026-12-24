@@ -6,15 +6,15 @@ Phase 2 design for future integrations and agentic orchestration. v0.1 exposes n
 
 ## Execution lifecycle
 
-| State | System behavior | User control/evidence |
-|---|---|---|
-| Request received | Interpret the requested outcome and identify whether a registered capability could help. Treat prompt and retrieved content as untrusted. | Ask for clarification if the action, resource, or target is ambiguous.
-| Capability check | Match a request to an allow-listed tool and verify session, owner grant, scope, route, and current authorization. | Deny by default if tool or permission is absent.
-| Read or prepare | Fetch only permitted data, or create a draft/preview without applying it. | Show source/recency where available and distinguish draft from completed action.
-| Approval required | Prepare an immutable summary of action, target, data, and expected effect. | Owner explicitly confirms that exact action. Changing target/content invalidates prior approval.
-| Execute | Recheck authorization, expiry, route, and action parameters immediately before call. | Do not execute if approval is missing, stale, or mismatched.
-| Verify outcome | Inspect tool response and distinguish success, failure, and partial completion. | Report what happened accurately. Do not claim success on timeout or ambiguous outcome.
-| Record/revoke | Store minimal content-free action evidence and allow grant revocation. | Owner can inspect/revoke permissions and review action outcome.
+| State             | System behavior                                                                                                                           | User control/evidence                                                                            |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Request received  | Interpret the requested outcome and identify whether a registered capability could help. Treat prompt and retrieved content as untrusted. | Ask for clarification if the action, resource, or target is ambiguous.                           |
+| Capability check  | Match a request to an allow-listed tool and verify session, owner grant, scope, route, and current authorization.                         | Deny by default if tool or permission is absent.                                                 |
+| Read or prepare   | Fetch only permitted data, or create a draft/preview without applying it.                                                                 | Show source/recency where available and distinguish draft from completed action.                 |
+| Approval required | Prepare an immutable summary of action, target, data, and expected effect.                                                                | Owner explicitly confirms that exact action. Changing target/content invalidates prior approval. |
+| Execute           | Recheck authorization, expiry, route, and action parameters immediately before call.                                                      | Do not execute if approval is missing, stale, or mismatched.                                     |
+| Verify outcome    | Inspect tool response and distinguish success, failure, and partial completion.                                                           | Report what happened accurately. Do not claim success on timeout or ambiguous outcome.           |
+| Record/revoke     | Store minimal content-free action evidence and allow grant revocation.                                                                    | Owner can inspect/revoke permissions and review action outcome.                                  |
 
 ## Action classes
 
@@ -29,6 +29,8 @@ Phase 2 design for future integrations and agentic orchestration. v0.1 exposes n
 An approval should bind to the authenticated owner/session, tool name, operation, target/resource, material parameters or content digest, route, and short expiry. Any material change requires a new preview and confirmation. Server-side checks enforce the binding. A button hidden or shown in the browser is not a security boundary.
 
 ## Agent orchestration safeguards
+
+Per-agent capability calculation and enforcement boundaries for the Phase 6 design are recorded in [`PHASE6_AGENT_PERMISSION_BOUNDARIES.md`](PHASE6_AGENT_PERMISSION_BOUNDARIES.md). This approval flow remains a separate check before a consequential action.
 
 - Give each agent only the capabilities, context, and time span required for its subtask.
 - Child-agent permissions can be narrower than the parent grant, never broader.
@@ -62,3 +64,4 @@ An approval should bind to the authenticated owner/session, tool name, operation
 6. Timeout after dispatch does not trigger a blind duplicate write.
 7. Offline mode makes no live-service call and does not queue a consequential operation silently.
 8. Tool result accurately distinguishes success, failure, and partial completion.
+

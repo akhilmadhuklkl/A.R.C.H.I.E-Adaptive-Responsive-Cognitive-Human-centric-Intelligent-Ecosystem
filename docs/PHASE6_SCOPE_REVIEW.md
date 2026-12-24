@@ -2,7 +2,7 @@
 
 ## Entry decision
 
-P06-C01 and P06-01 through P06-10 are complete. P06-11 is next. Phase 6 continues sequentially using synthetic data only.
+P06-C01 and P06-01 through P06-11 are complete. P06-12 is next. Phase 6 continues sequentially using synthetic data only.
 
 ## Predecessor evidence
 
@@ -64,6 +64,10 @@ P06-09 defines a common versioned envelope for task assignment, task result, can
 
 P06-10 keeps task creation with the supervisor, anchors follow-up work to the accepted request, and checks a request-scoped task graph for cycles. It blocks duplicate active work and prevents agent suggestions or late failures from triggering automatic delegation. An explicit retry requires a fresh supervisor decision, a reason, a new task ID, and remaining P06-07 budget. No persistent task state or runtime was added. See `PHASE6_LOOP_PREVENTION.md`.
 
+## P06-11 per-agent permission boundaries
+
+P06-11 defines deny-by-default capability calculation across the owner grant, selected route, task scope, candidate role, resource/action limits, and current authorization state. It separates read, prepare, and consequential-write permissions. Trusted adapters recheck session, route, task, context, budget, and approval before access or execution. The current v0.1 tool and account capability set remains empty. No runtime or integration was added. See `PHASE6_AGENT_PERMISSION_BOUNDARIES.md`.
+
 ## Next task
 
-P06-11 will define tool permission boundaries per agent.
+P06-12 will define owner approval for consequential actions.

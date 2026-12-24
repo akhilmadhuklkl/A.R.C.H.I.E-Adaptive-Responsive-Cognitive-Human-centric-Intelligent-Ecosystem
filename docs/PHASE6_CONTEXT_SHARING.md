@@ -4,7 +4,7 @@
 
 P06-06 defines how a future supervisor prepares the context for one specialist task and how selected results may be passed to a later specialist. This is a design record. Phase 6 examples remain synthetic-only. It adds no runtime, account connection, data source, persistent memory, hosted fallback, or external action.
 
-Context sharing is separate from specialist routing, delegation budgets, and capability authorization. P06-05 decides whether a candidate is suitable. `PHASE6_DELEGATION_LIMITS.md` sets initial task and tool-call caps. P06-11 defines capability grants. A task context is data supplied for the assigned work. It is never a permission to retrieve more data.
+Context sharing is separate from specialist routing, delegation budgets, and capability authorization. P06-05 decides whether a candidate is suitable. `PHASE6_DELEGATION_LIMITS.md` sets initial task and tool-call caps. `PHASE6_AGENT_PERMISSION_BOUNDARIES.md` defines capability grants. A task context is data supplied for the assigned work. It is never a permission to retrieve more data.
 
 ## Minimum-context rule
 

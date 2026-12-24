@@ -32,6 +32,8 @@ Authentication proves which user/session is making a request. Authorization deci
 
 Multi-agent orchestration remains a future required capability. The orchestrator and each specialist agent must receive only task-specific context and a narrow capability grant. Delegation may reduce scope, but must not expand it. Agents cannot grant themselves permissions, change approval rules, or use a different tool than the user-approved task allows. Tool adapters enforce permissions independently of model-generated plans.
 
+The Phase 6 per-agent capability calculation, role boundaries, and trusted enforcement checks are recorded in [`PHASE6_AGENT_PERMISSION_BOUNDARIES.md`](PHASE6_AGENT_PERMISSION_BOUNDARIES.md). Consequential-action approval remains in the separate approval flow.
+
 ## Online/offline rules
 
 - A local inference grant permits local model processing only; it does not authorize sending context to a hosted provider. The current API adapter is opt-in, loopback-only, and has no hosted fallback.
@@ -78,3 +80,4 @@ Exact permission names, token formats, identity provider, storage for grants, an
 ## Implemented local v0.1 boundary
 
 Session-bound routes require an active bearer token issued by the process-local session store. Session routes and state-changing `/api/v1` requests require an exact configured browser origin. CORS is restricted to those origins and does not allow credentials. These controls defend the intended browser/API boundary. They do not provide isolation from another process running under the same trusted operating-system account, and browser Origin values are not operating-system identity proof. The API is intended to bind to loopback only. Remote exposure remains out of scope and requires a separate identity and threat design.
+

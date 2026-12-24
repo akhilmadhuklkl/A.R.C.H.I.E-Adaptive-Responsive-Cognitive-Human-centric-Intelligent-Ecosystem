@@ -63,7 +63,7 @@ If any check fails, do not dispatch. Return a clear blocked or partial outcome, 
 - P06-07 provides hard limits on delegation depth, task count, and tool calls. P06-10’s loop checks do not expand those caps.
 - P06-08 handles deadlines, cancellation, and late results.
 - P06-09 defines the message envelope. A message is not permission to delegate and cannot create a task without supervisor validation.
-- P06-11 and P06-12 define capability and approval boundaries. P06-13 and P06-14 define tracing and logs.
+- `PHASE6_AGENT_PERMISSION_BOUNDARIES.md` defines per-agent capability limits. P06-12 defines consequential-action approval. P06-13 and P06-14 define tracing and logs.
 
 ## Acceptance evidence
 

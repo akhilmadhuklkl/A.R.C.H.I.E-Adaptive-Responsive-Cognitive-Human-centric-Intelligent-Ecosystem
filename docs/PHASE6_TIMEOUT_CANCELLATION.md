@@ -23,7 +23,7 @@ The 60-second task limit matches the current local inference request timeout as 
 - Reserve P06-07 task and tool-call budget before dispatch. Time spent waiting, cancellation, or cleanup still counts against the top-level deadline.
 - When the deadline expires, do not dispatch more work or start an automatic retry. Signal cancellation to active tasks and return the supported result already available.
 - Report a result as `timed_out` when the task deadline expires before a valid terminal result is accepted. The supervisor can report the top-level request as partial if it has useful verified outputs from other tasks.
-- A timeout after a tool or provider call may leave its outcome unknown. Do not repeat a potentially consequential call blindly. Follow the permission, approval, and failure-recovery rules assigned to P06-11, P06-12, and P06-17.
+- A timeout after a tool or provider call may leave its outcome unknown. Do not repeat a potentially consequential call blindly. Follow the per-agent capability boundary in `PHASE6_AGENT_PERMISSION_BOUNDARIES.md`, the approval flow in P06-12, and the failure-recovery rules in P06-17.
 
 ## User and supervisor cancellation
 
