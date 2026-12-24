@@ -28,6 +28,8 @@ Phase 2 design for future integrations and agentic orchestration. v0.1 exposes n
 
 An approval should bind to the authenticated owner/session, tool name, operation, target/resource, material parameters or content digest, route, and short expiry. Any material change requires a new preview and confirmation. Server-side checks enforce the binding. A button hidden or shown in the browser is not a security boundary.
 
+Phase 6 refines this into a one-use, five-minute provisional approval for one exact consequential operation. The trusted executor atomically consumes the approval and rechecks session, grant, route, target, digest, expiry, and policy immediately before dispatch. The full preview remains visible to the owner; a digest is only an integrity check. See [`PHASE6_CONSEQUENTIAL_ACTION_APPROVAL.md`](PHASE6_CONSEQUENTIAL_ACTION_APPROVAL.md) for states, invalidation, duplicate submissions, and ambiguous outcomes. These remain design requirements, not implemented behavior.
+
 ## Agent orchestration safeguards
 
 Per-agent capability calculation and enforcement boundaries for the Phase 6 design are recorded in [`PHASE6_AGENT_PERMISSION_BOUNDARIES.md`](PHASE6_AGENT_PERMISSION_BOUNDARIES.md). This approval flow remains a separate check before a consequential action.
@@ -36,6 +38,7 @@ Per-agent capability calculation and enforcement boundaries for the Phase 6 desi
 - Child-agent permissions can be narrower than the parent grant, never broader.
 - Model-generated plans and tool outputs are untrusted. The orchestrator cannot create new permissions from tool output or prompt text.
 - Require an owner approval before any consequential external action, even when an agent proposed or prepared it.
+- A per-action approval cannot be reused as blanket consent for scheduled or recurring actions.
 - Set bounded retries/timeouts and prevent duplicate writes using provider idempotency where available or an explicit duplicate check.
 - Report which agent/tool performed each step and whether it completed, failed, or needs review. Avoid logging sensitive content.
 
@@ -64,4 +67,3 @@ Per-agent capability calculation and enforcement boundaries for the Phase 6 desi
 6. Timeout after dispatch does not trigger a blind duplicate write.
 7. Offline mode makes no live-service call and does not queue a consequential operation silently.
 8. Tool result accurately distinguishes success, failure, and partial completion.
-

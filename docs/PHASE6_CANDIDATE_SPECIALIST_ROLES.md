@@ -42,10 +42,9 @@ Authentication, authorization, route selection, tool permission checks, and owne
 - P06-05 defines when a candidate may be selected for a request.
 - P06-06 defines what context may be shared with a candidate.
 - P06-07 defines delegation and tool-call limits. P06-08 defines timeout and cancellation behavior.
-- P06-11 defines per-agent capability boundaries. P06-12 will define consequential-action approvals.
+- P06-11 defines per-agent capability boundaries. P06-12 defines consequential-action approvals.
 - P06-15 and P06-16 will test whether specialist roles help on synthetic requests.
 
 ## Acceptance evidence
 
 P06-03 is complete when the candidate inventory covers the six mandatory product areas, distinguishes core candidates from optional service-specific candidates, states their boundaries, and preserves later evaluation without authorizing accounts or implementation. This document meets that design criterion. No runtime behavior or service connection was implemented or tested.
-

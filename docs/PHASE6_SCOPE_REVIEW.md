@@ -2,72 +2,78 @@
 
 ## Entry decision
 
-P06-C01 and P06-01 through P06-11 are complete. P06-12 is next. Phase 6 continues sequentially using synthetic data only.
+**P06-C01 and P06-01 through P06-12 are complete.** Phase 6 may proceed sequentially using synthetic data only. P06-13 is next.
 
 ## Predecessor evidence
 
-Phase 5 is complete for synthetic-only development with all 26 task rows done. The local conversation path and a bounded process-scoped offline test passed for documented synthetic cases. These results do not establish product-wide online/offline parity or readiness for real personal content.
+Phase 5 is complete for the owner-approved synthetic-only development boundary. Its 26 implementation and governance task rows are complete. The local API can serve a bounded synthetic conversation through the opt-in local inference route, and the process-scoped offline check passed for its tested local-chat case. These results do not establish product-wide online/offline parity or readiness for real personal content.
 
-The project has an authorization model and approval-flow design for future agents. They require deny-by-default permissions, task-specific context, limited agent capabilities, child permissions no broader than the parent grant, and explicit owner confirmation before consequential external actions. The current v0.1 API exposes no tool registry, external account access, or action endpoint.
-
-## P06-01 decision
-
-A multi-agent runtime is not required in the first v0.1 release. Multi-agent orchestration remains a required later product capability. This decision treats “v1” in P06-01 as the currently defined v0.1 first release.
-
-The initial release is a local, single-user text conversation without persistent personal memory, connected accounts, a tool registry, or external actions. A multi-agent runtime would add routing, context-sharing, resource, latency, and failure-handling complexity without serving an approved v0.1 workflow.
-
-Revisit the decision when a reviewed workflow has independent subtasks that benefit from specialist agents, synthetic evaluation shows measurable improvement over the single-agent path, local resource limits are tested, and permission and recovery checks are defined. This does not remove multi-agent orchestration from the overall product direction.
-
-## P06-02 supervisor responsibilities and limits
-
-The future supervisor owns the scope of one top-level request, coordination, review of delegated results, and accurate reporting of evidence and uncertainty. It has no inherent authority to grant permissions, expand a child agent’s capability, approve consequential actions, bypass trusted authorization, invent unavailable tools, or silently change the data route. The v0.1 API remains without a tool registry or external action endpoint. Candidate roles are recorded in P06-03. Routing, schemas, shared context, numeric delegation limits, and operational safeguards remain assigned to later Phase 6 tasks. See `PHASE6_SUPERVISOR_BOUNDARIES.md`.
-
-## P06-03 candidate specialist roles
-
-The candidate inventory maps the six mandatory product areas to six core role proposals: research and context, productivity planning, communication, workflow preparation, development and repositories, and voice and device interaction. Voice and device interaction is marked as cross-cutting because it may be a client capability instead of a separate agent. Optional service-domain candidates include activity insights, media discovery, food and local discovery, and social content. These are proposals for later synthetic evaluation. They do not approve an agent, service connection, account permission, or implementation. Authentication, authorization, route checks, and owner confirmations remain shared trusted controls. See `PHASE6_CANDIDATE_SPECIALIST_ROLES.md`.
+The project already has an authorization model and an approval-flow design for later agents. Those records require deny-by-default permissions, task-specific context, limited agent capability, child permissions no broader than the parent grant, and explicit owner confirmation before consequential external actions. The current v0.1 API exposes no tool registry, external account access, or action endpoint.
 
 ## Phase 6 scope
 
-Phase 6 will define supervisor and specialist roles, structured inputs and outputs, routing, context sharing, delegation limits, timeouts, cancellation, message format, loop prevention, tool permissions, approval requirements, trace identifiers, content-minimizing logs, tests, and failure recovery.
+Phase 6 will decide whether multi-agent orchestration belongs in the first release, then define the supervisor and specialist roles, structured inputs and outputs, routing, context sharing, delegation limits, timeouts, cancellation, message format, loop prevention, tool permissions, approval requirements, trace identifiers, content-minimizing logs, tests, and failure recovery.
 
-Work must use synthetic examples. No real personal content, connected service account, external message, purchase, booking, deployment, persistent personal memory, or hosted fallback is authorized by this review. Existing permission and approval boundaries remain in force.
+Work must use synthetic examples. No real personal content, connected service account, external message, purchase, booking, deployment, persistent personal memory, or hosted fallback is authorized by this entry review. Existing permission and approval boundaries remain in force.
 
 ## Open release boundaries
 
 Real personal-content use remains blocked until an independent backup and supported at-rest protection are implemented and verified, including safe recovery-key handling. Product-wide online/offline parity remains unverified. Phase 6 progress cannot be used to imply that either gate has closed.
 
-## P06-04 schemas
+## Next task and phase order
 
-P06-04 records common task-input and specialist-result envelopes with role-specific payload extensions for the six core candidate roles. The schemas include task identifiers, goals, constraints, acceptance criteria, task-scoped context, existing capability references, task-level status, findings, evidence, confidence, artifacts, and limitations. Synthetic examples demonstrate draft-only behavior. Specialist output remains untrusted, and a specialist completion status does not prove top-level or external-action success. No runtime, integration, or permission was enabled. See `PHASE6_AGENT_IO_SCHEMAS.md`.
+P06-13 is the next task and will define trace IDs across orchestration steps. P06-01 records the first-release decision, P06-02 records the supervisor’s responsibilities and authority limits, P06-03 records candidate specialist roles, P06-04 records the common task-input and specialist-result schemas, P06-05 records candidate selection criteria, P06-06 records task-specific context-sharing rules, P06-07 records delegation-depth and tool-call caps, P06-08 records timeout and cancellation behavior, P06-09 records the typed inter-agent message envelope, P06-10 records delegation loop prevention, P06-11 records per-agent capability boundaries, and P06-12 records exact consequential-action approval. Phase 7 and later phases remain untouched.
 
-## P06-05 routing criteria
+## P06-01 decision — multi-agent runtime in the first release
 
-P06-05 records when to answer directly, delegate one bounded subtask, ask for clarification, or stop because a trusted prerequisite is unavailable. It maps the six core candidates to suitable request outcomes, explains tie handling and independent subtasks, and provides synthetic examples. Optional service-domain roles remain ineligible until a concrete workflow is selected and reviewed. No routing runtime or capability was added. See `PHASE6_ROUTING_CRITERIA.md`.
+**Decision:** Multi-agent runtime is not required in the first release, which this review treats as the currently defined v0.1 active-conversation release. Multi-agent orchestration remains a required later product capability. Phase 6 will define the architecture and safety controls for that later capability using synthetic data.
+
+**Reason:** The first release is a local, single-user text conversation with no persistent personal memory, connected accounts, tool registry, or external action endpoint. A multi-agent runtime would add routing, context-sharing, resource, latency, and failure-handling complexity without serving an approved v0.1 workflow. The current single-coordinator path is sufficient for the first-release scope.
+
+**Revisit triggers:** Reconsider runtime inclusion when a reviewed user workflow has independent subtasks that benefit from specialist agents, synthetic evaluation shows a measurable improvement over the single-agent path, local hardware and latency limits are measured, and agent permission and failure-recovery acceptance checks are ready.
+
+**Boundary:** This does not remove multi-agent orchestration from the overall A.R.C.H.I.E roadmap. It does not authorize tools, connected accounts, personal content, hosted fallback, or external actions. P06-01 is complete.
+
+## P06-02 supervisor responsibilities and limits
+
+P06-02 is complete as a design-only task. The supervisor owns top-level request scope, coordination, result review, and truthful final reporting. It cannot create or broaden permissions, treat a plan as owner approval, bypass trusted authorization, invent unavailable tools, silently change the data route, or claim an unverified outcome. The specialist-role inventory is recorded in P06-03. See `PHASE6_SUPERVISOR_BOUNDARIES.md`.
+
+## P06-03 candidate specialist roles
+
+P06-03 is complete as a proposal inventory. Six core candidates map to the six required product areas, with voice and device interaction marked as cross-cutting. Optional service-specific candidates cover activity, media, food discovery, and social content after an owner-selected workflow is defined. The inventory does not approve an agent, integration, account permission, or implementation. Authorization and owner confirmation remain shared trusted controls. See `PHASE6_CANDIDATE_SPECIALIST_ROLES.md`.
+
+## P06-04 common agent input and output schemas
+
+P06-04 is complete as a design-only task. `PHASE6_AGENT_IO_SCHEMAS.md` defines common task-input and specialist-result envelopes, role-specific payload extensions for the six core candidates, identifiers, goals, constraints, acceptance criteria, task-scoped context, references to pre-existing capability grants, result status, findings, artifacts, and limitations. It gives synthetic examples and requires structural validation while preserving the rule that specialist completion does not establish top-level or external-action success. It does not implement runtime behavior or settle context projection, numeric limits, cancellation, transport, permissions, or approvals.
+
+## P06-05 specialist routing criteria
+
+P06-05 is complete as a design-only task. `PHASE6_ROUTING_CRITERIA.md` defines a sequential decision process for answering directly, delegating a bounded subtask, clarifying intent, or stopping when a prerequisite is unavailable. It maps the six proposed core candidates to suitable outcomes, covers tie handling and independent subtasks, and gives synthetic routing examples. Optional service-domain candidates remain ineligible until a concrete workflow is selected and reviewed. The design leaves context projection, permission scope, message lifecycle, and runtime to their assigned tasks. P06-06 and P06-07 record context-sharing and delegation limits.
 
 ## P06-06 context sharing
 
-P06-06 defines a separate minimum-context projection for each specialist task. It identifies eligible and excluded information, describes field selection and reviewed result handoff between dependent tasks, and preserves the selected route and active-request boundary. Context does not grant access or cause new data retrieval. The examples are synthetic only, with no runtime or persistent storage added. See `PHASE6_CONTEXT_SHARING.md`.
+P06-06 is complete as a design-only task. `PHASE6_CONTEXT_SHARING.md` defines a per-task minimum-context projection, lists eligible and excluded context types, describes how to select fields and pass only reviewed results between dependent tasks, and preserves the selected route and active-request lifecycle. It keeps data separate from capability grants and includes synthetic examples. No runtime, personal-content source, persistence, or new retention store was added. P06-07 records the separate delegation and tool-call budget.
 
-## P06-07 delegation limits
+## P06-07 delegation and tool-call limits
 
-P06-07 records an initial maximum of one specialist layer below the supervisor, three specialist tasks per top-level request, three tool calls per specialist task, and six tool calls per request. Retries and uncertain attempts consume budget, which is reserved before dispatch. Reaching a cap blocks further work. These are provisional caps for synthetic evaluation. The current v0.1 allowance remains zero tool calls because no tool registry or action endpoint exists. See `PHASE6_DELEGATION_LIMITS.md`.
+P06-07 is complete as a design-only task. `PHASE6_DELEGATION_LIMITS.md` proposes one specialist layer below the supervisor, up to three specialist tasks per request, up to three tool calls per specialist task, and six tool calls per top-level request. It defines centralized counting, reserves budget before dispatch, counts retries and uncertain attempts, and blocks work when a cap is reached. Tool-call caps do not grant tools. The current v0.1 tool-call allowance remains zero because no tool registry or action endpoint exists. P06-08 separately defines timeout and cancellation behavior.
 
-## P06-08 timeout and cancellation
+## P06-08 timeout and cancellation rules
 
-P06-08 sets provisional deadlines of 60 seconds per specialist task and 120 seconds for top-level orchestration, with one shared two-second cancellation acknowledgement window. It defines cancellation propagation, inherited deadlines, terminal-state races, late results, and honest reporting of partial work or unknown stop status. Timeouts and cancellation do not refund P06-07 budget. Provider or tool work is not claimed to stop without confirmation. The task result schema includes `timed_out` and `cancelled`. No runtime enforcement was added. See `PHASE6_TIMEOUT_CANCELLATION.md`.
+P06-08 is complete as a design-only task. `PHASE6_TIMEOUT_CANCELLATION.md` sets provisional deadlines of 60 seconds per specialist task and 120 seconds for top-level orchestration, using one shared two-second cancellation acknowledgement window. It defines cancellation propagation, deadline inheritance, terminal-state races, late-result handling, partial outcomes, and truthful reporting when stop status is unknown. P06-07 budget is not refunded. Provider or tool computation is not claimed to stop without confirmation. The task result schema now includes `timed_out` and `cancelled`. No runtime was implemented.
 
-## P06-09 inter-agent messages
+## P06-09 inter-agent message format
 
-P06-09 defines a common versioned envelope for task assignment, task result, cancellation request, and cancellation acknowledgement. Messages include request and task identifiers, task-local ordering, sender and recipient, and typed payloads. The supervisor mediates handoffs. Duplicate messages do not repeat work, and message content cannot grant permissions or approval. Four synthetic JSON examples are included. No transport or runtime was implemented. See `PHASE6_INTER_AGENT_MESSAGES.md`.
+P06-09 is complete as a design-only task. `PHASE6_INTER_AGENT_MESSAGES.md` defines a common versioned envelope for task assignment, task result, cancellation request, and cancellation acknowledgement messages. It specifies sender and recipient roles, request/task IDs, task-local sequence numbers, typed payloads, duplicate handling, validation, and lifecycle behavior. The supervisor mediates messages, specialists cannot assign work to peers, and message content cannot grant capabilities or approval. Synthetic examples parse as JSON. No message transport or runtime was implemented. P06-10 is next.
 
-## P06-10 loop prevention
+## P06-10 delegation loop prevention
 
-P06-10 keeps task creation with the supervisor, anchors follow-up work to the accepted request, and checks a request-scoped task graph for cycles. It blocks duplicate active work and prevents agent suggestions or late failures from triggering automatic delegation. An explicit retry requires a fresh supervisor decision, a reason, a new task ID, and remaining P06-07 budget. No persistent task state or runtime was added. See `PHASE6_LOOP_PREVENTION.md`.
+P06-10 is complete as a design-only task. `PHASE6_LOOP_PREVENTION.md` keeps task creation with the supervisor, anchors follow-up work to the accepted request, defines an in-memory task graph and cycle checks, detects duplicate task fingerprints, and prevents agent suggestions or late failures from triggering automatic delegation. Explicit retries need a fresh supervisor decision, a new task ID, and remaining P06-07 budget. No persistent task state or runtime was added. P06-11 is next.
 
-## P06-11 per-agent permission boundaries
+## P06-11 per-agent capability boundaries
 
-P06-11 defines deny-by-default capability calculation across the owner grant, selected route, task scope, candidate role, resource/action limits, and current authorization state. It separates read, prepare, and consequential-write permissions. Trusted adapters recheck session, route, task, context, budget, and approval before access or execution. The current v0.1 tool and account capability set remains empty. No runtime or integration was added. See `PHASE6_AGENT_PERMISSION_BOUNDARIES.md`.
+P06-11 is complete as a design-only task. `PHASE6_AGENT_PERMISSION_BOUNDARIES.md` defines deny-by-default capability calculation across owner grant, selected route, task scope, candidate role, and current limits. It maps narrow possible capabilities for the six candidate roles and separates read, prepare, and consequential-write permissions. Trusted adapters must recheck session, route, scope, context, budgets, and approval before access or execution. The current v0.1 tool and account capability set remains empty. P06-12 records the separate owner-confirmation requirement.
 
-## Next task
+## P06-12 consequential-action owner approval
 
-P06-12 will define owner approval for consequential actions.
+P06-12 is complete as a design-only task. `PHASE6_CONSEQUENTIAL_ACTION_APPROVAL.md` requires a final owner-visible preview of the exact operation, target, material content/parameters, expected effects, cost or commitment, disclosure, and active route. Approval is explicit, bound server-side to the owner session, request/task, grant, operation, target, route, and material-parameter digest, and provisionally expires after five minutes. The trusted executor atomically consumes it and rechecks authorization immediately before dispatch; any material change or revocation invalidates it. Duplicate submissions cannot cause duplicate dispatch, and uncertain post-dispatch outcomes do not trigger blind retries. No implementation, account connection, or external action was added. P06-13 is next.
