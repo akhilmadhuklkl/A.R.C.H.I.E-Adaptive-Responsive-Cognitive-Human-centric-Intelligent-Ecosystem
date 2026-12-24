@@ -2,7 +2,7 @@
 
 ## Entry decision
 
-P06-C01, P06-01, and P06-02 are complete. P06-03 is next. Phase 6 continues sequentially using synthetic data only.
+P06-C01, P06-01, P06-02, and P06-03 are complete. P06-04 is next. Phase 6 continues sequentially using synthetic data only.
 
 ## Predecessor evidence
 
@@ -20,7 +20,11 @@ Revisit the decision when a reviewed workflow has independent subtasks that bene
 
 ## P06-02 supervisor responsibilities and limits
 
-The future supervisor owns the scope of one top-level request, coordination, review of delegated results, and accurate reporting of evidence and uncertainty. It has no inherent authority to grant permissions, expand a child agent’s capability, approve consequential actions, bypass trusted authorization, invent unavailable tools, or silently change the data route. The v0.1 API remains without a tool registry or external action endpoint. Detailed specialist roles, routing, schemas, shared context, numeric delegation limits, and operational safeguards remain assigned to later Phase 6 tasks. See `PHASE6_SUPERVISOR_BOUNDARIES.md`.
+The future supervisor owns the scope of one top-level request, coordination, review of delegated results, and accurate reporting of evidence and uncertainty. It has no inherent authority to grant permissions, expand a child agent’s capability, approve consequential actions, bypass trusted authorization, invent unavailable tools, or silently change the data route. The v0.1 API remains without a tool registry or external action endpoint. Candidate roles are recorded in P06-03. Routing, schemas, shared context, numeric delegation limits, and operational safeguards remain assigned to later Phase 6 tasks. See `PHASE6_SUPERVISOR_BOUNDARIES.md`.
+
+## P06-03 candidate specialist roles
+
+The candidate inventory maps the six mandatory product areas to six core role proposals: research and context, productivity planning, communication, workflow preparation, development and repositories, and voice and device interaction. Voice and device interaction is marked as cross-cutting because it may be a client capability instead of a separate agent. Optional service-domain candidates include activity insights, media discovery, food and local discovery, and social content. These are proposals for later synthetic evaluation. They do not approve an agent, service connection, account permission, or implementation. Authentication, authorization, route checks, and owner confirmations remain shared trusted controls. See `PHASE6_CANDIDATE_SPECIALIST_ROLES.md`.
 
 ## Phase 6 scope
 
@@ -34,4 +38,4 @@ Real personal-content use remains blocked until an independent backup and suppor
 
 ## Next task
 
-P06-03 will identify candidate specialist roles.
+P06-04 will define agent input and output schemas.
