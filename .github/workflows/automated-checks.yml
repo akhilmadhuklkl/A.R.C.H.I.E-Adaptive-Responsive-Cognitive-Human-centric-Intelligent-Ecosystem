@@ -56,7 +56,7 @@ jobs:
       - name: Check formatting
         run: >-
           pnpm exec prettier --check package.json
-          'apps/web/**/*.{ts,tsx,js,jsx,mjs,json,css,md}'
+          'apps/web/**/*.{ts,tsx,js,jsx,mjs,mts,json,css,md}'
           '.github/**/*.{yml,md}'
 
       - name: Check Python lint
@@ -74,7 +74,7 @@ jobs:
         run: pnpm typecheck:api
 
       - name: Run frontend unit tests
-        if: ${{ hashFiles('apps/web/**/*.test.ts', 'apps/web/**/*.test.tsx', 'apps/web/**/*.spec.ts', 'apps/web/**/*.spec.tsx') != '' }}
+        if: ${{ hashFiles('apps/web/**/*.test.ts', 'apps/web/**/*.test.tsx') != '' }}
         run: pnpm --filter @archie/web test
 
       - name: Run API unit tests
