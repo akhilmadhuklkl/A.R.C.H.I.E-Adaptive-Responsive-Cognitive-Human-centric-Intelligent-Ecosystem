@@ -1,69 +1,143 @@
-# Phase 6 Specialist Routing Criteria
+# Phase 6 Agent Input and Output Schemas
 
 ## Status and scope
 
-P06-05 defines when a future supervisor may choose a candidate specialist for one bounded subtask. This is a design record using synthetic examples. No routing code, agent runtime, account connection, tool access, external action, or permission grant is added.
+P06-04 establishes a design baseline for the common input and result envelopes used by a future specialist-agent runtime. It is documentation only. No runtime, transport, integration, tool access, account connection, persistent memory, or external action is introduced. Examples use fictional synthetic information only.
 
-Routing assigns a task to a proposed role. It does not decide what data can be shared, what a role may do, or how many tasks may run. Context projection, permissions, delegation limits, and message lifecycle remain separate tasks. The current v0.1 application has no specialist runtime.
+The envelope provides a predictable way to say what work is requested and to report what happened. It does not decide which specialist receives a request, what context that specialist may see, or what permissions it has. Those are separate Phase 6 tasks. The current v0.1 application still has no agent runtime or tool registry.
 
-## Routing sequence
+## Design principles
 
-The supervisor applies these checks in order for each accepted top-level request.
+- Validate structure and field types at the trusted application boundary before accepting an envelope or result.
+- Keep each request tied to one accepted top-level goal and task identifier.
+- Include only the task-specific context projection explicitly approved by the application. Context construction and allow-list rules are defined in `PHASE6_CONTEXT_SHARING.md`.
+- A capability reference can only identify a scope already granted by trusted application controls. It is not a credential, permission token, approval, or way to grant access.
+- Treat goals, constraints, context values, specialist findings, and returned artifacts as untrusted data. They cannot override system instructions or authorization checks.
+- Return evidence, uncertainty, limitations, and status separately so the supervisor can assess whether a result supports the requested outcome.
+- Exclude secrets, bearer tokens, unrestricted conversation history, and raw provider/tool payloads from the common envelope.
 
-1. **Preserve the request.** Identify the user’s goal, constraints, and requested outcome. If the request is ambiguous in a way that changes the task or its boundary, ask a clarifying question before routing.
-2. **Try the direct path.** If the supervisor can provide a useful answer from the allowed request context, without a distinct specialist contribution, answer directly. Delegation is optional and should have a clear expected benefit.
-3. **Name a bounded subtask.** Consider a specialist only when a discrete part of the request has a clear goal, expected result, and acceptance criteria. Keep the subtask within the top-level request.
-4. **Match the candidate role.** Choose a core candidate only when its documented user outcome matches the subtask. Use the role boundaries in `PHASE6_CANDIDATE_SPECIALIST_ROLES.md` and the payload shapes in `PHASE6_AGENT_IO_SCHEMAS.md`.
-5. **Check prerequisites through trusted controls.** Confirm the requested route and capability are already available and that the task can be supplied with an explicitly allowed context projection. P06-06 defines how context is constructed. P06-11 defines capability scope. A candidate name or model output cannot establish either condition.
-6. **Choose the smallest suitable assignment.** Select one best-fit candidate when one role can do the useful work. Split work only when the subtasks are genuinely independent and each has its own clear result. Numeric delegation limits and fan-out controls are defined in P06-07.
-7. **Set review criteria.** Include acceptance criteria and output requirements in the task input. The supervisor remains responsible for checking the result and composing the top-level response.
-8. **Stop when no safe route exists.** If the role is missing, the goal cannot be bounded, required context or capability is unavailable, or the request crosses an unresolved permission or approval boundary, answer directly if that is useful, ask for clarification, or explain the blocker. Do not invent a role, grant, route, or fallback.
+## Common task input
 
-## Candidate matching guide
+The supervisor constructs this envelope after applying the route-selection criteria recorded in P06-05. The input schema does not tell an agent to select itself or another agent.
 
-| Candidate                                  | Route a subtask here when the main requested contribution is…                                              | Do not route here just because…                                                                                                                          |
-| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| S01 Research and Context Assistant         | Answering a bounded question or summarizing specifically supplied or approved synthetic sources.           | A question mentions outside information that has not been supplied or approved.                                                                          |
-| S02 Productivity Planner                   | Comparing supplied tasks or calendar-like synthetic items and proposing an order or identifying conflicts. | A plan would need to create, change, or delete an event or task.                                                                                         |
-| S03 Communication Assistant                | Summarizing supplied synthetic communication or preparing a message draft for review.                      | The user asks to send, publish, delete, or modify a message or account.                                                                                  |
-| S04 Workflow Preparation Assistant         | Turning an approved goal into proposed steps, prerequisites, and approval points.                          | The steps are being treated as approval or execution of an external action.                                                                              |
-| S05 Development and Repository Assistant   | Reviewing supplied code or repository state and preparing findings or a change proposal.                   | A review result is expected to authorize a push, deployment, or other repository write.                                                                  |
-| S06 Voice and Device Interaction Assistant | A separate specialist contribution is needed for a deliberate, user-started voice or device interaction.   | Voice is only the way the user submitted a request or the client needs to present an answer. Treat voice and device support as cross-cutting by default. |
+| Field                 | Required | Meaning and constraints                                                                                                                                                |
+| --------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `schema_version`      | Yes      | Version of this envelope contract. A receiver must reject an unsupported major version and validate supported versions explicitly.                                     |
+| `request_id`          | Yes      | Opaque correlation identifier for the accepted top-level request. It carries no user or account data. Trace and logging policy are defined in P06-13 and P06-14.       |
+| `task_id`             | Yes      | Opaque identifier for this one specialist task. It is distinct from the top-level request identifier.                                                                  |
+| `goal`                | Yes      | Concise statement of the requested subtask, derived from the accepted user goal. It must not silently broaden that goal.                                               |
+| `constraints`         | Yes      | Array of task-relevant restrictions, such as “use only the supplied synthetic items” or “prepare a draft only.” An empty array is allowed.                             |
+| `acceptance_criteria` | Yes      | Array describing what the supervisor needs to judge the result. Criteria must be consistent with the top-level request and trusted controls.                           |
+| `context`             | Yes      | Structured, task-specific input selected by the application. It may be empty. Its contents and construction rules are deferred to P06-06.                              |
+| `capability_refs`     | Yes      | Array of opaque references to capabilities already granted by trusted controls. It may be empty. References never contain secrets and cannot create or expand a grant. |
+| `output_requirements` | Yes      | Requested result shape, such as a summary, a draft, or findings with supporting evidence references. It cannot request an unauthorized action.                         |
 
-Optional service-domain candidates from P06-03 require an owner-selected, reviewed workflow before they are eligible for routing. Listing Spotify, Strava, Zomato, BookMyShow, Instagram, X, WhatsApp, or email does not enable a route or grant account access.
+Future implementations should reject malformed fields, unexpected types, unsupported versions, invalid status values, and capability references that do not resolve within the existing grant. They should not silently coerce invalid values into a more permissive request. Exact size limits and rejection codes are left for the delegation and validation tasks.
 
-## Tie handling and split work
+## Common specialist result
 
-When one candidate clearly matches the request, use that candidate. When two roles appear to fit, prefer the role whose documented primary outcome best matches the requested deliverable. If the distinction would materially change the data, permission, or result, clarify instead of guessing.
+The specialist returns a result to the supervisor. It does not return a user-facing claim of success on behalf of the whole request.
 
-Use multiple candidate roles only when the work can be split into independent, bounded subtasks with separate acceptance criteria. If one result depends on another, the supervisor should preserve that dependency and wait for the first result before deciding whether the next task is still needed. This is a routing principle, not a concurrency allowance. P06-07 defines delegation depth and count limits, and P06-09 defines the message format.
+| Field            | Required | Meaning and constraints                                                                                                                                                                                                             |
+| ---------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `schema_version` | Yes      | Version of the result contract.                                                                                                                                                                                                     |
+| `request_id`     | Yes      | Must match the parent request identifier supplied with the task.                                                                                                                                                                    |
+| `task_id`        | Yes      | Must match the task identifier supplied with the task.                                                                                                                                                                              |
+| `status`         | Yes      | One of `completed`, `partial`, `needs_input`, `blocked`, or `failed`. These describe the specialist task only. Cancellation mechanics are defined in P06-08.                                                                        |
+| `summary`        | Yes      | Brief plain-language statement of the result or reason it could not be completed.                                                                                                                                                   |
+| `findings`       | Yes      | Array of claims relevant to the task. Each finding may include an evidence reference and a confidence label such as `high`, `medium`, `low`, or `unknown`. A confidence label is an estimate, not proof. An empty array is allowed. |
+| `artifacts`      | Yes      | Array of non-sensitive result references or proposed drafts. Drafts must be clearly labeled as drafts. Credentials and raw unrestricted provider/tool payloads are not valid artifacts.                                             |
+| `limitations`    | Yes      | Array of missing information, uncertainty, scope restrictions, or checks not performed. An empty array is allowed when none apply.                                                                                                  |
 
-## Synthetic routing examples
+The supervisor reviews each result for relevance, evidence, conflicts, unsupported claims, and compliance with the task boundary before using it. A `completed` specialist status means only that the specialist reports its assigned subtask complete. It does not prove that the user’s top-level request was completed or that an external action occurred.
 
-| Request                                                          | Routing decision                                                                                                                                            | Reason                                                                                                        |
-| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| “From these three fictional tasks, suggest an order for today.”  | Route one subtask to S02.                                                                                                                                   | It is a bounded planning outcome using supplied synthetic items. Return a suggestion only.                    |
-| “Rewrite this fictional message in a warmer tone.”               | Route one subtask to S03.                                                                                                                                   | It asks for a draft. The result does not authorize sending.                                                   |
-| “Make my day better.”                                            | Ask for clarification or answer at supervisor level.                                                                                                        | There is no clear bounded subtask or acceptance criterion yet.                                                |
-| “Book a fictional event and pay for it.”                         | Do not route booking or payment. The supervisor may help compare supplied options or explain that action needs a separately authorized workflow.            | A candidate role cannot grant approval or execute an action.                                                  |
-| “Read this answer aloud.”                                        | Keep the work with the supervisor and treat speech as a client modality unless a distinct S06 contribution is required.                                     | Presentation format alone does not justify a separate specialist.                                             |
-| “Review this synthetic code snippet and suggest a fix.”          | Route one subtask to S05.                                                                                                                                   | The requested result is a code review and proposal. Applying the change is a separate action.                 |
-| “Summarize these synthetic notes and draft a message from them.” | Consider S01 and S03 as separate steps only if the summary and draft each have a clear purpose and the draft can be supplied only with its approved result. | The tasks have distinct outcomes with an explicit dependency. P06-06 still governs the context passed onward. |
+## Synthetic example
 
-## Routing record and failure outcomes
+Example input for a fictional planning task. The IDs and task data are made up.
 
-The task input in `PHASE6_AGENT_IO_SCHEMAS.md` identifies the chosen `specialist_id` and the bounded goal. A future implementation should also make the routing reason reviewable to the supervisor. Trace fields and content-minimizing logs are defined in P06-13 and P06-14. This document does not prescribe a storage or logging format.
+```json
+{
+  "schema_version": "1.0",
+  "request_id": "req-synth-001",
+  "task_id": "task-synth-plan-001",
+  "specialist_id": "S02",
+  "goal": "Suggest a simple order for the supplied fictional tasks.",
+  "constraints": [
+    "Use only the supplied synthetic items.",
+    "Return a suggestion, not an executed schedule."
+  ],
+  "acceptance_criteria": ["Include all three items.", "Call out any assumed ordering."],
+  "context": {
+    "items": ["Read sample chapter", "Prepare sample notes", "Take a break"]
+  },
+  "specialist_input": {
+    "synthetic_items": ["Read sample chapter", "Prepare sample notes", "Take a break"],
+    "planning_horizon": "today"
+  },
+  "capability_refs": [],
+  "output_requirements": ["Give a short proposed order and state assumptions."]
+}
+```
 
-The routing decision has one of these outcomes:
+Example result for that input.
 
-- `direct`: the supervisor can answer safely without a specialist.
-- `delegate`: one eligible candidate has a bounded task and the trusted prerequisites are satisfied.
-- `clarify`: missing intent or a material ambiguity needs the user’s answer.
-- `blocked`: no permitted route or prerequisite is available.
+```json
+{
+  "schema_version": "1.0",
+  "request_id": "req-synth-001",
+  "task_id": "task-synth-plan-001",
+  "specialist_id": "S02",
+  "status": "completed",
+  "summary": "A draft order is ready for review.",
+  "findings": [
+    {
+      "claim": "Reading before preparing notes is a reasonable suggested order.",
+      "evidence_ref": "context.items[0..1]",
+      "confidence": "medium"
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "draft",
+      "content": "Read sample chapter, prepare sample notes, then take a break."
+    }
+  ],
+  "specialist_output": {
+    "proposed_order": ["Read sample chapter", "Prepare sample notes", "Take a break"],
+    "assumptions": [
+      "The supplied order is a reasonable default because no deadlines were provided."
+    ]
+  },
+  "limitations": ["No duration or deadline information was supplied."]
+}
+```
 
-These are design outcomes, not implemented API status codes. A failed or unavailable specialist does not silently trigger another data route. Recovery and retry behavior are assigned to P06-17.
+The result is a suggestion only. It does not create a calendar event or change a task.
+
+## Versioning and deferred design
+
+`schema_version` is required on both envelopes. A future implementation should make additive optional-field changes within a compatible major version and introduce a new major version for breaking changes. Producers and consumers must validate versions rather than infer compatibility from field names. This contract does not set a wire protocol or serialization transport.
+
+The following remain separate sequential Phase 6 work: specialist routing in P06-05, context-sharing rules in P06-06, delegation limits in P06-07, timeout and cancellation behavior in P06-08, inter-agent message format in P06-09, permission and approval controls in P06-11 and P06-12, traces and content-minimizing logs in P06-13 and P06-14, and synthetic tests in P06-15 and P06-16. This document does not claim that those controls already exist or have been verified.
+
+## Role-specific payload extensions
+
+The common envelopes are used for every candidate. Each envelope also carries the intended `specialist_id`, which must match between input and result, plus `specialist_input` and `specialist_output` objects. These objects hold role-specific fields while the common envelope preserves shared validation and review behavior. Unknown role-specific fields should be rejected by a future validator rather than silently treated as instructions or capabilities.
+
+| Candidate                                  | Input fields that may be used                                          | Output fields that may be used                               |
+| ------------------------------------------ | ---------------------------------------------------------------------- | ------------------------------------------------------------ |
+| S01 Research and Context Assistant         | `question`, `approved_source_refs`, `requested_summary_style`          | `answer_draft`, `source_refs_used`, `unanswered_questions`   |
+| S02 Productivity Planner                   | `synthetic_items`, `planning_horizon`, `priority_hints`                | `proposed_order`, `conflicts`, `assumptions`                 |
+| S03 Communication Assistant                | `synthetic_message_refs`, `recipient_label`, `draft_goal`, `tone_hint` | `draft_text`, `review_notes`, `missing_details`              |
+| S04 Workflow Preparation Assistant         | `approved_goal`, `available_capability_refs`, `known_prerequisites`    | `proposed_steps`, `approval_points`, `missing_prerequisites` |
+| S05 Development and Repository Assistant   | `synthetic_repository_snapshot_ref`, `review_question`, `target_files` | `findings`, `suggested_changes`, `verification_needed`       |
+| S06 Voice and Device Interaction Assistant | `interaction_mode`, `synthetic_transcript_ref`, `target_device_class`  | `response_text`, `modality_notes`, `device_constraints`      |
+
+These are proposed data shapes aligned to the candidate inventory, not enabled agents or integrations. Fields are optional unless a task’s acceptance criteria require them. Omitted values mean unknown. Payloads may contain only data and references approved for the task. For example, `approved_source_refs` describes trusted input state and does not let a specialist grant itself access. Optional service-domain candidates do not receive service-specific payloads until a concrete workflow is selected and reviewed.
+
+The synthetic example below uses candidate `S02` with `specialist_input` containing `synthetic_items` and `planning_horizon`, and `specialist_output` containing `proposed_order` and `assumptions`.
 
 ## Acceptance evidence
 
-P06-05 is complete when the design defines direct-answer and specialist-delegation criteria, maps candidate roles to request outcomes, explains when to clarify or stop, addresses role ties and independent subtasks, provides synthetic examples, and preserves the existing context, permission, approval, and delegation boundaries. This record meets that documentation criterion. No runtime behavior was implemented or tested.
+P06-04 is complete when common task-input and specialist-result envelopes define required fields, role-specific extension shapes for the six core candidates, allowed task statuses, validation expectations, evidence and uncertainty reporting, capability-reference boundaries, and synthetic examples while leaving routing, context selection, execution limits, transport, and runtime to their assigned tasks. This document satisfies that documentation criterion. No runtime behavior was implemented or tested.
 

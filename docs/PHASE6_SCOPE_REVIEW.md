@@ -2,7 +2,7 @@
 
 ## Entry decision
 
-P06-C01 and P06-01 through P06-05 are complete. P06-06 is next. Phase 6 continues sequentially using synthetic data only.
+P06-C01 and P06-01 through P06-06 are complete. P06-07 is next. Phase 6 continues sequentially using synthetic data only.
 
 ## Predecessor evidence
 
@@ -44,6 +44,10 @@ P06-04 records common task-input and specialist-result envelopes with role-speci
 
 P06-05 records when to answer directly, delegate one bounded subtask, ask for clarification, or stop because a trusted prerequisite is unavailable. It maps the six core candidates to suitable request outcomes, explains tie handling and independent subtasks, and provides synthetic examples. Optional service-domain roles remain ineligible until a concrete workflow is selected and reviewed. No routing runtime or capability was added. See `PHASE6_ROUTING_CRITERIA.md`.
 
+## P06-06 context sharing
+
+P06-06 defines a separate minimum-context projection for each specialist task. It identifies eligible and excluded information, describes field selection and reviewed result handoff between dependent tasks, and preserves the selected route and active-request boundary. Context does not grant access or cause new data retrieval. The examples are synthetic only, with no runtime or persistent storage added. See `PHASE6_CONTEXT_SHARING.md`.
+
 ## Next task
 
-P06-06 will define what context may be shared with a candidate.
+P06-07 will set limits on agent depth and tool calls.
