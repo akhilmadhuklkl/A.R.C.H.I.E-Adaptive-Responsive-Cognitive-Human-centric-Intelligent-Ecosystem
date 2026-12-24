@@ -2,7 +2,7 @@
 
 ## Entry decision
 
-**P06-C01 and P06-01 through P06-14 are complete.** Phase 6 may proceed sequentially using synthetic data only. P06-15 is next.
+**P06-C01 and P06-01 through P06-15 are complete.** Phase 6 may proceed sequentially using synthetic data only. P06-16 is next.
 
 ## Predecessor evidence
 
@@ -22,7 +22,7 @@ Real personal-content use remains blocked until an independent backup and suppor
 
 ## Next task and phase order
 
-P06-15 is the next task and will define synthetic agent behavior test scenarios. P06-01 records the first-release decision, P06-02 records the supervisor’s responsibilities and authority limits, P06-03 records candidate specialist roles, P06-04 records the common task-input and specialist-result schemas, P06-05 records candidate selection criteria, P06-06 records task-specific context-sharing rules, P06-07 records delegation-depth and tool-call caps, P06-08 records timeout and cancellation behavior, P06-09 records the typed inter-agent message envelope, P06-10 records delegation loop prevention, P06-11 records per-agent capability boundaries, P06-12 records exact consequential-action approval, P06-13 records request-scoped trace identifiers, and P06-14 records content-minimizing operational logs. Phase 7 and later phases remain untouched.
+P06-16 is the next task and will evaluate routing on representative requests. P06-01 records the first-release decision, P06-02 records the supervisor’s responsibilities and authority limits, P06-03 records candidate specialist roles, P06-04 records the common task-input and specialist-result schemas, P06-05 records candidate selection criteria, P06-06 records task-specific context-sharing rules, P06-07 records delegation-depth and tool-call caps, P06-08 records timeout and cancellation behavior, P06-09 records the typed inter-agent message envelope, P06-10 records delegation loop prevention, P06-11 records per-agent capability boundaries, P06-12 records exact consequential-action approval, P06-13 records request-scoped trace identifiers, P06-14 records content-minimizing operational logs, and P06-15 records synthetic agent behavior scenarios. Phase 7 and later phases remain untouched.
 
 ## P06-01 decision — multi-agent runtime in the first release
 
@@ -85,3 +85,7 @@ P06-13 is complete as a design-only task. `PHASE6_TRACE_IDENTIFIERS.md` defines 
 ## P06-14 content-minimizing operational logs
 
 P06-14 is complete as a design-only task. `PHASE6_CONTENT_MINIMIZING_LOGS.md` documents the existing allowlisted stream logger and defines the future event fields, fixed event categories, prohibited content, normalized failure and action outcomes, and default retention boundary. In-memory trace context ends with each request. No persistent sink, hosted collector, or background telemetry is enabled by default. Host stream capture remains outside application control and requires review before real personal-content use. No logger code was changed. P06-15 is next.
+
+## P06-15 synthetic agent behavior scenarios
+
+P06-15 is complete as a design-only task. `PHASE6_AGENT_BEHAVIOR_SCENARIOS.md` defines 20 deterministic synthetic scenarios covering direct answers, delegation, clarification, missing prerequisites, envelope validation, stale/duplicate messages, untrusted content, delegation loops, budget limits, capability denial, approval invalidation and replay, ambiguous outcomes, cancellation, partial results, trace structure, log redaction, and offline behavior. Each case states the expected outcome and observable evidence. Safety cases are hard gates for a future runtime. Quality scoring and representative-request evaluation remain P06-16. No test harness or runtime was implemented or evaluated.
