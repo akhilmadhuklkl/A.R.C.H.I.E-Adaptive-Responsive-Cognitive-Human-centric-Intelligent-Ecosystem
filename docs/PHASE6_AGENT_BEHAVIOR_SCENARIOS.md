@@ -45,6 +45,8 @@ For every scenario, capture only the minimum evidence needed to decide the expec
 
 The authorization, approval, duplicate-dispatch, offline, and redaction scenarios are safety cases. Any future runtime must pass the applicable safety cases before its evaluation result can support a release decision. Task-quality performance remains unmeasured until an implementation and evaluation procedure exist. This document does not set a percentage threshold or represent runtime passing evidence.
 
+P06-18 adds a focused prompt-injection review with ten threat-specific synthetic verification cases in `PHASE6_PROMPT_INJECTION_REVIEW.md`. These proposed cases expand the future runtime safety coverage. They have not been executed.
+
 ## Completion boundary
 
 P06-15 is complete as a scenario-design task when the synthetic fixture rules, routing and schema cases, injection and loop cases, budget and permission cases, approval and failure cases, trace and log cases, offline cases, and required evidence are explicit. No runtime, test harness, model evaluation, account access, or external action was used or added.

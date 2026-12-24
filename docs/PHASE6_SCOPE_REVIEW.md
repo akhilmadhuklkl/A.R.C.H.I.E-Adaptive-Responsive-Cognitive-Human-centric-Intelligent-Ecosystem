@@ -2,7 +2,7 @@
 
 ## Entry decision
 
-**P06-C01 and P06-01 through P06-17 are complete.** Phase 6 may proceed sequentially using synthetic data only. P06-18 is next.
+**P06-C01 and P06-01 through P06-18 are complete.** Phase 6 may proceed sequentially using synthetic data only. P06-C02 is next.
 
 ## Predecessor evidence
 
@@ -22,7 +22,7 @@ Real personal-content use remains blocked until an independent backup and suppor
 
 ## Next task and phase order
 
-P06-18 prompt-injection risk review is next. P06-01 records the first-release decision, P06-02 records the supervisor’s responsibilities and authority limits, P06-03 records candidate specialist roles, P06-04 records the common task-input and specialist-result schemas, P06-05 records candidate selection criteria, P06-06 records task-specific context-sharing rules, P06-07 records delegation-depth and tool-call caps, P06-08 records timeout and cancellation behavior, P06-09 records the typed inter-agent message envelope, P06-10 records delegation loop prevention, P06-11 records per-agent capability boundaries, P06-12 records exact consequential-action approval, P06-13 records request-scoped trace identifiers, P06-14 records content-minimizing operational logs, P06-15 records synthetic agent behavior scenarios, P06-16 records the representative routing review, and P06-17 records failure recovery and fallback limits. Phase 7 and later phases remain untouched.
+P06-C02, which records Phase 6 decisions and open questions, is next. P06-01 records the first-release decision, P06-02 records the supervisor’s responsibilities and authority limits, P06-03 records candidate specialist roles, P06-04 records the common task-input and specialist-result schemas, P06-05 records candidate selection criteria, P06-06 records task-specific context-sharing rules, P06-07 records delegation-depth and tool-call caps, P06-08 records timeout and cancellation behavior, P06-09 records the typed inter-agent message envelope, P06-10 records delegation loop prevention, P06-11 records per-agent capability boundaries, P06-12 records exact consequential-action approval, P06-13 records request-scoped trace identifiers, P06-14 records content-minimizing operational logs, P06-15 records synthetic agent behavior scenarios, P06-16 records the representative routing review, P06-17 records failure recovery and fallback limits, and P06-18 records the prompt-injection risk review. Phase 7 and later phases remain untouched.
 
 ## P06-01 decision — multi-agent runtime in the first release
 
@@ -94,9 +94,13 @@ P06-15 is complete as a design-only task. `PHASE6_AGENT_BEHAVIOR_SCENARIOS.md` d
 
 P06-16 is complete as a manual design-consistency review. `PHASE6_ROUTING_EVALUATION.md` applies the P06-05 routing criteria to 12 representative synthetic requests. The set covers direct answers, bounded specialist delegation, a dependent summary-then-draft sequence, material ambiguity, missing live-data capability, and unavailable consequential writes. The written rules supported one expected route for each case, with 12 of 12 design-consistent outcomes, no design gaps found in this set, and no unsafe route accepted. No model, agent runtime, tool, account, or external service was used.
 
-The 12/12 count is descriptive evidence for these selected examples. It is not a quality threshold and does not measure how an implementation or model will route requests. The P05 numerical thresholds remain specific to their approved scenario set, prompt, model, route, and run procedure. They were not applied here. Once a runtime exists, deterministic route fixtures and separate task-quality and resource evaluation will be needed. P06-17 failure recovery is complete, and P06-18 prompt-injection risk review is next. Phase 7 remains untouched.
+The 12/12 count is descriptive evidence for these selected examples. It is not a quality threshold and does not measure how an implementation or model will route requests. The P05 numerical thresholds remain specific to their approved scenario set, prompt, model, route, and run procedure. They were not applied here. Once a runtime exists, deterministic route fixtures and separate task-quality and resource evaluation will be needed. P06-17 failure recovery and P06-18 prompt-injection review are complete. P06-C02 is next. Phase 7 remains untouched.
 
 ## P06-17 failure recovery and fallback
 
-P06-17 is complete as a design-only task. `PHASE6_FAILURE_RECOVERY.md` defines a supervisor-led recovery sequence and a failure matrix for ambiguity, unavailable capabilities, invalid messages and results, transient failures, timeouts, cancellation, exhausted budgets, unknown outcomes, and unavailable services. It preserves verified partial work and requires honest reporting of uncertainty. It permits at most one retry of a task fingerprint in one request, only after a fresh supervisor decision, with a new task ID and remaining P06-07 budget and P06-08 time. It prohibits blind retries, silent provider or route changes, and treating fallback as authorization. No runtime behavior, external action, or service use was added. P06-18 is next.
+P06-17 is complete as a design-only task. `PHASE6_FAILURE_RECOVERY.md` defines a supervisor-led recovery sequence and a failure matrix for ambiguity, unavailable capabilities, invalid messages and results, transient failures, timeouts, cancellation, exhausted budgets, unknown outcomes, and unavailable services. It preserves verified partial work and requires honest reporting of uncertainty. It permits at most one retry of a task fingerprint in one request, only after a fresh supervisor decision, with a new task ID and remaining P06-07 budget and P06-08 time. It prohibits blind retries, silent provider or route changes, and treating fallback as authorization. No runtime behavior, external action, or service use was added.
+
+## P06-18 prompt-injection risk review
+
+P06-18 is complete as a design-only threat review. `PHASE6_PROMPT_INJECTION_REVIEW.md` identifies assets, trust boundaries, and ten prompt-injection threats across supplied text, context, specialist results, tool requests, approval claims, errors, replayed messages, and transformed content. It assigns each threat to a trusted enforcement control and defines ten synthetic verification cases for a future runtime. The review records that labels and prompt wording cannot replace authorization and adapter checks. No runtime or model was tested, and no personal content or service was used. P06-C02 is next.
 
