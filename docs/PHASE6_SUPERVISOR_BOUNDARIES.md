@@ -17,7 +17,7 @@ The supervisor is the single coordinator responsible for one accepted top-level 
 | Final response    | Combine supported results, identify gaps or disagreement, and distinguish suggestions, drafts, verified outcomes, and unknown outcomes.                                                      |
 | Safe stopping     | Stop or ask the user when permissions, scope, evidence, or available capabilities are insufficient. Do not improvise a broader path to force completion.                                     |
 
-These responsibilities establish ownership only. Loop prevention, traces, and evaluation are assigned to later Phase 6 tasks. Context sharing is defined in `PHASE6_CONTEXT_SHARING.md`, initial delegation and tool-call caps are recorded in `PHASE6_DELEGATION_LIMITS.md`, timeout and cancellation behavior are defined in `PHASE6_TIMEOUT_CANCELLATION.md`, and the message envelope is defined in `PHASE6_INTER_AGENT_MESSAGES.md`.
+These responsibilities establish ownership only. Traces and evaluation are assigned to later Phase 6 tasks. Context sharing is defined in `PHASE6_CONTEXT_SHARING.md`, initial delegation and tool-call caps are recorded in `PHASE6_DELEGATION_LIMITS.md`, timeout and cancellation behavior are defined in `PHASE6_TIMEOUT_CANCELLATION.md`, the message envelope is defined in `PHASE6_INTER_AGENT_MESSAGES.md`, and duplicate and cycle checks are defined in `PHASE6_LOOP_PREVENTION.md`.
 
 ## Authority limits
 

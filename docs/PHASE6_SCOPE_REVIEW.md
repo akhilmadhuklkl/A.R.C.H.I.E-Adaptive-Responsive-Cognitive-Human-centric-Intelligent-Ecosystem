@@ -2,7 +2,7 @@
 
 ## Entry decision
 
-P06-C01 and P06-01 through P06-09 are complete. P06-10 is next. Phase 6 continues sequentially using synthetic data only.
+P06-C01 and P06-01 through P06-10 are complete. P06-11 is next. Phase 6 continues sequentially using synthetic data only.
 
 ## Predecessor evidence
 
@@ -60,6 +60,10 @@ P06-08 sets provisional deadlines of 60 seconds per specialist task and 120 seco
 
 P06-09 defines a common versioned envelope for task assignment, task result, cancellation request, and cancellation acknowledgement. Messages include request and task identifiers, task-local ordering, sender and recipient, and typed payloads. The supervisor mediates handoffs. Duplicate messages do not repeat work, and message content cannot grant permissions or approval. Four synthetic JSON examples are included. No transport or runtime was implemented. See `PHASE6_INTER_AGENT_MESSAGES.md`.
 
+## P06-10 loop prevention
+
+P06-10 keeps task creation with the supervisor, anchors follow-up work to the accepted request, and checks a request-scoped task graph for cycles. It blocks duplicate active work and prevents agent suggestions or late failures from triggering automatic delegation. An explicit retry requires a fresh supervisor decision, a reason, a new task ID, and remaining P06-07 budget. No persistent task state or runtime was added. See `PHASE6_LOOP_PREVENTION.md`.
+
 ## Next task
 
-P06-10 will prevent uncontrolled delegation loops.
+P06-11 will define tool permission boundaries per agent.
