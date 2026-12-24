@@ -2,7 +2,7 @@
 
 ## Entry decision
 
-**P06-C01 and P06-01 through P06-13 are complete.** Phase 6 may proceed sequentially using synthetic data only. P06-14 is next.
+**P06-C01 and P06-01 through P06-14 are complete.** Phase 6 may proceed sequentially using synthetic data only. P06-15 is next.
 
 ## Predecessor evidence
 
@@ -22,7 +22,7 @@ Real personal-content use remains blocked until an independent backup and suppor
 
 ## Next task and phase order
 
-P06-14 is the next task and will define content-minimizing operational logs. P06-01 records the first-release decision, P06-02 records the supervisor’s responsibilities and authority limits, P06-03 records candidate specialist roles, P06-04 records the common task-input and specialist-result schemas, P06-05 records candidate selection criteria, P06-06 records task-specific context-sharing rules, P06-07 records delegation-depth and tool-call caps, P06-08 records timeout and cancellation behavior, P06-09 records the typed inter-agent message envelope, P06-10 records delegation loop prevention, P06-11 records per-agent capability boundaries, P06-12 records exact consequential-action approval, and P06-13 records request-scoped trace identifiers. Phase 7 and later phases remain untouched.
+P06-15 is the next task and will define synthetic agent behavior test scenarios. P06-01 records the first-release decision, P06-02 records the supervisor’s responsibilities and authority limits, P06-03 records candidate specialist roles, P06-04 records the common task-input and specialist-result schemas, P06-05 records candidate selection criteria, P06-06 records task-specific context-sharing rules, P06-07 records delegation-depth and tool-call caps, P06-08 records timeout and cancellation behavior, P06-09 records the typed inter-agent message envelope, P06-10 records delegation loop prevention, P06-11 records per-agent capability boundaries, P06-12 records exact consequential-action approval, P06-13 records request-scoped trace identifiers, and P06-14 records content-minimizing operational logs. Phase 7 and later phases remain untouched.
 
 ## P06-01 decision — multi-agent runtime in the first release
 
@@ -80,4 +80,8 @@ P06-12 is complete as a design-only task. `PHASE6_CONSEQUENTIAL_ACTION_APPROVAL.
 
 ## P06-13 trace identifiers across orchestration
 
-P06-13 is complete as a design-only task. `PHASE6_TRACE_IDENTIFIERS.md` defines trusted generation of a fresh opaque trace ID per accepted top-level request and unique span IDs for meaningful internal operations, with explicit parent links and cycle/foreign-parent rejection. Request, task, message, trace, and span identifiers remain distinct. Retries receive new span IDs; client and model output cannot set trace context. IDs contain random data only, remain internal by default, and are not forwarded to external services. Trace trees are request-scoped in memory; retention and log contents remain P06-14. No collector, storage, telemetry, or runtime was implemented. P06-14 is next.
+P06-13 is complete as a design-only task. `PHASE6_TRACE_IDENTIFIERS.md` defines trusted generation of a fresh opaque trace ID per accepted top-level request and unique span IDs for meaningful internal operations, with explicit parent links and cycle/foreign-parent rejection. Request, task, message, trace, and span identifiers remain distinct. Retries receive new span IDs; client and model output cannot set trace context. IDs contain random data only, remain internal by default, and are not forwarded to external services. Trace trees are request-scoped in memory; P06-14 records log content and retention boundaries. No collector, storage, telemetry, or runtime was implemented.
+
+## P06-14 content-minimizing operational logs
+
+P06-14 is complete as a design-only task. `PHASE6_CONTENT_MINIMIZING_LOGS.md` documents the existing allowlisted stream logger and defines the future event fields, fixed event categories, prohibited content, normalized failure and action outcomes, and default retention boundary. In-memory trace context ends with each request. No persistent sink, hosted collector, or background telemetry is enabled by default. Host stream capture remains outside application control and requires review before real personal-content use. No logger code was changed. P06-15 is next.
