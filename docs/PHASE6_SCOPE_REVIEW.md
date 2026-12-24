@@ -2,7 +2,7 @@
 
 ## Entry decision
 
-P06-C01 and P06-01 through P06-07 are complete. P06-08 is next. Phase 6 continues sequentially using synthetic data only.
+P06-C01 and P06-01 through P06-08 are complete. P06-09 is next. Phase 6 continues sequentially using synthetic data only.
 
 ## Predecessor evidence
 
@@ -52,6 +52,10 @@ P06-06 defines a separate minimum-context projection for each specialist task. I
 
 P06-07 records an initial maximum of one specialist layer below the supervisor, three specialist tasks per top-level request, three tool calls per specialist task, and six tool calls per request. Retries and uncertain attempts consume budget, which is reserved before dispatch. Reaching a cap blocks further work. These are provisional caps for synthetic evaluation. The current v0.1 allowance remains zero tool calls because no tool registry or action endpoint exists. See `PHASE6_DELEGATION_LIMITS.md`.
 
+## P06-08 timeout and cancellation
+
+P06-08 sets provisional deadlines of 60 seconds per specialist task and 120 seconds for top-level orchestration, with one shared two-second cancellation acknowledgement window. It defines cancellation propagation, inherited deadlines, terminal-state races, late results, and honest reporting of partial work or unknown stop status. Timeouts and cancellation do not refund P06-07 budget. Provider or tool work is not claimed to stop without confirmation. The task result schema includes `timed_out` and `cancelled`. No runtime enforcement was added. See `PHASE6_TIMEOUT_CANCELLATION.md`.
+
 ## Next task
 
-P06-08 will define agent timeout and cancellation rules.
+P06-09 will define the inter-agent message format.
