@@ -39,7 +39,7 @@ The responsible roles identify who must lead a decision. They do not imply that 
 
 ## Sequencing and dependencies
 
-P06-01 through P06-18 and P06-C01 through P06-C07 are complete as design and governance records. P06-C03 completed the privacy impact review in `PHASE6_PRIVACY_IMPACT_REVIEW.md`. P06-C04 completed the threat and trust-boundary review in `PHASE6_SECURITY_THREAT_REVIEW.md`. P06-C05 measurable acceptance checks, P06-C06 implementation notes and references, and P06-C07 failure and recovery review are complete. P06-C08 completion evidence and lessons is next. The open questions above remain assigned to the stage where evidence or owner choice is actually needed. They do not authorize skipping the next Phase 6 task, starting Phase 7, connecting an account, selecting a paid provider, or using personal content.
+P06-01 through P06-18 and P06-C01 through P06-C08 are complete as design and governance records. P06-C03 completed the privacy impact review in `PHASE6_PRIVACY_IMPACT_REVIEW.md`. P06-C04 completed the threat and trust-boundary review in `PHASE6_SECURITY_THREAT_REVIEW.md`. P06-C05 measurable acceptance checks, P06-C06 implementation notes and references, P06-C07 failure and recovery review, and P06-C08 completion evidence and lessons are complete. Phase 7 has not started. The open questions above remain assigned to the stage where evidence or owner choice is actually needed. They do not authorize skipping the next Phase 6 task, starting Phase 7, connecting an account, selecting a paid provider, or using personal content.
 
 The immediate Phase 6 sequence remains synthetic-only. Privacy, security, and acceptance reviews may refine these questions in their assigned tasks. Any later implementation decision must preserve the current authorization, approval, routing, context, failure-recovery, and prompt-injection boundaries.
 
@@ -47,7 +47,7 @@ The immediate Phase 6 sequence remains synthetic-only. Privacy, security, and ac
 
 Use `PHASE6_ACCEPTANCE_CRITERIA.md` as the measurable design baseline for the proposed multi-agent architecture. Separate `DESIGN_RECORDED` and `DESIGN_REVIEWED` evidence from `RUNTIME_VERIFIED` results. Treat its twelve applicable safety cases as hard gates for a future implementation. Keep numeric zero-leakage, authorization, dispatch, replay, cap, route, and state-integrity requirements explicit. Do not set model-quality or latency thresholds until a runtime, representative fixture set, hardware, route, and run method are fixed and the owner approves the decision rule. Do not transfer P05 scoring thresholds or the P06-16 manual 12/12 routing result to runtime quality.
 
-**Status:** The acceptance design is recorded. The future runtime checks have not run and have no passing result. P06-C07 failure and recovery review is complete, and P06-C08 completion evidence and lessons is next. This task does not authorize runtime implementation, providers, accounts, personal-content use, or external actions.
+**Status:** The acceptance design is recorded. The future runtime checks have not run and have no passing result. P06-C07 failure and recovery review is complete, and P06-C08 completion evidence and lessons is complete. Phase 7 has not started. This task does not authorize runtime implementation, providers, accounts, personal-content use, or external actions.
 
 ## Acceptance evidence
 
@@ -64,4 +64,9 @@ Use the implementation guidance in `PHASE6_IMPLEMENTATION_NOTES_AND_REFERENCES.m
 ## P06-C07 failure and recovery review
 
 The design consistency review in `PHASE6_FAILURE_RECOVERY_REVIEW.md` found that the task-status enum and `outcome_unknown` could be read as competing status values. Keep the specialist task status and external-operation certainty separate. The schema, timeout/cancellation rules, and recovery record now state that a task can fail or time out while a possible external operation remains unknown. No new status value, retry permission, or capability was added. The selected synthetic cases are design review evidence only. No runtime behavior is verified. P06-C08 completion evidence and lessons is next.
+
+
+## P06-C08 completion record
+
+`PHASE6_COMPLETION_EVIDENCE.md` closes the defined Phase 6 design and governance scope at 26/26 tasks. It records the distinction between design consistency evidence and future runtime verification, lists the lessons and remaining implementation/release dependencies, and keeps Phase 7 unstarted. As directed by the owner, 17 previous Phase 12 Complete statuses were reset to Backlog while retaining their artifacts for later review. The inherited personal-content and product-wide offline release gates remain open.
 

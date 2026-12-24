@@ -39,5 +39,5 @@ The 60-second specialist deadline, 120-second request deadline, two-second cance
 
 ## P06-C07 completion evidence
 
-P06-C07 is complete as a design review when timeout, retry, cancellation, partial-result, unknown-outcome, budget, dependency, and terminal-state rules have been cross-checked; any documentation ambiguity found during the review has been corrected; and runtime evidence is clearly distinguished from design consistency. This document records that review. No runtime or external action was tested. P06-C08 is next.
+P06-C07 is complete as a design review when timeout, retry, cancellation, partial-result, unknown-outcome, budget, dependency, and terminal-state rules have been cross-checked; any documentation ambiguity found during the review has been corrected; and runtime evidence is clearly distinguished from design consistency. This document records that review. No runtime or external action was tested. P06-C08 is complete. Phase 6 is closed for its defined design and governance scope; Phase 7 has not started.
 
