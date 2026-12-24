@@ -2,7 +2,7 @@
 
 ## Entry decision
 
-P06-C01 and P06-01 through P06-04 are complete. P06-05 is next. Phase 6 continues sequentially using synthetic data only.
+P06-C01 and P06-01 through P06-05 are complete. P06-06 is next. Phase 6 continues sequentially using synthetic data only.
 
 ## Predecessor evidence
 
@@ -40,6 +40,10 @@ Real personal-content use remains blocked until an independent backup and suppor
 
 P06-04 records common task-input and specialist-result envelopes with role-specific payload extensions for the six core candidate roles. The schemas include task identifiers, goals, constraints, acceptance criteria, task-scoped context, existing capability references, task-level status, findings, evidence, confidence, artifacts, and limitations. Synthetic examples demonstrate draft-only behavior. Specialist output remains untrusted, and a specialist completion status does not prove top-level or external-action success. No runtime, integration, or permission was enabled. See `PHASE6_AGENT_IO_SCHEMAS.md`.
 
+## P06-05 routing criteria
+
+P06-05 records when to answer directly, delegate one bounded subtask, ask for clarification, or stop because a trusted prerequisite is unavailable. It maps the six core candidates to suitable request outcomes, explains tie handling and independent subtasks, and provides synthetic examples. Optional service-domain roles remain ineligible until a concrete workflow is selected and reviewed. No routing runtime or capability was added. See `PHASE6_ROUTING_CRITERIA.md`.
+
 ## Next task
 
-P06-05 will define when a candidate may be selected for a request.
+P06-06 will define what context may be shared with a candidate.
