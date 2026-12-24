@@ -39,7 +39,7 @@ The responsible roles identify who must lead a decision. They do not imply that 
 
 ## Sequencing and dependencies
 
-P06-01 through P06-18 and P06-C01 through P06-C02 are complete as design and governance records. P06-C03 privacy impact review is next. The open questions above remain assigned to the stage where evidence or owner choice is actually needed. They do not authorize skipping the next Phase 6 task, starting Phase 7, connecting an account, selecting a paid provider, or using personal content.
+P06-01 through P06-18 and P06-C01 through P06-C03 are complete as design and governance records. P06-C03 completed the privacy impact review in `PHASE6_PRIVACY_IMPACT_REVIEW.md`. P06-C04 threat and trust-boundary review is next. The open questions above remain assigned to the stage where evidence or owner choice is actually needed. They do not authorize skipping the next Phase 6 task, starting Phase 7, connecting an account, selecting a paid provider, or using personal content.
 
 The immediate Phase 6 sequence remains synthetic-only. Privacy, security, and acceptance reviews may refine these questions in their assigned tasks. Any later implementation decision must preserve the current authorization, approval, routing, context, failure-recovery, and prompt-injection boundaries.
 

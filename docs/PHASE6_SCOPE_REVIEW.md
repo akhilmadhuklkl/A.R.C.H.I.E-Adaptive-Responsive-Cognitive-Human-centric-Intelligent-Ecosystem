@@ -2,7 +2,7 @@
 
 ## Entry decision
 
-**P06-C01 through P06-C02 and P06-01 through P06-18 are complete.** Phase 6 may proceed sequentially using synthetic data only. P06-C03 is next.
+**P06-C01 through P06-C03 and P06-01 through P06-18 are complete.** Phase 6 may proceed sequentially using synthetic data only. P06-C04 is next.
 
 ## Predecessor evidence
 
@@ -22,7 +22,7 @@ Real personal-content use remains blocked until an independent backup and suppor
 
 ## Next task and phase order
 
-P06-C03 privacy impact review is next. P06-01 records the first-release decision, P06-02 records the supervisor’s responsibilities and authority limits, P06-03 records candidate specialist roles, P06-04 records the common task-input and specialist-result schemas, P06-05 records candidate selection criteria, P06-06 records task-specific context-sharing rules, P06-07 records delegation-depth and tool-call caps, P06-08 records timeout and cancellation behavior, P06-09 records the typed inter-agent message envelope, P06-10 records delegation loop prevention, P06-11 records per-agent capability boundaries, P06-12 records exact consequential-action approval, P06-13 records request-scoped trace identifiers, P06-14 records content-minimizing operational logs, P06-15 records synthetic agent behavior scenarios, P06-16 records the representative routing review, P06-17 records failure recovery and fallback limits, P06-18 records the prompt-injection risk review, and P06-C02 records decisions and open questions. Phase 7 and later phases remain untouched.
+P06-C04 threat and trust-boundary review is next. P06-01 records the first-release decision, P06-02 records the supervisor’s responsibilities and authority limits, P06-03 records candidate specialist roles, P06-04 records the common task-input and specialist-result schemas, P06-05 records candidate selection criteria, P06-06 records task-specific context-sharing rules, P06-07 records delegation-depth and tool-call caps, P06-08 records timeout and cancellation behavior, P06-09 records the typed inter-agent message envelope, P06-10 records delegation loop prevention, P06-11 records per-agent capability boundaries, P06-12 records exact consequential-action approval, P06-13 records request-scoped trace identifiers, P06-14 records content-minimizing operational logs, P06-15 records synthetic agent behavior scenarios, P06-16 records the representative routing review, P06-17 records failure recovery and fallback limits, P06-18 records the prompt-injection risk review, P06-C02 records decisions and open questions, and P06-C03 records the privacy impact review. Phase 7 and later phases remain untouched.
 
 ## P06-01 decision — multi-agent runtime in the first release
 
@@ -106,5 +106,9 @@ P06-18 is complete as a design-only threat review. `PHASE6_PROMPT_INJECTION_REVI
 
 ## P06-C02 Phase 6 decisions and open questions
 
-P06-C02 is complete. `PHASE6_DECISIONS_AND_OPEN_QUESTIONS.md` distinguishes decisions that are closed for v0.1 from provisional design defaults and questions awaiting owner input or runtime evidence. Each open question names the responsible project role and the stage when it must be closed. The register covers workflow value, candidate roles, runtime isolation, model/provider route, budgets and evaluation, identity and approvals, retention, offline service behavior, safety gates, host log capture, the inherited personal-content gate, and future trust-boundary changes. These entries do not start implementation or authorize integrations. P06-C03 privacy impact review is next.
+P06-C02 is complete. `PHASE6_DECISIONS_AND_OPEN_QUESTIONS.md` distinguishes decisions that are closed for v0.1 from provisional design defaults and questions awaiting owner input or runtime evidence. Each open question names the responsible project role and the stage when it must be closed. The register covers workflow value, candidate roles, runtime isolation, model/provider route, budgets and evaluation, identity and approvals, retention, offline service behavior, safety gates, host log capture, the inherited personal-content gate, and future trust-boundary changes. These entries do not start implementation or authorize integrations.
+
+## P06-C03 privacy impact review
+
+P06-C03 is complete as a design-only privacy review. `PHASE6_PRIVACY_IMPACT_REVIEW.md` inventories current and proposed data flows through user requests, task projections, specialist results, routes, permissions, logs, traces, storage, and future integrations. It assesses minimization, cross-task exposure, provider routing, untrusted results, diagnostics, deletion, revocation, and persistence risks. It records that the work is appropriate for synthetic-only planning while keeping the Phase 5 personal-content gate **NO-GO** and product-wide offline parity unverified. No new runtime, account, persistent store, or data processing was added. P06-C04 is next.
 
