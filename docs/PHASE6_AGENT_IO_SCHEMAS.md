@@ -49,7 +49,7 @@ The specialist returns a result to the supervisor. It does not return a user-fac
 | `artifacts`      | Yes      | Array of non-sensitive result references or proposed drafts. Drafts must be clearly labeled as drafts. Credentials and raw unrestricted provider/tool payloads are not valid artifacts.                                             |
 | `limitations`    | Yes      | Array of missing information, uncertainty, scope restrictions, or checks not performed. An empty array is allowed when none apply.                                                                                                  |
 
-The supervisor reviews each result for relevance, evidence, conflicts, unsupported claims, and compliance with the task boundary before using it. A `completed` specialist status means only that the specialist reports its assigned subtask complete. It does not prove that the user’s top-level request was completed or that an external action occurred.
+The supervisor reviews each result for relevance, evidence, conflicts, unsupported claims, and compliance with the task boundary before using it. A `completed` specialist status means only that the specialist reports its assigned subtask complete. It does not prove that the user’s top-level request was completed or that an external action occurred. An external operation’s outcome certainty is tracked separately from specialist task status. In particular, `outcome_unknown` is not a specialist status value. A task may be `failed`, `timed_out`, or `cancelled` while an operation possibly dispatched by that task remains unknown.
 
 ## Synthetic example
 
@@ -140,3 +140,4 @@ The synthetic example below uses candidate `S02` with `specialist_input` contain
 ## Acceptance evidence
 
 P06-04 is complete when common task-input and specialist-result envelopes define required fields, role-specific extension shapes for the six core candidates, allowed task statuses, validation expectations, evidence and uncertainty reporting, capability-reference boundaries, and synthetic examples while leaving routing, context selection, execution limits, transport, and runtime to their assigned tasks. This document satisfies that documentation criterion. No runtime behavior was implemented or tested.
+

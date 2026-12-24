@@ -43,5 +43,5 @@ External references were checked on 2026-12-24. Standards and framework pages ca
 
 ## P06-C06 completion evidence
 
-P06-C06 is complete when implementation guidance is mapped to existing project boundaries, relevant authoritative references are linked, adoption decisions that remain open are named, and the synthetic-only and release-gate boundaries remain clear. This document records that design guidance. It does not establish implementation, runtime verification, protocol adoption, or release readiness. P06-C07 is next.
+P06-C06 is complete when implementation guidance is mapped to existing project boundaries, relevant authoritative references are linked, adoption decisions that remain open are named, and the synthetic-only and release-gate boundaries remain clear. This document records that design guidance. It does not establish implementation, runtime verification, protocol adoption, or release readiness. P06-C07 is complete, and P06-C08 is next.
 

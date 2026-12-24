@@ -32,7 +32,7 @@ For each failure or unusable result, the trusted supervisor follows this order.
 | External operation may have been dispatched but its result is unknown | Report the outcome as unknown. Do not claim that it failed or succeeded. | Never blindly repeat a consequential operation. A status check needs its own valid route, narrow authorization, budget, and applicable approval. |
 | Coordinator, local model, or required service is unavailable | Return a normalized unavailable response and preserve accepted results only if they remain valid. | Do not fall back to a hosted model, telemetry, or unapproved local or external service. Resume only through a separately approved route or new request. |
 
-The one-retry limit applies to a task fingerprint within one top-level request. It does not override the P06-07 maximum of three specialist task slots, one delegation level, three calls per task, and six calls per request. Any retry or replacement task consumes the existing budget. If limits conflict, the stricter limit applies.
+The one-retry limit applies to a task fingerprint within one top-level request. It does not override the P06-07 maximum of three specialist task slots, one delegation level, three calls per task, and six calls per request. Any retry or replacement task consumes the existing budget. If limits conflict, the stricter limit applies. `outcome_unknown` describes whether a possible external side effect is known, and is separate from the specialist task’s terminal status. A failed or timed-out task does not prove that its external operation failed.
 
 ## Fallback boundaries
 

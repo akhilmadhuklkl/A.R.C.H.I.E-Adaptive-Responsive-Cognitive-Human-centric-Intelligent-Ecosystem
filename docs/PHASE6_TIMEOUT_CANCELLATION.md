@@ -47,7 +47,7 @@ The state-transition rules are architectural requirements. The message types and
 
 ## Result statuses
 
-The specialist result schema in `PHASE6_AGENT_IO_SCHEMAS.md` uses task-level statuses `completed`, `partial`, `needs_input`, `blocked`, `failed`, `timed_out`, and `cancelled`. A task result does not determine the top-level request status by itself. The supervisor combines accepted results and reports gaps, uncertainty, or cancellation clearly.
+The specialist result schema in `PHASE6_AGENT_IO_SCHEMAS.md` uses task-level statuses `completed`, `partial`, `needs_input`, `blocked`, `failed`, `timed_out`, and `cancelled`. A task result does not determine the top-level request status by itself. The supervisor combines accepted results and reports gaps, uncertainty, or cancellation clearly. `outcome_unknown` describes uncertainty about a possible external side effect, not a task status. Keep that operation uncertainty separate from the task’s terminal status and explain both without asserting that the operation succeeded or failed.
 
 ## Synthetic examples
 
