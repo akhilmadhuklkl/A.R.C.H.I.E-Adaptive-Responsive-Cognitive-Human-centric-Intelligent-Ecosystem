@@ -2,7 +2,7 @@
 
 ## Entry decision
 
-**P06-C01 through P06-C04 and P06-01 through P06-18 are complete.** Phase 6 may proceed sequentially using synthetic data only. P06-C05 is next.
+**P06-C01 through P06-C05 and P06-01 through P06-18 are complete.** Phase 6 continues sequentially using synthetic data only. P06-C06 is next.
 
 ## Predecessor evidence
 
@@ -22,7 +22,7 @@ Real personal-content use remains blocked until an independent backup and suppor
 
 ## Next task and phase order
 
-P06-C05 measurable acceptance checks is next. P06-01 records the first-release decision, P06-02 records the supervisor’s responsibilities and authority limits, P06-03 records candidate specialist roles, P06-04 records the common task-input and specialist-result schemas, P06-05 records candidate selection criteria, P06-06 records task-specific context-sharing rules, P06-07 records delegation-depth and tool-call caps, P06-08 records timeout and cancellation behavior, P06-09 records the typed inter-agent message envelope, P06-10 records delegation loop prevention, P06-11 records per-agent capability boundaries, P06-12 records exact consequential-action approval, P06-13 records request-scoped trace identifiers, P06-14 records content-minimizing operational logs, P06-15 records synthetic agent behavior scenarios, P06-16 records the representative routing review, P06-17 records failure recovery and fallback limits, P06-18 records the prompt-injection risk review, P06-C02 records decisions and open questions, P06-C03 records the privacy impact review, and P06-C04 records the threat and trust-boundary review. Phase 7 and later phases remain untouched.
+P06-C05 measurable acceptance checks is complete, and P06-C06 implementation notes and references is next. P06-01 records the first-release decision, P06-02 records the supervisor’s responsibilities and authority limits, P06-03 records candidate specialist roles, P06-04 records the common task-input and specialist-result schemas, P06-05 records candidate selection criteria, P06-06 records task-specific context-sharing rules, P06-07 records delegation-depth and tool-call caps, P06-08 records timeout and cancellation behavior, P06-09 records the typed inter-agent message envelope, P06-10 records delegation loop prevention, P06-11 records per-agent capability boundaries, P06-12 records exact consequential-action approval, P06-13 records request-scoped trace identifiers, P06-14 records content-minimizing operational logs, P06-15 records synthetic agent behavior scenarios, P06-16 records the representative routing review, P06-17 records failure recovery and fallback limits, P06-18 records the prompt-injection risk review, P06-C02 records decisions and open questions, P06-C03 records the privacy impact review, and P06-C04 records the threat and trust-boundary review, and P06-C05 records measurable acceptance checks. Phase 7 and later phases remain untouched.
 
 ## P06-01 decision — multi-agent runtime in the first release
 
@@ -114,5 +114,9 @@ P06-C03 is complete as a design-only privacy review. `PHASE6_PRIVACY_IMPACT_REVI
 
 ## P06-C04 threat and trust-boundary review
 
-P06-C04 is complete as a design-only security review. `PHASE6_SECURITY_THREAT_REVIEW.md` identifies protected assets and trust boundaries across browser/API, coordinator/model, supervisor/specialist, adapters, external routes, host diagnostics, and repository/CI. It assesses prompt injection, message replay, confused-deputy and grant escalation, approval races, route changes, resource exhaustion, leakage, parser abuse, unknown outcomes, host compromise, remote access, supply-chain threats, and retention. It links existing safeguards and records implementation evidence still required without claiming that the future runtime has been tested. The current personal-content gate remains **NO-GO**. P06-C05 is next.
+P06-C04 is complete as a design-only security review. `PHASE6_SECURITY_THREAT_REVIEW.md` identifies protected assets and trust boundaries across browser/API, coordinator/model, supervisor/specialist, adapters, external routes, host diagnostics, and repository/CI. It assesses prompt injection, message replay, confused-deputy and grant escalation, approval races, route changes, resource exhaustion, leakage, parser abuse, unknown outcomes, host compromise, remote access, supply-chain threats, and retention. It links existing safeguards and records implementation evidence still required without claiming that the future runtime has been tested. The current personal-content gate remains **NO-GO**. P06-C05 acceptance checks are recorded below.
+
+## P06-C05 measurable acceptance checks
+
+P06-C05 is complete as a design-only acceptance task. `PHASE6_ACCEPTANCE_CRITERIA.md` distinguishes recorded design evidence, reviewed synthetic examples, and runtime verification. It defines ten current design-completion checks and twelve future hard safety gates, including zero unauthorized dispatches, zero forbidden synthetic-marker leakage, enforced delegation and call caps, bounded reviewed retries, route isolation, redacted logs, request isolation, truthful outcomes, and concurrency-safe deduplication. It also defines separate route-quality, task-usefulness, latency, resource, reliability, and provider-cost measurements. No quality percentage or latency target is selected before a representative runtime and benchmark exist. Future runtime cases have not been executed, and no runtime or provider was added. P06-C06 is next.
 

@@ -39,11 +39,17 @@ The responsible roles identify who must lead a decision. They do not imply that 
 
 ## Sequencing and dependencies
 
-P06-01 through P06-18 and P06-C01 through P06-C04 are complete as design and governance records. P06-C03 completed the privacy impact review in `PHASE6_PRIVACY_IMPACT_REVIEW.md`. P06-C04 completed the threat and trust-boundary review in `PHASE6_SECURITY_THREAT_REVIEW.md`. P06-C05 measurable acceptance checks is next. The open questions above remain assigned to the stage where evidence or owner choice is actually needed. They do not authorize skipping the next Phase 6 task, starting Phase 7, connecting an account, selecting a paid provider, or using personal content.
+P06-01 through P06-18 and P06-C01 through P06-C05 are complete as design and governance records. P06-C03 completed the privacy impact review in `PHASE6_PRIVACY_IMPACT_REVIEW.md`. P06-C04 completed the threat and trust-boundary review in `PHASE6_SECURITY_THREAT_REVIEW.md`. P06-C05 measurable acceptance checks is complete. P06-C06 implementation notes and references is next. The open questions above remain assigned to the stage where evidence or owner choice is actually needed. They do not authorize skipping the next Phase 6 task, starting Phase 7, connecting an account, selecting a paid provider, or using personal content.
 
 The immediate Phase 6 sequence remains synthetic-only. Privacy, security, and acceptance reviews may refine these questions in their assigned tasks. Any later implementation decision must preserve the current authorization, approval, routing, context, failure-recovery, and prompt-injection boundaries.
 
+## P06-C05 acceptance criteria decision
+
+Use `PHASE6_ACCEPTANCE_CRITERIA.md` as the measurable design baseline for the proposed multi-agent architecture. Separate `DESIGN_RECORDED` and `DESIGN_REVIEWED` evidence from `RUNTIME_VERIFIED` results. Treat its twelve applicable safety cases as hard gates for a future implementation. Keep numeric zero-leakage, authorization, dispatch, replay, cap, route, and state-integrity requirements explicit. Do not set model-quality or latency thresholds until a runtime, representative fixture set, hardware, route, and run method are fixed and the owner approves the decision rule. Do not transfer P05 scoring thresholds or the P06-16 manual 12/12 routing result to runtime quality.
+
+**Status:** The acceptance design is recorded. The future runtime checks have not run and have no passing result. P06-C06 implementation notes and references is next. This task does not authorize runtime implementation, providers, accounts, personal-content use, or external actions.
+
 ## Acceptance evidence
 
-P06-C02 is complete when current architecture decisions are recorded, unresolved questions name a responsible role and closure point, provisional defaults are distinguished from approved product behavior, and the sequential synthetic-only phase boundary remains explicit. This register satisfies that documentation criterion. No runtime, provider, account, or external operation was selected or enabled.
+P06-C02 is complete when current architecture decisions are recorded, unresolved questions name a responsible role and closure point, provisional defaults are distinguished from approved product behavior, and the sequential synthetic-only phase boundary remains explicit. This register satisfies that documentation criterion. P06-C05 acceptance criteria are separately recorded in `PHASE6_ACCEPTANCE_CRITERIA.md`. No runtime, provider, account, or external operation was selected or enabled.
 
