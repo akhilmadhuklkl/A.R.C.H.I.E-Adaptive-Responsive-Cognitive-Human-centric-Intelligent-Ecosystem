@@ -45,9 +45,9 @@ jobs:
         run: pnpm --filter @archie/web lint
 
       - name: Build Next.js app
-        if: ${{ hashFiles('apps/web/src/app/**') != '' }}
+        if: ${{ hashFiles('apps/web/app/**', 'apps/web/src/app/**') != '' }}
         run: pnpm --filter @archie/web build
 
       - name: Defer build until the app scaffold exists
-        if: ${{ hashFiles('apps/web/src/app/**') == '' }}
+        if: ${{ hashFiles('apps/web/app/**', 'apps/web/src/app/**') == '' }}
         run: echo "Next.js build skipped because the web app scaffold has not been added yet."
