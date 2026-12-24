@@ -36,7 +36,7 @@ Optional service-domain candidates from P06-03 require an owner-selected, review
 
 When one candidate clearly matches the request, use that candidate. When two roles appear to fit, prefer the role whose documented primary outcome best matches the requested deliverable. If the distinction would materially change the data, permission, or result, clarify instead of guessing.
 
-Use multiple candidate roles only when the work can be split into independent, bounded subtasks with separate acceptance criteria. If one result depends on another, the supervisor should preserve that dependency and wait for the first result before deciding whether the next task is still needed. This is a routing principle, not a concurrency allowance. P06-07 defines delegation depth and count limits, and P06-09 defines the message format.
+Use multiple candidate roles only when the work can be split into independent, bounded subtasks with separate acceptance criteria. If one result depends on another, the supervisor should preserve that dependency and wait for the first result before deciding whether the next task is still needed. This is a routing principle, not a concurrency allowance. P06-07 defines delegation depth and count limits, and `PHASE6_INTER_AGENT_MESSAGES.md` defines the message format.
 
 ## Synthetic routing examples
 

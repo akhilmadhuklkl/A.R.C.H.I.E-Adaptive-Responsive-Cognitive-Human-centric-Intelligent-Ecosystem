@@ -2,7 +2,7 @@
 
 ## Entry decision
 
-P06-C01 and P06-01 through P06-08 are complete. P06-09 is next. Phase 6 continues sequentially using synthetic data only.
+P06-C01 and P06-01 through P06-09 are complete. P06-10 is next. Phase 6 continues sequentially using synthetic data only.
 
 ## Predecessor evidence
 
@@ -56,6 +56,10 @@ P06-07 records an initial maximum of one specialist layer below the supervisor, 
 
 P06-08 sets provisional deadlines of 60 seconds per specialist task and 120 seconds for top-level orchestration, with one shared two-second cancellation acknowledgement window. It defines cancellation propagation, inherited deadlines, terminal-state races, late results, and honest reporting of partial work or unknown stop status. Timeouts and cancellation do not refund P06-07 budget. Provider or tool work is not claimed to stop without confirmation. The task result schema includes `timed_out` and `cancelled`. No runtime enforcement was added. See `PHASE6_TIMEOUT_CANCELLATION.md`.
 
+## P06-09 inter-agent messages
+
+P06-09 defines a common versioned envelope for task assignment, task result, cancellation request, and cancellation acknowledgement. Messages include request and task identifiers, task-local ordering, sender and recipient, and typed payloads. The supervisor mediates handoffs. Duplicate messages do not repeat work, and message content cannot grant permissions or approval. Four synthetic JSON examples are included. No transport or runtime was implemented. See `PHASE6_INTER_AGENT_MESSAGES.md`.
+
 ## Next task
 
-P06-09 will define the inter-agent message format.
+P06-10 will prevent uncontrolled delegation loops.

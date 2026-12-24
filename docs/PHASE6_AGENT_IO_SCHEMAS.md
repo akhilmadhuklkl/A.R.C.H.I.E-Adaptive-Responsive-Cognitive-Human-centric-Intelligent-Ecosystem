@@ -118,7 +118,7 @@ The result is a suggestion only. It does not create a calendar event or change a
 
 `schema_version` is required on both envelopes. A future implementation should make additive optional-field changes within a compatible major version and introduce a new major version for breaking changes. Producers and consumers must validate versions rather than infer compatibility from field names. This contract does not set a wire protocol or serialization transport.
 
-P06-05 records specialist routing criteria, P06-06 records context-sharing rules, and P06-07 records provisional delegation and tool-call caps. Remaining sequential Phase 6 work includes timeout and cancellation behavior in P06-08, inter-agent message format in P06-09, permission and approval controls in P06-11 and P06-12, traces and content-minimizing logs in P06-13 and P06-14, and synthetic tests in P06-15 and P06-16. This document does not claim that those controls already exist or have been verified.
+P06-05 records specialist routing criteria, P06-06 records context-sharing rules, P06-07 records provisional delegation and tool-call caps, P06-08 records timeout and cancellation behavior, and P06-09 records the typed message envelope. Remaining sequential Phase 6 work includes loop prevention in P06-10, permission and approval controls in P06-11 and P06-12, traces and content-minimizing logs in P06-13 and P06-14, and synthetic tests in P06-15 and P06-16. This document does not claim that those controls already exist or have been verified.
 
 ## Role-specific payload extensions
 

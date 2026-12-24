@@ -43,7 +43,7 @@ A cancellation request is not proof that the specialist process, model provider,
 - Cancellation and timeout do not refund specialist-task or tool-call budgets from P06-07.
 - A late result must not restart a request, create new child work, or cause a hidden retry.
 
-The state-transition rules are architectural requirements. The exact event names, transport messages, persistence, and idempotency mechanism are defined during implementation and the P06-09 message-format task.
+The state-transition rules are architectural requirements. The message types and envelope are defined in `PHASE6_INTER_AGENT_MESSAGES.md`. Transport, persistence, and durable idempotency remain implementation concerns.
 
 ## Result statuses
 

@@ -36,7 +36,7 @@ If a task needs a second specialist to build on the first task’s result, the s
 
 ## Measurement and later review
 
-P06-15 and P06-16 should evaluate task completion, useful partial results, cap-hit frequency, latency, and resource use using synthetic cases. P06-08 separately defines timeouts and cancellation. P06-09 defines messages, and P06-10 handles loops. P06-11 and P06-12 define permissions and approval. These limits remain provisional until implementation tests exercise budget reservation, concurrent requests, retries, denied calls, and unknown outcomes.
+P06-15 and P06-16 should evaluate task completion, useful partial results, cap-hit frequency, latency, and resource use using synthetic cases. P06-08 separately defines timeouts and cancellation. `PHASE6_INTER_AGENT_MESSAGES.md` defines the message envelope, and P06-10 handles loops. P06-11 and P06-12 define permissions and approval. These limits remain provisional until implementation tests exercise budget reservation, concurrent requests, retries, denied calls, and unknown outcomes.
 
 ## Acceptance evidence
 
