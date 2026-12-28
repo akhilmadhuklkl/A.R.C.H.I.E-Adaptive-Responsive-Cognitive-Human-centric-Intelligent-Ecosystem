@@ -82,7 +82,11 @@ def test_enabling_inference_reports_only_that_runtime_is_unverified() -> None:
 
 
 def test_versioned_api_rate_limit_returns_normalized_429() -> None:
-    settings = ApiSettings(rate_limit_requests=1, _env_file=None)  # pyright: ignore[reportCallIssue]
+    settings = ApiSettings(
+        rate_limit_requests=1,
+        rate_limit_window_seconds=60,
+        _env_file=None,  # pyright: ignore[reportCallIssue]
+    )
     client = TestClient(create_app(settings))  # pyright: ignore[reportUnknownMemberType]
 
     first = client.get("/api/v1/status")  # pyright: ignore[reportUnknownMemberType]
@@ -90,5 +94,6 @@ def test_versioned_api_rate_limit_returns_normalized_429() -> None:
 
     assert first.status_code == 200
     assert second.status_code == 429
-    assert second.headers["retry-after"]
+    assert 1 <= int(second.headers["retry-after"]) <= 60
     assert second.json()["error"]["code"] == "rate_limited"
+    assert second.json()["error"]["retryable"] is True

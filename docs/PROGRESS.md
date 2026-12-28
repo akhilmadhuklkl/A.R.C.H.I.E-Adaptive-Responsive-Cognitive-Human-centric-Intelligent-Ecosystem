@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Phase 7 design/governance exit is owner-confirmed. Phase 8 AI tools and providers is underway with P08-C01 and P08-01 through P08-07 complete and P08-08 next. Personal-content use remains NO-GO pending current host-protection evidence and runtime, backup, recovery, lifecycle, and online/offline tests. No hosted provider or account has been selected or connected, and no paid use is authorized. Ollama is configured only as the local development/evaluation provider. The tracker’s prior Phase 12 completion markings remain reset to Backlog at the owner’s instruction, with artifacts retained for later review.**
+**Phase 7 design/governance exit is owner-confirmed. Phase 8 AI tools and providers is underway with P08-C01 and P08-01 through P08-08 complete and P08-09 next. Personal-content use remains NO-GO pending current host-protection evidence and runtime, backup, recovery, lifecycle, and online/offline tests. No hosted provider or account has been selected or connected, and no paid use is authorized. Ollama is configured only as the local development/evaluation provider. The tracker’s prior Phase 12 completion markings remain reset to Backlog at the owner’s instruction, with artifacts retained for later review.**
 
 The authenticated synthetic `offline_local` request passed against the installed Qwen3 0.6B model while process-scoped rules blocked external IPv4/IPv6 for the base Python, Ollama, and model runner. Loopback remained available and temporary rules were removed. Wi-Fi stayed on, so whole-machine disconnection and product-wide parity remain unverified. P05-16 passed its approved limited synthetic screen on Qwen3 0.6B with prompt 0.7.0 and temperature 0. Two direct-context runs each scored 71/72 (98.6%), 11/12 fully correct, and zero critical failures. SYN-03 (schedule detail) remains a partial follow-up.
 
@@ -283,3 +283,8 @@ P08-06 defines and implements typed model capability metadata in `PHASE8_MODEL_C
 ## Phase 8 P08-07 completion and next task
 
 P08-07 documents and implements the local provider timeout and retry policy in `PHASE8_TIMEOUT_AND_RETRY_POLICY.md`. The asynchronous FastAPI response path now applies one total deadline using the validated 1-to-300-second setting, which defaults to 60 seconds. No inference request is retried automatically or sent to another provider. A valid bounded `Retry-After` value is guidance only. New delayed-server tests verify a single attempt. The full API suite passed 174 tests and Ruff passed. The synchronous compatibility method still uses a socket-operation timeout, while the configured FastAPI route uses the asynchronous total deadline. P08-08 is next for rate-limit and quota handling. Personal-content use remains NO-GO.
+
+
+## Phase 8 P08-08 completion and next task
+
+P08-08 defines separate handling for A.R.C.H.I.E.’s API request throttle and a local provider 429 in `PHASE8_RATE_LIMIT_AND_QUOTA_POLICY.md`. The API throttle defaults to 120 requests per client IP per 60-second in-memory window. It is process-local and is not a distributed production quota or billing control. A provider `Retry-After` is preserved only when it is a valid numeric value from 1 through 3600 seconds. Neither 429 source starts an automatic retry. Hosted-provider quota and spend values remain unknown, and no monthly spending limit or paid use is authorized. The focused tests passed 48 tests, the full API suite passed 175 tests, and Ruff passed. P08-09 is next for provider health checks. Personal-content use remains NO-GO.

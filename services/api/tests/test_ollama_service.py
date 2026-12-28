@@ -499,3 +499,44 @@ async def test_async_request_timeout_is_a_single_attempt() -> None:
     finally:
         server.close()
         await server.wait_closed()
+
+
+@pytest.mark.anyio
+async def test_async_provider_rate_limit_is_returned_without_retry() -> None:
+    request_count = 0
+
+    async def reply_rate_limited(
+        reader: asyncio.StreamReader, writer: asyncio.StreamWriter
+    ) -> None:
+        nonlocal request_count
+        headers = await reader.readuntil(b"\r\n\r\n")
+        content_length = next(
+            int(line.split(b":", 1)[1].strip())
+            for line in headers.split(b"\r\n")
+            if line.lower().startswith(b"content-length:")
+        )
+        await reader.readexactly(content_length)
+        request_count += 1
+        writer.write(
+            b"HTTP/1.1 429 Too Many Requests\r\nRetry-After: 7\r\n"
+            b"Content-Length: 0\r\nConnection: close\r\n\r\n"
+        )
+        await writer.drain()
+        writer.close()
+        await writer.wait_closed()
+
+    server = await asyncio.start_server(reply_rate_limited, "127.0.0.1", 0)
+    port = server.sockets[0].getsockname()[1]
+    settings = ApiSettings(
+        inference_enabled=True,
+        ollama_base_url=f"http://127.0.0.1:{port}",
+        _env_file=None,  # pyright: ignore[reportCallIssue]
+    )
+    try:
+        with pytest.raises(InferenceRateLimitError) as raised:
+            await OllamaResponseService(settings).create_response_async(_request())
+        assert raised.value.retry_after_seconds == 7
+        assert request_count == 1
+    finally:
+        server.close()
+        await server.wait_closed()
