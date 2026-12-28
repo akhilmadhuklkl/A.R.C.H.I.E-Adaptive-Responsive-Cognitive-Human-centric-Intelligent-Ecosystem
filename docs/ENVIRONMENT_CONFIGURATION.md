@@ -10,7 +10,7 @@ The committed examples under `apps/web/.env.example` and `services/api/.env.exam
 
 ## API example
 
-The FastAPI example contains only non-secret settings for the local development server and optional local Ollama inference. `ApiSettings` reads process environment variables and `services/api/.env`, with process variables taking priority. It validates the environment name, loopback-only API and Ollama addresses, a port from 1024 through 65535, local HTTP(S) web origins, the log level, model tag, inference timeout, and output-token bound. Inference remains disabled unless `ARCHIE_INFERENCE_ENABLED=true` is explicitly set. Hosted inference is not configured and there is no fallback.
+The FastAPI example contains only non-secret settings for the local development server and optional local Ollama inference. `ApiSettings` reads process environment variables and `services/api/.env`, with process variables taking priority. It validates the environment name, loopback-only API and Ollama addresses, a port from 1024 through 65535, local HTTP(S) web origins, the log level, model tag, inference timeout, and output-token bound. Inference remains disabled unless `ARCHIE_INFERENCE_ENABLED=true` is explicitly set. `ARCHIE_INFERENCE_PROVIDER` currently accepts only `ollama`, and its URL must resolve to a plain HTTP loopback origin. The model setting must be a bounded local model tag. Unknown or hosted provider names fail validation. Hosted inference is not configured and there is no fallback.
 
 ## Local use
 
@@ -22,8 +22,8 @@ The FastAPI example contains only non-secret settings for the local development 
 
 ## Intentionally omitted settings
 
-There is no provider key, authentication secret, signing key, database URL, hosted API URL, production origin, or spending configuration in these examples. The owner selected Qwen3 0.6B as the first local evaluation model. This is a configurable development baseline, not a production model approval. Add hosted settings only after the related data-handling, credential, and spending requirements are decided.
+There is no provider key, authentication secret, signing key, database URL, hosted API URL, production origin, or spending configuration in these examples. The explicit provider identifier is `ollama`, the only configured provider accepted by the current API settings. The owner selected Qwen3 0.6B as the first local evaluation model. This is a configurable development baseline, not a production model approval. Add hosted settings only after the related data-handling, credential, and spending requirements are decided.
 
 ## Validation and current status
 
-P04-02 verifies `.env` and process-environment loading and rejects invalid host/origin/port settings. The current settings contain no secret or conversation fields. Future changes that add secret settings must review their storage and ensure values are never logged.
+P04-02 verifies `.env` and process-environment loading and rejects invalid host/origin/port settings. Phase 8 P08-04 also verifies that only the configured `ollama` provider name is accepted and that unsupported or hosted names fail settings validation. The current settings contain no secret or conversation fields. Future changes that add secret settings must review their storage and ensure values are never logged.

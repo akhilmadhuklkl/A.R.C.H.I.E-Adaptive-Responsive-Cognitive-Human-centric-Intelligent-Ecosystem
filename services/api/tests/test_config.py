@@ -19,10 +19,31 @@ def test_settings_load_development_defaults() -> None:
     ]
     assert settings.log_level == "INFO"
     assert settings.inference_enabled is False
+    assert settings.inference_provider == "ollama"
     assert settings.ollama_base_url == "http://127.0.0.1:11434"
     assert settings.ollama_model == "qwen3:0.6b"
     assert settings.inference_timeout_seconds == 60
     assert settings.inference_max_output_tokens == 512
+
+
+@pytest.mark.parametrize("provider", ["openai", "anthropic", "gemini", "ollama-cloud", "hosted"])
+def test_settings_reject_unconfigured_provider_names(
+    monkeypatch: pytest.MonkeyPatch, provider: str
+) -> None:
+    monkeypatch.setenv("ARCHIE_INFERENCE_PROVIDER", provider)
+
+    with pytest.raises(ValidationError):
+        ApiSettings(_env_file=None)  # pyright: ignore[reportCallIssue]
+
+
+def test_settings_accept_only_the_configured_ollama_provider(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("ARCHIE_INFERENCE_PROVIDER", "ollama")
+
+    settings = ApiSettings(_env_file=None)  # pyright: ignore[reportCallIssue]
+
+    assert settings.inference_provider == "ollama"
 
 
 def test_settings_enable_only_the_explicitly_configured_local_model(

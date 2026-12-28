@@ -25,7 +25,7 @@ The first client remains the browser-based application, with the existing FastAP
 | --- | --- | --- |
 | Capability requirements | Identify response, routing, limit, error, and operational capabilities needed from local and potential hosted adapters. | P08-01 records needs without selecting a provider. |
 | Provider terms and data settings | Review current official terms, retention controls, training/data settings, and relevant account conditions for named candidates. | P08-02 needs current source review. A candidate review does not authorize sending personal content. |
-| Adapter and configuration | Refine the normalized interface and define validated, secret-safe provider configuration. | P08-03 defines the provider-neutral contract and is complete. P08-04 validates provider-specific configuration. No account credentials are added in this entry review. |
+| Adapter and configuration | Refine the normalized interface and define validated, secret-safe provider configuration. | P08-03 defines the provider-neutral contract and is complete. P08-04 validates the currently configured local provider identifier and settings. P08-05 is next for provider selection policy. No account credentials are added in this entry review. |
 | Routing and fallback | Define explicit route selection, readiness behavior, and safe handling when a route is unavailable. | P08-05 and P08-11. No automatic local-to-hosted fallback. |
 | Reliability and usage | Define model metadata, timeout and cancellation behavior, rate-limit handling, health/readiness, and optional accurate usage/cost reporting. | P08-06 to P08-10. Reported usage is not a billing guarantee. |
 | Structured responses and tools | Specify validation of structured output and compatibility expectations for future tool calling. | P08-12 and P08-13. A model response cannot grant permissions or execute actions on its own. |
@@ -47,7 +47,7 @@ The first client remains the browser-based application, with the existing FastAP
 
 ## Entry decision
 
-**Phase 8 planning may proceed within the limits above.** P08-01 is complete in `PHASE8_PROVIDER_CAPABILITIES.md`. P08-02 reviewed official candidate terms and data settings in `PHASE8_PROVIDER_TERMS_AND_DATA_REVIEW.md`. Provider selection, hosted-account connection, paid use, real personal-content processing, and consequential tool execution remain gated by their own owner decisions and evidence. P08-03 is complete in `PHASE8_PROVIDER_ADAPTER_INTERFACE.md`; P08-04 is next.
+**Phase 8 planning may proceed within the limits above.** P08-01 is complete in `PHASE8_PROVIDER_CAPABILITIES.md`. P08-02 reviewed official candidate terms and data settings in `PHASE8_PROVIDER_TERMS_AND_DATA_REVIEW.md`. Provider selection, hosted-account connection, paid use, real personal-content processing, and consequential tool execution remain gated by their own owner decisions and evidence. P08-03 is complete in `PHASE8_PROVIDER_ADAPTER_INTERFACE.md`; P08-04 is complete in `PHASE8_PROVIDER_CONFIGURATION_VALIDATION.md`; P08-05 is next.
 
 ## P08-C01 completion evidence
 

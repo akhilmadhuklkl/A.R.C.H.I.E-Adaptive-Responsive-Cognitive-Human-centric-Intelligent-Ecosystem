@@ -38,6 +38,7 @@ class ApiSettings(BaseSettings):
     )
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
     inference_enabled: bool = False
+    inference_provider: Literal["ollama"] = "ollama"
     ollama_base_url: str = "http://127.0.0.1:11434"
     ollama_model: str = "qwen3:0.6b"
     inference_timeout_seconds: float = Field(default=60, ge=1, le=300)
