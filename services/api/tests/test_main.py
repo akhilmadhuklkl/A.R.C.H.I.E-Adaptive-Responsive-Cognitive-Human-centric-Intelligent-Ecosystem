@@ -1,5 +1,7 @@
 """Tests for the API application foundation."""
 
+import pytest
+from archie_api import main as api_main
 from archie_api.config import ApiSettings
 from archie_api.main import create_app
 from fastapi.testclient import TestClient
@@ -72,13 +74,20 @@ def test_app_uses_injected_settings() -> None:
     assert app.state.settings is settings
 
 
-def test_enabling_inference_reports_only_that_runtime_is_unverified() -> None:
+def test_enabling_inference_reports_local_provider_health(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     settings = ApiSettings(inference_enabled=True, _env_file=None)  # pyright: ignore[reportCallIssue]
+
+    async def healthy(_settings: ApiSettings) -> str:
+        return "available"
+
+    monkeypatch.setattr(api_main, "check_ollama_health", healthy)
     client = TestClient(create_app(settings))  # pyright: ignore[reportUnknownMemberType]
 
     response = client.get("/ready")  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
 
-    assert response.json()["checks"]["inference"] == "configured_unverified"
+    assert response.json()["checks"]["inference"] == "available"
 
 
 def test_versioned_api_rate_limit_returns_normalized_429() -> None:

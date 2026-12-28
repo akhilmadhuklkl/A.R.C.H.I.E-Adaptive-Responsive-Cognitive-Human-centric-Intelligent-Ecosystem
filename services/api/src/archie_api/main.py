@@ -22,6 +22,7 @@ from archie_api.middleware import (
     RequestBodyLimitMiddleware,
     RequestIdMiddleware,
 )
+from archie_api.provider_health import check_ollama_health
 from archie_api.routes.v1 import router as api_v1_router
 from archie_api.safe_logging import configure_api_logger
 from archie_api.schemas.system import ReadinessChecks, ReadinessResponse
@@ -56,9 +57,7 @@ def create_app(settings: ApiSettings | None = None) -> FastAPI:
     )
 
     async def get_readiness() -> ReadinessResponse:
-        inference_check = (
-            "configured_unverified" if app_settings.inference_enabled else "not_configured"
-        )
+        inference_check = await check_ollama_health(app_settings)
         try:
             await check_database_connection(app.state.database_engine)
             database_check = "available"
@@ -98,7 +97,7 @@ def create_app(settings: ApiSettings | None = None) -> FastAPI:
 
     @app.get("/ready", response_model=ReadinessResponse, tags=["system"])
     async def readiness() -> ReadinessResponse:
-        """Report API-process readiness without claiming assistant dependencies."""
+        """Report API readiness and bounded local-provider availability."""
         return await get_readiness()
 
     app.include_router(api_v1_router)
