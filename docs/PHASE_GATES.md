@@ -99,3 +99,8 @@ Update this checklist when scope, data flow, deployment exposure, integrations, 
 ## Phase 7 design exit and release boundary
 
 The 26 planned Phase 7 memory design/governance tasks and the P07-C09 exit-gate reconciliation are complete. The owner-approved design decisions are recorded in `PHASE7_DECISIONS_AND_OPEN_QUESTIONS.md` and `PHASE7_EXIT_GATE_RECONCILIATION.md`. The owner confirmed the Phase 7 design/governance exit. Personal-content use remains **NO-GO** because current host protection, account readiness, runtime safeguards, backup/restore, lifecycle, and online/offline evidence are not verified. Phase 8 has not started at the owner’s direction.
+
+
+## Phase 8 AI tools and providers entry review
+
+P08-C01 is complete in `PHASE8_SCOPE_AND_DEPENDENCY_REVIEW.md`. Phase 7 design/governance exit is owner-confirmed, while the separate personal-content gate remains NO-GO. Phase 8 may proceed with capability requirements and synthetic evaluation planning. P08-01 is next. No hosted provider or account is selected or connected, no paid use is authorized, and no monthly spending limit is set. Provider terms, privacy, security, configuration, and cost decisions remain assigned to their Phase 8 tasks. Tool calling may be evaluated with fake or synthetic tools only until permissions and execution are separately reviewed.

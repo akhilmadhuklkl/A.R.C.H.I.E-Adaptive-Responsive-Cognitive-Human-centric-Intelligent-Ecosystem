@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Phase 6 design/governance is complete. The owner confirmed the Phase 7 design/governance exit. Personal-content use remains NO-GO pending current host-protection evidence, runtime safeguards, backup/recovery, lifecycle, and online/offline tests. Phase 8 has not started at the owner’s direction.**
+**Phase 7 design/governance exit is owner-confirmed. Phase 8 AI tools and providers is underway with P08-C01 complete and P08-01 next. Personal-content use remains NO-GO pending current host-protection evidence and runtime, backup/recovery, lifecycle, and online/offline evidence. No provider or hosted account has been selected or connected, and no paid use is authorized.**
 
 The authenticated synthetic `offline_local` request passed against the installed Qwen3 0.6B model while process-scoped rules blocked external IPv4/IPv6 for the base Python, Ollama, and model runner. Loopback remained available and temporary rules were removed. Wi-Fi stayed on, so whole-machine disconnection and product-wide parity remain unverified. P05-16 passed its approved limited synthetic screen on Qwen3 0.6B with prompt 0.7.0 and temperature 0. Two direct-context runs each scored 71/72 (98.6%), 11/12 fully correct, and zero critical failures. SYN-03 (schedule detail) remains a partial follow-up.
 
@@ -181,4 +181,6 @@ The authenticated synthetic `offline_local` request passed against the installed
 
 - Phase 5’s limited synthetic offline check passed with process-scoped external-network blocks while Wi-Fi remained connected. The check covered one local inference request and did not establish whole-device disconnection or product-wide offline parity. Temporary test rules were removed.
 - Current host protection and recovery evidence remains unverified in this session. OneDrive is the approved backup direction, with owner-approved design values, but no account or backup configuration is verified. No personal content may be used until the separate release gates pass.
-- Phase 7’s 26 planned design/governance tasks and the P07-C09 exit-gate reconciliation are complete. Owner design decisions are recorded, and the owner confirmed the Phase 7 design/governance exit. Personal-content use remains NO-GO, and Phase 8 has not started at the owner’s direction.
+- Phase 7’s 26 planned design/governance tasks and the P07-C09 exit-gate reconciliation are complete. Owner design decisions are recorded, and the owner confirmed the Phase 7 design/governance exit. Personal-content use remains NO-GO. Phase 8 AI provider planning is underway with P08-C01 complete and P08-01 next. No provider or hosted account is selected or connected, and no paid use is authorized.
+
+- Phase 8 P08-C01 is complete as a planning and entry review. `PHASE8_SCOPE_AND_DEPENDENCY_REVIEW.md` records predecessor evidence, provider capability and evaluation scope, dependencies, decision owners, and the limits on provider selection, hosted access, paid use, personal-content processing, and tool execution. P08-01 is next. Phase 7 personal-content release remains NO-GO.

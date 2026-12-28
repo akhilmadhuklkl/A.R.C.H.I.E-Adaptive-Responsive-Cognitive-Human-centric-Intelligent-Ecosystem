@@ -1,0 +1,54 @@
+# Phase 8 scope and dependency review
+
+**Task:** P08-C01  
+**Status:** Complete as a planning and entry review  
+**Phase:** AI tools and providers
+
+## Purpose
+
+Phase 8 plans and evaluates the model-provider capabilities A.R.C.H.I.E. may need. It covers local and possible hosted inference adapters, provider configuration and routing, capability reporting, failure behavior, usage and cost information, and provider evaluation. The phase does not by itself select a hosted provider, connect an account, authorize paid use, or approve real personal-content processing.
+
+The first client remains the browser-based application, with the existing FastAPI service as its backend baseline. Online and offline operation remain product requirements. The provider design must make routes and limitations visible, must not silently send content to a hosted service, and must return a clear unavailable result when the explicitly permitted route cannot serve a request.
+
+## Predecessor evidence
+
+- Phase 7 design and governance exit was confirmed by the project owner and recorded in `PHASE7_EXIT_GATE_RECONCILIATION.md`.
+- Phase 7 personal-content use remains NO-GO. This Phase 8 entry review uses project requirements and synthetic examples only.
+- `INFERENCE_PROVIDER_ABSTRACTION.md` already defines a draft provider-neutral request and response contract, explicit route reporting, normalized errors, and adapter-level capability reporting.
+- `REQUEST_ROUTING.md` defines the existing no-silent-fallback boundary.
+- The local Ollama and Qwen3 0.6B setup is an evaluation path. It is not a production model approval.
+- No hosted provider, account, deployment, paid service, or monthly spending limit is selected or authorized.
+
+## Scope for Phase 8
+
+| Work area | In scope | Boundary or later dependency |
+| --- | --- | --- |
+| Capability requirements | Identify response, routing, limit, error, and operational capabilities needed from local and potential hosted adapters. | P08-01 records needs without selecting a provider. |
+| Provider terms and data settings | Review current official terms, retention controls, training/data settings, and relevant account conditions for named candidates. | P08-02 needs current source review. A candidate review does not authorize sending personal content. |
+| Adapter and configuration | Refine the normalized interface and define validated, secret-safe provider configuration. | P08-03 and P08-04. No account credentials are added in this entry review. |
+| Routing and fallback | Define explicit route selection, readiness behavior, and safe handling when a route is unavailable. | P08-05 and P08-11. No automatic local-to-hosted fallback. |
+| Reliability and usage | Define model metadata, timeout and cancellation behavior, rate-limit handling, health/readiness, and optional accurate usage/cost reporting. | P08-06 to P08-10. Reported usage is not a billing guarantee. |
+| Structured responses and tools | Specify validation of structured output and compatibility expectations for future tool calling. | P08-12 and P08-13. A model response cannot grant permissions or execute actions on its own. |
+| Evaluation and maintenance | Compare candidate quality, latency, cost, supported versions, and change-review requirements using approved synthetic evaluation data. | P08-15 to P08-18. Paid comparisons require an explicit owner decision and a spending limit. |
+| Phase governance | Maintain decisions, privacy and security reviews, acceptance criteria, implementation references, recovery behavior, and completion evidence. | P08-C02 to P08-C08. |
+
+## Dependencies and decision owners
+
+| Dependency | Needed for | Current state and owner |
+| --- | --- | --- |
+| Product capability list | P08-01 and subsequent comparison | Can be drafted from the confirmed product scope. The project owner confirms product priorities. |
+| Current provider terms and controls | P08-02 and any hosted-provider recommendation | Must be checked against current official documentation when candidates are named. The project owner decides whether a candidate is acceptable after privacy, capability, terms, and cost review. |
+| Hosted account and credentials | Hosted adapter implementation or live hosted tests | Not configured. Do not connect an account or place credentials in source control. Requires a separate explicit owner decision. |
+| Monthly spending limit | Any paid hosted request, usage test, or service | No limit is set. No paid use is authorized. Keep evaluation synthetic and local unless the owner later approves a specific paid test and budget. |
+| Local runtime and model suitability | Local adapter evaluation and offline behavior | Ollama with Qwen3 0.6B has limited development evidence only. Production quality, hardware fit, and feature parity remain unproven. |
+| Privacy and security review | Provider data flow and route implementation | Must be completed in P08-C03 and P08-C04 before configuring a provider with real personal content. |
+| Tool permissions and agent work | Tool-calling behavior | Future tool execution and multi-agent permissions remain separate reviewed work. P08-13 may test capability handling with fake or synthetic tools only. |
+| Personal-content safeguards | Any use of real memory or conversation content | Phase 7 release gate remains NO-GO pending host protection, runtime enforcement, backup/recovery, lifecycle, and online/offline evidence. Phase 8 does not waive that gate. |
+
+## Entry decision
+
+**Phase 8 planning may proceed within the limits above.** The first capability task, P08-01, is unblocked by this review. Provider selection, hosted-account connection, paid use, real personal-content processing, and consequential tool execution remain gated by their own owner decisions and evidence. The next tracker task is P08-01.
+
+## P08-C01 completion evidence
+
+Reviewed the Phase 8 tracker tasks and existing provider abstraction, routing, product, integration, and decision records. Recorded predecessor evidence, scope boundaries, dependencies, owners, and the P08-01 next step. No provider, account, credential, runtime setting, application code, or paid service was changed.
