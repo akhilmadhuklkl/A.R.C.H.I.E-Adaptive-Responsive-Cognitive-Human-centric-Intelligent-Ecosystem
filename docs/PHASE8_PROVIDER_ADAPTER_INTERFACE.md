@@ -49,17 +49,24 @@ class GenerationRequest:
     model_id: str | None = None
     response_schema: dict[str, object] | None = None
 
+class CapabilityStatus(StrEnum):
+    SUPPORTED = "supported"
+    UNSUPPORTED = "unsupported"
+    UNKNOWN = "unknown"
+
 @dataclass(frozen=True)
 class ModelCapabilities:
     model_id: str
-    text_generation: bool
+    text_generation: CapabilityStatus
     max_input_tokens: int | None
     max_output_tokens: int | None
-    structured_output: bool
-    streaming: bool
-    cancellation: bool
-    audio_input: bool
-    audio_output: bool
+    configured_context_tokens: int | None
+    configured_output_token_limit: int | None
+    structured_output: CapabilityStatus
+    streaming: CapabilityStatus
+    cancellation: CapabilityStatus
+    audio_input: CapabilityStatus
+    audio_output: CapabilityStatus
 
 @dataclass(frozen=True)
 class AdapterDescriptor:
@@ -130,7 +137,7 @@ class ProviderAdapter(Protocol):
     async def generate(self, request: GenerationRequest) -> GenerationResult: ...
 ```
 
-`response_schema` is optional and must be checked against the model’s declared capabilities. Tool declarations and tool execution are intentionally outside this interface. Audio fields describe later evaluation needs and do not mean that audio is enabled in the current application.
+The implementation metadata and evidence states are recorded in [`PHASE8_MODEL_CAPABILITY_METADATA.md`](PHASE8_MODEL_CAPABILITY_METADATA.md). Unknown model limits stay unknown, while A.R.C.H.I.E.-configured request limits are labeled separately. `response_schema` is optional and must be checked against the model’s declared capabilities. Tool declarations and tool execution are intentionally outside this interface. Audio fields describe later evaluation needs and do not mean that audio is enabled in the current application.
 
 ## Method behavior
 
