@@ -167,10 +167,10 @@ The fourteen synthetic verification cases were checked against the event allowli
 
 ## Dependencies and boundaries
 
-P07-17 must verify access, deletion, expiry, and restore evidence against synthetic runtime behavior when that future task is reached. P07-14 backup values still require owner decisions and implementation evidence. The approved 90-day default and 180-day investigation maximum require implementation and purge verification. The current API's P06-14 operational logger remains the separate baseline; this task does not modify it. No database, event bus, cryptographic format, log collector, provider, or runtime is selected.
+P07-17 defines synthetic lifecycle verification cases. Actual runtime verification remains dependent on implemented stores, replicas, and backups. P07-14 backup values still require owner decisions and implementation evidence. The approved 90-day default and 180-day investigation maximum require implementation and purge verification. The current API's P06-14 operational logger remains the separate baseline; this task does not modify it. No database, event bus, cryptographic format, log collector, provider, or runtime is selected.
 
 No open item blocks further synthetic-only Phase 7 design. Owner approval, implementation, and runtime verification remain necessary before persistent personal memory or any release gate can be enabled.
 
 ## P07-16 completion evidence
 
-This design specifies a dedicated content-free memory audit event allowlist, protected access, failure behavior, an owner-approved 90-day default and 180-day maximum for narrowly scoped documented investigations, and fourteen synthetic verification cases. No audit store, logger, endpoint, runtime, or personal data was used or changed. P07-17, verify memory lifecycle behavior across copies, is next.
+This design specifies a dedicated content-free memory audit event allowlist, protected access, failure behavior, an owner-approved 90-day default and 180-day maximum for narrowly scoped documented investigations, and fourteen synthetic verification cases. No audit store, logger, endpoint, runtime, or personal data was used or changed. P07-17 has since defined lifecycle verification across copies. Runtime testing remains pending. P07-18, document memory limitations and user controls, is next.

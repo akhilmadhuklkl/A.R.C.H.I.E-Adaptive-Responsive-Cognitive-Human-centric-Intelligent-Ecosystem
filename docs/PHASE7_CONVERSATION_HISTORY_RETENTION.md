@@ -63,7 +63,7 @@ The **90-day period and 14-day reminder are proposed defaults**, not legal stand
 
 ## Decisions left for later tasks
 
-The proposed 90-day retention and 14-day reminder require owner approval before implementation. P07-13 and P07-14 define access-control and protected-storage/backup requirements, with owner approval and runtime verification still open. P07-16 defines content-free audit evidence; P07-17 verifies deletion/expiry behavior. P12 history controls must implement user-facing save, list, renew, and delete flows only after these gates. P07-10 keeps saved history outside ordinary memory retrieval. Any future use of saved history as assistant context remains outside that task and requires a separate access/retrieval design plus explicit user invocation.
+The proposed 90-day retention and 14-day reminder require owner approval before implementation. P07-13 and P07-14 define access-control and protected-storage/backup requirements, with owner approval and runtime verification still open. P07-16 defines content-free audit evidence, and P07-17 defines the synthetic deletion/expiry verification plan. Runtime testing remains open. P12 history controls must implement user-facing save, list, renew, and delete flows only after these gates. P07-10 keeps saved history outside ordinary memory retrieval. Any future use of saved history as assistant context remains outside that task and requires a separate access/retrieval design plus explicit user invocation.
 
 ## P07-09 completion evidence
 
