@@ -47,8 +47,8 @@ The first client remains the browser-based application, with the existing FastAP
 
 ## Entry decision
 
-**Phase 8 planning may proceed within the limits above.** The first capability task, P08-01, is unblocked by this review. Provider selection, hosted-account connection, paid use, real personal-content processing, and consequential tool execution remain gated by their own owner decisions and evidence. The next tracker task is P08-01.
+**Phase 8 planning may proceed within the limits above.** P08-01 is complete in `PHASE8_PROVIDER_CAPABILITIES.md`. Provider selection, hosted-account connection, paid use, real personal-content processing, and consequential tool execution remain gated by their own owner decisions and evidence. The next tracker task is P08-02.
 
 ## P08-C01 completion evidence
 
-Reviewed the Phase 8 tracker tasks and existing provider abstraction, routing, product, integration, and decision records. Recorded predecessor evidence, scope boundaries, dependencies, owners, and the P08-01 next step. No provider, account, credential, runtime setting, application code, or paid service was changed.
+Reviewed the Phase 8 tracker tasks and existing provider abstraction, routing, product, integration, and decision records. Recorded predecessor evidence, scope boundaries, dependencies, and owners. At entry-review completion, P08-01 was the next task. No provider, account, credential, runtime setting, application code, or paid service was changed.
