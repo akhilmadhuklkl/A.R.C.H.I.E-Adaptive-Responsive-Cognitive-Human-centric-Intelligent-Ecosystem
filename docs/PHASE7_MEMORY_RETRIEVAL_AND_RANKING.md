@@ -41,7 +41,7 @@ Do not boost an item merely because it was retrieved or used often. Do not treat
 ## Result bound and context projection
 
 - Return only the minimum set required for the request.
-- A **maximum of three memory items per request** is a provisional v1 design limit intended to reduce unnecessary exposure. P07-11 must evaluate it against synthetic questions and can recommend changing it before implementation.
+- A **maximum of three memory items per request** is a provisional v1 design limit intended to reduce unnecessary exposure. P07-11 manually evaluated the rule against synthetic questions. The limit still needs implementation-stage relevance and safety testing before it can be treated as validated.
 - If more than three items appear necessary, pause retrieval for that request and ask the owner to narrow it or select up to three items. Do not pass a partial set and proceed when that omission could change the answer.
 - Project each selected item into the smallest useful approved text plus non-content provenance needed for scope, purpose, revision, and expiry enforcement. Do not attach its source conversation, unrelated items, or hidden metadata.
 - Keep the selection scoped to the current request. Do not persist retrieval results as a new memory, copy them into saved history, or reuse them for later requests without a fresh retrieval check.
