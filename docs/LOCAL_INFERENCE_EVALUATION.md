@@ -6,14 +6,7 @@
 
 ## Workstation evidence
 
-A read-only Windows hardware inventory on 2026-12-22 reported:
-
-- ASUS ROG Strix G713RM
-- AMD Ryzen 7 6800H, 8 cores and 16 logical processors
-- 16 GB system memory
-- NVIDIA GeForce RTX 3060 Laptop GPU, approximately 4 GB reported dedicated memory
-
-This is enough to justify a small-model evaluation. It does not establish expected speed, available VRAM under normal use, or acceptable response quality. Laptop power, cooling, currently available memory, context length, quantization, and other running applications can change results.
+The local hardware inventory supported beginning with a small-model evaluation. Exact workstation model and hardware details are kept in the private project record. A synthetic benchmark does not establish expected speed, available memory under normal use, or acceptable response quality. Power, cooling, context length, quantization, and other running applications can change results.
 
 ## Owner preference and suggested sequence
 

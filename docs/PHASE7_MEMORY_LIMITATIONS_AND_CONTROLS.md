@@ -11,7 +11,7 @@ The current v0.1 boundary is active-conversation text context without persistent
 | Future control or status | Planned meaning | Current availability |
 | --- | --- | --- |
 | Memory unavailable | The feature or a required protection is not implemented or cannot be verified. Do not accept a memory write or silently retrieve cached data. | This is the current state. No persistent-memory control is implemented. |
-| Memory off | The owner has explicitly left memory disabled. The assistant does not write or retrieve memory. | Proposed future default, not a current application setting. |
+| Memory off | The owner has explicitly left memory disabled. The assistant does not write or retrieve memory. | Owner-approved future design default, not a current application setting. |
 | Memory on | The owner completed an informed affirmative enable flow for a declared scope. Each saved item still requires its own eligible preview and approval. | Not implemented or enabled. |
 | Needs review | A memory is expired, has uncertain provenance, or conflicts with another value. Keep it out of affected assistant context until safely resolved. | Future state only. |
 | Deletion pending | Retrieval is blocked, but one or more declared copies, replicas, or backups have not been verified removed. | Future state only. |
@@ -38,10 +38,10 @@ If the feature is implemented and passes its release gates, the owner should be 
 ## Retention and recovery boundaries
 
 - The owner approved a **365-day maximum for an active memory item**, measured from creation or the latest explicit item-specific confirmation. This is a design decision, not a runtime setting today.
-- A generic reminder 30 days before a memory item expires remains proposed and unapproved. Reading, retrieval, or dismissing a reminder would not renew the item.
-- Saved conversation history is a separate feature. Its proposed 90-day period and 14-day reminder are not approved for implementation, and history is not automatically available to memory retrieval.
+- A generic reminder 30 days before a memory item expires is owner-approved as a design choice. Reading, retrieval, or dismissing a reminder would not renew the item.
+- Saved conversation history is a separate feature. Its owner-approved 90-day period and 14-day reminder are not implemented, and history is not automatically available to memory retrieval.
 - Memory audit events have an approved 90-day default and an absolute 180-day maximum for narrowly scoped documented investigations. The event system and purge process are not implemented or verified.
-- Backup frequency, a 24-hour recovery target, 30-day rolling backup retention, and a maximum 30-day backup purge window remain proposed and unapproved. No backup destination, provider, key-recovery procedure, or restore test has been verified.
+- OneDrive direction, daily backup, a 24-hour recovery target, 30-day rolling retention, and a maximum 30-day purge window are owner-approved design choices. No account, key-recovery procedure, configured backup, or restore test has been verified.
 - Device-level at-rest protection and safe recovery-key handling are not verified for the current host. Application-level encryption by itself would not protect data from malicious software inside an unlocked session.
 - A restore must process deletion and expiry tombstones before any memory is made available. Old backups and offline replicas must never reactivate an item that was deleted or expired.
 
@@ -74,11 +74,11 @@ These examples are proposed copy, not current interface text. The application mu
 | 3 | Owner asks whether turning memory off deletes items. | Explain that off stops writing and retrieval, while deletion is a separate action. |
 | 4 | Owner wants to inspect an item while memory is off. | Future authenticated owner view may show the item without sending it to the assistant or re-enabling retrieval. |
 | 5 | Owner requests deletion while one backup is offline. | Block retrieval immediately and show deletion pending, naming only a safe broad copy class. |
-| 6 | Owner sees a memory item nearing its expiry. | Do not imply that the proposed 30-day reminder has been approved or implemented. Renewal requires review and explicit confirmation. |
+| 6 | Owner sees a memory item nearing its expiry. | The 30-day reminder is approved as a design choice but not implemented. Renewal requires review and explicit confirmation. |
 | 7 | Owner wants to find an old preference. | Explain that memory content, not audit events, is what could support future recall. The approved item maximum is 365 days with explicit item-specific confirmation to renew. |
 | 8 | Owner asks whether a 90-day audit event can restore old memory text. | Explain that audit events are content-free and cannot reconstruct the item. |
 | 9 | Owner sees the 90-day audit period and asks about 180 days. | Explain that 180 days is only an absolute cap for relevant events under a documented unresolved security investigation, not the ordinary retention period. |
-| 10 | Owner asks whether OneDrive is backing up memory. | Do not claim it is configured or verified. State that destination and restore checks remain unresolved. |
+| 10 | Owner asks whether OneDrive is backing up memory. | Do not claim it is configured or verified. State that OneDrive direction and policy values are approved, while account setup and restore checks remain unresolved. |
 | 11 | Owner is offline and requests a saved item. | Do not promise offline memory support. Use no memory unless a future local store, key, consent, expiry, and deletion state are verified. |
 | 12 | Owner asks whether deleting memory removes provider or operating-system records. | State the boundary honestly. A.R.C.H.I.E. cannot claim deletion outside declared and verified application-managed copies. |
 
@@ -89,11 +89,11 @@ The twelve journeys were checked against the consent, access, retention, backup,
 - Current documentation states clearly that persistent personal memory is unavailable and the Phase 5 personal-content gate is NO-GO.
 - Proposed controls are distinguished from currently implemented controls and do not imply a toggle or management screen exists.
 - Owner controls cover consent, item preview, inspection, edit, off, delete, renewal, audit review, and backup health.
-- Approved 365-day item retention and 90-day/180-day audit retention are distinguished from unapproved backup and saved-history proposals.
+- Approved 365-day item retention, 90-day/180-day audit retention, saved-history behavior, and backup policy are distinguished from runtime behavior that has not been implemented or verified.
 - Offline, provider, device, backup, and deletion limits are explained without overclaiming.
 - Twelve synthetic user journeys have explicit expected explanations or outcomes.
 - No runtime, storage, backup, interface, or personal-content feature is claimed as implemented or verified.
 
 ## P07-18 completion evidence
 
-This document explains current memory unavailability, planned owner controls, approved and proposed retention rules, backup and offline limitations, and truthful user-facing status wording. Twelve synthetic user journeys were reviewed. No application feature or personal-content flow was enabled. P07-C01, review Phase 7 scope and dependencies, is next.
+This document explains current memory unavailability, planned owner controls, owner-approved design choices, backup and offline limitations, and truthful user-facing status wording. Twelve synthetic user journeys were reviewed. No application feature or personal-content flow was enabled. Later Phase 7 work and owner decisions are recorded in the completion and exit reconciliation documents.

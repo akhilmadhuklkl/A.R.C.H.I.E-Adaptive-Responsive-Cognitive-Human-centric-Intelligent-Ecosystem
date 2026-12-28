@@ -22,7 +22,7 @@ This review checks whether the recorded Phase 7 predecessor work is sufficient t
 
 | Dependency | Current evidence | What it gates | Does it block P07-C02? |
 | --- | --- | --- | --- |
-| Personal-content host protection and recovery | Earlier Phase 5 records report no verified backup versions and decrypted C: and D: volumes. Current device state has not been rechecked in this review. | Personal-content use and any production memory data | No, for synthetic governance only |
+| Personal-content host protection and recovery | Earlier Phase 5 records indicated host-protection and backup gaps. Current device state has not been verified in this review. | Personal-content use and any production memory data | No, for synthetic governance only |
 | Backup provider and operating values | No provider/account configuration or approved backup values are evidenced. The proposed daily cadence, 24-hour recovery target, 30-day retention, and 30-day purge window remain proposals. | Backup implementation, restore claims, and personal-content release | No, for synthetic governance only |
 | Runtime safeguards | Memory storage, authenticated owner-scoped API enforcement, lifecycle workers, audit store, indexes, replicas, and backup/restore paths are not implemented. | Runtime integration and production use | No, for synthetic governance only |
 | Lifecycle and deletion evidence | P07-17 specifies expected checks, but no live copies exist in this project and no integration deletion or restore test was run. | Any claim that deletion or expiry works across actual copies | No, for synthetic governance only |
@@ -46,3 +46,7 @@ This review checks whether the recorded Phase 7 predecessor work is sufficient t
 ## Evidence and limits
 
 This is a repository-record review of the Phase 7 design documents, phase gate notes, and project tracker. It is not a fresh inspection of Windows settings, cloud-account configuration, an application runtime, or backup copies. The checks above therefore do not update host or provider evidence. The next sequential task is P07-C02.
+
+## P07-C09 update
+
+The later owner decisions and exit-gate reconciliation are recorded in `PHASE7_DECISIONS_AND_OPEN_QUESTIONS.md` and `PHASE7_EXIT_GATE_RECONCILIATION.md`. Saved-history behavior, the memory-expiry reminder, retrieval cap, candidate categories, initial device scope, and OneDrive backup direction and policy values are now approved as design choices. Account readiness, current host protection, runtime safeguards, recovery, and parity evidence remain unverified. This later update does not alter the historical scope or evidence of P07-C01.

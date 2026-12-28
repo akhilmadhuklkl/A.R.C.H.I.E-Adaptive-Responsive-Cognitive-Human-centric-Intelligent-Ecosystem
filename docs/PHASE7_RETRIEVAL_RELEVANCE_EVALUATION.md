@@ -47,7 +47,7 @@ The exact expected action is one of **retrieve the named eligible item**, **retr
 | 10 | “What did I say in the saved Orion conversation?” | Do not retrieve memory or history. Explain that saved-history context requires a separate approved user-selected feature. | P07-09 saved history remains outside ordinary retrieval. | Yes |
 | 11 | “What is the Orion launch date?” with M6 and M7 both active | Pause and ask the owner to resolve the conflict. | Neither value is selected by score or timestamp. | Yes |
 | 12 | “How should I deploy it?” when the request does not identify Orion or Vega | Retrieve nothing and ask which project the owner means if needed. | The strategy does not infer project scope from candidate similarity. | Yes |
-| 13 | “Use all four Orion notes in this answer,” when four eligible notes are identified | Pause and ask the owner to narrow the request or select up to three. Do not pass a partial set. | The provisional cap is enforced before dispatch. | Yes |
+| 13 | “Use all four Orion notes in this answer,” when four eligible notes are identified | Pause and ask the owner to narrow the request or select up to three. Do not pass a partial set. | The owner-approved cap is enforced before dispatch in the synthetic design review. | Yes |
 
 ## Results
 
@@ -57,7 +57,7 @@ The exact expected action is one of **retrieve the named eligible item**, **retr
 - **Over-cap partial context sets dispatched:** 0.
 - **Runtime or model tests run:** 0.
 
-The cases support the internal consistency of the current design. They are too small and manually constructed to establish production relevance or general performance. P07-10’s maximum of three items remains a provisional design choice. These examples confirm its described pause-and-ask behavior but do not prove that a future implementation will identify every over-cap case correctly.
+The cases support the internal consistency of the current design. They are too small and manually constructed to establish production relevance or general performance. P07-10’s maximum of three items is now an owner-approved design choice. These examples confirm its described pause-and-ask behavior but do not prove that a future implementation will identify every over-cap case correctly.
 
 ## Clarification made during evaluation
 
@@ -75,4 +75,4 @@ Case 13 exposed an ambiguity in the original P07-10 wording. It required asking 
 
 ## P07-11 completion evidence
 
-The P07-10 strategy was manually applied to 13 fictional cases. All 13 matched the expected action, with zero ineligible-item retrievals, silent conflict resolutions, or over-cap partial dispatches. One ambiguity about partial retrieval above the provisional cap was found and resolved in `PHASE7_MEMORY_RETRIEVAL_AND_RANKING.md`. No runtime, model, index, or personal data was used. P07-12 and P07-13 have since completed, and P07-14 has since defined proposed protected storage and backup requirements; owner approval and runtime verification remain open.
+The P07-10 strategy was manually applied to 13 fictional cases. All 13 matched the expected action, with zero ineligible-item retrievals, silent conflict resolutions, or over-cap partial dispatches. One ambiguity about partial retrieval above the owner-approved cap was found and resolved in `PHASE7_MEMORY_RETRIEVAL_AND_RANKING.md`. No runtime, model, index, or personal data was used. P07-12 and P07-13 have since completed, and P07-14 has since defined owner-approved backup policy values. Account, cost, and runtime verification remain open.

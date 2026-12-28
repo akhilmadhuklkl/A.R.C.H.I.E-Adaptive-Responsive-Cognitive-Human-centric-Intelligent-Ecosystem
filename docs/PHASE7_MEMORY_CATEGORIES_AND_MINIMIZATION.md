@@ -2,11 +2,11 @@
 
 ## Status and scope
 
-This is a proposed, synthetic-only allowlist for a future A.R.C.H.I.E. persistent-memory feature. It does not enable memory, approve collection, determine a legal basis, or authorize personal-content processing. The inherited Phase 5 personal-content gate remains NO-GO, and v0.1 continues to exclude persistent personal memory.
+This is the owner-approved, synthetic-only category allowlist for a future A.R.C.H.I.E. persistent-memory feature. It does not enable memory, approve a specific item for collection, determine a legal basis, or authorize personal-content processing. The inherited Phase 5 personal-content gate remains NO-GO, and v0.1 continues to exclude persistent personal memory.
 
 The categories below are conservative product-design boundaries. Their names are not a legal classification. Any later implementation must explain its actual data flow, obtain the P07-02 affirmative consent, and pass the project’s privacy, security, retention, deletion, backup, and release gates.
 
-## Candidate allowlist
+## Approved design allowlist
 
 Only non-sensitive, user-provided or user-edited items from these categories are candidates for a future memory feature. Category membership alone is never permission to save. Each item still requires the P07-02 preview and affirmative approval.
 
@@ -19,7 +19,7 @@ Only non-sensitive, user-provided or user-edited items from these categories are
 | User-stated ongoing goals | “I’m learning TypeScript and want beginner-friendly examples.” | Keep the goal concise and user-controlled. Do not turn inferred behavior or performance assessments into a profile. |
 | Recurring workflow preferences | “Before suggesting a calendar change, show me a preview.” | Save a general preference only. Calendar events, contact details, and account contents are outside this category. |
 
-## Excluded from the proposed allowlist
+## Excluded from the approved design scope
 
 The following must not be saved as persistent memory in this proposal, including when derived, summarized, embedded, or copied from a connected service:
 
@@ -63,4 +63,3 @@ Later Phase 7 work must define memory creation and update handling, provenance f
 ## P07-03 completion evidence
 
 This design records a conservative candidate allowlist, explicit exclusions, practical minimization rules, and acceptance criteria using fictional examples. No user memory, account data, model inference, storage, or runtime feature was used or enabled. P07-04, define memory creation and update rules, is next.
-

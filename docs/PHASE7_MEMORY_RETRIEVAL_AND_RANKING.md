@@ -41,7 +41,7 @@ Do not boost an item merely because it was retrieved or used often. Do not treat
 ## Result bound and context projection
 
 - Return only the minimum set required for the request.
-- A **maximum of three memory items per request** is a provisional v1 design limit intended to reduce unnecessary exposure. P07-11 manually evaluated the rule against synthetic questions. The limit still needs implementation-stage relevance and safety testing before it can be treated as validated.
+- The owner approved a **maximum of three memory items per request** as the v1 design limit to reduce unnecessary exposure. P07-11 manually evaluated the rule against synthetic questions. The cap still needs implementation-stage relevance and safety testing before its runtime behavior can be treated as validated.
 - If more than three items appear necessary, pause retrieval for that request and ask the owner to narrow it or select up to three items. Do not pass a partial set and proceed when that omission could change the answer.
 - Project each selected item into the smallest useful approved text plus non-content provenance needed for scope, purpose, revision, and expiry enforcement. Do not attach its source conversation, unrelated items, or hidden metadata.
 - Keep the selection scoped to the current request. Do not persist retrieval results as a new memory, copy them into saved history, or reuse them for later requests without a fresh retrieval check.
@@ -80,7 +80,7 @@ Do not boost an item merely because it was retrieved or used often. Do not treat
 - Saved conversation history is excluded from automatic memory retrieval.
 - The ranking order uses direct user selection, purpose/scope fit, category fit, and request relevance, with no usage-frequency boost.
 - Ambiguous or conflicting candidates are excluded and clarified rather than resolved by score or recency.
-- A provisional maximum of three items limits context until P07-11 synthetic evaluation reviews it.
+- The owner-approved maximum of three items limits context. P07-11 reviewed this design with synthetic cases, and runtime evaluation remains outstanding.
 - If a request appears to need more than three items, retrieval pauses for owner narrowing or selection instead of silently widening context or proceeding with a potentially misleading partial set.
 - Retrieved text is treated as untrusted data and cannot change policy or trusted authorization state.
 - Failure or uncertainty results in no retrieval, no stale-cache fallback, and no silent route substitution.
@@ -88,8 +88,8 @@ Do not boost an item merely because it was retrieved or used often. Do not treat
 
 ## Decisions left for later tasks
 
-P07-11 manually evaluated the retrieval rules and provisional three-item limit against 13 synthetic cases. The results are design consistency evidence only, not runtime quality evidence. P07-12 defines untrusted-content protections, and P07-13 defines access control. P07-14 defines proposed storage and backup requirements, pending owner approval and verification. P07-15 defines contradictory and stale memory handling. P07-16 and P07-17 define audit and deletion testing. No embedding model, vector index, database, score threshold, automatic memory write, or saved-history retrieval was selected.
+P07-11 manually evaluated the retrieval rules and three-item limit against 13 synthetic cases. The results are design consistency evidence only, not runtime quality evidence. P07-12 defines untrusted-content protections, and P07-13 defines access control. P07-14 defines owner-approved backup policy values. Account, cost, implementation, and recovery verification remain open. P07-15 defines contradictory and stale memory handling. P07-16 and P07-17 define audit and deletion testing. No embedding model, vector index, database, score threshold, automatic memory write, or saved-history retrieval was selected.
 
 ## P07-10 completion evidence
 
-This document defines pre-ranking eligibility checks, scoped ranking, conflict handling, a provisional context bound, and separation from saved history using fictional examples. P07-11 found and resolved an ambiguity about whether a top-three partial result could proceed when more items appeared necessary. No personal data, memory store, or runtime retrieval was used or enabled.
+This document defines pre-ranking eligibility checks, scoped ranking, conflict handling, an owner-approved context bound, and separation from saved history using fictional examples. P07-11 found and resolved an ambiguity about whether a top-three partial result could proceed when more items appeared necessary. No personal data, memory store, or runtime retrieval was used or enabled.

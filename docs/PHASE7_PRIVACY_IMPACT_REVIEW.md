@@ -12,7 +12,7 @@ The review covers proposed memory items and their derived representations, owner
 
 ## 2. Proposed data and purpose
 
-P07-03 proposes a narrow candidate allowlist such as response preferences, interaction preferences, locale/formatting preferences, user-approved project context, user-stated goals, and recurring workflow preferences. The list is still a proposal. A category label by itself never permits storage. A future item would need an ongoing purpose, minimum wording, exact preview, and affirmative owner approval.
+P07-03 defines a narrow allowlist of response preferences, interaction preferences, locale/formatting preferences, user-approved project context, user-stated goals, and recurring workflow preferences. The owner has approved these categories as a design boundary. A category label by itself never permits storage. A future item would need an ongoing purpose, minimum wording, exact preview, and affirmative owner approval.
 
 The proposal excludes secrets, payment and government identifiers, health and other sensitive intimate content, precise location and movement history, third-party personal content, child data, raw transcripts, bulk imported account data, inferred traits, and short-lived task context. Those exclusions must also apply to summaries, embeddings, indexes, backups, caches, logs, and other derivatives.
 
@@ -27,7 +27,7 @@ The stated purpose is to make future responses more useful by recalling a small 
 | Storage and derivatives | Future records may include the item, revision, provenance, lifecycle metadata, and necessary search representations. | Owner scope, purpose, consent, expiry, and deletion status must propagate. Encrypt data and derivatives at rest; keep keys separate from backup copies. | Architecture and provider are unselected. No storage, index, or keys exist. |
 | Retrieval | A trusted service filters for owner, consent, purpose, current revision, provenance, active status, and expiry before ranking. | Return only the minimum relevant projection. Conflicts, uncertainty, disabled consent, or missing scope return no memory. Retrieved text remains untrusted. | Rules and synthetic cases are documented. No runtime test exists. |
 | Access evidence | A future service may record fixed, content-free event codes for sensitive operations. | No item text, prompts, transcripts, secrets, direct identifiers, or arbitrary error strings. Apply owner-scoped access and approved event retention. | 90-day default and 180-day investigation cap are approved as design values. No audit store or purge test exists. |
-| Backup and restore | Future encrypted copies could be stored with an independent cloud provider. | Provider, account, transfer details, keys, retention, and recovery must be approved. Deletion tombstones, consent, scope, and expiry must be checked before restored data becomes active. | Cloud is a preferred direction only. Provider and operating values remain unresolved. No backup exists in the project. |
+| Backup and restore | Future encrypted copies are intended for the owner-approved OneDrive direction. | Verify account, cost, transfer details, key recovery, and restore behavior. Deletion tombstones, consent, scope, and expiry must be checked before restored data becomes active. | OneDrive direction and policy values are approved. Account readiness and runtime evidence remain unverified. No backup exists in the project. |
 | Offline and deletion | A supported device may temporarily operate without a network and may hold local or cached copies. | Define which data may be local, how revocation/deletion reaches offline devices, how stale copies are suppressed, and how restores avoid resurrection. | No supported-device matrix or memory-specific parity evidence exists. P07-17 is a plan, not integration evidence. |
 
 ## 4. Privacy principles and controls
@@ -73,7 +73,7 @@ These scenarios are design checks only. They do not show that an application cur
 The P07-C02 register remains authoritative for ownership and closure. The privacy review specifically depends on:
 
 1. Owner review of the proposed memory category allowlist and exclusions against actual sources and flows.
-2. A decision on saved-history behavior, reminder timing, the provisional retrieval cap, supported devices/offline scope, and backup provider and proposed values.
+2. The owner has approved saved-history behavior, reminder timing, retrieval cap, supported device scope, candidate categories, and OneDrive backup policy values. Implementation and data-flow review remain necessary.
 3. A documented architecture and data inventory covering model route, local storage, logs, caches, indexes, replicas, backups, recovery keys, and any processor receiving content.
 4. Current host-protection and recovery evidence, with a supported independent backup and a successful synthetic restore exercise.
 5. Implemented consent revocation, owner-scoped access, data minimization, retention purge, deletion across copies, and restore safeguards, each verified in runtime tests.

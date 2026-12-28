@@ -6,7 +6,7 @@ A.R.C.H.I.E. is a personal AI assistant project inspired by J.A.R.V.I.S. and F.R
 
 ## Project status
 
-🚧 **Development in progress. A.R.C.H.I.E. is not ready for personal use.** Phase 6 design and governance work is complete. The 26 planned Phase 7 Personal Memory design/governance tasks are complete, but the Phase 7 release gate remains blocked. The current v0.1 application does not implement persistent personal memory, connected account integrations, or external actions. Phase 7 used synthetic examples only. Real personal-content use remains NO-GO pending owner decisions, supported device protection, backup/recovery, implementation of safeguards, and runtime verification. Product-wide online/offline parity is not claimed. No subsequent phase has started. See the [project tracker](outputs/archie_project_tracker/ARCHIE_Project_Tracker.xlsx) and [progress notes](docs/PROGRESS.md) for the sequential task status.
+🚧 **Development in progress. A.R.C.H.I.E. is not ready for personal use.** Phase 6 design and governance work is complete. Phase 7’s 26 planned memory design/governance tasks and the exit-gate reconciliation are complete. The design handoff is ready for owner phase-exit confirmation. The current v0.1 application does not implement persistent personal memory, connected account integrations, or external actions. Phase 7 used synthetic examples only. Real personal-content use remains NO-GO pending current host-protection evidence, runtime safeguards, backup/recovery, and lifecycle and online/offline testing. Product-wide online/offline parity is not claimed. No subsequent phase has started. See the [project tracker](outputs/archie_project_tracker/ARCHIE_Project_Tracker.xlsx) and [progress notes](docs/PROGRESS.md) for the sequential task status.
 
 ## Repository metadata
 
@@ -41,6 +41,7 @@ All six areas are required parts of the overall product scope. They will be deli
 - [Implementation notes](docs/IMPLEMENTATION_NOTES.md)
 - [Security and privacy](docs/SECURITY.md)
 - [Memory limitations and planned owner controls](docs/PHASE7_MEMORY_LIMITATIONS_AND_CONTROLS.md)
+- [Phase 7 exit-gate reconciliation](docs/PHASE7_EXIT_GATE_RECONCILIATION.md)
 - [Decisions](docs/DECISIONS.md)
 - [Tasks and progress](docs/PROGRESS.md)
 - [Phase 4 checkpoint evidence](docs/PHASE4_COMPLETION_EVIDENCE.md)

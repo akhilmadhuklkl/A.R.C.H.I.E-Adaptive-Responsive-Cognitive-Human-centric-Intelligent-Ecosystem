@@ -2,15 +2,15 @@
 
 ## Status and scope
 
-This is a synthetic-only design for protecting future A.R.C.H.I.E. memory data at rest and in backups. It does not install, configure, or verify encryption or backup software, select a cloud provider, create a storage account, or enable persistent memory. No personal content was accessed. The Phase 5 personal-content release gate remains NO-GO.
+This is a synthetic-only design for protecting future A.R.C.H.I.E. memory data at rest and in backups. OneDrive is the owner-approved backup direction. This document does not connect an account, configure or verify encryption or backup software, or enable persistent memory. No personal content was accessed. The Phase 5 personal-content release gate remains NO-GO.
 
 This design covers future A.R.C.H.I.E.-managed memory data and its declared copies. It does not claim control over provider-side records, Windows system files, unrelated applications, or copies outside the product's documented scope. P07-13 access controls continue to apply to all stored and restored data.
 
 ## Current evidence and limits
 
-The owner-provided elevated Windows checks recorded in the Phase 5 gate showed no Windows Backup version and C: and D: fully decrypted with BitLocker protection off. A later documented review found both volumes on the same physical NVMe disk, OneDrive installed without an account configured, and no separate backup destination verified. These are host-level facts from the earlier checks. This task does not re-check or change the device.
+Earlier owner-provided checks indicated a host-protection and independent-backup gap. Those findings are historical and do not establish current settings. P07-C09 could not verify current Windows protection or OneDrive account readiness from its non-elevated session. No account was connected or setting changed.
 
-The owner expressed a preference for OneDrive or another cloud backup destination. That is a destination category, not a configured or verified backup. Cloud file synchronization alone is not a backup unless version history, deletion recovery, encryption, and restore behavior meet the requirements below. No particular provider, account, or subscription is selected here.
+The owner approved OneDrive as the backup direction, with daily backups, a 24-hour recovery point objective, 30-day restore-point retention, and a maximum 30-day purge window. This is a design policy, not a configured or verified backup. The account, cost, recovery/key plan, version history, deletion behavior, encryption, and restore process remain to be verified.
 
 ## Data classification and scope
 
@@ -20,7 +20,7 @@ The owner expressed a preference for OneDrive or another cloud backup destinatio
 | Consent and memory-control state | Protect integrity and confidentiality. Restore only with the matching owner and current explicit control state. |
 | Deletion and expiry tombstones | Preserve until every declared backup and replica can no longer restore the removed content. Apply tombstones before restored content is made available. |
 | Search indexes, embeddings, summaries, and other derivatives | Treat as memory content. Encrypt, scope, expire, delete, and restore under the source item's restrictions. |
-| Saved conversation history | Not included by default. It has a separate proposed 90-day policy and requires an independently approved feature and backup scope. |
+| Saved conversation history | Not included by default. It has a separate owner-approved 90-day policy and still requires an independently implemented and verified feature and backup scope. |
 | Session context, temporary caches, model files, logs, diagnostics, and credentials | Excluded from memory backup by default. Each needs a distinct purpose and retention decision before inclusion. |
 | Provider-side records | Outside this application backup policy. State provider retention and deletion limits separately. |
 
@@ -46,7 +46,7 @@ The following is a design proposal for owner review. It is not an approved produ
 - **Deletion and expiry:** Block retrieval immediately when an item is deleted or expires. Preserve a content-free tombstone so restoration cannot reactivate it. Purge payloads from rolling backups as they age out, with a proposed maximum backup purge window of 30 days after deletion or expiry. Until this window and every declared copy are verified, show deletion as pending and do not claim complete purge.
 - **Restore points and immutable copies:** Do not create indefinite archives or unmanaged snapshots. Any provider retention, recycle bin, version history, legal hold, or immutable backup feature must be included in the declared copy inventory and deletion claim. If the provider cannot meet the purge requirement, it is not an eligible destination for this feature.
 
-The 24-hour frequency, 24-hour recovery point objective, 30-day rolling retention, and 30-day maximum purge window remain proposed. Owner approval and an implemented restore test are required before any personal-content or persistent-memory release gate can rely on them.
+The owner approved daily backups, a 24-hour recovery point objective, 30-day rolling retention, and a maximum 30-day purge window as design values. Account readiness, key recovery, configuration, and restore tests are required before any personal-content or persistent-memory release gate can rely on them.
 
 ## Restore and recovery process
 
@@ -96,15 +96,15 @@ These cases define expected design behavior. They were not run against an applic
 - The restore flow verifies owner scope, integrity, current consent, expiry, deletion, and tombstones before making data active.
 - The design defines how offline periods, stale backup status, lost keys, and provider-side retention are communicated.
 - A future restore test covers deleted and expired synthetic data and proves that old backup copies cannot reactivate it.
-- Backup retention and purge values are identified as proposals requiring owner approval before implementation.
+- Backup retention and purge values are owner-approved design choices. Their implementation and verification remain required.
 - The existing host-level backup and encryption gap remains visible, and no personal-content readiness claim is made.
 - No provider, account, key, encryption implementation, backup, or runtime recovery test is claimed as completed.
 
 ## Open dependencies
 
-- Owner approval of the backup destination, frequency, proposed 24-hour recovery target, 30-day retention, and 30-day purge window.
+- Verification of the approved OneDrive direction and backup values against account, cost, key recovery, configuration, and restore requirements.
 - A supported device-level at-rest protection path and verified safe recovery-key handling for the current workstation.
-- Selection and implementation of an application storage/key-management design and a compatible independent backup provider.
+- Selection and implementation of an application storage/key-management design and verification that the approved OneDrive direction meets it.
 - A key-loss recovery procedure, multi-device key policy, and a provider-copy inventory.
 - P07-16 content-free evidence design and P07-17 synthetic deletion/expiry/restore verification.
 - Separate approval and retention rules before saved conversation history, logs, or provider-side data are included.
@@ -113,4 +113,4 @@ No open item prevents continuing synthetic-only design work. These dependencies 
 
 ## P07-14 completion evidence
 
-This design defines storage encryption, separate key handling, client-side encrypted backups, proposed backup cadence and retention, deletion tombstones, offline behavior, safe restore sequencing, and twelve synthetic failure scenarios. The destination and numeric backup values remain proposals. No account, setting, provider, key, memory store, or runtime was changed or tested. P07-15 through P07-17 have since completed their design tasks. Runtime integration verification remains pending. P07-18 has since completed. P07-C01, review Phase 7 scope and dependencies, is next.
+This design defines storage encryption, separate key handling, client-side encrypted backups, owner-approved backup cadence and retention values, deletion tombstones, offline behavior, safe restore sequencing, and twelve synthetic failure scenarios. The account and runtime implementation remain unverified. No account, setting, provider, key, memory store, or runtime was changed or tested. P07-15 through P07-17 have since completed their design tasks. Runtime integration verification remains pending. Later Phase 7 governance and exit reconciliation are recorded in the Phase 7 completion documents.
