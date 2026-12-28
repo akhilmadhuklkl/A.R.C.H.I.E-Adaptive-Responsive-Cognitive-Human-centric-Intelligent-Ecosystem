@@ -70,8 +70,8 @@ These are future design acceptance cases. They were reviewed for rule consistenc
 
 ## Decisions left for later tasks
 
-P07-13 defines owner and item access enforcement. P07-14 defines protected storage, encryption, and backup. P07-15 covers stale and contradictory item behavior. P07-16 and P07-17 define audit and lifecycle verification. Runtime prompt construction, typed context serialization, HTML escaping, and adversarial test harnesses must be implemented and tested before any personal memory can be enabled. No prompt wording or classifier alone is treated as a security boundary.
+P07-13 defines owner and item access enforcement. P07-14 defines protected storage, encryption, and backup. P07-15 defines stale and contradictory item behavior. P07-16 and P07-17 define audit and lifecycle verification. Runtime prompt construction, typed context serialization, HTML escaping, and adversarial test harnesses must be implemented and tested before any personal memory can be enabled. No prompt wording or classifier alone is treated as a security boundary.
 
 ## P07-12 completion evidence
 
-This design separates trusted control state from untrusted content and defines twelve synthetic threat scenarios with expected safe behavior. No runtime, model, user data, or memory store was used. P07-13 and P07-14 have since completed as designs, and P07-15 is next.
+This design separates trusted control state from untrusted content and defines twelve synthetic threat scenarios with expected safe behavior. No runtime, model, user data, or memory store was used. P07-13 through P07-15 have since completed as designs, and P07-16 is next.

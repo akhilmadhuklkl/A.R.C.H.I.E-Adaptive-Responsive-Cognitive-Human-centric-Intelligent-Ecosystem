@@ -113,4 +113,4 @@ No open item prevents continuing synthetic-only design work. These dependencies 
 
 ## P07-14 completion evidence
 
-This design defines storage encryption, separate key handling, client-side encrypted backups, proposed backup cadence and retention, deletion tombstones, offline behavior, safe restore sequencing, and twelve synthetic failure scenarios. The destination and numeric backup values remain proposals. No account, setting, provider, key, memory store, or runtime was changed or tested. P07-15, stale and contradictory memory handling, is next.
+This design defines storage encryption, separate key handling, client-side encrypted backups, proposed backup cadence and retention, deletion tombstones, offline behavior, safe restore sequencing, and twelve synthetic failure scenarios. The destination and numeric backup values remain proposals. No account, setting, provider, key, memory store, or runtime was changed or tested. P07-15 has since defined stale and contradictory memory handling. P07-16, content-free access evidence, is next.
