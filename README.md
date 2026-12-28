@@ -64,6 +64,7 @@ All six areas are required parts of the overall product scope. They will be deli
 - [Phase 8 provider secret handling](docs/PHASE8_PROVIDER_SECRET_HANDLING.md)
 - [Phase 8 provider quality evaluation](docs/PHASE8_PROVIDER_QUALITY_EVALUATION.md)
 - [Phase 8 latency and operating-cost review](docs/PHASE8_LATENCY_AND_OPERATING_COST.md)
+- [Phase 8 supported provider versions](docs/PHASE8_SUPPORTED_PROVIDER_VERSIONS.md)
 - [Local development setup](docs/LOCAL_DEVELOPMENT_SETUP.md)
 - [Code quality configuration](docs/CODE_QUALITY_CONFIGURATION.md)
 - [Static type-check configuration](docs/TYPE_CHECK_CONFIGURATION.md)

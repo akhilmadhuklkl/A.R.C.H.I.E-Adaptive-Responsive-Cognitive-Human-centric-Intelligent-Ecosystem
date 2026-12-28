@@ -4,6 +4,8 @@
 
 **Preliminary local smoke evaluation completed.** Ollama 0.40.25 was previously installed and Qwen3 0.6B and 1.7B were tested with synthetic prompts. The owner chose to keep only the recommended Qwen3 0.6B model installed. A bounded, opt-in adapter has since been added to the API. A live authenticated API request returned HTTP 200 with Qwen3 0.6B and synthetic input. Qwen3 1.7B was removed and can be downloaded again later. Neither model is selected for production.
 
+The version evidence has since been reconciled in [`PHASE8_SUPPORTED_PROVIDER_VERSIONS.md`](PHASE8_SUPPORTED_PROVIDER_VERSIONS.md). A later startup log observed Ollama 0.40.26, but a fresh inference test against that version is not recorded. No formal runtime compatibility range is claimed.
+
 ## Workstation evidence
 
 A read-only Windows hardware inventory on 2026-12-22 reported:
