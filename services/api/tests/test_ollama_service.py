@@ -288,6 +288,22 @@ def test_ollama_service_never_falls_back_for_hosted_route(
 
 
 @pytest.mark.anyio
+async def test_async_ollama_service_does_not_dispatch_hosted_selected_route(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def forbidden_client(*_args: object, **_kwargs: object) -> object:
+        raise AssertionError("hosted-selected route must fail before provider dispatch")
+
+    monkeypatch.setattr(response_service, "AsyncClient", forbidden_client)
+    settings = ApiSettings(inference_enabled=True, _env_file=None)  # pyright: ignore[reportCallIssue]
+
+    with pytest.raises(InferenceUnavailableError):
+        await OllamaResponseService(settings).create_response_async(
+            _request("online_hosted_selected")
+        )
+
+
+@pytest.mark.anyio
 async def test_async_ollama_service_returns_synthetic_response_from_local_server() -> None:
     captured_payload: dict[str, object] | None = None
 
@@ -424,6 +440,23 @@ def test_ollama_service_maps_connection_failure_to_unavailable(
 
     with pytest.raises(InferenceUnavailableError):
         OllamaResponseService(settings).create_response(_request())
+
+    assert opener.calls == 1
+
+
+def test_ollama_service_does_not_retry_or_fall_back_after_server_error(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    opener = _FakeOpener(
+        HTTPError("http://127.0.0.1:11434/api/chat", 503, "unavailable", Message(), None)
+    )
+    _install_opener(monkeypatch, opener)
+    settings = ApiSettings(inference_enabled=True, _env_file=None)  # pyright: ignore[reportCallIssue]
+
+    with pytest.raises(InferenceUnavailableError):
+        OllamaResponseService(settings).create_response(_request("online_local_preferred"))
+
+    assert opener.calls == 1
 
 
 @pytest.mark.parametrize(

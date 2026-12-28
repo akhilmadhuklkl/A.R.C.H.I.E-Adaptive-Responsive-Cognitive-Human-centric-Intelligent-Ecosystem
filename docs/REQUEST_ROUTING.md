@@ -2,7 +2,7 @@
 
 ## Status
 
-Phase 8 P08-05 implementation for the current browser-first API. The current supported inference provider is local Ollama for development/evaluation only. Hosted provider selection is unavailable. This policy does not claim product-wide online/offline feature parity.
+Phase 8 P08-05 implementation and P08-11 fallback policy for the current browser-first API. The current supported inference provider is local Ollama for development/evaluation only. Hosted provider selection is unavailable. This policy does not claim product-wide online/offline feature parity. See [`PHASE8_MODEL_FALLBACK_RULES.md`](PHASE8_MODEL_FALLBACK_RULES.md) for current behavior and future fallback requirements.
 
 ## Route modes
 
@@ -54,6 +54,10 @@ P08-07 applies one total deadline to the asynchronous FastAPI inference request.
 ## P08-05 verification evidence
 
 Automated tests confirm that both explicit local modes select the configured Ollama service, that a hosted-selected mode returns unavailable without dispatch, and that a disabled local service returns unavailable. Existing tests also confirm that local failures do not retry or reroute. The complete API suite passed 170 tests, and Ruff passed for the selection module and affected service tests. These are synthetic service tests. They do not establish whole-machine offline behavior or feature parity.
+
+## P08-11 fallback policy
+
+P08-11 defines the current behavior as no automatic model, provider, or route fallback. Hosted-selected requests fail before provider dispatch. Local 503, connection failure, timeout, and rate-limit responses do not trigger another request. Any future fallback requires explicit owner-approved allowlists and route scope, compatibility checks, pre-dispatch selection, truthful actual-provider reporting, cost/quota authorization, and tests. A prompt or context cannot be replayed to a new target after dispatch or uncertain completion. Synthetic enforcement tests and the full suite evidence are recorded in `PHASE8_MODEL_FALLBACK_RULES.md` and `PROGRESS.md`.
 
 ## Verification cases
 
