@@ -48,10 +48,14 @@ class RecordingService:
             content=f"Answer {len(self.calls)}.",
             model="test-model",
             metrics=ResponseMetrics(
+                provider_id="test_provider",
+                usage_status="complete",
                 input_tokens=9,
                 output_tokens=3,
                 total_tokens=12,
+                total_tokens_basis="derived",
                 model_duration_ms=80,
+                cost_status="unavailable",
             ),
         )
 

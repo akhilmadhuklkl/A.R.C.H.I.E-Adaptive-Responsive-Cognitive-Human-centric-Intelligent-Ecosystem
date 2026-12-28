@@ -108,10 +108,14 @@ def test_response_route_returns_service_result() -> None:
                     finish_reason="stop",
                 ),
                 metrics=ResponseMetrics(
+                    provider_id="ollama",
+                    usage_status="complete",
                     input_tokens=23,
                     output_tokens=7,
                     total_tokens=30,
+                    total_tokens_basis="derived",
                     model_duration_ms=1250,
+                    cost_status="unavailable",
                 ),
             )
 
@@ -128,10 +132,15 @@ def test_response_route_returns_service_result() -> None:
             "finish_reason": "stop",
         },
         "metrics": {
+            "provider_id": "ollama",
+            "usage_status": "complete",
             "input_tokens": 23,
             "output_tokens": 7,
             "total_tokens": 30,
+            "total_tokens_basis": "derived",
             "model_duration_ms": 1250,
+            "cost_status": "unavailable",
+            "cost": None,
         },
     }
 

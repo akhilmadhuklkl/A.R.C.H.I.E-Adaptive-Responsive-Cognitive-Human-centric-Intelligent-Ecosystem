@@ -148,10 +148,55 @@ def test_ollama_service_parses_token_counts_and_model_duration(
     assert result.metrics.output_tokens == 7
     assert result.metrics.total_tokens == 30
     assert result.metrics.model_duration_ms == 1250
+    assert result.metrics.provider_id == "ollama"
+    assert result.metrics.usage_status == "complete"
+    assert result.metrics.total_tokens_basis == "derived"
+    assert result.metrics.cost_status == "unavailable"
+    assert result.metrics.cost is None
     assert result.metadata is not None
     assert result.metadata.requested_route_mode == "offline_local"
     assert result.metadata.system_prompt_version == SYSTEM_PROMPT_VERSION
     assert result.metadata.finish_reason == "stop"
+
+
+def test_ollama_service_marks_missing_usage_and_cost_as_unavailable(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    opener = _FakeOpener(b'{"message":{"content":"Synthetic answer."}}')
+    settings = ApiSettings(inference_enabled=True, _env_file=None)  # pyright: ignore[reportCallIssue]
+    _install_opener(monkeypatch, opener)
+
+    result = OllamaResponseService(settings).create_response(_request())
+
+    assert result.metrics is not None
+    assert result.metrics.provider_id == "ollama"
+    assert result.metrics.usage_status == "unavailable"
+    assert result.metrics.input_tokens is None
+    assert result.metrics.output_tokens is None
+    assert result.metrics.total_tokens is None
+    assert result.metrics.total_tokens_basis == "unavailable"
+    assert result.metrics.model_duration_ms is None
+    assert result.metrics.cost_status == "unavailable"
+    assert result.metrics.cost is None
+
+
+def test_ollama_service_marks_partial_usage_without_inventing_total(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    opener = _FakeOpener(
+        b'{"message":{"content":"Synthetic answer."},"prompt_eval_count":5}'
+    )
+    settings = ApiSettings(inference_enabled=True, _env_file=None)  # pyright: ignore[reportCallIssue]
+    _install_opener(monkeypatch, opener)
+
+    result = OllamaResponseService(settings).create_response(_request())
+
+    assert result.metrics is not None
+    assert result.metrics.usage_status == "partial"
+    assert result.metrics.input_tokens == 5
+    assert result.metrics.output_tokens is None
+    assert result.metrics.total_tokens is None
+    assert result.metrics.total_tokens_basis == "unavailable"
 
 
 @pytest.mark.parametrize(

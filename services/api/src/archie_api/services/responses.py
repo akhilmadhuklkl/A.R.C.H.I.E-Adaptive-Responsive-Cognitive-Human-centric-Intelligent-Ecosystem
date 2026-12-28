@@ -212,29 +212,34 @@ class OllamaResponseService:
             else None,
         )
         metrics = ResponseMetrics(
+            provider_id="ollama",
+            usage_status=(
+                "complete"
+                if input_tokens is not None and output_tokens is not None
+                else "partial"
+                if input_tokens is not None or output_tokens is not None
+                else "unavailable"
+            ),
             input_tokens=input_tokens,
             output_tokens=output_tokens,
             total_tokens=(input_tokens + output_tokens)
             if input_tokens is not None and output_tokens is not None
             else None,
+            total_tokens_basis=(
+                "derived"
+                if input_tokens is not None and output_tokens is not None
+                else "unavailable"
+            ),
             model_duration_ms=(total_duration_ns / 1_000_000)
             if total_duration_ns is not None
             else None,
+            cost_status="unavailable",
         )
         return AssistantResponse(
             content=_guard_unsupported_action_claim(content),
             model=model,
             metadata=metadata,
-            metrics=metrics
-            if any(
-                value is not None
-                for value in (
-                    input_tokens,
-                    output_tokens,
-                    total_duration_ns,
-                )
-            )
-            else None,
+            metrics=metrics,
         )
 
     async def create_response_async(
@@ -323,22 +328,34 @@ class OllamaResponseService:
             else None,
         )
         metrics = ResponseMetrics(
+            provider_id="ollama",
+            usage_status=(
+                "complete"
+                if input_tokens is not None and output_tokens is not None
+                else "partial"
+                if input_tokens is not None or output_tokens is not None
+                else "unavailable"
+            ),
             input_tokens=input_tokens,
             output_tokens=output_tokens,
             total_tokens=(input_tokens + output_tokens)
             if input_tokens is not None and output_tokens is not None
             else None,
+            total_tokens_basis=(
+                "derived"
+                if input_tokens is not None and output_tokens is not None
+                else "unavailable"
+            ),
             model_duration_ms=(total_duration_ns / 1_000_000)
             if total_duration_ns is not None
             else None,
+            cost_status="unavailable",
         )
         return AssistantResponse(
             content=_guard_unsupported_action_claim(content),
             model=model,
             metadata=metadata,
-            metrics=metrics
-            if any(value is not None for value in (input_tokens, output_tokens, total_duration_ns))
-            else None,
+            metrics=metrics,
         )
 
 
