@@ -17,7 +17,7 @@ The policy applies to approved memory content and derived representations. Conse
 - If the owner does not confirm the item by its expiry, it immediately becomes ineligible for assistant retrieval and enters deletion processing. It must not remain available merely because an app, model, or device still has a cache.
 - The same proposed period applies to all P07-03 eligible categories for a simple v1 rule. Category-specific durations can be considered only through an explicit later owner-approved change.
 
-The owner approved the **365-day maximum active-item period** described above. This is a product decision, not a legal standard or runtime authorization. The 30-day reminder remains a proposed design detail and has not been separately approved. Verified expiry/deletion implementation is still required before persistent memory can be enabled.
+The owner has approved the **365-day maximum active-item period** described above. This is a product decision, not a legal standard or runtime authorization. The 30-day reminder remains a proposed design detail and has not been separately approved. Verified expiry/deletion implementation is required before persistent memory can be enabled.
 
 ## Other lifecycle events
 
@@ -61,9 +61,8 @@ A fictional preference, “Use concise explanations,” is approved on 2027-01-1
 
 ## Decisions left for later tasks
 
-P07-14 must define backup retention and a maximum purge window before full expiry or deletion completion can be promised. P07-16 and P07-17 must specify content-free lifecycle evidence and test expiry/deletion across stores and copies. P07-13 defines access controls. Separate retention rules remain necessary for consent records, operational events, conversation history, provider records, and static application caches. The 365-day maximum is owner-approved, while the 30-day reminder remains proposed. Neither decision enables runtime memory or personal-content use.
+P07-14 proposes backup retention and a maximum purge window, pending owner approval and runtime verification, before full expiry or deletion completion can be promised. P07-16 and P07-17 must specify content-free lifecycle evidence and test expiry/deletion across stores and copies. P07-13 defines access controls. Separate retention rules remain necessary for consent records, operational events, conversation history, provider records, and static application caches. The 365-day maximum is owner-approved, while the 30-day reminder remains proposed. Neither decision enables runtime memory or personal-content use.
 
 ## P07-08 completion evidence
 
-This document defines a finite retention policy, confirmation and reminder behavior, expiry effects, and copy/backup handling using fictional examples. The owner approved the 365-day maximum after the initial design task. The 30-day reminder and backup purge window remain unresolved. No memory store or personal information was used. P07-09, conversation-history retention, is next.
-
+This document defines a finite retention proposal, confirmation and reminder behavior, expiry effects, and copy/backup handling using fictional examples. The owner approved the 365-day maximum after the initial design task. The 30-day reminder and backup purge window remain unresolved. No memory store or personal information was used. P07-09, conversation-history retention, is next.

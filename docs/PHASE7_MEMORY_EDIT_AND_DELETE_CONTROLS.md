@@ -68,9 +68,8 @@ Deletion remains available while memory use is off because it is an owner cleanu
 
 ## Decisions left for later tasks
 
-P07-08 must define retention, backup lifecycle, purge timing, and recovery rules. P07-13 and P07-14 must define access enforcement and protected storage. P07-16 and P07-17 must define content-free audit evidence and tests for source, revision, index, cache, replica, and backup deletion. No retention period, storage engine, backup schedule, endpoint, or physical purge guarantee is selected here.
+P07-08 must define retention, backup lifecycle, purge timing, and recovery rules. P07-13 and P07-14 define proposed access enforcement and protected storage requirements. Runtime verification remains open. P07-16 and P07-17 must define content-free audit evidence and tests for source, revision, index, cache, replica, and backup deletion. No retention period, storage engine, backup schedule, endpoint, or physical purge guarantee is selected here.
 
 ## P07-07 completion evidence
 
 This document defines synthetic edit, item-delete, and delete-all control flows, including honest pending status when copies cannot be verified. No memory store or personal information was used. P07-08, retention and expiry behavior, is next.
-
