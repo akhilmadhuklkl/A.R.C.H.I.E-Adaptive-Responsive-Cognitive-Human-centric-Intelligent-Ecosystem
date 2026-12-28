@@ -23,6 +23,7 @@ class ApiSettings(BaseSettings):
         env_file_encoding="utf-8",
         env_ignore_empty=True,
         enable_decoding=False,
+        hide_input_in_errors=True,
     )
 
     environment: Literal["development", "test"] = Field(

@@ -164,21 +164,21 @@ class OllamaResponseService:
                 timeout=self._settings.inference_timeout_seconds,
             ) as response:
                 result = cast(object, json.loads(response.read()))
-        except TimeoutError as error:
-            raise InferenceTimeoutError from error
+        except TimeoutError:
+            raise InferenceTimeoutError from None
         except HTTPError as error:
             if error.code == 429:
                 retry_after = _retry_after_seconds(error.headers.get("Retry-After"))
-                raise InferenceRateLimitError(retry_after) from error
+                raise InferenceRateLimitError(retry_after) from None
             if error.code == 503:
-                raise InferenceUnavailableError from error
-            raise InferenceExecutionError from error
+                raise InferenceUnavailableError from None
+            raise InferenceExecutionError from None
         except URLError as error:
             if isinstance(error.reason, TimeoutError):
-                raise InferenceTimeoutError from error
-            raise InferenceUnavailableError from error
-        except (OSError, json.JSONDecodeError) as error:
-            raise InferenceExecutionError from error
+                raise InferenceTimeoutError from None
+            raise InferenceUnavailableError from None
+        except (OSError, json.JSONDecodeError):
+            raise InferenceExecutionError from None
 
         if not isinstance(result, dict):
             raise InferenceExecutionError
@@ -278,12 +278,12 @@ class OllamaResponseService:
                         json=payload,
                         headers={"Accept": "application/json"},
                     )
-        except (TimeoutException, TimeoutError) as error:
-            raise InferenceTimeoutError from error
-        except ConnectError as error:
-            raise InferenceUnavailableError from error
-        except RequestError as error:
-            raise InferenceUnavailableError from error
+        except (TimeoutException, TimeoutError):
+            raise InferenceTimeoutError from None
+        except ConnectError:
+            raise InferenceUnavailableError from None
+        except RequestError:
+            raise InferenceUnavailableError from None
 
         if result_response.status_code == 429:
             retry_after = _retry_after_seconds(result_response.headers.get("Retry-After"))
@@ -294,8 +294,8 @@ class OllamaResponseService:
             raise InferenceExecutionError
         try:
             result = result_response.json()
-        except (ValueError, json.JSONDecodeError) as error:
-            raise InferenceExecutionError from error
+        except (ValueError, json.JSONDecodeError):
+            raise InferenceExecutionError from None
 
         if not isinstance(result, dict):
             raise InferenceExecutionError

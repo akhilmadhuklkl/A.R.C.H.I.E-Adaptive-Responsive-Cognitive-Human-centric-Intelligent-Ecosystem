@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import traceback
 from email.message import Message
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
@@ -457,6 +458,30 @@ def test_ollama_service_does_not_retry_or_fall_back_after_server_error(
         OllamaResponseService(settings).create_response(_request("online_local_preferred"))
 
     assert opener.calls == 1
+
+
+def test_ollama_service_suppresses_secret_like_upstream_exception_details(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    provider_key = "synthetic-provider-key-DoNotLog-987"
+    opener = _FakeOpener(
+        HTTPError(
+            "http://127.0.0.1:11434/api/chat",
+            500,
+            f"synthetic upstream diagnostic contained {provider_key}",
+            Message(),
+            None,
+        )
+    )
+    _install_opener(monkeypatch, opener)
+    settings = ApiSettings(inference_enabled=True, _env_file=None)  # pyright: ignore[reportCallIssue]
+
+    with pytest.raises(response_service.InferenceExecutionError) as raised:
+        OllamaResponseService(settings).create_response(_request())
+
+    rendered_error = "".join(traceback.format_exception(raised.value))
+    assert provider_key not in rendered_error
+    assert "synthetic upstream diagnostic" not in rendered_error
 
 
 @pytest.mark.parametrize(

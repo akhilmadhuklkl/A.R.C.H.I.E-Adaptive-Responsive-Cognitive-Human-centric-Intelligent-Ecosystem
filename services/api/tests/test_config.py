@@ -36,6 +36,20 @@ def test_settings_reject_unconfigured_provider_names(
         ApiSettings(_env_file=None)  # pyright: ignore[reportCallIssue]
 
 
+def test_settings_validation_error_hides_synthetic_secret_like_input() -> None:
+    secret_like_value = "synthetic-provider-key-DoNotLog-123"
+
+    with pytest.raises(ValidationError) as raised:
+        ApiSettings(
+            _env_file=None,
+            ollama_model=f"{secret_like_value} invalid model value",
+        )  # pyright: ignore[reportCallIssue]
+
+    assert secret_like_value not in str(raised.value)
+    assert secret_like_value in str(raised.value.errors())
+    assert secret_like_value not in str(raised.value.errors(include_input=False))
+
+
 def test_settings_accept_only_the_configured_ollama_provider(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

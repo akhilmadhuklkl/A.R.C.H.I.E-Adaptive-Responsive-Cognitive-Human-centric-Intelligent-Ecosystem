@@ -29,3 +29,5 @@ The focused settings suite passed 41 tests, the complete API suite passed 164 te
 ## Boundaries and next work
 
 P08-04 validates configuration identity and values for the provider currently represented by the code. It does not add a hosted provider, credentials, provider selection policy, route switching, retries, cost controls, or account access. Future provider support must add an explicit provider-specific configuration model and tests after terms, secret storage, privacy, security, and spending decisions are reviewed. P08-05 is next for provider selection policy. Personal-content use remains blocked by the separate Phase 7 gate.
+
+P08-14 later adds `hide_input_in_errors=True` to the current settings model and records the distinction between sanitized exception strings and `ValidationError.errors()` in [`PHASE8_PROVIDER_SECRET_HANDLING.md`](PHASE8_PROVIDER_SECRET_HANDLING.md). No provider key is introduced.

@@ -170,6 +170,23 @@ def test_response_route_normalizes_inference_failures(
     assert str(_VALID_REQUEST["prompt"]) not in response.text
 
 
+def test_response_route_hides_secret_like_provider_exception_detail() -> None:
+    client, headers = _client_with_session()
+    app = cast(FastAPI, client.app)
+    provider_key = "synthetic-provider-key-DoNotLog-321"
+
+    class FailingService:
+        def create_response(self, _request: ResponseRequest) -> AssistantResponse:
+            raise InferenceExecutionError(f"upstream error included {provider_key}")
+
+    app.state.response_service = FailingService()
+    response = _post(client, headers, _VALID_REQUEST)
+
+    assert response.status_code == 502
+    assert response.json()["error"]["code"] == "inference_failed"
+    assert provider_key not in response.text
+
+
 def test_response_route_returns_safe_provider_rate_limit_and_retry_after() -> None:
     client, headers = _client_with_session()
     app = cast(FastAPI, client.app)

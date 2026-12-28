@@ -2,6 +2,7 @@
 
 import json
 import logging
+import sys
 from typing import cast
 
 import pytest
@@ -15,13 +16,14 @@ _ORIGIN = "http://127.0.0.1:3000"
 def test_json_formatter_emits_only_allowlisted_metadata() -> None:
     prompt = "private-prompt-content"
     token = "private-bearer-token"
+    provider_key = "synthetic-provider-key-DoNotLog-456"
     record = logging.LogRecord(
         name="archie.api",
         level=logging.INFO,
         pathname=__file__,
         lineno=1,
-        msg=prompt,
-        args=(),
+        msg="provider error %s",
+        args=(provider_key,),
         exc_info=None,
     )
     record.archie_event = "api_request_completed"
@@ -31,6 +33,7 @@ def test_json_formatter_emits_only_allowlisted_metadata() -> None:
     record.archie_duration_ms = 1.25
     record.prompt = prompt
     record.authorization = token
+    record.provider_key = provider_key
     record.response_body = "private-response-content"
 
     formatted = SafeJsonFormatter().format(record)
@@ -43,6 +46,7 @@ def test_json_formatter_emits_only_allowlisted_metadata() -> None:
     assert event["duration_ms"] == 1.25
     assert prompt not in formatted
     assert token not in formatted
+    assert provider_key not in formatted
     assert "private-response-content" not in formatted
     assert "msg" not in event
 
@@ -50,6 +54,27 @@ def test_json_formatter_emits_only_allowlisted_metadata() -> None:
     untrusted_method = SafeJsonFormatter().format(record)
     assert prompt not in untrusted_method
     assert json.loads(untrusted_method)["method"] == "OTHER"
+
+
+def test_json_formatter_omits_provider_secret_from_exception_info() -> None:
+    provider_key = "synthetic-provider-key-DoNotLog-789"
+    try:
+        raise RuntimeError(f"provider rejected key {provider_key}")
+    except RuntimeError:
+        record = logging.LogRecord(
+            name="archie.api",
+            level=logging.ERROR,
+            pathname=__file__,
+            lineno=1,
+            msg="provider request failed",
+            args=(),
+            exc_info=sys.exc_info(),
+        )
+
+    formatted = SafeJsonFormatter().format(record)
+
+    assert provider_key not in formatted
+    assert "provider rejected key" not in formatted
 
 
 def test_api_requests_emit_structured_metadata_without_prompt_or_token(
