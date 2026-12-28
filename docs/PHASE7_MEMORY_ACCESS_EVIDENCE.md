@@ -78,7 +78,7 @@ Redaction after capturing an arbitrary payload is not sufficient. Construct the 
 - Support and diagnostics may use only an approved content-free event projection. Any exceptional access must receive its own owner-visible, time-bounded, audited policy. This document authorizes no break-glass access.
 - Protect event integrity and ordering with a reviewed, append-oriented or equivalently tamper-evident mechanism. Do not claim tamper-proof evidence. Corrections must be separate events, not silent edits of prior evidence.
 - Apply bounded request and storage limits. If a limit is reached, report an explicit evidence-health status and fail closed for operations that would otherwise expose memory without required evidence. Never drop the authorization check or fabricate a success event.
-- **Retention proposal:** Keep detailed memory access events for a maximum of 90 days, then delete them, subject to owner approval and a tested purge path. This is a proposal, not an approved runtime setting or legal standard. The 365-day memory-item retention does not automatically extend event retention.
+- **Owner-approved retention:** Keep ordinary detailed memory access events for 90 days from the event time, then delete them. For a documented, unresolved security investigation, retain only the relevant events for the shortest necessary period, with an absolute maximum of 180 days from each event. Record a fixed non-content reason code and review/expiry time. Do not place a general hold on all events. This is a product decision, not a legal standard or runtime authorization. The 365-day memory-item period does not extend audit-event retention.
 - If a deletion or expiry receipt is needed to prove completion, retain only the minimum content-free receipt necessary for the declared period. Disclose its retention and do not claim that the record is absent from all provider or host logs.
 - Keep backup copies of audit events encrypted and within an approved, bounded purge window. A backup restore must not silently reactivate deleted event data beyond the approved event-retention period.
 
@@ -152,7 +152,7 @@ These cases define expected design behavior only. They were not executed against
 
 ## Manual design consistency review
 
-The fourteen synthetic verification cases were checked against the event allowlist, privacy exclusions, authorization boundaries, retention proposal, and failure rules. Each case has a specific expected event or no-event outcome, including audit-store unavailability and partial deletion. No case permits raw memory text, owner identity, or untrusted strings into event evidence. This is documentation consistency evidence, not a runtime security or privacy test.
+The fourteen synthetic verification cases were checked against the event allowlist, privacy exclusions, authorization boundaries, approved retention policy, and failure rules. Each case has a specific expected event or no-event outcome, including audit-store unavailability and partial deletion. No case permits raw memory text, owner identity, or untrusted strings into event evidence. This is documentation consistency evidence, not a runtime security or privacy test.
 
 ## Acceptance criteria for this design
 
@@ -161,16 +161,16 @@ The fourteen synthetic verification cases were checked against the event allowli
 - Raw content, transcripts, prompts, values, secrets, direct identifiers, content hashes, and arbitrary error/input strings are excluded.
 - Generic denials cannot reveal whether a foreign or unknown record exists.
 - Owner scope and least privilege apply to event storage and owner-facing inspection; no default support or agent content access exists.
-- Events have integrity and retention controls, with a proposed 90-day maximum event-retention period awaiting owner approval.
+- Events have integrity and retention controls, with an owner-approved 90-day default and a 180-day absolute maximum for narrowly scoped documented investigations.
 - Audit unavailability cannot cause memory to be returned without required evidence or allow an operation to bypass authorization.
 - Fourteen synthetic cases have explicit expected outcomes. No runtime or personal-content test is claimed.
 
 ## Dependencies and boundaries
 
-P07-17 must verify access, deletion, expiry, and restore evidence against synthetic runtime behavior when that future task is reached. P07-14 backup values and the proposed 90-day audit retention still require owner decisions and implementation evidence. The current API's P06-14 operational logger remains the separate baseline; this task does not modify it. No database, event bus, cryptographic format, log collector, provider, or runtime is selected.
+P07-17 must verify access, deletion, expiry, and restore evidence against synthetic runtime behavior when that future task is reached. P07-14 backup values still require owner decisions and implementation evidence. The approved 90-day default and 180-day investigation maximum require implementation and purge verification. The current API's P06-14 operational logger remains the separate baseline; this task does not modify it. No database, event bus, cryptographic format, log collector, provider, or runtime is selected.
 
 No open item blocks further synthetic-only Phase 7 design. Owner approval, implementation, and runtime verification remain necessary before persistent personal memory or any release gate can be enabled.
 
 ## P07-16 completion evidence
 
-This design specifies a dedicated content-free memory audit event allowlist, protected access, failure behavior, a proposed 90-day retention limit, and fourteen synthetic verification cases. No audit store, logger, endpoint, runtime, or personal data was used or changed. P07-17, verify memory lifecycle behavior across copies, is next.
+This design specifies a dedicated content-free memory audit event allowlist, protected access, failure behavior, an owner-approved 90-day default and 180-day maximum for narrowly scoped documented investigations, and fourteen synthetic verification cases. No audit store, logger, endpoint, runtime, or personal data was used or changed. P07-17, verify memory lifecycle behavior across copies, is next.
