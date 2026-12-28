@@ -75,4 +75,4 @@ Case 13 exposed an ambiguity in the original P07-10 wording. It required asking 
 
 ## P07-11 completion evidence
 
-The P07-10 strategy was manually applied to 13 fictional cases. All 13 matched the expected action, with zero ineligible-item retrievals, silent conflict resolutions, or over-cap partial dispatches. One ambiguity about partial retrieval above the provisional cap was found and resolved in `PHASE7_MEMORY_RETRIEVAL_AND_RANKING.md`. No runtime, model, index, or personal data was used. P07-12 has since completed, and P07-13, memory access controls, is next.
+The P07-10 strategy was manually applied to 13 fictional cases. All 13 matched the expected action, with zero ineligible-item retrievals, silent conflict resolutions, or over-cap partial dispatches. One ambiguity about partial retrieval above the provisional cap was found and resolved in `PHASE7_MEMORY_RETRIEVAL_AND_RANKING.md`. No runtime, model, index, or personal data was used. P07-12 and P07-13 have since completed, and P07-14, protected storage and backup, is next.

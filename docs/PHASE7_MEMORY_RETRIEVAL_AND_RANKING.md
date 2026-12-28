@@ -88,7 +88,7 @@ Do not boost an item merely because it was retrieved or used often. Do not treat
 
 ## Decisions left for later tasks
 
-P07-11 manually evaluated the retrieval rules and provisional three-item limit against 13 synthetic cases. The results are design consistency evidence only, not runtime quality evidence. P07-12 defines untrusted-content protections. P07-13 and P07-14 define access control and storage/backup requirements. P07-15 covers contradictory and stale memories. P07-16 and P07-17 define audit and deletion testing. No embedding model, vector index, database, score threshold, automatic memory write, or saved-history retrieval was selected.
+P07-11 manually evaluated the retrieval rules and provisional three-item limit against 13 synthetic cases. The results are design consistency evidence only, not runtime quality evidence. P07-12 defines untrusted-content protections, and P07-13 defines access control. P07-14 defines storage and backup requirements. P07-15 covers contradictory and stale memories. P07-16 and P07-17 define audit and deletion testing. No embedding model, vector index, database, score threshold, automatic memory write, or saved-history retrieval was selected.
 
 ## P07-10 completion evidence
 
