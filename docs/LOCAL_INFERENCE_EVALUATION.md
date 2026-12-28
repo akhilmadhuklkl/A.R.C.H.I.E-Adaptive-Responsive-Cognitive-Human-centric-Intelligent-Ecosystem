@@ -6,7 +6,14 @@
 
 ## Workstation evidence
 
-The local hardware inventory supported beginning with a small-model evaluation. Exact workstation model and hardware details are kept in the private project record. A synthetic benchmark does not establish expected speed, available memory under normal use, or acceptable response quality. Power, cooling, context length, quantization, and other running applications can change results.
+A read-only Windows hardware inventory on 2026-12-22 reported:
+
+- ASUS ROG Strix G713RM
+- AMD Ryzen 7 6800H, 8 cores and 16 logical processors
+- 16 GB system memory
+- NVIDIA GeForce RTX 3060 Laptop GPU, approximately 4 GB reported dedicated memory
+
+This is enough to justify a small-model evaluation. It does not establish expected speed, available VRAM under normal use, or acceptable response quality. Laptop power, cooling, currently available memory, context length, quantization, and other running applications can change results.
 
 ## Owner preference and suggested sequence
 
@@ -47,3 +54,7 @@ These are single-prompt smoke observations. They do not establish broad quality,
 ## Decision still needed
 
 The recommended next evaluation step is a broader synthetic prompt set, a repeatable cold/warm timing run, and an offline test with network access disabled. The authenticated API adapter now supports synthetic local requests with Qwen3 0.6B. Network-disabled verification cannot run in this Codex session because disabling Wi-Fi disconnects the session. Use a dedicated local session or an offline test harness before claiming offline parity. No personal content has been used, and no paid provider was involved. Database and remote rate-limiting tasks remain deferred outside the confirmed no-persistence, loopback-only v0.1 boundary.
+
+## Phase 8 P08-16 review
+
+P08-16 reviews these existing timing observations in [`PHASE8_LATENCY_AND_OPERATING_COST.md`](PHASE8_LATENCY_AND_OPERATING_COST.md). They are one-prompt smoke measurements, not a controlled latency benchmark. No current per-request monetary amount or direct electricity cost is available. A current fresh timing run could not be collected because the local Ollama service did not respond on its loopback endpoint. No hosted provider, paid call, or power measurement was used.
