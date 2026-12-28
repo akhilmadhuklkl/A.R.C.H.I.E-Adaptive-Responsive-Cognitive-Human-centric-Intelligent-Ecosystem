@@ -6,7 +6,7 @@ A.R.C.H.I.E. is a personal AI assistant project inspired by J.A.R.V.I.S. and F.R
 
 ## Project status
 
-🚧 **Development in progress. A.R.C.H.I.E. is not ready for personal use.** Phase 6 design and governance work is complete. Phase 7, Personal Memory, is active at the design and governance stage. P07-01 through P07-18 and P07-C01 through P07-C07 are complete, and P07-C08, completion evidence and lessons, is next. The current v0.1 application does not implement persistent personal memory, connected account integrations, or external actions. Phase 7 uses synthetic examples only. Real personal-content use remains gated on supported device protection, backup, and verified recovery behavior. Product-wide online/offline parity is not claimed. See the [project tracker](outputs/archie_project_tracker/ARCHIE_Project_Tracker.xlsx) and [progress notes](docs/PROGRESS.md) for the sequential task status.
+🚧 **Development in progress. A.R.C.H.I.E. is not ready for personal use.** Phase 6 design and governance work is complete. The 26 planned Phase 7 Personal Memory design/governance tasks are complete, but the Phase 7 release gate remains blocked. The current v0.1 application does not implement persistent personal memory, connected account integrations, or external actions. Phase 7 used synthetic examples only. Real personal-content use remains NO-GO pending owner decisions, supported device protection, backup/recovery, implementation of safeguards, and runtime verification. Product-wide online/offline parity is not claimed. No subsequent phase has started. See the [project tracker](outputs/archie_project_tracker/ARCHIE_Project_Tracker.xlsx) and [progress notes](docs/PROGRESS.md) for the sequential task status.
 
 ## Repository metadata
 
