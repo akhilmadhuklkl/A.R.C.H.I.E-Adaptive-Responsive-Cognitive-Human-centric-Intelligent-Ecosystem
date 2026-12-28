@@ -47,6 +47,10 @@ For each in-scope assistant feature, maintain a capability matrix showing online
 - Local service calls must be restricted to the expected local endpoint and tested against malicious-origin requests.
 - Do not advertise full offline support until the capability matrix is tested on supported hardware and browsers.
 
+## Timeout and retry boundary
+
+P08-07 applies one total deadline to the asynchronous FastAPI inference request. The current route sends no automatic retry and never changes provider after dispatch. `Retry-After` is returned as user guidance only. A timeout or disconnect does not confirm that Ollama stopped computation. The synchronous compatibility method has a per-socket-operation timeout and is not used by the configured API response path. See [`PHASE8_TIMEOUT_AND_RETRY_POLICY.md`](PHASE8_TIMEOUT_AND_RETRY_POLICY.md).
+
 ## P08-05 verification evidence
 
 Automated tests confirm that both explicit local modes select the configured Ollama service, that a hosted-selected mode returns unavailable without dispatch, and that a disabled local service returns unavailable. Existing tests also confirm that local failures do not retry or reroute. The complete API suite passed 170 tests, and Ruff passed for the selection module and affected service tests. These are synthetic service tests. They do not establish whole-machine offline behavior or feature parity.

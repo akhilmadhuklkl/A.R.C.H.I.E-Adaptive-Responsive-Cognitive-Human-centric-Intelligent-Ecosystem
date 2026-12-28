@@ -454,3 +454,48 @@ def test_local_provider_selection_serves_only_explicit_local_modes(
     assert result.metadata is not None
     assert result.metadata.requested_route_mode == route_mode
     assert opener.calls == 1
+
+
+@pytest.mark.anyio
+async def test_async_request_timeout_is_a_single_attempt() -> None:
+    request_count = 0
+    request_started = asyncio.Event()
+    request_closed = asyncio.Event()
+
+    async def delay_response(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
+        nonlocal request_count
+        try:
+            headers = await reader.readuntil(b"\r\n\r\n")
+            content_length = next(
+                int(line.split(b":", 1)[1].strip())
+                for line in headers.split(b"\r\n")
+                if line.lower().startswith(b"content-length:")
+            )
+            await reader.readexactly(content_length)
+            request_count += 1
+            request_started.set()
+            await reader.read()
+        except (ConnectionError, asyncio.IncompleteReadError):
+            pass
+        finally:
+            request_closed.set()
+            writer.close()
+            await writer.wait_closed()
+
+    server = await asyncio.start_server(delay_response, "127.0.0.1", 0)
+    port = server.sockets[0].getsockname()[1]
+    settings = ApiSettings(
+        inference_enabled=True,
+        ollama_base_url=f"http://127.0.0.1:{port}",
+        inference_timeout_seconds=1,
+        _env_file=None,  # pyright: ignore[reportCallIssue]
+    )
+    try:
+        with pytest.raises(InferenceTimeoutError):
+            await OllamaResponseService(settings).create_response_async(_request())
+        await asyncio.wait_for(request_started.wait(), timeout=1)
+        await asyncio.wait_for(request_closed.wait(), timeout=1)
+        assert request_count == 1
+    finally:
+        server.close()
+        await server.wait_closed()

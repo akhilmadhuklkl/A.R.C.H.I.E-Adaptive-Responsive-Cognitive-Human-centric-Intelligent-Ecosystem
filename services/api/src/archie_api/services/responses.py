@@ -1,5 +1,6 @@
 """Application boundary and local Ollama response service."""
 
+import asyncio
 import json
 import re
 from collections.abc import Sequence
@@ -261,17 +262,18 @@ class OllamaResponseService:
             },
         }
         try:
-            async with AsyncClient(
-                timeout=self._settings.inference_timeout_seconds,
-                follow_redirects=False,
-                trust_env=False,
-            ) as client:
-                result_response = await client.post(
-                    f"{self._settings.ollama_base_url}/api/chat",
-                    json=payload,
-                    headers={"Accept": "application/json"},
-                )
-        except TimeoutException as error:
+            async with asyncio.timeout(self._settings.inference_timeout_seconds):
+                async with AsyncClient(
+                    timeout=self._settings.inference_timeout_seconds,
+                    follow_redirects=False,
+                    trust_env=False,
+                ) as client:
+                    result_response = await client.post(
+                        f"{self._settings.ollama_base_url}/api/chat",
+                        json=payload,
+                        headers={"Accept": "application/json"},
+                    )
+        except (TimeoutException, TimeoutError) as error:
             raise InferenceTimeoutError from error
         except ConnectError as error:
             raise InferenceUnavailableError from error
