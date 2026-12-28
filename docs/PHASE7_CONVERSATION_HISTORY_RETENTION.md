@@ -63,9 +63,8 @@ The **90-day period and 14-day reminder are proposed defaults**, not legal stand
 
 ## Decisions left for later tasks
 
-The proposed 90-day retention and 14-day reminder require owner approval before implementation. P07-13 and P07-14 must define access controls and protected storage/backup. P07-16 and P07-17 must define content-free audit and deletion/expiry tests. P12 history controls must implement user-facing save, list, renew, and delete flows only after these gates. Any use of saved history as assistant context requires a separate P07-10 retrieval design and explicit user invocation.
+The proposed 90-day retention and 14-day reminder require owner approval before implementation. P07-13 and P07-14 must define access controls and protected storage/backup. P07-16 and P07-17 must define content-free audit and deletion/expiry tests. P12 history controls must implement user-facing save, list, renew, and delete flows only after these gates. P07-10 keeps saved history outside ordinary memory retrieval. Any future use of saved history as assistant context remains outside that task and requires a separate access/retrieval design plus explicit user invocation.
 
 ## P07-09 completion evidence
 
 This design records the current ephemeral conversation lifecycle and a separate proposed lifecycle for user-saved history. It defines a 90-day period, a 14-day reminder, explicit save and renewal, and separation from assistant memory. No transcript or personal information was persisted. P07-10, memory retrieval and ranking strategy, is next.
-
