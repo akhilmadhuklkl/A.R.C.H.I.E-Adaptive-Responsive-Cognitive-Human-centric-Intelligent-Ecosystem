@@ -6,9 +6,7 @@ A.R.C.H.I.E. is a personal AI assistant project inspired by J.A.R.V.I.S. and F.R
 
 ## Project status
 
-🚧 **Development in progress. A.R.C.H.I.E. is not ready for use.**
-
-Product planning, Phase 2 architecture planning, and Phase 3 project initialization are complete. **Phase 4, Core Backend, is underway.** P04-01, P04-02, P04-03, P04-07, and P04-C02 are complete. P04-04 identity modeling and P04-05 ephemeral session lifecycle are complete under the owner-confirmed local-only v0.1 access boundary. P04-06 session authorization and local-origin controls are complete. P04-08 request validation and a 128 KiB total API body limit are enforced at the protected boundary. P04-09 normalized error responses are complete. P04-10 structured logging is complete. P04-11 request correlation IDs is complete. P04-14 repository/service boundaries is complete. P04-17 local API authentication behavior is documented; P04-18 security and recovery review and P04-C03 privacy review are complete for the current local-only boundary. P04-C05 backend acceptance criteria and the current-boundary P04-C04 security review are complete. P04-C06 implementation notes and references are current. P04-C07 current-API recovery behavior and P04-C08 checkpoint evidence are recorded. Phase 4 remains in progress while inference runtime selection and local-model evaluation are pending. Database persistence and remote rate limiting are outside the current v0.1 boundary. Remote sign-in remains deferred. The protected response route delegates to an explicit application service, which remains unconfigured until inference is approved. The API foundation exists, while assistant features remain unimplemented. Architecture and product decisions that require workflow, hardware, provider, deployment, or security evidence remain open and are listed in the project documentation.
+🚧 **Development in progress. A.R.C.H.I.E. is not ready for personal use.** Phase 6 design and governance work is complete. Phase 7, Personal Memory, is active at the design and governance stage. P07-01 through P07-18 are complete, and P07-C01, the scope and dependency review, is next. The current v0.1 application does not implement persistent personal memory, connected account integrations, or external actions. Phase 7 uses synthetic examples only. Real personal-content use remains gated on supported device protection, backup, and verified recovery behavior. Product-wide online/offline parity is not claimed. See the [project tracker](outputs/archie_project_tracker/ARCHIE_Project_Tracker.xlsx) and [progress notes](docs/PROGRESS.md) for the sequential task status.
 
 ## Repository metadata
 
@@ -42,6 +40,7 @@ All six areas are required parts of the overall product scope. They will be deli
 - [Architecture](docs/ARCHITECTURE.md)
 - [Implementation notes](docs/IMPLEMENTATION_NOTES.md)
 - [Security and privacy](docs/SECURITY.md)
+- [Memory limitations and planned owner controls](docs/PHASE7_MEMORY_LIMITATIONS_AND_CONTROLS.md)
 - [Decisions](docs/DECISIONS.md)
 - [Tasks and progress](docs/PROGRESS.md)
 - [Phase 4 checkpoint evidence](docs/PHASE4_COMPLETION_EVIDENCE.md)

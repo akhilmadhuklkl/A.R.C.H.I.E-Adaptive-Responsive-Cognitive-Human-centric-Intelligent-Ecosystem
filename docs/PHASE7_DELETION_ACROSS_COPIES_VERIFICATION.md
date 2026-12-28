@@ -103,4 +103,4 @@ No dependency blocks completing this design and advancing to the next synthetic-
 
 ## P07-17 completion evidence
 
-This task defines a synthetic verification plan for item deletion and expiry across primary storage, revisions, indexes, embeddings, derived copies, caches, replicas, backups, restore, and content-free audit evidence. Eighteen cases have explicit pass behavior and were manually checked for consistency. No memory runtime, backup provider, personal content, or actual deletion was tested. P07-18, document memory limitations and user controls, is next.
+This task defines a synthetic verification plan for item deletion and expiry across primary storage, revisions, indexes, embeddings, derived copies, caches, replicas, backups, restore, and content-free audit evidence. Eighteen cases have explicit pass behavior and were manually checked for consistency. No memory runtime, backup provider, personal content, or actual deletion was tested. P07-18 has since completed. P07-C01, review Phase 7 scope and dependencies, is next.

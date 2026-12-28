@@ -74,4 +74,4 @@ P07-13 defines owner and item access enforcement. P07-14 defines protected stora
 
 ## P07-12 completion evidence
 
-This design separates trusted control state from untrusted content and defines twelve synthetic threat scenarios with expected safe behavior. No runtime, model, user data, or memory store was used. P07-13 through P07-17 have since completed as designs, and P07-18 is next.
+This design separates trusted control state from untrusted content and defines twelve synthetic threat scenarios with expected safe behavior. No runtime, model, user data, or memory store was used. P07-13 through P07-17 have since completed as designs, and P07-18 has since completed. P07-C01 is next.

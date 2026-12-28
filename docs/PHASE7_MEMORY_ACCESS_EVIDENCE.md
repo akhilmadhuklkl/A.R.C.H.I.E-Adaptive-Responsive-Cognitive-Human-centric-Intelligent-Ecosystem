@@ -173,4 +173,4 @@ No open item blocks further synthetic-only Phase 7 design. Owner approval, imple
 
 ## P07-16 completion evidence
 
-This design specifies a dedicated content-free memory audit event allowlist, protected access, failure behavior, an owner-approved 90-day default and 180-day maximum for narrowly scoped documented investigations, and fourteen synthetic verification cases. No audit store, logger, endpoint, runtime, or personal data was used or changed. P07-17 has since defined lifecycle verification across copies. Runtime testing remains pending. P07-18, document memory limitations and user controls, is next.
+This design specifies a dedicated content-free memory audit event allowlist, protected access, failure behavior, an owner-approved 90-day default and 180-day maximum for narrowly scoped documented investigations, and fourteen synthetic verification cases. No audit store, logger, endpoint, runtime, or personal data was used or changed. P07-17 has since defined lifecycle verification across copies. Runtime testing remains pending. P07-18 has since completed. P07-C01, review Phase 7 scope and dependencies, is next.
