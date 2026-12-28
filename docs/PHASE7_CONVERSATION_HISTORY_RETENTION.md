@@ -67,4 +67,4 @@ The proposed 90-day retention and 14-day reminder require owner approval before 
 
 ## P07-09 completion evidence
 
-This design records the current ephemeral conversation lifecycle and a separate proposed lifecycle for user-saved history. It defines a 90-day period, a 14-day reminder, explicit save and renewal, and separation from assistant memory. No transcript or personal information was persisted. P07-10, memory retrieval and ranking strategy, is next.
+This design records the current ephemeral conversation lifecycle and a separate proposed lifecycle for user-saved history. It defines a 90-day period, a 14-day reminder, explicit save and renewal, and separation from assistant memory. No transcript or personal information was persisted. P07-10 and P07-11 have since completed. P07-10 keeps saved history outside ordinary memory retrieval, and P07-12 is next.
