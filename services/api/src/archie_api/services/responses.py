@@ -11,6 +11,7 @@ from httpx2 import AsyncClient, ConnectError, RequestError, TimeoutException
 
 from archie_api.config import ApiSettings
 from archie_api.prompts import SYSTEM_PROMPT, SYSTEM_PROMPT_VERSION
+from archie_api.provider_selection import select_provider
 from archie_api.schemas.conversations import ConversationContextMessage
 from archie_api.schemas.requests import ResponseRequest
 from archie_api.schemas.responses import AssistantResponse, ResponseMetadata, ResponseMetrics
@@ -131,10 +132,9 @@ class OllamaResponseService:
         context: Sequence[ConversationContextMessage] = (),
     ) -> AssistantResponse:
         """Generate a local response without hosted fallback or automatic retry."""
-        if not self._settings.inference_enabled:
+        selection = select_provider(self._settings, request.route_mode)
+        if selection is None or selection.provider_id != "ollama" or selection.route != "local":
             _unavailable()
-        if request.route_mode == "online_hosted_selected":
-            return _unavailable()
         payload = {
             "model": self._settings.ollama_model,
             "messages": [
@@ -242,10 +242,9 @@ class OllamaResponseService:
         context: Sequence[ConversationContextMessage] = (),
     ) -> AssistantResponse:
         """Call local Ollama asynchronously so client disconnect cancels the HTTP request."""
-        if not self._settings.inference_enabled:
+        selection = select_provider(self._settings, request.route_mode)
+        if selection is None or selection.provider_id != "ollama" or selection.route != "local":
             _unavailable()
-        if request.route_mode == "online_hosted_selected":
-            return _unavailable()
         payload = {
             "model": self._settings.ollama_model,
             "messages": [

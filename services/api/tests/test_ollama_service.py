@@ -434,3 +434,23 @@ def test_ollama_service_rejects_unusable_responses(
 def test_unconfigured_service_still_fails_closed() -> None:
     with pytest.raises(InferenceUnavailableError):
         UnconfiguredResponseService().create_response(_request())
+
+
+@pytest.mark.parametrize("route_mode", ["offline_local", "online_local_preferred"])
+def test_local_provider_selection_serves_only_explicit_local_modes(
+    monkeypatch: pytest.MonkeyPatch, route_mode: str
+) -> None:
+    opener = _FakeOpener(b'{"message":{"content":"synthetic local result"}}')
+    _install_opener(monkeypatch, opener)
+    settings = ApiSettings(
+        inference_enabled=True,
+        inference_provider="ollama",
+        _env_file=None,  # pyright: ignore[reportCallIssue]
+    )
+
+    result = OllamaResponseService(settings).create_response(_request(route_mode))
+
+    assert result.content == "synthetic local result"
+    assert result.metadata is not None
+    assert result.metadata.requested_route_mode == route_mode
+    assert opener.calls == 1

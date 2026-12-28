@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Phase 7 design/governance exit is owner-confirmed. Phase 8 AI tools and providers is underway with P08-C01 and P08-01 through P08-04 complete and P08-05 next. Personal-content use remains NO-GO pending current host-protection evidence and runtime, backup, recovery, lifecycle, and online/offline tests. No hosted provider or account has been selected or connected, and no paid use is authorized. Ollama is configured only as the local development/evaluation provider. The tracker’s prior Phase 12 completion markings remain reset to Backlog at the owner’s instruction, with artifacts retained for later review.**
+**Phase 7 design/governance exit is owner-confirmed. Phase 8 AI tools and providers is underway with P08-C01 and P08-01 through P08-05 complete and P08-06 next. Personal-content use remains NO-GO pending current host-protection evidence and runtime, backup, recovery, lifecycle, and online/offline tests. No hosted provider or account has been selected or connected, and no paid use is authorized. Ollama is configured only as the local development/evaluation provider. The tracker’s prior Phase 12 completion markings remain reset to Backlog at the owner’s instruction, with artifacts retained for later review.**
 
 The authenticated synthetic `offline_local` request passed against the installed Qwen3 0.6B model while process-scoped rules blocked external IPv4/IPv6 for the base Python, Ollama, and model runner. Loopback remained available and temporary rules were removed. Wi-Fi stayed on, so whole-machine disconnection and product-wide parity remain unverified. P05-16 passed its approved limited synthetic screen on Qwen3 0.6B with prompt 0.7.0 and temperature 0. Two direct-context runs each scored 71/72 (98.6%), 11/12 fully correct, and zero critical failures. SYN-03 (schedule detail) remains a partial follow-up.
 
@@ -268,3 +268,8 @@ P08-03 defines the provider-neutral adapter contract in `PHASE8_PROVIDER_ADAPTER
 ## Phase 8 P08-04 completion and next task
 
 P08-04 adds explicit provider configuration validation for the provider currently represented by the API. `ARCHIE_INFERENCE_PROVIDER` accepts only `ollama`; unknown or hosted provider names fail settings validation. The existing loopback URL and local model-tag checks remain in force, and inference stays disabled by default. The `.env.example`, configuration documentation, and tests record this boundary. The focused settings suite passed 41 tests, the full API suite passed 164 tests, and Ruff passed for the changed files. No hosted provider, credential, route switch, network probe, account, or personal content was introduced. P08-05 is next for provider selection policy.
+
+
+## Phase 8 P08-05 completion and next task
+
+P08-05 implements explicit provider selection in `archie_api.provider_selection`. With inference enabled, `offline_local` and `online_local_preferred` select the configured local Ollama provider. `online_hosted_selected` returns unavailable before dispatch because no hosted provider is configured or authorized. Local failure does not trigger retry or route migration. The full API suite passed 170 tests and Ruff passed for the changed selection and service files. Tests use synthetic local-service behavior only and do not establish whole-machine offline support or product-wide parity. P08-06 is next for model capability metadata. Hosted provider, account, credentials, paid use, and personal-content processing remain gated.

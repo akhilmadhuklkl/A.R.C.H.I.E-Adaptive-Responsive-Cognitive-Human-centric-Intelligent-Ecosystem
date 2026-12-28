@@ -2,38 +2,37 @@
 
 ## Status
 
-Phase 2 policy draft for the browser-first web app. It preserves the owner’s requirement that all in-scope assistant functions work both online and offline. Local inference runtime/model and hosted provider remain unselected.
+Phase 8 P08-05 implementation for the current browser-first API. The current supported inference provider is local Ollama for development/evaluation only. Hosted provider selection is unavailable. This policy does not claim product-wide online/offline feature parity.
 
 ## Route modes
 
 | Mode | Eligible route | Required behavior |
 |---|---|---|
-| Offline | Local inference and locally available data only | Never contact a hosted model or third-party service. If local model/runtime or required local data is unavailable, report the request as unavailable with a recovery path.
-| Online, local preferred | Local inference first; hosted route only if configured and explicitly permitted for this request | The owner can see which route will process the prompt. No silent transfer of conversation content to a hosted service.
-| Online, hosted selected | Approved hosted provider | Use only after provider, privacy, credentials, and cost are approved. A hosted failure does not silently switch to another provider or paid route.
+| Offline (`offline_local`) | Local Ollama only when inference is enabled | Use the configured loopback service. If disabled or unavailable, return unavailable. Never contact a hosted model. |
+| Online, local preferred (`online_local_preferred`) | Local Ollama only in the current implementation | Use the same local provider. A local failure returns unavailable. Network connectivity does not change the selection. |
+| Online, hosted selected (`online_hosted_selected`) | None currently | Return unavailable before provider dispatch because hosted use is not configured or authorized. |
 
-The precise user control for selecting a mode is a UI design choice. The route itself must be explicit and auditable before request dispatch.
+The request must declare a route mode. FastAPI selection rules are centralized in `archie_api.provider_selection.select_provider`. The current policy returns local Ollama only when inference is enabled and the route mode is `offline_local` or `online_local_preferred`. It returns no provider for `online_hosted_selected`.
 
 ## Decision flow
 
-1. Determine the owner-selected mode and the requested capability. Do not infer permission to use a hosted route from network availability alone.
-2. Check that the requested capability is supported in that mode, the route is ready, and any required local data/model is available.
-3. If the route is unavailable, do not automatically switch route. Explain the reason and offer retry, mode change, or cancellation as appropriate.
-4. If a mode change would send context to a hosted service, explain the data boundary and require the owner to choose that change before dispatch.
-5. Bind the request to one route for its full lifecycle. A retry is a new explicit request and re-runs these checks.
-6. Return route, completion state, normalized error, and usage information only when accurate.
+1. Read the explicit route mode from the validated request. Network availability is not permission to use a hosted route.
+2. Select local Ollama only when inference is enabled and the mode is `offline_local` or `online_local_preferred`.
+3. Return unavailable for `online_hosted_selected` because no hosted selection is configured or authorized.
+4. If the local route is unavailable, return unavailable. Do not retry on another provider or change routes.
+5. Keep each request bound to its selected local route for the full lifecycle. A new request repeats selection from its own explicit route mode.
+6. Return the requested route mode and completion metadata. Report usage only when accurate.
 
 ## Failure matrix
 
 | Condition | Required result | Prohibited behavior |
 |---|---|---|
-| Offline and local runtime unavailable | Show local service/model unavailable; allow retry or cancel. | Contact hosted provider.
-| Offline and request needs unavailable live third-party data | Explain that the data is unavailable offline and offer a clearly bounded alternative if one exists. | Invent current data or pretend a cached value is live.
-| Online but no hosted provider is configured | Continue on local route if available or report unavailable. | Create or enable a provider automatically.
-| Local inference fails while online | Report the local failure. Offer a visible route change only if hosted use has been separately approved. | Send prompt/context to a hosted service automatically.
-| Hosted provider fails or times out | Report failure and allow explicit retry on the same approved route or user-directed mode change. | Silently switch to another paid provider or claim the response completed.
-| Connection changes during a request | Keep the request on its original route; report incomplete/unknown status and offer a new request. | Resume by transmitting prompt/context to a different route.
-| Model is unavailable or does not support a capability | Explain which capability is unavailable in the selected route. | Claim feature parity based only on a shared UI.
+| Offline and local runtime unavailable | Show local service/model unavailable; allow retry or cancel. | Contact a hosted provider. |
+| Offline and request needs unavailable live third-party data | Explain that the data is unavailable offline and offer a clearly bounded alternative if one exists. | Invent current data or pretend a cached value is live. |
+| Hosted-selected mode while hosted support is unconfigured | Return unavailable before provider dispatch. | Send the request to local Ollama under a different mode or contact a hosted provider. |
+| Local inference fails in either local mode | Report the local failure. A retry is a new request on the same selected local route. | Silently send prompt/context to a hosted service or switch providers. |
+| Connection changes during a request | Keep the request on its selected local route; report incomplete/unknown status and offer a new request. | Resume by transmitting prompt/context to a different route. |
+| Model is unavailable or does not support a capability | Explain which capability is unavailable in the selected route. | Claim feature parity based only on a shared UI. |
 
 ## Feature parity interpretation
 
@@ -48,10 +47,14 @@ For each in-scope assistant feature, maintain a capability matrix showing online
 - Local service calls must be restricted to the expected local endpoint and tested against malicious-origin requests.
 - Do not advertise full offline support until the capability matrix is tested on supported hardware and browsers.
 
+## P08-05 verification evidence
+
+Automated tests confirm that both explicit local modes select the configured Ollama service, that a hosted-selected mode returns unavailable without dispatch, and that a disabled local service returns unavailable. Existing tests also confirm that local failures do not retry or reroute. The complete API suite passed 170 tests, and Ruff passed for the selection module and affected service tests. These are synthetic service tests. They do not establish whole-machine offline behavior or feature parity.
+
 ## Verification cases
 
 1. Disconnect network and verify prompts stay on the local route and produce no hosted-provider traffic.
-2. Make local inference unavailable while online and verify the request fails locally until the owner explicitly selects an approved hosted route.
+2. Make local inference unavailable while online and verify the request fails locally. A hosted route remains unavailable until separately reviewed, authorized, and implemented.
 3. Change connectivity mid-request and verify no route migration occurs.
 4. Test each in-scope feature in both modes and compare the expected user outcome.
 5. Verify stale local/cached data is labeled with its age and is not described as live.
