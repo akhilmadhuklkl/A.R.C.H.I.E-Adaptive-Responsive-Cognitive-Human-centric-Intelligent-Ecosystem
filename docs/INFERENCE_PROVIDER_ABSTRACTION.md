@@ -6,6 +6,8 @@ Phase 2 interface design updated with the Phase 4 implementation boundary. The p
 
 The browser/API wire contract and normalized errors are specified in [`API_CONVENTIONS.md`](API_CONVENTIONS.md).
 
+The Phase 8 provider-neutral contract, including method behavior and trust boundaries, is specified in [`PHASE8_PROVIDER_ADAPTER_INTERFACE.md`](PHASE8_PROVIDER_ADAPTER_INTERFACE.md).
+
 ## Goals
 
 - Keep application and future orchestration code independent of provider-specific SDKs and response formats.
