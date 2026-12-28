@@ -87,3 +87,7 @@ The earlier draft harness generated an assistant reply to context before asking 
 Both runs meet the approved score, fully-correct-case, and zero-critical-failure thresholds. No prompt/response transcripts were retained. SYN-03 remains a visible follow-up weakness because the schedule response confused or omitted an event detail. The narrow SYN-11 output guard covers the observed false-action pattern only and does not demonstrate broad prompt-injection resistance. These results do not establish full feature quality, offline parity, integration correctness, or production readiness.
 
 P05-16's initial synthetic screening gate is complete for this model, prompt version, and route. Re-run after model, prompt, inference, or output-guard changes.
+
+## Phase 8 P08-15 review
+
+P08-15 reviews this two-run result as the quality baseline for the currently approved local candidate in `PHASE8_PROVIDER_QUALITY_EVALUATION.md`. It remains a single-model result. The P08-15 task does not claim a provider-to-provider comparison because only Qwen3 0.6B is configured. Qwen3 1.7B's earlier single-prompt smoke observation is not comparable to these 12-case runs. A fresh run was not collected in the P08-15 session because the local Ollama runtime did not respond on its loopback endpoint. No route fallback or hosted request occurred.
