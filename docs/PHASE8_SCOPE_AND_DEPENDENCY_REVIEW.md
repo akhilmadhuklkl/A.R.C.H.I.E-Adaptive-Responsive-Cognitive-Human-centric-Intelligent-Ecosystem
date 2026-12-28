@@ -47,7 +47,7 @@ The first client remains the browser-based application, with the existing FastAP
 
 ## Entry decision
 
-**Phase 8 planning may proceed within the limits above.** P08-01 is complete in `PHASE8_PROVIDER_CAPABILITIES.md`. Provider selection, hosted-account connection, paid use, real personal-content processing, and consequential tool execution remain gated by their own owner decisions and evidence. The next tracker task is P08-02.
+**Phase 8 planning may proceed within the limits above.** P08-01 is complete in `PHASE8_PROVIDER_CAPABILITIES.md`. P08-02 reviewed official candidate terms and data settings in `PHASE8_PROVIDER_TERMS_AND_DATA_REVIEW.md`. Provider selection, hosted-account connection, paid use, real personal-content processing, and consequential tool execution remain gated by their own owner decisions and evidence. P08-03 is next.
 
 ## P08-C01 completion evidence
 
