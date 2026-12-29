@@ -41,7 +41,7 @@ def test_settings_validation_error_hides_synthetic_secret_like_input() -> None:
 
     with pytest.raises(ValidationError) as raised:
         ApiSettings(
-            _env_file=None,
+            _env_file=None,  # pyright: ignore[reportCallIssue]
             ollama_model=f"{secret_like_value} invalid model value",
         )  # pyright: ignore[reportCallIssue]
 

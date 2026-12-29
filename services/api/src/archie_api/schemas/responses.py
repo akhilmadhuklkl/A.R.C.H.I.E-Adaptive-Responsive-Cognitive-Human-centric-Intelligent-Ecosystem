@@ -53,7 +53,9 @@ class ResponseMetrics(BaseModel):
         if self.usage_status != ("complete" if counts_complete else "partial" if counts_present else "unavailable"):
             raise ValueError("usage_status must match the available token counts")
         if self.total_tokens_basis == "derived":
-            if not counts_complete or self.total_tokens != self.input_tokens + self.output_tokens:
+            if self.input_tokens is None or self.output_tokens is None:
+                raise ValueError("derived total_tokens must equal both available token counts")
+            if self.total_tokens != self.input_tokens + self.output_tokens:
                 raise ValueError("derived total_tokens must equal both available token counts")
         elif self.total_tokens_basis == "unavailable":
             if self.total_tokens is not None:
