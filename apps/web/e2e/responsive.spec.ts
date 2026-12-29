@@ -173,8 +173,92 @@ test("synthetic task demo reads and changes only fixed sample records", async ({
   await page.getByRole("button", { name: "Synthetic task demo" }).click();
   await expect(page.getByRole("heading", { name: /a small step, in view/i })).toBeVisible();
   await expect(page.getByRole("note")).toContainText("Synthetic demo only");
-  await expect(page.getByText("Review the sample project outline")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Review the sample project outline" }),
+  ).toBeVisible();
   await page.getByRole("button", { name: "Mark complete" }).click();
   await expect(page.getByRole("button", { name: "Reopen sample" })).toBeVisible();
   await expect(page.getByText("Sample revision 2")).toBeVisible();
+});
+
+test("synthetic reminder demo previews and confirms only a fixed sample", async ({ page }) => {
+  let revision = 1;
+  const reminders: Array<{
+    reminder_id: string;
+    task_id: string;
+    task_title: string;
+    schedule_id: string;
+    schedule_label: string;
+    delay_minutes: number;
+    revision: number;
+    status: "confirmed";
+  }> = [];
+  await page.route("http://127.0.0.1:8000/api/v1/sessions", (route) =>
+    route.fulfill({ json: { bearer_token: "synthetic-reminder-session" } }),
+  );
+  await page.route("http://127.0.0.1:8000/api/v1/reminders/demo", (route) =>
+    route.fulfill({
+      json: {
+        mode: "synthetic_demo",
+        revision,
+        tasks: [
+          {
+            task_id: "sample-review-outline",
+            title: "Review the sample project outline",
+          },
+        ],
+        schedules: [
+          { schedule_id: "in-15-minutes", label: "In about 15 minutes", delay_minutes: 15 },
+          { schedule_id: "in-1-hour", label: "In about 1 hour", delay_minutes: 60 },
+          { schedule_id: "in-1-day", label: "In about 1 day", delay_minutes: 1440 },
+        ],
+        reminders,
+      },
+    }),
+  );
+  await page.route("http://127.0.0.1:8000/api/v1/reminders/demo/drafts", (route) =>
+    route.fulfill({
+      status: 201,
+      json: {
+        draft_id: "synthetic-reminder-draft",
+        task_id: "sample-review-outline",
+        task_title: "Review the sample project outline",
+        schedule_id: "in-1-hour",
+        schedule_label: "In about 1 hour",
+        delay_minutes: 60,
+        expected_revision: revision,
+      },
+    }),
+  );
+  await page.route("http://127.0.0.1:8000/api/v1/reminders/demo/confirm", async (route) => {
+    revision += 1;
+    const reminder = {
+      reminder_id: "sample-reminder-1",
+      task_id: "sample-review-outline",
+      task_title: "Review the sample project outline",
+      schedule_id: "in-1-hour",
+      schedule_label: "In about 1 hour",
+      delay_minutes: 60,
+      revision,
+      status: "confirmed" as const,
+    };
+    reminders.push(reminder);
+    await route.fulfill({ status: 201, json: reminder });
+  });
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "Synthetic reminder demo" }).click();
+  await expect(page.getByRole("heading", { name: /a reminder, with a review/i })).toBeVisible();
+  await expect(page.getByRole("note")).toContainText("Synthetic demo only");
+  await expect(page.getByText("No sample reminders have been confirmed in this session.")).toBeVisible();
+  await page.getByLabel("Relative schedule").selectOption("in-1-hour");
+  await page.getByRole("button", { name: "Review reminder" }).click();
+  await expect(page.getByRole("heading", { name: "Confirm this sample reminder?" })).toBeVisible();
+  await expect(page.getByText("No sample reminders have been confirmed in this session.")).toBeVisible();
+  await page.getByRole("button", { name: "Confirm sample reminder" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Review the sample project outline" }),
+  ).toBeVisible();
+  await expect(page.getByText("In about 1 hour · Temporary revision 2")).toBeVisible();
+  await expect(page.getByRole("status")).toContainText("No notification was scheduled");
 });

@@ -23,6 +23,7 @@ from archie_api.middleware import (
     RequestIdMiddleware,
 )
 from archie_api.provider_health import check_ollama_health
+from archie_api.reminder_demo import InMemoryReminderDemoStore
 from archie_api.routes.v1 import router as api_v1_router
 from archie_api.safe_logging import configure_api_logger
 from archie_api.schemas.system import ReadinessChecks, ReadinessResponse
@@ -51,6 +52,7 @@ def create_app(settings: ApiSettings | None = None) -> FastAPI:
     app.state.database_engine = create_database_engine(app_settings)
     app.state.session_store = InMemorySessionStore()
     app.state.task_demo_store = InMemoryTaskDemoStore()
+    app.state.reminder_demo_store = InMemoryReminderDemoStore()
     app.state.conversation_store = InMemoryConversationStore()
     app.state.response_service = (
         OllamaResponseService(app_settings)
