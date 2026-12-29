@@ -254,3 +254,8 @@ Phase 8 task completion does not mark hosted inference, paid use, account access
 ## Phase 9 P09-01 productivity priorities
 
 P09-01 is complete as an owner-approved planning decision recorded in `PHASE9_PRODUCTIVITY_PRIORITIES.md`. The approved order is tasks and reminders first, daily planning second, and read-only calendar support third. P09-02 is next in sequence. This decision does not select a provider or account, authorize personal-content use, or clear the product-release gates.
+
+
+## Phase 9 P09-02 first integration target
+
+P09-02 is complete as an owner-approved scope decision. A.R.C.H.I.E.-managed local tasks and reminders are the first productivity target; Google or other external account connections are deferred. No account access, personal-content use, offline capability claim, or external write was authorized. P09-03 is next.

@@ -273,3 +273,12 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Decision:** Prioritize tasks and reminders first, daily planning second, and read-only calendar support third.
 - **Boundary:** This does not select a service, API, storage target, account, or permission scope, and does not authorize personal-content processing or external writes.
 - **Next:** P09-02 selects the first calendar or task integration target.
+
+
+## 2026-12-29 — P09-02 first integration target
+
+- **Status:** Complete as an owner-approved scope decision.
+- **Decision:** Start with A.R.C.H.I.E.-managed local tasks and reminders. Defer Google or other external account connections.
+- **Evidence:** `PHASE9_INTEGRATION_TARGET.md` records the decision and the reviewed Google Tasks API scope and due-date limitations.
+- **Boundary:** No account, live service, personal task data, notification, offline behavior, sync, or persistence behavior was tested or enabled. Existing personal-content release restrictions remain in force.
+- **Next:** P09-03 reviews future-service APIs and permission scopes without connecting an account.
