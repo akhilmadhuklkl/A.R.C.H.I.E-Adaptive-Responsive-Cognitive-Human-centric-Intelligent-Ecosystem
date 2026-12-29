@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Phase 7 design/governance exit is owner-confirmed. All 26 planned Phase 8 AI tools and providers tasks are complete as recorded work. Phase 8 is complete. Phase 9 has started. P09-01 and P09-02 are complete, with P09-03 next. Product release remains blocked by the unresolved gates summarized in `PHASE8_COMPLETION_EVIDENCE_AND_LESSONS.md`. Personal-content use remains NO-GO pending current host-protection evidence and runtime, backup, recovery, lifecycle, and online/offline tests. No hosted provider or account has been selected or connected, and no paid use is authorized. Ollama is configured only as the local development/evaluation provider. The tracker’s prior Phase 12 completion markings remain reset to Backlog at the owner’s instruction, with artifacts retained for later review.**
+**Phase 7 design/governance exit is owner-confirmed. All 26 planned Phase 8 AI tools and providers tasks are complete as recorded work. Phase 8 is complete. Phase 9 has started. P09-01 through P09-03 are complete, with P09-04 next. Product release remains blocked by the unresolved gates summarized in `PHASE8_COMPLETION_EVIDENCE_AND_LESSONS.md`. Personal-content use remains NO-GO pending current host-protection evidence and runtime, backup, recovery, lifecycle, and online/offline tests. No hosted provider or account has been selected or connected, and no paid use is authorized. Ollama is configured only as the local development/evaluation provider. The tracker’s prior Phase 12 completion markings remain reset to Backlog at the owner’s instruction, with artifacts retained for later review.**
 
 The authenticated synthetic `offline_local` request passed against the installed Qwen3 0.6B model while process-scoped rules blocked external IPv4/IPv6 for the base Python, Ollama, and model runner. Loopback remained available and temporary rules were removed. Wi-Fi stayed on, so whole-machine disconnection and product-wide parity remain unverified. P05-16 passed its approved limited synthetic screen on Qwen3 0.6B with prompt 0.7.0 and temperature 0. Two direct-context runs each scored 71/72 (98.6%), 11/12 fully correct, and zero critical failures. SYN-03 (schedule detail) remains a partial follow-up.
 
@@ -376,3 +376,8 @@ The owner approved this priority order in `PHASE9_PRODUCTIVITY_PRIORITIES.md`: t
 ## Phase 9 P09-02 first integration target
 
 The owner selected A.R.C.H.I.E.-managed local tasks and reminders as the first productivity target. External Google or other accounts are deferred. The choice is a scope decision, not evidence that offline operation, notifications, encrypted persistence, backup, or sync work. No account or personal task data was used. P09-03 is next. See `PHASE9_INTEGRATION_TARGET.md`.
+
+
+## Phase 9 P09-03 API and permission scope review
+
+The current A.R.C.H.I.E.-managed task/reminder target needs no external API or OAuth scope. The documentation review records candidate least-privilege scopes for future read-only Google Calendar work and deferred Google Tasks access, plus Google public-app verification implications. No account, credential, token, API request, or personal content was used. Exact scopes remain contingent on the later selected workflow. P09-04 is next. See `PHASE9_API_AND_PERMISSION_SCOPE_REVIEW.md`.

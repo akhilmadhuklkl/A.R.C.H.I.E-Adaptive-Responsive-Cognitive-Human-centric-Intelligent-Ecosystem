@@ -282,3 +282,11 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Evidence:** `PHASE9_INTEGRATION_TARGET.md` records the decision and the reviewed Google Tasks API scope and due-date limitations.
 - **Boundary:** No account, live service, personal task data, notification, offline behavior, sync, or persistence behavior was tested or enabled. Existing personal-content release restrictions remain in force.
 - **Next:** P09-03 reviews future-service APIs and permission scopes without connecting an account.
+
+
+## 2026-12-29 — P09-03 API and permission scope review
+
+- **Status:** Complete as an official-documentation review.
+- **Evidence:** `PHASE9_API_AND_PERMISSION_SCOPE_REVIEW.md` maps the current local target and candidate future Google Calendar and Google Tasks scopes.
+- **Boundary:** No exact OAuth scope set is selected for implementation. No account, credential, token, live API, or personal data was used.
+- **Next:** P09-04 designs connection and revocation behavior for a future approved service.

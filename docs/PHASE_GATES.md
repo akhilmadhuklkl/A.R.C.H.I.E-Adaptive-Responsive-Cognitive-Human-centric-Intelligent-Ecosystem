@@ -259,3 +259,8 @@ P09-01 is complete as an owner-approved planning decision recorded in `PHASE9_PR
 ## Phase 9 P09-02 first integration target
 
 P09-02 is complete as an owner-approved scope decision. A.R.C.H.I.E.-managed local tasks and reminders are the first productivity target; Google or other external account connections are deferred. No account access, personal-content use, offline capability claim, or external write was authorized. P09-03 is next.
+
+
+## Phase 9 P09-03 API and permission scope review
+
+P09-03 is complete as an official-documentation review in `PHASE9_API_AND_PERMISSION_SCOPE_REVIEW.md`. The current local target uses no external API or OAuth scope. Future Google Calendar and Google Tasks scope candidates and public-app verification implications are documented. No account or service was connected. P09-04 is next.
