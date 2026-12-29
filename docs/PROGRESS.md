@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Phase 7 design/governance exit is owner-confirmed. Phase 8 AI tools and providers is underway with P08-C01 and P08-01 through P08-18 complete and P08-C02 next. Personal-content use remains NO-GO pending current host-protection evidence and runtime, backup, recovery, lifecycle, and online/offline tests. No hosted provider or account has been selected or connected, and no paid use is authorized. Ollama is configured only as the local development/evaluation provider. The tracker’s prior Phase 12 completion markings remain reset to Backlog at the owner’s instruction, with artifacts retained for later review.**
+**Phase 7 design/governance exit is owner-confirmed. Phase 8 AI tools and providers is underway with P08-C01, P08-C02, and P08-01 through P08-18 complete and P08-C03 next. Personal-content use remains NO-GO pending current host-protection evidence and runtime, backup, recovery, lifecycle, and online/offline tests. No hosted provider or account has been selected or connected, and no paid use is authorized. Ollama is configured only as the local development/evaluation provider. The tracker’s prior Phase 12 completion markings remain reset to Backlog at the owner’s instruction, with artifacts retained for later review.**
 
 The authenticated synthetic `offline_local` request passed against the installed Qwen3 0.6B model while process-scoped rules blocked external IPv4/IPv6 for the base Python, Ollama, and model runner. Loopback remained available and temporary rules were removed. Wi-Fi stayed on, so whole-machine disconnection and product-wide parity remain unverified. P05-16 passed its approved limited synthetic screen on Qwen3 0.6B with prompt 0.7.0 and temperature 0. Two direct-context runs each scored 71/72 (98.6%), 11/12 fully correct, and zero critical failures. SYN-03 (schedule detail) remains a partial follow-up.
 
@@ -330,4 +330,9 @@ P08-17 reconciles Ollama version evidence in `PHASE8_SUPPORTED_PROVIDER_VERSIONS
 
 ## Phase 8 P08-18 completion and next task
 
-P08-18 records a provider integration change review in `PHASE8_PROVIDER_INTEGRATION_CHANGE_CHECKLIST.md`. It covers change scope, current provider documentation and terms, privacy, security, credentials, adapter behavior, capabilities, reliability, cost, synthetic checks, rollout, rollback, and the evidence to keep. It includes explicit stop conditions and a reusable change record. No provider, model, endpoint, credential, account, runtime setting, application behavior, or payment was changed. P08-C02 is next for Phase 8 decisions and open questions. Personal-content use remains NO-GO under the separate Phase 7 gate.
+P08-18 records a provider integration change review in `PHASE8_PROVIDER_INTEGRATION_CHANGE_CHECKLIST.md`. It covers change scope, current provider documentation and terms, privacy, security, credentials, adapter behavior, capabilities, reliability, cost, synthetic checks, rollout, rollback, and the evidence to keep. It includes explicit stop conditions and a reusable change record. No provider, model, endpoint, credential, account, runtime setting, application behavior, or payment was changed. P08-C02 follows with the Phase 8 decisions and open-questions register. Personal-content use remains NO-GO under the separate Phase 7 gate.
+
+
+## Phase 8 P08-C02 completion and next task
+
+P08-C02 updates `PHASE8_DECISIONS_AND_OPEN_QUESTIONS.md` and `DECISIONS.md`. The register separates current boundaries from open owner decisions and technical follow-ups, names who closes each item and when, and records that no new provider or spending choice was made. Ollama and Qwen3 0.6B remain development/evaluation only. No hosted provider, paid use, or personal-content processing is authorized. P08-C03 is next for the Phase 8 privacy impact review. The Phase 7 personal-content gate remains NO-GO.
