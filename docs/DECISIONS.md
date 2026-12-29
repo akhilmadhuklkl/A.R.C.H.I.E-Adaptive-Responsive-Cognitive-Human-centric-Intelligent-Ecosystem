@@ -229,3 +229,12 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Decision:** Continue with synthetic-data provider work and keep personal-content, hosted, and external-action capabilities behind their existing gates.
 - **Evidence:** PHASE8_SECURITY_THREAT_REVIEW.md records assets, trust boundaries, current controls, residual risks, and proposed synthetic security scenarios. No live penetration test or host/provider verification was performed.
 - **Next:** P08-C05 measurable acceptance checks.
+
+
+## 2026-12-29 — P08-C05 measurable acceptance criteria
+
+- **Status:** Acceptance criteria documented for the current local provider and future gated capabilities.
+- **Decision:** Reuse the owner-approved quality thresholds for the 12-case synthetic screen. Keep latency and availability pass targets open until the project owner chooses them.
+- **Evidence:** PHASE8_ACCEPTANCE_CRITERIA.md separates measurable criteria from PASS, PARTIAL, NOT RUN, and OWNER DECISION evidence states.
+- **Boundary:** This task defines how to evaluate implementation and provider behavior. It does not claim live security, runtime, device, provider, or offline-parity checks passed. Personal-content use remains NO-GO.
+- **Next:** P08-C06 implementation notes and references.
