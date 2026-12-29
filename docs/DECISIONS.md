@@ -255,4 +255,13 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Decision:** Keep automatic retries and provider fallback disabled. Treat uncertain completion conservatively and require user-initiated new attempts.
 - **Evidence:** `PHASE8_FAILURE_AND_RECOVERY_REVIEW.md` documents current error paths and test scope, and identifies prompt-recovery, request-idempotency, ambiguous 409, stale-conversation, and retryable-field gaps. The focused API suite passed 81 synthetic tests, and the focused browser cancellation scenario passed once in installed Chrome.
 - **Boundary:** No code was changed. The bundled Chromium executable was unavailable, so the focused browser test used installed Chrome and the full browser matrix was not run. These gaps block exactly-once, transparent automatic retry, and production-grade recovery claims, but they do not block the next governance record. Personal-content use remains NO-GO.
-- **Next:** P08-C08 completion evidence and lessons.
+- **Next:** P08-C08 subsequently completed phase evidence and lessons. Owner exit review is pending.
+
+
+## 2026-12-29 — P08-C08 completion evidence and lessons
+
+- **Status:** Complete as the final planned Phase 8 tracker task.
+- **Decision:** Record all 26 planned Phase 8 tasks complete while keeping the owner phase-exit decision separate from product-release readiness. Do not start Phase 9 before owner confirmation.
+- **Evidence:** `PHASE8_COMPLETION_EVIDENCE_AND_LESSONS.md` consolidates implementation and governance outputs, synthetic/source evidence, and follow-up owners. The tracker shows 26/26 Phase 8 tasks complete.
+- **Boundary:** Current runtime/cloud state, full offline parity, live security, owner performance targets, recovery follow-ups, and Phase 7 personal-content safeguards remain open. Hosted, paid, account, personal-content, and tool-execution use are not authorized.
+- **Next:** Owner review of the Phase 8 exit and follow-ups. Phase 9 has not started.

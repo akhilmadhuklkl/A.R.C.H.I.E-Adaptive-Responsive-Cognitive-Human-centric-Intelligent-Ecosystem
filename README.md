@@ -6,7 +6,7 @@ A.R.C.H.I.E. is a personal AI assistant project inspired by J.A.R.V.I.S. and F.R
 
 ## Project status
 
-🚧 **Development in progress. A.R.C.H.I.E. is not ready for personal use.** Phase 6 design and governance work is complete. Phase 7’s 26 planned memory design/governance tasks and the exit-gate reconciliation are complete, and the owner confirmed the design/governance exit. The current v0.1 application does not implement persistent personal memory, connected account integrations, or external actions. Phase 7 used synthetic examples only. Real personal-content use remains NO-GO pending current host-protection evidence, runtime safeguards, backup/recovery, and lifecycle and online/offline testing. Product-wide online/offline parity is not claimed. Phase 8 AI provider work is underway. P08-C01 through P08-C07 and P08-01 through P08-18 are complete, with P08-C08 next. No hosted provider or account has been selected or connected, and no paid use is authorized. Ollama is configured only as the local development/evaluation provider. See the [project tracker](outputs/archie_project_tracker/ARCHIE_Project_Tracker.xlsx) and [progress notes](docs/PROGRESS.md) for the sequential task status.
+🚧 **Development in progress. A.R.C.H.I.E. is not ready for personal use.** Phase 6 design and governance work is complete. Phase 7’s 26 planned memory design/governance tasks and the exit-gate reconciliation are complete, and the owner confirmed the design/governance exit. The current v0.1 application does not implement persistent personal memory, connected account integrations, or external actions. Phase 7 used synthetic examples only. Real personal-content use remains NO-GO pending current host-protection evidence, runtime safeguards, backup/recovery, and lifecycle and online/offline testing. Product-wide online/offline parity is not claimed. All 26 planned Phase 8 AI provider tasks are complete as design, implementation, evaluation, and governance work. The owner exit review is pending, Phase 9 has not started, and product release remains blocked by unresolved runtime, recovery, security, offline, and personal-content gates. No hosted provider or account has been selected or connected, and no paid use is authorized. Ollama is configured only as the local development/evaluation provider. See the [project tracker](outputs/archie_project_tracker/ARCHIE_Project_Tracker.xlsx) and [progress notes](docs/PROGRESS.md) for the sequential task status.
 
 ## Repository metadata
 
@@ -72,6 +72,7 @@ All six areas are required parts of the overall product scope. They will be deli
 - [Phase 8 measurable acceptance criteria](docs/PHASE8_ACCEPTANCE_CRITERIA.md)
 - [Phase 8 implementation notes and references](docs/PHASE8_IMPLEMENTATION_NOTES_AND_REFERENCES.md)
 - [Phase 8 failure and recovery review](docs/PHASE8_FAILURE_AND_RECOVERY_REVIEW.md)
+- [Phase 8 completion evidence and lessons](docs/PHASE8_COMPLETION_EVIDENCE_AND_LESSONS.md)
 - [Local development setup](docs/LOCAL_DEVELOPMENT_SETUP.md)
 - [Code quality configuration](docs/CODE_QUALITY_CONFIGURATION.md)
 - [Static type-check configuration](docs/TYPE_CHECK_CONFIGURATION.md)
