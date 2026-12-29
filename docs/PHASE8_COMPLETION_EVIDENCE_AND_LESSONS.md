@@ -7,7 +7,7 @@
 
 ## Phase outcome
 
-The tracker now records all **26 planned Phase 8 tasks** as complete: P08-01 through P08-18 and P08-C01 through P08-C08. This means the listed implementation, provider evaluation, and governance tasks have each been completed to their recorded scope. It does not mean every future runtime, security, offline, privacy, reliability, or product-release condition has passed. The Phase 8 owner exit review remains pending, Phase 9 has not started, and the separate Phase 7 personal-content release gate remains NO-GO.
+The tracker now records all **26 planned Phase 8 tasks** as complete: P08-01 through P08-18 and P08-C01 through P08-C08. This means the listed implementation, provider evaluation, and governance tasks have each been completed to their recorded scope. It does not mean every future runtime, security, offline, privacy, reliability, or product-release condition has passed. The Phase 8 planned task list is complete, and Phase 9 is next in sequence. Phase 9 implementation has not started. The separate Phase 7 personal-content release gate remains NO-GO.
 
 The current provider remains the local Ollama development/evaluation path. There is no selected hosted provider, connected provider account, hosted credential, paid request, monthly spending limit, enabled tool executor, or authorization to process personal content. The approved small-model quality evidence remains a synthetic single-model baseline.
 
@@ -48,8 +48,8 @@ The current provider remains the local Ollama development/evaluation path. There
 
 ## Phase exit recommendation
 
-The recorded Phase 8 task list is complete as planned. The appropriate next administrative step is an owner review of the Phase 8 design/governance outcome and open follow-ups. This record does not mark the owner exit decision as confirmed. Do not start Phase 9 until the owner confirms the sequential phase transition. No release claim should imply that personal-content, hosted, paid, tool-execution, full-offline, current-runtime, live-security, or production-recovery gates have passed.
+The recorded Phase 8 task list is complete as planned, so Phase 8 is complete and Phase 9 is next in the numbered sequence. There is no separate owner-exit task or approval gate in the Phase 8 tracker. Phase 9 remains unstarted until the owner asks to begin it. This phase-sequence status does not clear any product-release gate. No release claim should imply that personal-content, hosted, paid, tool-execution, full-offline, current-runtime, live-security, or production-recovery gates have passed.
 
 ## P08-C08 completion evidence
 
-Consolidated Phase 8 task outcomes, test scope, limitations, recurring lessons, and follow-up owners. Updated the tracker to 26/26 planned Phase 8 tasks complete and preserved the distinction between task completion, owner exit review, and product release readiness. No code, provider, model, account, credential, host/runtime setting, or user data changed. Phase 9 remains unstarted pending owner review and confirmation.
+Consolidated Phase 8 task outcomes, test scope, limitations, recurring lessons, and follow-up owners. Updated the tracker to 26/26 planned Phase 8 tasks complete and preserved the distinction between task completion, phase-sequence readiness, and product-release readiness. No code, provider, model, account, credential, host/runtime setting, or user data changed. Phase 9 is next and remains unstarted until the owner asks to begin it.
