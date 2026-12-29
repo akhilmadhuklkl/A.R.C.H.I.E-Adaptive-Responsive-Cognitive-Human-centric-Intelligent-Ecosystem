@@ -212,3 +212,12 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Reason** A stable owner-controlled instruction gives the local model a consistent identity and response baseline while keeping client content separate from API policy. The current text reflects documented v0.1 expectations for clarity, uncertainty, factual restraint, and the absence of external actions.
 - **Boundary** Prompt instructions are not an enforcement or security boundary, and do not guarantee model compliance. Changes require a version update and regression review. The active version is returned with response metadata. No prompt text or conversation content is logged or persisted.
 - **Evidence** `services/api/src/archie_api/prompts.py`, `API_CONVENTIONS.md`, and the API tests.
+
+
+## 2026-12-29 — P08-C03 privacy impact review
+
+- **Status:** Source-and-document review complete.
+- **Decision:** Keep the current development path limited to synthetic data. Personal-content use remains NO-GO under the Phase 7 release gate.
+- **Evidence:** `PHASE8_PRIVACY_IMPACT_REVIEW.md` maps browser, API, local-provider, model-file, and logging flows and records application-level retention and deletion boundaries.
+- **Open privacy conditions:** Verify Ollama cloud-disabled state on the actual host, close Phase 7 host protection and backup/recovery gaps, and review operational logging before considering real personal content. No live host or provider check was performed for this task.
+- **Next:** P08-C04 security threat review.

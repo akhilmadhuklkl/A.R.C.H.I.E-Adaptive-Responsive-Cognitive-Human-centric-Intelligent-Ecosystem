@@ -8,14 +8,7 @@ The version evidence has since been reconciled in [`PHASE8_SUPPORTED_PROVIDER_VE
 
 ## Workstation evidence
 
-A read-only Windows hardware inventory on 2026-12-22 reported:
-
-- ASUS ROG Strix G713RM
-- AMD Ryzen 7 6800H, 8 cores and 16 logical processors
-- 16 GB system memory
-- NVIDIA GeForce RTX 3060 Laptop GPU, approximately 4 GB reported dedicated memory
-
-This is enough to justify a small-model evaluation. It does not establish expected speed, available VRAM under normal use, or acceptable response quality. Laptop power, cooling, currently available memory, context length, quantization, and other running applications can change results.
+Hardware-specific host details are maintained in the private project notes. The public evidence supports only a small-model-first synthetic evaluation. It does not establish expected speed, available memory under normal use, or acceptable response quality. Hardware load, power, cooling, context length, quantization, and other running applications can change results.
 
 ## Owner preference and suggested sequence
 
@@ -35,14 +28,7 @@ Sources checked 2026-12-22:
 
 ## Preliminary synthetic smoke results
 
-Both models answered a simple, non-personal task-versus-project prompt locally with thinking disabled and a 2,048-token context limit. They were run on the same machine and reported 100% GPU placement by `ollama ps`.
-
-| Model      | Download size |          One-prompt elapsed time |                       Generation rate | Result                                                                                                                                     |
-| ---------- | ------------: | -------------------------------: | ------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Qwen3 0.6B |  About 523 MB |                     3.25 seconds |            About 164.54 tokens/second | Completed a concise, relevant one-sentence answer.                                                                                         |
-| Qwen3 1.7B |  About 1.4 GB | 9.87 seconds on a later warm run | About 42.92 tokens/second on that run | Completed a concise, relevant one-sentence answer. An earlier run took 42.08 seconds, so startup/runtime variation needs more measurement. |
-
-These are single-prompt smoke observations. They do not establish broad quality, sustained speed, offline behavior with network disabled, heat/power impact, or production readiness. The 0.6B result makes it the better first evaluation baseline for the requested small-model-first approach. The 1.7B model was removed after the initial comparison to save disk space. It remains a possible later comparison and can be downloaded again if 0.6B answer quality proves insufficient.
+Historical single-prompt synthetic smoke runs found that both Qwen3 0.6B and 1.7B could answer a simple non-personal prompt locally. Qwen3 0.6B remains the smaller evaluation baseline for the owner’s small-model-first approach. Detailed hardware-specific timing and placement observations are kept in private project notes. The observations are not a controlled benchmark and do not establish broad quality, sustained speed, offline behavior with the network disabled, heat or power impact, or production readiness. Qwen3 1.7B is not retained in the current local evaluation setup and can be reconsidered later if the smaller model’s answer quality proves insufficient.
 
 ## What the evaluation should measure
 

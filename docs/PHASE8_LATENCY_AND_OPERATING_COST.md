@@ -7,7 +7,7 @@
 
 ## Existing local timing observations
 
-The existing local smoke record in [`LOCAL_INFERENCE_EVALUATION.md`](LOCAL_INFERENCE_EVALUATION.md) contains one-prompt observations from the same workstation. Qwen3 0.6B completed the prompt in 3.25 seconds at about 164.54 tokens per second. Qwen3 1.7B completed a later warm run in 9.87 seconds at about 42.92 tokens per second, while an earlier run took 42.08 seconds. The earlier record reports 100% GPU placement for both models.
+The private local smoke record contains single-prompt observations for Qwen3 0.6B and 1.7B on the development workstation. The runs varied and reported GPU placement, but these observations are not a controlled benchmark. Public project notes omit host-specific timing and hardware details.
 
 These are preliminary smoke observations rather than a controlled benchmark. The 1.7B timings vary substantially, and the models are no longer both installed for a repeatable same-session comparison. They do not establish cold-start latency, sustained throughput, peak memory, power use, heat impact, or performance on another device. The owner’s approved current baseline remains Qwen3 0.6B. A fresh timing run could not be collected in this task because the local Ollama service did not respond on its loopback endpoint.
 
