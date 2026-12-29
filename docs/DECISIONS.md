@@ -238,3 +238,12 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Evidence:** PHASE8_ACCEPTANCE_CRITERIA.md separates measurable criteria from PASS, PARTIAL, NOT RUN, and OWNER DECISION evidence states.
 - **Boundary:** This task defines how to evaluate implementation and provider behavior. It does not claim live security, runtime, device, provider, or offline-parity checks passed. Personal-content use remains NO-GO.
 - **Next:** P08-C06 implementation notes and references.
+
+
+## 2026-12-29 — P08-C06 implementation notes and references
+
+- **Status:** Complete as documentation and reference review.
+- **Decision:** Maintain an implementation-to-evidence cross-reference and consult current official provider/platform documentation when relevant behavior changes.
+- **Evidence:** `PHASE8_IMPLEMENTATION_NOTES_AND_REFERENCES.md` links source areas and internal records to the Ollama API, FastAPI, Pydantic, Python async, browser CORS, and OWASP API security references.
+- **Boundary:** Current Ollama cloud behavior through a local signed-in server means loopback settings and model-tag validation alone do not establish local-only runtime behavior. Fresh runtime/route verification remains required. No live test or runtime setting change occurred. Personal-content use remains NO-GO.
+- **Next:** P08-C07 failure and recovery behavior.
