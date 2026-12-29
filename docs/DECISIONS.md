@@ -221,3 +221,11 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Evidence:** `PHASE8_PRIVACY_IMPACT_REVIEW.md` maps browser, API, local-provider, model-file, and logging flows and records application-level retention and deletion boundaries.
 - **Open privacy conditions:** Verify Ollama cloud-disabled state on the actual host, close Phase 7 host protection and backup/recovery gaps, and review operational logging before considering real personal content. No live host or provider check was performed for this task.
 - **Next:** P08-C04 security threat review.
+
+
+## 2026-12-29 — P08-C04 security threat review
+
+- **Status:** Source-and-document threat review complete.
+- **Decision:** Continue with synthetic-data provider work and keep personal-content, hosted, and external-action capabilities behind their existing gates.
+- **Evidence:** PHASE8_SECURITY_THREAT_REVIEW.md records assets, trust boundaries, current controls, residual risks, and proposed synthetic security scenarios. No live penetration test or host/provider verification was performed.
+- **Next:** P08-C05 measurable acceptance checks.
