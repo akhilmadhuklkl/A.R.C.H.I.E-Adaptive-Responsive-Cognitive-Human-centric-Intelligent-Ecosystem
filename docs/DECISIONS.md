@@ -290,3 +290,11 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Evidence:** `PHASE9_API_AND_PERMISSION_SCOPE_REVIEW.md` maps the current local target and candidate future Google Calendar and Google Tasks scopes.
 - **Boundary:** No exact OAuth scope set is selected for implementation. No account, credential, token, live API, or personal data was used.
 - **Next:** P09-04 designs connection and revocation behavior for a future approved service.
+
+
+## 2026-12-29 — P09-04 OAuth connection and revocation design
+
+- **Status:** Complete as a provider-neutral design.
+- **Evidence:** `PHASE9_OAUTH_CONNECTION_AND_REVOCATION_DESIGN.md` records the proposed code-with-PKCE flow, consent, token handling prerequisites, disconnect behavior, and failure cases.
+- **Boundary:** No client, credentials, account, token, service connection, live API request, or personal content was used. The exact client type and token store remain future implementation decisions.
+- **Next:** P09-05 defines read and write operations separately.

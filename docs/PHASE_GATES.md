@@ -264,3 +264,8 @@ P09-02 is complete as an owner-approved scope decision. A.R.C.H.I.E.-managed loc
 ## Phase 9 P09-03 API and permission scope review
 
 P09-03 is complete as an official-documentation review in `PHASE9_API_AND_PERMISSION_SCOPE_REVIEW.md`. The current local target uses no external API or OAuth scope. Future Google Calendar and Google Tasks scope candidates and public-app verification implications are documented. No account or service was connected. P09-04 is next.
+
+
+## Phase 9 P09-04 OAuth connection and revocation design
+
+P09-04 is complete as a provider-neutral design record in `PHASE9_OAUTH_CONNECTION_AND_REVOCATION_DESIGN.md`. No live client, account, token, service connection, or personal data was used. The design documents token-storage prerequisites, truthful disconnect outcomes, and the provider-wide effect of revocation. P09-05 is next.
