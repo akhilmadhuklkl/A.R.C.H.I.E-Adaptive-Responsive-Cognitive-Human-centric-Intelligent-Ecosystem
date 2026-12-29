@@ -307,3 +307,11 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Decision:** An explicit, unambiguous user command can authorize one reversible local change. Destructive, bulk, ambiguous, and future external changes require preview/confirmation or clarification as specified. Model proposals cannot grant authority.
 - **Plan alignment:** Remaining Phase 9 task descriptions were ordered to match the approved tasks/reminders → daily planning → read-only calendar sequence. No later task was completed by this adjustment.
 - **Next:** P09-06 local task/reminder data and offline design.
+
+
+## 2026-12-29 — P09-06 local task/reminder data and offline design
+
+- **Status:** Complete as a synthetic-only data and behavior design.
+- **Evidence:** `PHASE9_LOCAL_TASK_REMINDER_DATA_AND_OFFLINE_DESIGN.md` proposes owner-scoped Task and Reminder records and describes local-only offline behavior and limitations.
+- **Boundary:** Existing SQLite/SQLAlchemy is a candidate foundation only. Encryption, key protection, retention, backup scope, recovery, notifications, sync, and runtime behavior remain unimplemented or unverified. No real task data or schema was created.
+- **Next:** P09-07 local task read/write workflow.

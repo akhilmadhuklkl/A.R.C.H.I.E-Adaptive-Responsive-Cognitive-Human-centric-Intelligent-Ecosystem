@@ -274,3 +274,8 @@ P09-04 is complete as a provider-neutral design record in `PHASE9_OAUTH_CONNECTI
 ## Phase 9 P09-05 read/write action boundaries
 
 P09-05 is complete as a local task/reminder authorization design in `PHASE9_READ_WRITE_ACTION_BOUNDARIES.md`. It separates read, prepare, and write capabilities and sets confirmation requirements. The remaining Phase 9 implementation tasks are sequenced to match the owner-approved P09-01 priorities; no later task was marked complete. P09-06 is next.
+
+
+## Phase 9 P09-06 local task/reminder data and offline design
+
+P09-06 is complete as a synthetic-only design in `PHASE9_LOCAL_TASK_REMINDER_DATA_AND_OFFLINE_DESIGN.md`. It proposes owner-scoped local task and reminder records and documents offline limits, encryption/key requirements, backup and retention open items, and notification uncertainty. No schema, store, notification, account, or personal data was created. P09-07 is next.
