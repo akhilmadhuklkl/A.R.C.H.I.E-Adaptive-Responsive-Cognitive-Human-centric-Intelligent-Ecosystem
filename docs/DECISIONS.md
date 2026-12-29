@@ -246,4 +246,13 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Decision:** Maintain an implementation-to-evidence cross-reference and consult current official provider/platform documentation when relevant behavior changes.
 - **Evidence:** `PHASE8_IMPLEMENTATION_NOTES_AND_REFERENCES.md` links source areas and internal records to the Ollama API, FastAPI, Pydantic, Python async, browser CORS, and OWASP API security references.
 - **Boundary:** Current Ollama cloud behavior through a local signed-in server means loopback settings and model-tag validation alone do not establish local-only runtime behavior. Fresh runtime/route verification remains required. No live test or runtime setting change occurred. Personal-content use remains NO-GO.
-- **Next:** P08-C07 failure and recovery behavior.
+- **Next:** P08-C07 subsequently completed the failure and recovery review. P08-C08 completion evidence and lessons is next.
+
+
+## 2026-12-29 — P08-C07 failure and recovery review
+
+- **Status:** Complete as a source, test, and documentation review.
+- **Decision:** Keep automatic retries and provider fallback disabled. Treat uncertain completion conservatively and require user-initiated new attempts.
+- **Evidence:** `PHASE8_FAILURE_AND_RECOVERY_REVIEW.md` documents current error paths and test scope, and identifies prompt-recovery, request-idempotency, ambiguous 409, stale-conversation, and retryable-field gaps. The focused API suite passed 81 synthetic tests, and the focused browser cancellation scenario passed once in installed Chrome.
+- **Boundary:** No code was changed. The bundled Chromium executable was unavailable, so the focused browser test used installed Chrome and the full browser matrix was not run. These gaps block exactly-once, transparent automatic retry, and production-grade recovery claims, but they do not block the next governance record. Personal-content use remains NO-GO.
+- **Next:** P08-C08 completion evidence and lessons.
