@@ -7,6 +7,7 @@ import IntegrationsPanel from "./integrations-panel";
 import SettingsPanel from "./settings-panel";
 import TaskDemoPanel from "./task-demo-panel";
 import ReminderDemoPanel from "./reminder-demo-panel";
+import DailyPlanDemoPanel from "./daily-plan-demo-panel";
 
 const capabilities = [
   {
@@ -41,7 +42,7 @@ function ArchieMark() {
 
 export default function Home() {
   const [activePage, setActivePage] = useState<
-    "conversation" | "settings" | "integrations" | "automation" | "tasks" | "reminders"
+    "conversation" | "settings" | "integrations" | "automation" | "tasks" | "reminders" | "plan"
   >("conversation");
   const [sessionToken, setSessionToken] = useState<string | null>(null);
   const [conversationGeneration, setConversationGeneration] = useState(0);
@@ -159,6 +160,19 @@ export default function Home() {
               <span aria-hidden="true" className="nav-active-indicator" />
             )}
           </button>
+          <button
+            aria-current={activePage === "plan" ? "page" : undefined}
+            aria-label="Synthetic daily plan"
+            className={`nav-item ${activePage === "plan" ? "nav-item-active" : ""}`}
+            onClick={() => setActivePage("plan")}
+            type="button"
+          >
+            <span aria-hidden="true" className="nav-icon">
+              ⇢
+            </span>
+            <span>Plan demo</span>
+            {activePage === "plan" && <span aria-hidden="true" className="nav-active-indicator" />}
+          </button>
           <span aria-disabled="true" className="nav-item nav-item-muted">
             <span aria-hidden="true" className="nav-icon">
               ?
@@ -202,9 +216,11 @@ export default function Home() {
                     ? "Automation"
                     : activePage === "tasks"
                       ? "Task demo"
-                        : activePage === "reminders"
-                          ? "Reminder demo"
-                      : "Conversation"}
+                      : activePage === "reminders"
+                        ? "Reminder demo"
+                        : activePage === "plan"
+                          ? "Daily plan"
+                          : "Conversation"}
             </strong>
           </div>
           <div className="top-bar-right">
@@ -335,6 +351,17 @@ export default function Home() {
             {activePage === "reminders" && (
               <section aria-label="Synthetic reminder demo">
                 <ReminderDemoPanel onSessionToken={setSessionToken} sessionToken={sessionToken} />
+                <footer className="content-footer">
+                  <span>Local first, with you in control.</span>
+                  <span className="footer-version">
+                    WEB WORKSPACE <span>·</span> EARLY BUILD
+                  </span>
+                </footer>
+              </section>
+            )}
+            {activePage === "plan" && (
+              <section aria-label="Synthetic daily plan">
+                <DailyPlanDemoPanel onSessionToken={setSessionToken} sessionToken={sessionToken} />
                 <footer className="content-footer">
                   <span>Local first, with you in control.</span>
                   <span className="footer-version">

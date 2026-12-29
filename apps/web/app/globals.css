@@ -1701,6 +1701,65 @@ h1 em {
   padding: 0 9px;
 }
 
+.daily-plan-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.daily-plan-heading p {
+  margin: 7px 0 0;
+  color: #b5c3c1;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.daily-plan-list {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.daily-plan-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid rgba(197, 216, 216, 0.09);
+  border-radius: 8px;
+  background: rgba(7, 15, 20, 0.36);
+}
+
+.daily-plan-number {
+  color: #9bd8c2;
+  font-family: var(--display);
+  font-size: 17px;
+}
+
+.daily-plan-item h2 {
+  margin: 0 0 5px;
+  color: #e0e9e7;
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.daily-plan-item p,
+.daily-plan-reminder-note {
+  margin: 0;
+  color: #829294;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.daily-plan-reminder-note {
+  margin-top: 14px;
+}
+
 @media (max-width: 620px) {
   .task-demo-item {
     align-items: flex-start;

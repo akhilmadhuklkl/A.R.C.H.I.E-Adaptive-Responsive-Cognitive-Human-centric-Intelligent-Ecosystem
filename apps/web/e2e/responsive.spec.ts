@@ -250,15 +250,87 @@ test("synthetic reminder demo previews and confirms only a fixed sample", async 
   await page.getByRole("button", { name: "Synthetic reminder demo" }).click();
   await expect(page.getByRole("heading", { name: /a reminder, with a review/i })).toBeVisible();
   await expect(page.getByRole("note")).toContainText("Synthetic demo only");
-  await expect(page.getByText("No sample reminders have been confirmed in this session.")).toBeVisible();
+  await expect(
+    page.getByText("No sample reminders have been confirmed in this session."),
+  ).toBeVisible();
   await page.getByLabel("Relative schedule").selectOption("in-1-hour");
   await page.getByRole("button", { name: "Review reminder" }).click();
   await expect(page.getByRole("heading", { name: "Confirm this sample reminder?" })).toBeVisible();
-  await expect(page.getByText("No sample reminders have been confirmed in this session.")).toBeVisible();
+  await expect(
+    page.getByText("No sample reminders have been confirmed in this session."),
+  ).toBeVisible();
   await page.getByRole("button", { name: "Confirm sample reminder" }).click();
   await expect(
     page.getByRole("heading", { name: "Review the sample project outline" }),
   ).toBeVisible();
   await expect(page.getByText("In about 1 hour · Temporary revision 2")).toBeVisible();
   await expect(page.getByRole("status")).toContainText("No notification was scheduled");
+});
+
+test("synthetic daily plan is read-only and uses the fixed sample order", async ({ page }) => {
+  let planRequests = 0;
+  await page.route("http://127.0.0.1:8000/api/v1/sessions", (route) =>
+    route.fulfill({ json: { bearer_token: "synthetic-plan-session" } }),
+  );
+  await page.route("http://127.0.0.1:8000/api/v1/planning/demo/daily", (route) => {
+    planRequests += 1;
+    return route.fulfill({
+      json: {
+        mode: "synthetic_demo",
+        planning_method: "fixed_sample_order",
+        tasks: [
+          {
+            task_id: "sample-review-outline",
+            title: "Review the sample project outline",
+            sequence: 1,
+            source_revision: 1,
+            reason:
+              "Active sample task placed in the fixed demo order; no personal priority is inferred.",
+          },
+          {
+            task_id: "sample-check-calendar",
+            title: "Check the sample calendar draft",
+            sequence: 2,
+            source_revision: 1,
+            reason:
+              "Active sample task placed in the fixed demo order; no personal priority is inferred.",
+          },
+        ],
+        completed_sample_count: 1,
+        reminders: [
+          {
+            reminder_id: "sample-reminder-1",
+            task_title: "Review the sample project outline",
+            schedule_label: "In about 1 hour",
+            delay_minutes: 60,
+            source_revision: 2,
+          },
+        ],
+        reminder_note:
+          "Confirmed sample reminders are references only. No clock time, timer, or delivery is calculated.",
+        changes_applied: false,
+      },
+    });
+  });
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "Synthetic daily plan" }).click();
+  await expect(page.getByRole("heading", { name: /a day with a clear next step/i })).toBeVisible();
+  await expect(page.getByRole("note")).toContainText("fixed sample records");
+  await expect(
+    page.locator(".daily-plan-list").getByRole("heading", {
+      name: "Review the sample project outline",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.locator(".daily-plan-list").getByRole("heading", {
+      name: "Check the sample calendar draft",
+    }),
+  ).toBeVisible();
+  await expect(page.getByText("In about 1 hour · Temporary revision 2")).toBeVisible();
+  await expect(page.getByText("No clock time, timer, or delivery is calculated.")).toBeVisible();
+  const initialRequestCount = planRequests;
+  await page.getByRole("button", { name: "Refresh proposal" }).click();
+  await expect.poll(() => planRequests).toBe(initialRequestCount + 1);
+  await expect(page.getByRole("note")).toContainText("does not infer personal priorities");
 });
