@@ -28,6 +28,7 @@ from archie_api.safe_logging import configure_api_logger
 from archie_api.schemas.system import ReadinessChecks, ReadinessResponse
 from archie_api.services.responses import OllamaResponseService, UnconfiguredResponseService
 from archie_api.sessions import InMemorySessionStore
+from archie_api.task_demo import InMemoryTaskDemoStore
 
 
 def create_app(settings: ApiSettings | None = None) -> FastAPI:
@@ -49,6 +50,7 @@ def create_app(settings: ApiSettings | None = None) -> FastAPI:
     app.state.settings = app_settings
     app.state.database_engine = create_database_engine(app_settings)
     app.state.session_store = InMemorySessionStore()
+    app.state.task_demo_store = InMemoryTaskDemoStore()
     app.state.conversation_store = InMemoryConversationStore()
     app.state.response_service = (
         OllamaResponseService(app_settings)
@@ -83,7 +85,7 @@ def create_app(settings: ApiSettings | None = None) -> FastAPI:
         NormalizedCORSMiddleware,
         allow_origins=app_settings.web_origins,
         allow_credentials=False,
-        allow_methods=["GET", "POST", "DELETE"],
+        allow_methods=["GET", "POST", "PATCH", "DELETE"],
         allow_headers=["Authorization", "Content-Type", "X-Request-ID"],
         expose_headers=["X-Request-ID"],
     )

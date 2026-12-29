@@ -5,6 +5,7 @@ import ConversationPanel from "./conversation-panel";
 import AutomationPanel from "./automation-panel";
 import IntegrationsPanel from "./integrations-panel";
 import SettingsPanel from "./settings-panel";
+import TaskDemoPanel from "./task-demo-panel";
 
 const capabilities = [
   {
@@ -39,7 +40,7 @@ function ArchieMark() {
 
 export default function Home() {
   const [activePage, setActivePage] = useState<
-    "conversation" | "settings" | "integrations" | "automation"
+    "conversation" | "settings" | "integrations" | "automation" | "tasks"
   >("conversation");
   const [sessionToken, setSessionToken] = useState<string | null>(null);
   const [conversationGeneration, setConversationGeneration] = useState(0);
@@ -129,6 +130,19 @@ export default function Home() {
               <span aria-hidden="true" className="nav-active-indicator" />
             )}
           </button>
+          <button
+            aria-current={activePage === "tasks" ? "page" : undefined}
+            aria-label="Synthetic task demo"
+            className={`nav-item ${activePage === "tasks" ? "nav-item-active" : ""}`}
+            onClick={() => setActivePage("tasks")}
+            type="button"
+          >
+            <span aria-hidden="true" className="nav-icon">
+              ✓
+            </span>
+            <span>Task demo</span>
+            {activePage === "tasks" && <span aria-hidden="true" className="nav-active-indicator" />}
+          </button>
           <span aria-disabled="true" className="nav-item nav-item-muted">
             <span aria-hidden="true" className="nav-icon">
               ?
@@ -170,7 +184,9 @@ export default function Home() {
                   ? "Integrations"
                   : activePage === "automation"
                     ? "Automation"
-                    : "Conversation"}
+                    : activePage === "tasks"
+                      ? "Task demo"
+                      : "Conversation"}
             </strong>
           </div>
           <div className="top-bar-right">
@@ -287,6 +303,17 @@ export default function Home() {
                 </span>
               </footer>
             </section>
+            {activePage === "tasks" && (
+              <section aria-label="Synthetic task demo">
+                <TaskDemoPanel onSessionToken={setSessionToken} sessionToken={sessionToken} />
+                <footer className="content-footer">
+                  <span>Local first, with you in control.</span>
+                  <span className="footer-version">
+                    WEB WORKSPACE <span>·</span> EARLY BUILD
+                  </span>
+                </footer>
+              </section>
+            )}
           </div>
         </div>
       </section>

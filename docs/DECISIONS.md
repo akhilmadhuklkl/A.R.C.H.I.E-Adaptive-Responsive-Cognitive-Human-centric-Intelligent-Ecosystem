@@ -315,3 +315,12 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Evidence:** `PHASE9_LOCAL_TASK_REMINDER_DATA_AND_OFFLINE_DESIGN.md` proposes owner-scoped Task and Reminder records and describes local-only offline behavior and limitations.
 - **Boundary:** Existing SQLite/SQLAlchemy is a candidate foundation only. Encryption, key protection, retention, backup scope, recovery, notifications, sync, and runtime behavior remain unimplemented or unverified. No real task data or schema was created.
 - **Next:** P09-07 local task read/write workflow.
+
+
+## 2026-12-29 — P09-07 synthetic task workflow boundary
+
+- **Status** Complete as a fixed-fixture workflow preview.
+- **Decision** Keep this task limited to reading three fixed synthetic records and changing their active/completed status. Custom titles, notes, due dates, personal content, and persistent writes remain out of scope while the personal-content gate is NO-GO.
+- **Evidence** `PHASE9_LOCAL_TASK_READ_WRITE_WORKFLOW.md` records the UI and local API behavior, session isolation, revision checks, and test evidence.
+- **Boundary** The preview is in-memory and resets at session revocation or API restart. Encryption, owner authentication for real data, durable recovery, idempotency, notifications, backups, and offline parity remain unverified. P09-11 and P09-C07 cover duplicate and ambiguous-write handling before reliability claims.
+- **Next** P09-08 reminder workflow and confirmation, under the same synthetic-only limit.

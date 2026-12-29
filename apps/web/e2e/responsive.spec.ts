@@ -130,3 +130,51 @@ test("cancel response restores the prompt and labels the result incomplete", asy
   ).toHaveCount(0);
   releaseResponse?.();
 });
+
+test("synthetic task demo reads and changes only fixed sample records", async ({ page }) => {
+  let sampleStatus: "active" | "completed" = "active";
+  let sampleRevision = 1;
+  await page.route("http://127.0.0.1:8000/api/v1/sessions", (route) =>
+    route.fulfill({ json: { bearer_token: "synthetic-task-session" } }),
+  );
+  await page.route("http://127.0.0.1:8000/api/v1/tasks/demo", (route) =>
+    route.fulfill({
+      json: {
+        mode: "synthetic_demo",
+        tasks: [
+          {
+            task_id: "sample-review-outline",
+            title: "Review the sample project outline",
+            status: sampleStatus,
+            revision: sampleRevision,
+          },
+        ],
+      },
+    }),
+  );
+  await page.route("http://127.0.0.1:8000/api/v1/tasks/demo/*/status", async (route) => {
+    const body = route.request().postDataJSON() as {
+      status: "active" | "completed";
+      expected_revision: number;
+    };
+    sampleStatus = body.status;
+    sampleRevision += 1;
+    await route.fulfill({
+      json: {
+        task_id: "sample-review-outline",
+        title: "Review the sample project outline",
+        status: sampleStatus,
+        revision: sampleRevision,
+      },
+    });
+  });
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "Synthetic task demo" }).click();
+  await expect(page.getByRole("heading", { name: /a small step, in view/i })).toBeVisible();
+  await expect(page.getByRole("note")).toContainText("Synthetic demo only");
+  await expect(page.getByText("Review the sample project outline")).toBeVisible();
+  await page.getByRole("button", { name: "Mark complete" }).click();
+  await expect(page.getByRole("button", { name: "Reopen sample" })).toBeVisible();
+  await expect(page.getByText("Sample revision 2")).toBeVisible();
+});
