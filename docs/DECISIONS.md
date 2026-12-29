@@ -298,3 +298,12 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Evidence:** `PHASE9_OAUTH_CONNECTION_AND_REVOCATION_DESIGN.md` records the proposed code-with-PKCE flow, consent, token handling prerequisites, disconnect behavior, and failure cases.
 - **Boundary:** No client, credentials, account, token, service connection, live API request, or personal content was used. The exact client type and token store remain future implementation decisions.
 - **Next:** P09-05 defines read and write operations separately.
+
+
+## 2026-12-29 — P09-05 read/write action boundaries
+
+- **Status:** Complete as an authorization design.
+- **Evidence:** `PHASE9_READ_WRITE_ACTION_BOUNDARIES.md` separates task/reminder reads, plan preparation, local writes, notifications, and future external service operations.
+- **Decision:** An explicit, unambiguous user command can authorize one reversible local change. Destructive, bulk, ambiguous, and future external changes require preview/confirmation or clarification as specified. Model proposals cannot grant authority.
+- **Plan alignment:** Remaining Phase 9 task descriptions were ordered to match the approved tasks/reminders → daily planning → read-only calendar sequence. No later task was completed by this adjustment.
+- **Next:** P09-06 local task/reminder data and offline design.

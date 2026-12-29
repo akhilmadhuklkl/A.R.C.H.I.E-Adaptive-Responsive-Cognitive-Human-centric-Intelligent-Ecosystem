@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Phase 7 design/governance exit is owner-confirmed. All 26 planned Phase 8 AI tools and providers tasks are complete as recorded work. Phase 8 is complete. Phase 9 has started. P09-01 through P09-04 are complete, with P09-05 next. Product release remains blocked by the unresolved gates summarized in `PHASE8_COMPLETION_EVIDENCE_AND_LESSONS.md`. Personal-content use remains NO-GO pending current host-protection evidence and runtime, backup, recovery, lifecycle, and online/offline tests. No hosted provider or account has been selected or connected, and no paid use is authorized. Ollama is configured only as the local development/evaluation provider. The tracker’s prior Phase 12 completion markings remain reset to Backlog at the owner’s instruction, with artifacts retained for later review.**
+**Phase 7 design/governance exit is owner-confirmed. All 26 planned Phase 8 AI tools and providers tasks are complete as recorded work. Phase 8 is complete. Phase 9 has started. P09-01 through P09-05 are complete, with P09-06 next. Product release remains blocked by the unresolved gates summarized in `PHASE8_COMPLETION_EVIDENCE_AND_LESSONS.md`. Personal-content use remains NO-GO pending current host-protection evidence and runtime, backup, recovery, lifecycle, and online/offline tests. No hosted provider or account has been selected or connected, and no paid use is authorized. Ollama is configured only as the local development/evaluation provider. The tracker’s prior Phase 12 completion markings remain reset to Backlog at the owner’s instruction, with artifacts retained for later review.**
 
 The authenticated synthetic `offline_local` request passed against the installed Qwen3 0.6B model while process-scoped rules blocked external IPv4/IPv6 for the base Python, Ollama, and model runner. Loopback remained available and temporary rules were removed. Wi-Fi stayed on, so whole-machine disconnection and product-wide parity remain unverified. P05-16 passed its approved limited synthetic screen on Qwen3 0.6B with prompt 0.7.0 and temperature 0. Two direct-context runs each scored 71/72 (98.6%), 11/12 fully correct, and zero critical failures. SYN-03 (schedule detail) remains a partial follow-up.
 
@@ -386,3 +386,8 @@ The current A.R.C.H.I.E.-managed task/reminder target needs no external API or O
 ## Phase 9 P09-04 OAuth connection and revocation design
 
 A provider-neutral connection and disconnect flow is recorded in `PHASE9_OAUTH_CONNECTION_AND_REVOCATION_DESIGN.md`. It covers authorization-code with PKCE, explicit least-scope consent, server-side code exchange, protected token storage prerequisites, local disable/deletion, provider revocation, and cross-service grant effects. No client, credential, account, token, connection, or live request was created. P09-05 is next.
+
+
+## Phase 9 P09-05 read/write action boundaries
+
+Read, prepare, and write capabilities for the local task/reminder target are separated in `PHASE9_READ_WRITE_ACTION_BOUNDARIES.md`. It specifies direct user-command rules for reversible single-item changes, confirmation for deletion and bulk changes, clarification for ambiguous scheduling, separate platform notification permission, and stricter approvals for any future external write. The remaining proposed tracker order was aligned to tasks/reminders first, daily planning second, and calendar reading third. No code or personal data was used. P09-06 is next.

@@ -269,3 +269,8 @@ P09-03 is complete as an official-documentation review in `PHASE9_API_AND_PERMIS
 ## Phase 9 P09-04 OAuth connection and revocation design
 
 P09-04 is complete as a provider-neutral design record in `PHASE9_OAUTH_CONNECTION_AND_REVOCATION_DESIGN.md`. No live client, account, token, service connection, or personal data was used. The design documents token-storage prerequisites, truthful disconnect outcomes, and the provider-wide effect of revocation. P09-05 is next.
+
+
+## Phase 9 P09-05 read/write action boundaries
+
+P09-05 is complete as a local task/reminder authorization design in `PHASE9_READ_WRITE_ACTION_BOUNDARIES.md`. It separates read, prepare, and write capabilities and sets confirmation requirements. The remaining Phase 9 implementation tasks are sequenced to match the owner-approved P09-01 priorities; no later task was marked complete. P09-06 is next.
