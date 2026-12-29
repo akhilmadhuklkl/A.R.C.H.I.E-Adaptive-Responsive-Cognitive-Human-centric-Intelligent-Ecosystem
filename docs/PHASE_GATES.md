@@ -249,3 +249,8 @@ P08-C01 is complete in `PHASE8_SCOPE_AND_DEPENDENCY_REVIEW.md`. Phase 7 design/g
 
 
 Phase 8 task completion does not mark hosted inference, paid use, account access, personal-content use, external tools, full offline parity, current-runtime compatibility, production-grade recovery, or live security as approved or verified. No separate owner-exit task is required for Phase 8. Begin Phase 9 only when the project owner asks to start it.
+
+
+## Phase 9 P09-01 productivity priorities
+
+P09-01 is complete as an owner-approved planning decision recorded in `PHASE9_PRODUCTIVITY_PRIORITIES.md`. The approved order is tasks and reminders first, daily planning second, and read-only calendar support third. P09-02 is next in sequence. This decision does not select a provider or account, authorize personal-content use, or clear the product-release gates.

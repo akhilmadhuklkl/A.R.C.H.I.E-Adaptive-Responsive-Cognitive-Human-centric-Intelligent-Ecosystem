@@ -265,3 +265,11 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Evidence:** `PHASE8_COMPLETION_EVIDENCE_AND_LESSONS.md` consolidates implementation and governance outputs, synthetic/source evidence, and follow-up owners. The tracker shows 26/26 Phase 8 tasks complete.
 - **Boundary:** Current runtime/cloud state, full offline parity, live security, owner performance targets, recovery follow-ups, and Phase 7 personal-content safeguards remain open. Hosted, paid, account, personal-content, and tool-execution use are not authorized.
 - **Next:** Phase 9 is next in sequence. It remains unstarted until the owner asks to begin work. Product-release gates remain open.
+
+
+## 2026-12-29 — P09-01 productivity priorities
+
+- **Status:** Complete as an owner-approved planning decision.
+- **Decision:** Prioritize tasks and reminders first, daily planning second, and read-only calendar support third.
+- **Boundary:** This does not select a service, API, storage target, account, or permission scope, and does not authorize personal-content processing or external writes.
+- **Next:** P09-02 selects the first calendar or task integration target.

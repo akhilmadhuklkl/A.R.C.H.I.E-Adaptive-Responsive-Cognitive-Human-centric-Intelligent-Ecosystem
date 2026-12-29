@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Phase 7 design/governance exit is owner-confirmed. All 26 planned Phase 8 AI tools and providers tasks are complete as recorded work. Phase 8 is complete and Phase 9 is next in sequence. Phase 9 implementation has not started, and product release remains blocked by the unresolved gates summarized in `PHASE8_COMPLETION_EVIDENCE_AND_LESSONS.md`. Personal-content use remains NO-GO pending current host-protection evidence and runtime, backup, recovery, lifecycle, and online/offline tests. No hosted provider or account has been selected or connected, and no paid use is authorized. Ollama is configured only as the local development/evaluation provider. The tracker’s prior Phase 12 completion markings remain reset to Backlog at the owner’s instruction, with artifacts retained for later review.**
+**Phase 7 design/governance exit is owner-confirmed. All 26 planned Phase 8 AI tools and providers tasks are complete as recorded work. Phase 8 is complete. Phase 9 has started with P09-01 complete and P09-02 next. Product release remains blocked by the unresolved gates summarized in `PHASE8_COMPLETION_EVIDENCE_AND_LESSONS.md`. Personal-content use remains NO-GO pending current host-protection evidence and runtime, backup, recovery, lifecycle, and online/offline tests. No hosted provider or account has been selected or connected, and no paid use is authorized. Ollama is configured only as the local development/evaluation provider. The tracker’s prior Phase 12 completion markings remain reset to Backlog at the owner’s instruction, with artifacts retained for later review.**
 
 The authenticated synthetic `offline_local` request passed against the installed Qwen3 0.6B model while process-scoped rules blocked external IPv4/IPv6 for the base Python, Ollama, and model runner. Loopback remained available and temporary rules were removed. Wi-Fi stayed on, so whole-machine disconnection and product-wide parity remain unverified. P05-16 passed its approved limited synthetic screen on Qwen3 0.6B with prompt 0.7.0 and temperature 0. Two direct-context runs each scored 71/72 (98.6%), 11/12 fully correct, and zero critical failures. SYN-03 (schedule detail) remains a partial follow-up.
 
@@ -366,3 +366,8 @@ P08-C07 reviews failure and recovery behavior in `PHASE8_FAILURE_AND_RECOVERY_RE
 ## Phase 8 P08-C08 completion and phase transition
 
 P08-C08 consolidates outcomes and follow-ups in `PHASE8_COMPLETION_EVIDENCE_AND_LESSONS.md`. All 18 planned provider tasks and all 8 governance tasks are recorded complete. The tracker shows 26/26 Phase 8 tasks complete. This is completion of the planned task set. No separate Phase 8 owner-exit task exists in the tracker. Phase 9 is next in sequence and has not started. Product release is a separate decision, and personal-content use remains NO-GO. Known recovery gaps, unverified current runtime/cloud setting, partial offline evidence, missing owner performance targets, live security work, and Phase 7 host/backup/lifecycle gates remain visible for their relevant follow-up work. No code or settings changed.
+
+
+## Phase 9 P09-01 productivity priority decision
+
+The owner approved this priority order in `PHASE9_PRODUCTIVITY_PRIORITIES.md`: tasks and reminders first, daily planning second, and read-only calendar support third. This is a planning decision only. No service, account, API, storage target, permission scope, live data, or write action was selected or used. P09-02 is next. Existing personal-content release restrictions remain in force.
