@@ -21,7 +21,7 @@ This public register summarizes owner-approved direction and current boundaries.
 
 The project is not ready for personal-content use. No external account is connected, and external actions are not enabled. Synthetic task, reminder, planning, and calendar examples do not satisfy the separate release gates for security, privacy, recovery, or online/offline verification.
 
-P09-17 is complete for synthetic calendar response validation. P09-18 is complete for a provider-neutral outcome schema and synthetic validation. P09-C01 scope and dependency review is complete. P09-C02 is complete. P09-C03 privacy review is next in sequence.
+P09-17 is complete for synthetic calendar response validation. P09-18 is complete for a provider-neutral outcome schema and synthetic validation. P09-C01 scope and dependency review and P09-C02 decisions are complete. P09-C03 privacy review is complete as a source-and-document review. P09-C04 security review is next in sequence.
 
 ## P09-18 external action outcome records
 
@@ -35,7 +35,7 @@ P09-17 is complete for synthetic calendar response validation. P09-18 is complet
 - **Status:** Complete as a scope and dependency review.
 - **Decision:** Preserve the owner-approved local-first productivity order and browser-first initial client. Confirm P09-01 through P09-18 are complete within their documented boundaries.
 - **Boundary:** Synthetic previews do not establish persistent personal-data handling, online/offline parity, provider access, or external-action readiness. The remaining release gates stay open.
-- **Next:** P09-C03 privacy review.
+- **Next:** P09-C02 decisions and open questions.
 
 ## P09-C02 decisions and open questions
 
@@ -43,4 +43,12 @@ P09-17 is complete for synthetic calendar response validation. P09-18 is complet
 - **Decision:** Preserve existing owner-confirmed direction and make remaining product, data-lifecycle, provider, action, and release choices explicit with owners and close conditions.
 - **Boundary:** No new owner approval, provider, paid use, storage policy, notification guarantee, or external action was introduced.
 - **Evidence:** `PHASE9_DECISIONS_AND_OPEN_QUESTIONS.md` records closed decisions and unresolved items.
-- **Next:** P09-C03 privacy review.
+- **Next:** P09-C03 privacy impact review.
+
+## P09-C03 privacy impact review
+
+- **Status:** Complete as a source-and-document review.
+- **Decision:** Keep the existing synthetic-only and local-first scope. Record the reviewed data flows, current safeguards, residual risks, and work required before personal-content use.
+- **Boundary:** This review is not a production security test or legal determination. Personal-content use, live providers, and external actions remain NO-GO.
+- **Evidence:** `PHASE9_PRIVACY_IMPACT_REVIEW.md`.
+- **Next:** P09-C04 security review.

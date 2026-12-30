@@ -5,7 +5,7 @@ A.R.C.H.I.E. is in development and is not approved for personal-content use. Pha
 ## Phase status
 
 - Phases 1 through 8 have completed their planned work within the documented boundaries. Phase 7's confirmed exit is for design and governance, not persistent personal memory or a production release.
-- Phase 9 is active. P09-01 through P09-18 are complete as owner decisions, designs, or synthetic previews. P09-C01 and P09-C02 are complete. P09-C03 privacy review is next.
+- Phase 9 is active. P09-01 through P09-18 are complete as owner decisions, designs, or synthetic previews. P09-C01 through P09-C03 are complete within their documented boundaries. P09-C04 security review is next.
 - No external account connection or external action is enabled.
 
 ## Release gates that remain open
@@ -21,12 +21,16 @@ These gates apply across phases and remain tracked as open work. Synthetic examp
 
 ## Phase 9 P09-18 external action outcome records
 
-P09-18 is complete as a provider-neutral schema and synthetic validation. The record distinguishes confirmed success, definitive failure, cancellation, and unknown outcome without storing action payloads or raw responses. No external action was performed, and no durable event store or retry mechanism was added. P09-C01 and P09-C02 are complete. P09-C03 privacy review is next. Personal-content use remains NO-GO.
+P09-18 is complete as a provider-neutral schema and synthetic validation. The record distinguishes confirmed success, definitive failure, cancellation, and unknown outcome without storing action payloads or raw responses. No external action was performed, and no durable event store or retry mechanism was added. P09-C01 through P09-C03 are complete within their documented boundaries. P09-C04 security review is next. Personal-content use remains NO-GO.
 
 ## Phase 9 P09-C01 scope and dependency review
 
-P09-C01 confirms P09-01 through P09-18 are complete within their documented boundaries and preserves the owner-approved local-first, browser-first scope. P09-C02 decisions and open questions is complete. P09-C03 privacy review is next. The review does not clear protected persistence, recovery, offline, notification, connected-account, or external-action release gates. Personal-content use remains NO-GO.
+P09-C01 confirms P09-01 through P09-18 are complete within their documented boundaries and preserves the owner-approved local-first, browser-first scope. P09-C02 decisions and open questions and P09-C03 privacy impact review are complete. P09-C04 security review is next. The reviews do not clear protected persistence, recovery, offline, notification, connected-account, or external-action release gates. Personal-content use remains NO-GO.
 
 ## Phase 9 P09-C02 decisions and open questions
 
-P09-C02 records confirmed choices separately from open questions and identifies decision owners and close conditions. It does not approve new providers, paid use, personal-content processing, persistent storage, notification guarantees, or external actions. P09-C03 privacy review is next. Existing release gates remain open.
+P09-C02 records confirmed choices separately from open questions and identifies decision owners and close conditions. It does not approve new providers, paid use, personal-content processing, persistent storage, notification guarantees, or external actions. P09-C03 privacy impact review is complete as a source-and-document review. P09-C04 security review is next. Existing release gates remain open.
+
+## Phase 9 P09-C03 privacy impact review
+
+P09-C03 inventories the synthetic Phase 9 browser and local API data flows, session handling, operational logging, and residual privacy risks from source and project records. It does not verify a production deployment, clear any release gate, or approve personal-content processing. Personal-content use, live provider access, and external actions remain NO-GO. P09-C04 security review is next.

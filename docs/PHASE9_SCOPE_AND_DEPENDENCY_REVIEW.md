@@ -24,7 +24,7 @@ The predecessor relationships listed in the tracker are satisfied because their 
 
 ## Remaining governance sequence
 
-P09-C02 followed this review and is now complete. P09-C03 is next. It should record unresolved choices with an owner and a point for resolution. The tracker’s remaining order is P09-C02 decisions, P09-C03 privacy review, P09-C04 security review, P09-C05 measurable acceptance checks, P09-C06 implementation notes and references, P09-C07 failure and recovery review, and P09-C08 completion evidence and lessons. Each task must retain its own evidence and must not be marked complete merely because an earlier review passed.
+P09-C02 followed this review and is complete. P09-C03 privacy impact review is complete. P09-C04 security review is next and should review current trust boundaries, threats, mitigations, and residual risks. The remaining order is P09-C04 security review, P09-C05 measurable acceptance checks, P09-C06 implementation notes and references, P09-C07 failure and recovery review, and P09-C08 completion evidence and lessons. Each task must retain its own evidence and must not be marked complete merely because an earlier review passed.
 
 This is the recommended review order for the remaining Phase 9 governance tasks. It does not claim that the release prerequisites below have been implemented or verified.
 
@@ -48,8 +48,8 @@ These gates remain NO-GO for personal-content use and live external actions. Syn
 - The owner-approved local-first productivity order and browser-first client boundary are preserved.
 - The remaining Phase 9 governance tasks and recommended sequence are identified.
 - Open release dependencies are distinguished from prerequisites for documentation work.
-- P09-C02 is complete. P09-C03 is next. No later phase has started.
+- P09-C02 is complete. P09-C03 privacy impact review is complete. P09-C04 security review is next. No later phase has started.
 
 ## Completion record
 
-P09-C01 is complete as a scope and dependency review. The review confirms all Phase 9 predecessor tasks are present and complete within their recorded boundaries. It keeps personal-content use and live external actions NO-GO while allowing the remaining Phase 9 governance sequence to proceed. P09-C02 is complete. P09-C03 privacy review is next.
+P09-C01 is complete as a scope and dependency review. The review confirms all Phase 9 predecessor tasks are present and complete within their recorded boundaries. It keeps personal-content use and live external actions NO-GO while allowing the remaining Phase 9 governance sequence to proceed. P09-C02 is complete. P09-C03 privacy impact review is complete. P09-C04 security review is next.
