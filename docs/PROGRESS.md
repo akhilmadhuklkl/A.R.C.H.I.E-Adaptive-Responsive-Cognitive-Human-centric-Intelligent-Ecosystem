@@ -12,7 +12,7 @@ This public summary tracks the project in phase order. The detailed historical v
 - **Phase 6** is complete for agent orchestration design and governance. A production multi-agent system is not claimed.
 - **Phase 7** is complete for memory design and governance. The owner confirmed its design exit. Persistent personal memory is not enabled.
 - **Phase 8** is complete within its planned AI provider design, implementation, evaluation, and governance scope. Hosted-provider use is not authorized.
-- **Phase 9** is active. P09-01 through P09-18 are complete as documented owner decisions, designs, or synthetic previews. P09-C01 through P09-C07 are complete within their documented boundaries. P09-C07 added an ambiguous-cancellation safeguard in the conversation UI. The isolated E2E runner now exits cleanly, and all 30 Chrome desktop and mobile browser tests pass. Bundled Chromium projects await their browser install. P09-C08 is next.
+- **Phase 9 planned work is complete.** P09-01 through P09-18 and P09-C01 through P09-C08 are complete within their documented design, synthetic, review, and evidence boundaries. The final completion record is in `PHASE9_COMPLETION_EVIDENCE_AND_LESSONS.md`. The isolated E2E runner exits cleanly, and 30 Chrome desktop and mobile browser tests pass. Bundled Chromium projects await browser installation. Release gates remain open, and Phase 10 has not started.
 
 ## Current boundaries
 

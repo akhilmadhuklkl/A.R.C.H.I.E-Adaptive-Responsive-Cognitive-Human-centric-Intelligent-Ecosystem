@@ -21,7 +21,7 @@ This public register summarizes owner-approved direction and current boundaries.
 
 The project is not ready for personal-content use. No external account is connected, and external actions are not enabled. Synthetic task, reminder, planning, and calendar examples do not satisfy the separate release gates for security, privacy, recovery, or online/offline verification.
 
-P09-17 is complete for synthetic calendar response validation. P09-18 is complete for a provider-neutral outcome schema and synthetic validation. P09-C01 through P09-C07 are complete within their documented boundaries. P09-C05 acceptance criteria, P09-C06 implementation notes, and P09-C07 failure and recovery review are recorded in their respective Phase 9 documents. Personal-content use and live integrations remain NO-GO. P09-C08 is next in sequence.
+P09-17 is complete for synthetic calendar response validation. P09-18 is complete for a provider-neutral outcome schema and synthetic validation. P09-C01 through P09-C08 are complete within their documented boundaries. `PHASE9_COMPLETION_EVIDENCE_AND_LESSONS.md` records the final task outcomes, test evidence, lessons, and open follow-ups. All 26 planned Phase 9 tasks are complete, while personal-content use and live integrations remain NO-GO. Phase 10 has not started.
 
 ## P09-18 external action outcome records
 
@@ -81,3 +81,9 @@ P09-17 is complete for synthetic calendar response validation. P09-18 is complet
 - **Evidence:** `PHASE9_FAILURE_AND_RECOVERY_REVIEW.md` maps current failure and recovery behavior, source references, test evidence, and remaining gaps. API tests passed 242 cases. All 30 Chrome desktop and mobile browser tests passed with the isolated E2E runner. Bundled Chromium projects await their browser install. Pyright passed through pnpm with 0 errors.
 - **Boundary:** Synthetic review only. No personal content, connected account, hosted provider, notification, paid request, or external action was used. Durable receipts, persistence, backup/restore, and online/offline parity remain unimplemented. Personal-content use and live integrations remain NO-GO.
 - **Next:** P09-C08.
+
+## P09-C08 completion evidence and lessons
+
+- **Decision:** Close the planned Phase 9 task list at 26 of 26, while keeping product release gates separate and open.
+- **Evidence:** `PHASE9_COMPLETION_EVIDENCE_AND_LESSONS.md` consolidates task outcomes, synthetic and API evidence, 30 clean Chrome desktop/mobile browser tests, Pyright, quality checks, GitHub workflow results, lessons, and follow-ups. The workbook Overview and Progress Report are updated to 235 of 391 overall and 26 of 26 for Phase 9.
+- **Boundary:** No real personal content, account, hosted model, paid request, notification, or external action was used. Phase 10 has not started.

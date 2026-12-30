@@ -1,0 +1,57 @@
+# Phase 9 completion evidence and lessons
+
+**Task:** P09-C08  
+**Status:** Complete as the final planned Phase 9 evidence and lessons record  
+**Phase:** Personal productivity  
+**Disposition:** 26 of 26 planned Phase 9 tasks are complete within their recorded boundaries. This closes the planned task list, not the product release gates. Phase 10 has not started.
+
+## Completion summary
+
+Phase 9 established an owner-approved productivity order, recorded provider and permission boundaries, delivered synthetic browser/API previews, and completed the planned privacy, security, acceptance, implementation-reference, failure-recovery, and completion-evidence reviews. The local-first order is A.R.C.H.I.E.-managed tasks and reminders, then daily planning, then read-only calendar support. The first client remains the desktop browser.
+
+| Work group         | Outcome and evidence                                                                                                                                                                                                                             | Boundary                                                                                                                                                            |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P09-01 to P09-06   | Product priorities, initial local integration target, candidate scopes, and data/offline design are recorded in the Phase 9 decision and design documents.                                                                                       | Design only. No account, provider, OAuth grant, protected personal store, or cross-device sync is present.                                                          |
+| P09-07 to P09-13   | Fixed synthetic task and reminder previews, read-only daily plan, time-zone and duplicate/conflict rules, source labels, and synthetic calendar preview are implemented or documented. API and browser tests cover the current preview behavior. | Synthetic fixtures only. Reminders do not deliver notifications. The calendar is not connected to a real account.                                                   |
+| P09-14 to P09-18   | Provider-neutral disconnected, permission, expiry, malformed-data, and action-outcome records are implemented as previews or schemas with synthetic validation.                                                                                  | No account connection, external action executor, durable outcome store, or live provider state.                                                                     |
+| P09-C01 to P09-C08 | Scope/dependency, decisions, privacy, security, acceptance, implementation references, failure/recovery, and this completion/lessons record are complete.                                                                                        | Reviews and test evidence describe the current source and synthetic capability only. They do not certify a production deployment or authorize personal-content use. |
+
+## Verification evidence
+
+| Check                    | Result                                                                                                                         | Evidence boundary                                                                                                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| API tests                | 242 passed.                                                                                                                    | Synthetic/local test suite.                                                                                                                                                       |
+| API quality and types    | Ruff lint and formatting passed. Pyright reported 0 errors, warnings, or information messages.                                 | Local source checks.                                                                                                                                                              |
+| Web quality and types    | ESLint and TypeScript checks passed. Vitest exited successfully and reported that no unit-test files are currently registered. | Browser app source checks.                                                                                                                                                        |
+| Browser end-to-end tests | 30 Chrome desktop and mobile tests passed with exit code 0 using `pnpm --filter @archie/web test:e2e:chrome`.                  | Source/test-runner revision `c43179d`, Node.js 26.15.1, Playwright 1.66.1, Google Chrome 159.0.8154.113. The isolated runner starts Next separately and lets Playwright reuse it. |
+| Browser coverage not run | Bundled Chromium projects were not run because the local Playwright Chromium executable is not installed.                      | Install that browser before relying on those projects. The completed Chrome desktop/mobile matrix is recorded separately.                                                         |
+| GitHub checks            | Automated code checks and Web lint/build passed on `2016696`.                                                                  | Public repository workflow evidence.                                                                                                                                              |
+| Workbook                 | P09-C08 is marked complete. Overview and Progress Report recalculate to 235 of 391 tasks overall and 26 of 26 in Phase 9.      | Public tracker copy was checked for excluded machine-specific host details. A corresponding private tracker copy is maintained locally.                                           |
+
+The current acceptance states remain in `PHASE9_ACCEPTANCE_CRITERIA.md`. Synthetic route and session criteria are marked pass only for the covered previews and tests. Safe-error/log coverage remains partial. Time-zone/recurrence remains design-only. Durable storage and recovery, online/offline workflow verification, account access, notifications, performance targets, and release authorization remain open or not implemented. Browser/runtime coverage is partial for the full configured matrix because the bundled Chromium projects were not run.
+
+## Lessons recorded
+
+1. Completing planned tasks must be reported separately from clearing release gates. A full tracker does not establish safe personal-data handling or product readiness.
+2. A preview can validate a user flow and contract while still leaving persistence, restart recovery, real providers, notifications, and offline operation unverified.
+3. When a request is cancelled or its connection is lost, the result may be unknown. The interface should not claim that an operation failed or invite an unsafe repeat without checking state.
+4. Browser assertions count as verification only when the runner exits cleanly. Separating the Next test server from Playwright resolved the local teardown hang for the Chrome desktop/mobile matrix.
+5. Small selector mistakes can obscure otherwise valid UI behavior. The expanded mobile test run also found a real navigation overflow, which was corrected and retested.
+6. Evidence should identify the source revision, command, runtime, browser, test count, and process exit status. A partial or unrun check must stay labeled that way.
+7. Owner decisions remain open until the named owner closes them. A technical implementation or recommendation does not create consent for provider access, paid processing, or external actions.
+
+## Follow-up register
+
+| Follow-up                                                                   | Current state                                                                                                                                   | Required before                                               |
+| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Protected persistence, lifecycle, retention, deletion, backup, and restore  | Not implemented or verified for personal productivity records.                                                                                  | Any real personal task, reminder, or calendar content.        |
+| Reliable offline behavior and sync conflict handling                        | No persistent Phase 9 workflow has passed an external-network-unavailable test.                                                                 | Any claim of offline parity or cross-device sync.             |
+| Provider selection, scopes, OAuth, credential revocation, and live failures | Provider-neutral design only.                                                                                                                   | Any account connection or provider request.                   |
+| Notification delivery and external action execution/recovery                | No notification scheduler or external-action executor exists.                                                                                   | Any notification or consequential external write.             |
+| Session cleanup and deployment logging                                      | Expiry cleanup runs when expiry is detected. There is no periodic sweep. Full deployment, proxy, crash, and browser log review is not complete. | Persistent personal content or production deployment.         |
+| Bundled Chromium browser projects                                           | Browser executable not installed locally; Chrome desktop/mobile matrix passed 30 tests.                                                         | Claims that include the configured bundled Chromium projects. |
+| Performance thresholds                                                      | Owner-approved targets and representative persistent workload are not available.                                                                | Capacity or service-level claims.                             |
+
+## Phase disposition
+
+P09-C08 closes the planned Phase 9 task list at 26 of 26. The public tracker reports 235 of 391 total planned tasks complete. Phase 9's planned work is complete within the boundaries above, while release gates remain open. This record does not approve personal-content use, account connection, hosted processing, spending, notifications, external actions, or a Phase 10 start. No later phase was started as part of P09-C08.

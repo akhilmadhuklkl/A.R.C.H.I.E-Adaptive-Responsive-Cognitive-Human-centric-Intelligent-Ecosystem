@@ -55,4 +55,4 @@ These are future prerequisites and tracked follow-ups. This review does not impl
 - Pyright passed through the Node workspace command with 0 errors, warnings, or informations.
 - No personal content, live account, hosted provider, notification, paid request, or external action was used.
 
-P09-C07 is complete as a failure and recovery review with an ambiguous-cancellation safeguard. The E2E server lifecycle issue and focused Chrome desktop/mobile verification follow-ups are resolved. Durable recovery remains unimplemented, and bundled Chromium browser coverage is pending its browser install. Personal-content use and live integrations remain NO-GO. P09-C08 is next in Phase 9.
+P09-C07 is complete as a failure and recovery review with an ambiguous-cancellation safeguard. The E2E server lifecycle issue and focused Chrome desktop/mobile verification follow-ups are resolved. Durable recovery remains unimplemented, and bundled Chromium browser coverage is pending its browser install. Personal-content use and live integrations remain NO-GO. P09-C08 is complete. See `PHASE9_COMPLETION_EVIDENCE_AND_LESSONS.md` for the phase-level evidence and remaining gates.

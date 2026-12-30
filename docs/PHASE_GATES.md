@@ -5,7 +5,7 @@ A.R.C.H.I.E. is in development and is not approved for personal-content use. Pha
 ## Phase status
 
 - Phases 1 through 8 have completed their planned work within the documented boundaries. Phase 7's confirmed exit is for design and governance, not persistent personal memory or a production release.
-- Phase 9 is active. P09-01 through P09-18 are complete as owner decisions, designs, or synthetic previews. P09-C01 through P09-C04 are complete within their documented boundaries. P09-C05 measurable acceptance checks is next.
+- Phase 9 planned work is complete. P09-01 through P09-18 and P09-C01 through P09-C08 are complete within their documented boundaries. The phase completion record is `PHASE9_COMPLETION_EVIDENCE_AND_LESSONS.md`. Phase 10 has not started.
 - No external account connection or external action is enabled.
 
 ## Release gates that remain open
@@ -15,7 +15,7 @@ A.R.C.H.I.E. is in development and is not approved for personal-content use. Pha
 - Complete security, privacy, failure-handling, and recovery reviews for the final implementation.
 - Approve each external provider, permission scope, credential lifecycle, and data-handling path before connecting an account.
 - Keep external writes and other consequential actions behind clear user review and approval.
-- Resolve automated test-environment lifecycle limitations before treating the full browser suite as clean.
+- Install the bundled Playwright Chromium browser and run its configured projects before claiming that browser coverage. Chrome desktop and mobile currently pass 30 tests through the isolated E2E runner.
 
 These gates apply across phases and remain tracked as open work. Synthetic examples and preview screens do not satisfy them. Personal-content use remains NO-GO.
 
@@ -38,3 +38,7 @@ P09-C03 inventories the synthetic Phase 9 browser and local API data flows, sess
 ## Phase 9 P09-C04 security threat review
 
 P09-C04 reviewed the browser, local API, process, session, logging, repository, and future integration trust boundaries from source and project records. It identified current development controls and residual threats. Session expiry and revocation now clear associated conversation, task, and reminder state when detected, with automated coverage. There is no periodic expiry sweep, so idle-process memory cleanup remains a release follow-up. Other findings include browser-token exposure, local-process access, resource limits, and unverified deployment and supply-chain controls. This review does not constitute a penetration test or clear release gates. Personal-content use, provider access, and external actions remain NO-GO. P09-C05 measurable acceptance checks is next.
+
+## Phase 9 planned-task completion
+
+P09-C08 is complete. The Phase 9 tracker now shows 26 of 26 planned Phase 9 tasks complete. This closes the planned phase task list only. Protected persistence and recovery, product-wide online/offline verification, provider access, notifications, external actions, and other release gates remain open. No Phase 10 task was started as part of this completion record.
