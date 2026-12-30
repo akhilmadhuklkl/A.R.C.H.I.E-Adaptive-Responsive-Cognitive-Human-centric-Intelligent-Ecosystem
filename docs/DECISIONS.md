@@ -359,3 +359,11 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Evidence:** `PHASE9_PERMISSION_REVIEW_AND_DISCONNECT_PREVIEW.md` defines the review and disconnect requirements. Browser coverage checks the empty permission state, disabled disconnect control, and absence of provider requests.
 - **Boundary:** No permission request, connection, credential, provider revocation, local data deletion, or personal content was used.
 - **Next:** P09-16 expired-token behavior, still without a live provider connection.
+
+## 2026-12-30 — P09-16 expired-token behavior preview
+
+- **Status:** Complete as a synthetic provider-neutral preview only.
+- **Decision:** Treat only a definitive trusted provider response as expiry or revocation. Treat timeout/outage as unknown status, fail closed, and never silently retry or reconnect.
+- **Evidence:** `PHASE9_EXPIRED_TOKEN_BEHAVIOR_PREVIEW.md` records the response categories and redacted logging requirements. Browser coverage verifies the preview and absence of provider requests.
+- **Boundary:** No real provider token existed or was tested. No account, provider request, or personal content was used.
+- **Next:** P09-17 missing and malformed calendar data, using synthetic fixtures only until a provider is separately approved.

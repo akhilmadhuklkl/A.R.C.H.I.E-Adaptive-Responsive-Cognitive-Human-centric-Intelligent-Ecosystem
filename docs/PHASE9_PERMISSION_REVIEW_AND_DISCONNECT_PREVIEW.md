@@ -6,7 +6,7 @@
 
 This task explains how permission review and disconnect should work when an approved provider is eventually connected. The current build has no connected service, provider credentials, or granted permissions. The page therefore reports that there is nothing to review or disconnect, and it does not create a fake connection or permission grant.
 
-The preview is informational. It does not request access, revoke provider access, delete local information, or change connection state. P09-16 remains responsible for expiry behavior. Real provider integration remains separately gated.
+The preview is informational. It does not request access, revoke provider access, delete local information, or change connection state. P09-16 has since documented expiry behavior as a synthetic preview. Real provider integration remains separately gated.
 
 ## Future permission review requirements
 
@@ -37,4 +37,4 @@ The current page displays a disabled disconnect control because no service is co
 
 The browser test checks that permission guidance is available, no permissions are claimed, the disconnect control is disabled, and no Google provider request occurs. No API changes are made because no real connection state exists to inspect or revoke.
 
-P09-15 is complete as a provider-neutral permission and disconnect preview. The current state remains not connected with no permissions granted. No permission request, provider revocation, disconnect operation, account, token, or personal content was used. P09-16 expired-token behavior is next. Personal-content use remains NO-GO.
+P09-15 is complete as a provider-neutral permission and disconnect preview. The current state remains not connected with no permissions granted. No permission request, provider revocation, disconnect operation, account, token, or personal content was used. P09-16 expired-token behavior is complete as a synthetic preview; P09-17 missing and malformed calendar data is next. Personal-content use remains NO-GO.

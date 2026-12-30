@@ -121,6 +121,29 @@ test("integrations explains permission review and keeps disconnect unavailable w
   expect(providerRequests).toEqual([]);
 });
 
+test("integrations previews expired-credential handling without claiming a real token state", async ({
+  page,
+}) => {
+  const providerRequests: string[] = [];
+  page.on("request", (request) => {
+    if (/google\.com|googleapis\.com/.test(request.url())) providerRequests.push(request.url());
+  });
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "Integrations" }).click();
+  await expect(page.getByText("Connection status").locator("..")).toContainText("Not connected");
+  const previewButton = page.getByRole("button", { name: "Preview expired-token scenario" });
+  await expect(previewButton).toHaveAttribute("aria-expanded", "false");
+  await previewButton.click();
+  const preview = page.getByRole("region", { name: "Expired-token scenario preview" });
+  await expect(preview).toBeVisible();
+  await expect(preview).toContainText("SYNTHETIC SCENARIO — NO PROVIDER REQUEST");
+  await expect(preview.getByRole("listitem")).toHaveCount(4);
+  await expect(preview).toContainText("A timeout or provider outage is unknown status");
+  await expect(page.getByText("Connection status").locator("..")).toContainText("Not connected");
+  expect(providerRequests).toEqual([]);
+});
+
 test("initial page does not request third-party resources", async ({ page }) => {
   const remoteRequests: string[] = [];
   page.on("request", (request) => {

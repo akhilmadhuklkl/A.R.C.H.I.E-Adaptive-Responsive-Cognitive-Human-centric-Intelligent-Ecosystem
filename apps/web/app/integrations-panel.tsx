@@ -5,6 +5,7 @@ import { useState } from "react";
 export default function IntegrationsPanel() {
   const [showReconnectPreview, setShowReconnectPreview] = useState(false);
   const [showPermissionPreview, setShowPermissionPreview] = useState(false);
+  const [showExpiryPreview, setShowExpiryPreview] = useState(false);
 
   return (
     <section aria-labelledby="integrations-title" className="integrations-page">
@@ -120,6 +121,48 @@ export default function IntegrationsPanel() {
           <button className="task-demo-button" disabled type="button">
             Disconnect unavailable — no service connected
           </button>
+        </div>
+        <div className="integration-permission-card">
+          <div className="panel-kicker">CREDENTIAL FAILURE HANDLING</div>
+          <h2>Expired-token behavior</h2>
+          <p>
+            This build has no provider token to expire. You can review the synthetic expected
+            behavior without changing the actual Not connected status.
+          </p>
+          <button
+            aria-expanded={showExpiryPreview}
+            className="task-demo-button"
+            onClick={() => setShowExpiryPreview((visible) => !visible)}
+            type="button"
+          >
+            {showExpiryPreview ? "Hide expiry scenario" : "Preview expired-token scenario"}
+          </button>
+          {showExpiryPreview && (
+            <section
+              aria-label="Expired-token scenario preview"
+              className="integration-reconnect-preview"
+            >
+              <span className="panel-kicker">SYNTHETIC SCENARIO — NO PROVIDER REQUEST</span>
+              <h2>Expected response to a definitive expiry</h2>
+              <ol>
+                <li>
+                  A trusted provider response definitively reports an expired or revoked credential.
+                </li>
+                <li>Pause access for that service and mark reconnect as required.</li>
+                <li>
+                  Do not retry provider data access or start reconnect without the user choosing it.
+                </li>
+                <li>
+                  Record only a redacted outcome. Never include the credential or provider response
+                  body in logs.
+                </li>
+              </ol>
+              <p>
+                A timeout or provider outage is unknown status, not proof of expiry. The actual
+                status above remains Not connected.
+              </p>
+            </section>
+          )}
         </div>
       </section>
 
