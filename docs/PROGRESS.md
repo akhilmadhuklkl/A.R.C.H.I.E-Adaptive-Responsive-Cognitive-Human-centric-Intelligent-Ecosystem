@@ -24,7 +24,6 @@ See the [project tracker](../outputs/archie_project_tracker/ARCHIE_Project_Track
 
 P09-18 is complete as a provider-neutral outcome schema with synthetic validation tests. Coherent success, failure, cancellation, and unknown states are represented without payload text. Timeouts remain unknown, and extra content fields are rejected. No action was executed, no account was connected, and no record was persisted. P09-C01 confirmed the scope and dependency order. P09-C02 decisions and open questions is next. Personal-content use remains NO-GO.
 
-
 ## Phase 9 P09-C01 scope and dependency review
 
 P09-C01 is complete as a scope and dependency review in `PHASE9_SCOPE_AND_DEPENDENCY_REVIEW.md`. All P09-01 through P09-18 predecessors are complete within their documented boundaries. The local-first tasks and reminders, daily planning, and synthetic read-only calendar scope remains unchanged. P09-C02 decisions and open questions is next. Personal-content use and live external actions remain NO-GO.

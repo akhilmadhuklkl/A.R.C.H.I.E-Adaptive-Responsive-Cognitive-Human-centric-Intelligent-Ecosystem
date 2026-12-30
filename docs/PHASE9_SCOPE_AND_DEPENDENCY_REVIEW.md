@@ -12,13 +12,13 @@ The current Phase 9 application evidence is limited to synthetic and provider-ne
 
 Phase 8 was complete before Phase 9 began. The tracker records every predecessor from P09-01 through P09-18 as complete within its documented boundary.
 
-| Task group | Reviewed outputs | Dependency result |
-| --- | --- | --- |
-| P09-01 to P09-02 | Owner-approved use-case order and local-first integration target | Complete. External accounts remain deferred. |
-| P09-03 to P09-05 | Candidate API scopes, OAuth and revocation design, and read/write boundaries | Complete as planning. No OAuth client, permission grant, or connection exists. |
-| P09-06 to P09-08 | Local data/offline design and fixed-fixture task and reminder previews | Complete as design or synthetic work. Protected persistence, notification delivery, backup, recovery, and real offline behavior remain unverified. |
-| P09-09 to P09-13 | Synthetic daily plan, time-zone and recurrence rules, duplicate/conflict rules, source attribution, and read-only calendar preview | Complete within the stated synthetic or design boundaries. No real task, reminder, or calendar content was used. |
-| P09-14 to P09-18 | Disconnected-state, permission, expiry, malformed-calendar, and action-outcome previews or schemas | Complete as provider-neutral or synthetic work. No account or external action was used. |
+| Task group       | Reviewed outputs                                                                                                                   | Dependency result                                                                                                                                  |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P09-01 to P09-02 | Owner-approved use-case order and local-first integration target                                                                   | Complete. External accounts remain deferred.                                                                                                       |
+| P09-03 to P09-05 | Candidate API scopes, OAuth and revocation design, and read/write boundaries                                                       | Complete as planning. No OAuth client, permission grant, or connection exists.                                                                     |
+| P09-06 to P09-08 | Local data/offline design and fixed-fixture task and reminder previews                                                             | Complete as design or synthetic work. Protected persistence, notification delivery, backup, recovery, and real offline behavior remain unverified. |
+| P09-09 to P09-13 | Synthetic daily plan, time-zone and recurrence rules, duplicate/conflict rules, source attribution, and read-only calendar preview | Complete within the stated synthetic or design boundaries. No real task, reminder, or calendar content was used.                                   |
+| P09-14 to P09-18 | Disconnected-state, permission, expiry, malformed-calendar, and action-outcome previews or schemas                                 | Complete as provider-neutral or synthetic work. No account or external action was used.                                                            |
 
 The predecessor relationships listed in the tracker are satisfied because their referenced tasks are complete. No predecessor is missing for P09-C01.
 
