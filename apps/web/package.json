@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit --project tsconfig.json",
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "node scripts/test-e2e.mjs",
+    "test:e2e:chrome": "node scripts/test-e2e.mjs --project=chrome-desktop --project=chrome-mobile --workers=4"
   },
   "dependencies": {
     "next": "16.5.3",

@@ -2086,8 +2086,22 @@ h1 em {
 
   .primary-nav {
     display: flex;
-    width: auto;
+    flex: 1 1 0;
+    min-width: 0;
     align-items: center;
+    gap: 4px;
+    margin-left: 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .primary-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-item {
+    flex: 0 0 auto;
   }
 
   .nav-item-active {

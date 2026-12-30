@@ -56,19 +56,20 @@ The runner reads validated settings from process environment variables and the i
 
 ## Checks available now
 
-| Command                                            | Current use                                       |
-| -------------------------------------------------- | ------------------------------------------------- |
-| `pnpm exec prettier --check <paths>`               | Check formatting for the paths you name           |
-| `pnpm --filter @archie/web lint`                   | Run ESLint for the web package                    |
-| `uv run --locked ruff check services/api`          | Lint API Python files                             |
-| `uv run --locked ruff format --check services/api` | Check API Python formatting                       |
-| `pnpm --filter @archie/web build`                  | Build the current Next.js web application         |
-| `pnpm --filter @archie/web typecheck`              | Type-check the current TypeScript web application |
-| `pnpm typecheck:api`                               | Type-check API Python source                      |
-| `pnpm --filter @archie/web test`                   | Run once frontend tests exist                     |
-| `uv run --locked pytest`                           | Run the API foundation tests and later API tests  |
+| Command                                            | Current use                                                 |
+| -------------------------------------------------- | ----------------------------------------------------------- |
+| `pnpm exec prettier --check <paths>`               | Check formatting for the paths you name                     |
+| `pnpm --filter @archie/web lint`                   | Run ESLint for the web package                              |
+| `uv run --locked ruff check services/api`          | Lint API Python files                                       |
+| `uv run --locked ruff format --check services/api` | Check API Python formatting                                 |
+| `pnpm --filter @archie/web build`                  | Build the current Next.js web application                   |
+| `pnpm --filter @archie/web typecheck`              | Type-check the current TypeScript web application           |
+| `pnpm typecheck:api`                               | Type-check API Python source                                |
+| `pnpm --filter @archie/web test`                   | Run once frontend tests exist                               |
+| `pnpm --filter @archie/web test:e2e:chrome`        | Run desktop and mobile end-to-end tests in installed Chrome |
+| `uv run --locked pytest`                           | Run the API foundation tests and later API tests            |
 
-GitHub Actions runs locked installs, formatting checks, web lint, Ruff, Pyright, and API tests. The local web build, lint, and TypeScript checks pass under Node 26.15.1. Browser-to-live-Ollama interaction remains dependent on local runtime configuration and offline verification.
+The E2E wrapper starts the Next.js test server separately and lets Playwright reuse it, which avoids the managed-server teardown hang observed with a directly managed server. The `test:e2e:chrome` command runs the Chrome desktop and mobile projects. To run the bundled Chromium projects, install their browser with `pnpm --filter @archie/web exec playwright install chromium`. GitHub Actions runs locked installs, formatting checks, web lint, Ruff, Pyright, and API tests. The local web build, lint, and TypeScript checks pass under Node 26.15.1. Browser-to-live-Ollama interaction remains dependent on local runtime configuration and offline verification.
 
 ## Environment files and secrets
 

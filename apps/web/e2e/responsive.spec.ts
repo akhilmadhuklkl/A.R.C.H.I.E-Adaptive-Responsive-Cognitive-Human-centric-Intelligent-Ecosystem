@@ -571,6 +571,9 @@ test("calendar preview handles an empty event list as a valid empty state", asyn
 
   await page.goto("/");
   await page.getByRole("button", { name: "Synthetic calendar demo" }).click();
-  await expect(page.getByRole("status")).toContainText("No sample events are available.");
+  await expect(page.getByText("No sample events are available.", { exact: true })).toHaveAttribute(
+    "role",
+    "status",
+  );
   await expect(page.locator(".task-demo-error")).toHaveCount(0);
 });

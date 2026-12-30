@@ -29,7 +29,7 @@ export default defineConfig({
   webServer: {
     command: `"${process.execPath}" node_modules/next/dist/bin/next dev --hostname 127.0.0.1 --port 3100`,
     url: "http://127.0.0.1:3100",
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: process.env.ARCHIE_E2E_SERVER_READY === "1" || !process.env.CI,
     timeout: 120_000,
   },
 });

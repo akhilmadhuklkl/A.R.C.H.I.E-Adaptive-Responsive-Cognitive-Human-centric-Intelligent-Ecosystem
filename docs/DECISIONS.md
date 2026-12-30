@@ -78,6 +78,6 @@ P09-17 is complete for synthetic calendar response validation. P09-18 is complet
 ## P09-C07 failure and recovery review
 
 - **Decision:** Treat a cancelled browser response as an unknown outcome. The affected conversation is locked against another send and the draft remains available for an intentional retry in a new conversation.
-- **Evidence:** `PHASE9_FAILURE_AND_RECOVERY_REVIEW.md` maps current failure and recovery behavior, source references, test evidence, and remaining gaps. API tests passed 242 cases. The focused Chrome browser assertions passed, but Playwright exited with a plugin teardown timeout, so browser verification remains partial.
+- **Evidence:** `PHASE9_FAILURE_AND_RECOVERY_REVIEW.md` maps current failure and recovery behavior, source references, test evidence, and remaining gaps. API tests passed 242 cases. All 30 Chrome desktop and mobile browser tests passed with the isolated E2E runner. Bundled Chromium projects await their browser install. Pyright passed through pnpm with 0 errors.
 - **Boundary:** Synthetic review only. No personal content, connected account, hosted provider, notification, paid request, or external action was used. Durable receipts, persistence, backup/restore, and online/offline parity remain unimplemented. Personal-content use and live integrations remain NO-GO.
 - **Next:** P09-C08.
