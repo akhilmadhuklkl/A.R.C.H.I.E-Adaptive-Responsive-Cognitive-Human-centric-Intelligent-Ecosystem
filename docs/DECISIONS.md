@@ -335,3 +335,11 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Evidence:** `PHASE9_SOURCE_ATTRIBUTION.md` records the source contract and limitations. The daily plan API returns explicit labels, and the browser displays the label, record reference, and revision for tasks and reminders.
 - **Boundary:** Attribution covers only the in-memory synthetic task and reminder demos. No external account, model-generated answer, real personal content, timestamp freshness, or durable revision history is represented. Personal-content use remains NO-GO.
 - **Next:** P09-13 read-only calendar planning, subject to the documented source and permission gates.
+
+## 2026-12-30 — P09-13 synthetic read-only calendar workflow
+
+- **Status:** Complete as a synthetic preview only.
+- **Decision:** Exercise read-only calendar browsing with two fixed UTC sample events behind the temporary local session. Keep the display explicitly synthetic, attributed, and free of event write controls.
+- **Evidence:** `PHASE9_READ_ONLY_CALENDAR_DEMO.md` records the route, fixed event fixtures, UTC display policy, and release boundary. API and browser tests cover authentication, source attribution, read-only behavior, and no provider connection.
+- **Boundary:** No Google or other account, OAuth token, personal event, model, or external service was accessed. The demo does not establish provider security, event freshness, or online/offline parity. Personal-content use remains NO-GO.
+- **Next:** P09-14 external connection status and reconnect behavior. Any live provider work remains separately gated.

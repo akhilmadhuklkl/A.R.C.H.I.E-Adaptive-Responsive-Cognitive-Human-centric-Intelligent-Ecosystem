@@ -2,6 +2,7 @@
 
 from fastapi import APIRouter, Request
 
+from archie_api.routes.calendar_demo import router as calendar_demo_router
 from archie_api.routes.conversations import router as conversations_router
 from archie_api.routes.planning import router as planning_router
 from archie_api.routes.reminders import router as reminders_router
@@ -15,6 +16,7 @@ router.include_router(sessions_router)
 router.include_router(tasks_router)
 router.include_router(reminders_router)
 router.include_router(planning_router)
+router.include_router(calendar_demo_router)
 router.include_router(conversations_router)
 router.include_router(responses_router)
 

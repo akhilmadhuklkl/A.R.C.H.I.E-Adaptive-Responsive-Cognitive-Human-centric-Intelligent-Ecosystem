@@ -347,3 +347,55 @@ test("synthetic daily plan is read-only and uses the fixed sample order", async 
   await expect.poll(() => planRequests).toBe(initialRequestCount + 1);
   await expect(page.getByRole("note")).toContainText("does not infer personal priorities");
 });
+
+test("synthetic calendar preview is authenticated, attributed, and read-only", async ({ page }) => {
+  await page.route("http://127.0.0.1:8000/api/v1/sessions", (route) =>
+    route.fulfill({ json: { bearer_token: "synthetic-calendar-session" } }),
+  );
+  await page.route("http://127.0.0.1:8000/api/v1/calendar/demo/events", (route) =>
+    route.fulfill({
+      json: {
+        mode: "synthetic_demo",
+        calendar_label: "A.R.C.H.I.E. sample calendar",
+        source_label: "A.R.C.H.I.E. synthetic calendar fixture",
+        time_zone_id: "Etc/UTC",
+        events: [
+          {
+            event_id: "sample-calendar-event-1",
+            title: "Sample project check-in",
+            starts_at: "2030-04-08T09:00:00Z",
+            ends_at: "2030-04-08T09:30:00Z",
+            time_zone_id: "Etc/UTC",
+            source_revision: 1,
+          },
+          {
+            event_id: "sample-calendar-event-2",
+            title: "Sample weekly review",
+            starts_at: "2030-04-08T13:30:00Z",
+            ends_at: "2030-04-08T14:00:00Z",
+            time_zone_id: "Etc/UTC",
+            source_revision: 1,
+          },
+        ],
+        changes_applied: false,
+      },
+    }),
+  );
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "Synthetic calendar demo" }).click();
+  await expect(page.getByRole("heading", { name: /a schedule, read clearly/i })).toBeVisible();
+  await expect(page.getByRole("note")).toContainText(
+    "No Google account or real calendar is connected",
+  );
+  await expect(page.getByRole("heading", { name: "Sample project check-in" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sample weekly review" })).toBeVisible();
+  await expect(page.locator('time[datetime="2030-04-08T09:00:00Z"]')).toBeVisible();
+  await expect(
+    page.getByText(
+      "Source: A.R.C.H.I.E. synthetic calendar fixture · record sample-calendar-event-1 · revision 1",
+    ),
+  ).toBeVisible();
+  await expect(page.getByRole("button", { name: "Create event" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Edit event" })).toHaveCount(0);
+});

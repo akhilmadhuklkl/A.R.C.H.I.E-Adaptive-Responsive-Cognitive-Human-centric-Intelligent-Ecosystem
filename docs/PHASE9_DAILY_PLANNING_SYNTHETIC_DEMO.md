@@ -26,4 +26,4 @@ The full API suite passed 226 tests. Ruff and full repository Pyright passed. We
 
 ## Completion record
 
-P09-09 is complete as a read-only synthetic daily planning preview. P09-10 and P09-11 have since completed as design proposals. P09-12 added source labels, record references, and revisions to the synthetic task and reminder items. P09-13 read-only calendar planning is next in sequence. The personal-content release gate remains NO-GO.
+P09-09 is complete as a read-only synthetic daily planning preview. P09-10 and P09-11 have since completed as design proposals. P09-12 added source labels, record references, and revisions to the synthetic task and reminder items. P09-13 has since completed as a synthetic calendar preview without a provider connection. P09-14 external connection status and reconnect behavior is next in sequence. The personal-content release gate remains NO-GO.

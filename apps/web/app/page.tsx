@@ -8,6 +8,7 @@ import SettingsPanel from "./settings-panel";
 import TaskDemoPanel from "./task-demo-panel";
 import ReminderDemoPanel from "./reminder-demo-panel";
 import DailyPlanDemoPanel from "./daily-plan-demo-panel";
+import CalendarDemoPanel from "./calendar-demo-panel";
 
 const capabilities = [
   {
@@ -42,7 +43,14 @@ function ArchieMark() {
 
 export default function Home() {
   const [activePage, setActivePage] = useState<
-    "conversation" | "settings" | "integrations" | "automation" | "tasks" | "reminders" | "plan"
+    | "conversation"
+    | "settings"
+    | "integrations"
+    | "automation"
+    | "tasks"
+    | "reminders"
+    | "plan"
+    | "calendar"
   >("conversation");
   const [sessionToken, setSessionToken] = useState<string | null>(null);
   const [conversationGeneration, setConversationGeneration] = useState(0);
@@ -172,6 +180,21 @@ export default function Home() {
             </span>
             <span>Plan demo</span>
             {activePage === "plan" && <span aria-hidden="true" className="nav-active-indicator" />}
+          </button>
+          <button
+            aria-current={activePage === "calendar" ? "page" : undefined}
+            aria-label="Synthetic calendar demo"
+            className={`nav-item ${activePage === "calendar" ? "nav-item-active" : ""}`}
+            onClick={() => setActivePage("calendar")}
+            type="button"
+          >
+            <span aria-hidden="true" className="nav-icon">
+              ▦
+            </span>
+            <span>Calendar demo</span>
+            {activePage === "calendar" && (
+              <span aria-hidden="true" className="nav-active-indicator" />
+            )}
           </button>
           <span aria-disabled="true" className="nav-item nav-item-muted">
             <span aria-hidden="true" className="nav-icon">
@@ -362,6 +385,17 @@ export default function Home() {
             {activePage === "plan" && (
               <section aria-label="Synthetic daily plan">
                 <DailyPlanDemoPanel onSessionToken={setSessionToken} sessionToken={sessionToken} />
+                <footer className="content-footer">
+                  <span>Local first, with you in control.</span>
+                  <span className="footer-version">
+                    WEB WORKSPACE <span>·</span> EARLY BUILD
+                  </span>
+                </footer>
+              </section>
+            )}
+            {activePage === "calendar" && (
+              <section aria-label="Synthetic read-only calendar">
+                <CalendarDemoPanel onSessionToken={setSessionToken} sessionToken={sessionToken} />
                 <footer className="content-footer">
                   <span>Local first, with you in control.</span>
                   <span className="footer-version">
