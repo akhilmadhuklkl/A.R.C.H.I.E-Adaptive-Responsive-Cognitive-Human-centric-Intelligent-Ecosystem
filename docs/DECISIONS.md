@@ -21,7 +21,7 @@ This public register summarizes owner-approved direction and current boundaries.
 
 The project is not ready for personal-content use. No external account is connected, and external actions are not enabled. Synthetic task, reminder, planning, and calendar examples do not satisfy the separate release gates for security, privacy, recovery, or online/offline verification.
 
-P09-17 is complete for synthetic calendar response validation. P09-18 is complete for a provider-neutral outcome schema and synthetic validation. P09-C01 through P09-C04 are complete within their documented boundaries. P09-C05 measurable acceptance checks is next in sequence. Personal-content use remains NO-GO.
+P09-17 is complete for synthetic calendar response validation. P09-18 is complete for a provider-neutral outcome schema and synthetic validation. P09-C01 through P09-C04 are complete within their documented boundaries. P09-C05 acceptance criteria are recorded in `PHASE9_ACCEPTANCE_CRITERIA.md`, with current synthetic evidence separated from future release gates. Personal-content use and live integrations remain NO-GO. P09-C06 implementation notes and references is next in sequence.
 
 ## P09-18 external action outcome records
 
@@ -59,4 +59,11 @@ P09-17 is complete for synthetic calendar response validation. P09-18 is complet
 - **Decision:** Preserve the synthetic-only boundary, record current controls and residual threats, and keep follow-up implementation separate from the review result.
 - **Boundary:** No penetration test, live deployment assessment, account connection, or personal-content workflow was performed. Personal-content use, provider access, and external actions remain NO-GO.
 - **Evidence:** `PHASE9_SECURITY_THREAT_REVIEW.md` records the expiry/revocation cleanup fix, automated evidence, and remaining periodic-sweep and pre-release follow-up.
-- **Next:** P09-C05 measurable acceptance checks.
+- **Follow-on:** P09-C05 measurable acceptance checks is complete within its documented boundary.
+
+## P09-C05 measurable acceptance checks
+
+- **Decision:** Define observable pass conditions for synthetic task, reminder, planning, and calendar previews, and keep future personal-content and integration gates separate.
+- **Evidence:** `PHASE9_ACCEPTANCE_CRITERIA.md` records 18 criteria, current evidence states, and follow-up conditions. Runtime-dependent and release checks remain unrun where stated.
+- **Boundary:** This task does not authorize personal content, account connection, hosted processing, paid use, notifications, or external actions.
+- **Next:** P09-C06 implementation notes and references.
