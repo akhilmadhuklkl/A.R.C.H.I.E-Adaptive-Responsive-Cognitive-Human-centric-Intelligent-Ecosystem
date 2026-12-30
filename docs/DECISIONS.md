@@ -319,3 +319,11 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Evidence:** `PHASE9_TIME_ZONE_AND_RECURRENCE_RULES.md` records supported recurrence families, local-time semantics, daylight-saving policies, time-zone database updates, missed-occurrence behavior, confirmation requirements, and release prerequisites. It references RFC 5545 and the IANA Time Zone Database.
 - **Boundary:** This task creates no recurrence code, persistent data, notification, account access, or personal-content workflow. Owner review is required before implementing these proposed rules. Encryption/key protection, backup/recovery, notification delivery, and real offline operation remain open release gates.
 - **Next:** P09-11 duplicate and conflict handling.
+
+## 2026-12-30 — P09-11 duplicate and conflict handling
+
+- **Status:** Complete as a design proposal.
+- **Decision:** Treat retries of the same write separately from user requests for similar records. Reuse a scoped operation key for retrying the same action, return the original result on a same-key/same-payload replay, reject changed-payload key reuse, and fail stale revisions without automatic merge or last-write-wins.
+- **Evidence:** `PHASE9_DUPLICATE_AND_CONFLICT_HANDLING.md` records the current demo behavior, proposed idempotency receipts, duplicate review, stale-edit response, privacy limits, and recovery prerequisites. It references RFC 9110 and the active IETF Idempotency-Key draft.
+- **Boundary:** No idempotency code, persistent receipt, duplicate detector, notification, account, personal data, or offline behavior was implemented. Owner review is required before implementing the proposed rules. P09-C07 remains responsible for failure, restore, and ambiguous-outcome verification.
+- **Next:** P09-12 source attribution for productivity answers.

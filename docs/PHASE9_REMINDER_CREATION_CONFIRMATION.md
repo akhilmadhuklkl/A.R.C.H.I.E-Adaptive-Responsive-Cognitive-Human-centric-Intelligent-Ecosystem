@@ -17,7 +17,7 @@ The authenticated local API exposes `GET /api/v1/reminders/demo`, `POST /api/v1/
 - Time zones, calendar dates, recurrence, notification permission, notification delivery, and suspension behavior are not implemented.
 - There is no persistent schema, encryption/key protection, retention, delete/restore process, backup, sync, or external-service access.
 - Real personal task and reminder content remains NO-GO until the previously recorded privacy, security, storage, backup, retention, recovery, and offline gates are satisfied.
-- P09-11 and P09-C07 remain responsible for idempotency and ambiguous-write recovery. The current confirmation operation does not provide those production guarantees.
+- P09-11 records the proposed duplicate and idempotency behavior. P09-C07 remains responsible for validating failure and recovery behavior. The current in-memory confirmation operation does not provide durable replay receipts or production recovery guarantees.
 
 ## Verification
 

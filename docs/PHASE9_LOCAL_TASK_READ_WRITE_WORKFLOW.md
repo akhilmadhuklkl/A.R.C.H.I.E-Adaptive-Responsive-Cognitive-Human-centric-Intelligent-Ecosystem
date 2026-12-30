@@ -17,7 +17,7 @@ Each temporary session has its own in-memory copy of the fixed fixture set. Revo
 - The view and API accept only the fixed sample records and status choices.
 - The task preview has no durable database schema or migration.
 - Task creation, custom title or note editing, deletion, bulk action, reminders, notifications, backup, restore, export, sync, and cross-device behavior remain outside this preview.
-- Revision checks detect stale writes. Idempotency keys and ambiguous-write recovery remain for P09-11 and P09-C07. Exactly-once and production recovery claims remain out of scope.
+- Revision checks detect stale writes in the synthetic store. P09-11 has documented the proposed idempotency behavior, while P09-C07 remains responsible for validating failure and recovery behavior. Durable idempotency, ambiguous-write recovery, and exactly-once claims remain out of scope.
 - Encryption, protected key handling, task retention, delete and restore policy, backup inclusion, host protection, and real offline behavior remain unverified. Personal-content use remains NO-GO.
 
 ## Verification

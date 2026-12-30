@@ -25,4 +25,4 @@ The full API suite passed 226 tests. Ruff and full repository Pyright passed. We
 
 ## Completion record
 
-P09-09 is complete as a read-only synthetic daily planning proposal. P09-10, time-zone and recurrence rules, is next in sequence. The personal-content release gate remains NO-GO.
+P09-09 is complete as a read-only synthetic daily planning proposal. P09-10 and P09-11 have since completed as design proposals. P09-12, source attribution, is next in sequence. The personal-content release gate remains NO-GO.
