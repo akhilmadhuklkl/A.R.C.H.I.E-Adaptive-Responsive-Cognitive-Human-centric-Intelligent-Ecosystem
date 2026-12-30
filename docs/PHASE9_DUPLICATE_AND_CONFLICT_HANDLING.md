@@ -76,4 +76,4 @@ If an edit races with a delete or cancellation, do not resurrect the deleted ite
 
 ## Completion record
 
-P09-11 is complete as a design proposal. No idempotency key, persistent operation receipt, duplicate detector, or conflict route was implemented. P09-12 and P09-13 have since completed within their synthetic/demo boundaries. P09-14 external connection status and reconnect behavior is next in sequence. P09-C07 remains responsible for validating failure, restore, and ambiguous-outcome behavior before production claims. Personal-content use remains NO-GO.
+P09-11 is complete as a design proposal. No idempotency key, persistent operation receipt, duplicate detector, or conflict route was implemented. P09-12, P09-13, and P09-14 have since completed within their synthetic/provider-neutral boundaries. P09-15 permission review and disconnect controls is next in sequence. P09-C07 remains responsible for validating failure, restore, and ambiguous-outcome behavior before production claims. Personal-content use remains NO-GO.

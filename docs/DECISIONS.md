@@ -343,3 +343,11 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Evidence:** `PHASE9_READ_ONLY_CALENDAR_DEMO.md` records the route, fixed event fixtures, UTC display policy, and release boundary. API and browser tests cover authentication, source attribution, read-only behavior, and no provider connection.
 - **Boundary:** No Google or other account, OAuth token, personal event, model, or external service was accessed. The demo does not establish provider security, event freshness, or online/offline parity. Personal-content use remains NO-GO.
 - **Next:** P09-14 external connection status and reconnect behavior. Any live provider work remains separately gated.
+
+## 2026-12-30 — P09-14 connection status and reconnect preview
+
+- **Status:** Complete as a provider-neutral preview only.
+- **Decision:** Show the current build state as not connected. Provide an expandable explanation of the future reconnect safeguards without creating a simulated connected state or sending a provider request.
+- **Evidence:** `PHASE9_CONNECTION_STATUS_AND_RECONNECT_PREVIEW.md` defines status meanings and reconnect requirements. The Integrations screen shows the disconnected state and clearly labeled preview steps. A browser test confirms the preview sends no Google request.
+- **Boundary:** No provider state check, OAuth transaction, account, credential, permission, token, or personal content was used. Real connection and reconnect remain unimplemented and gated.
+- **Next:** P09-15 permission review and disconnect controls, still without enabling a live account connection.

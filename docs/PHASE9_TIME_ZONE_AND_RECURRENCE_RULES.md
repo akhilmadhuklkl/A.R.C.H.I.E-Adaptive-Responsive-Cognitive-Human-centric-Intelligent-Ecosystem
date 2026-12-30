@@ -65,4 +65,4 @@ Reading or planning never authorizes a reminder write. Model output cannot choos
 
 ## Completion record
 
-P09-10 is complete as a design proposal. No recurrence implementation, persistent data, timer, notification, account connection, or live/offline test was performed. P09-11, P09-12, and P09-13 have since completed within their documented boundaries. P09-14 external connection status and reconnect behavior is next in sequence. Personal-content use remains NO-GO.
+P09-10 is complete as a design proposal. No recurrence implementation, persistent data, timer, notification, account connection, or live/offline test was performed. P09-11 through P09-14 have since completed within their documented synthetic/provider-neutral boundaries. P09-15 permission review and disconnect controls is next in sequence. Personal-content use remains NO-GO.

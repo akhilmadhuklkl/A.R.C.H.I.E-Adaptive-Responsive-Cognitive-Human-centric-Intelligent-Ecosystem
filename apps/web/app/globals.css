@@ -1452,6 +1452,39 @@ h1 em {
   line-height: 1.6;
 }
 
+.integration-reconnect-preview {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid rgba(131, 223, 192, 0.14);
+  border-radius: 8px;
+  background: rgba(7, 15, 20, 0.34);
+}
+
+.integration-reconnect-preview h2 {
+  margin: 8px 0 10px;
+  color: #dbe7e3;
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.integration-reconnect-preview ol {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 22px;
+  color: #a6b5b2;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.integration-reconnect-preview > p {
+  margin: 12px 0 0;
+  color: #829294;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
 .automation-page {
   max-width: 880px;
   padding: 16px 2px 20px;

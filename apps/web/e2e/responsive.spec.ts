@@ -65,6 +65,33 @@ test("primary views retain clear landmarks, headings, and named controls", async
   }
 });
 
+test("integrations exposes an honest disconnected status and preview-only reconnect path", async ({
+  page,
+}) => {
+  const providerRequests: string[] = [];
+  page.on("request", (request) => {
+    if (/google\.com|googleapis\.com/.test(request.url())) providerRequests.push(request.url());
+  });
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "Integrations" }).click();
+  await expect(page.getByRole("heading", { name: "No services are connected" })).toBeVisible();
+  await expect(page.getByText("Connection status").locator("..")).toContainText("Not connected");
+  const previewButton = page.getByRole("button", { name: "Preview reconnect steps" });
+  await expect(previewButton).toHaveAttribute("aria-expanded", "false");
+  await previewButton.click();
+  await expect(page.getByRole("region", { name: "Reconnect flow preview" })).toBeVisible();
+  await expect(page.getByText("NO PROVIDER REQUEST WILL BE SENT")).toBeVisible();
+  await expect(
+    page.getByRole("region", { name: "Reconnect flow preview" }).getByRole("listitem"),
+  ).toHaveCount(4);
+  await expect(page.getByRole("button", { name: "Hide reconnect steps" })).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
+  expect(providerRequests).toEqual([]);
+});
+
 test("initial page does not request third-party resources", async ({ page }) => {
   const remoteRequests: string[] = [];
   page.on("request", (request) => {

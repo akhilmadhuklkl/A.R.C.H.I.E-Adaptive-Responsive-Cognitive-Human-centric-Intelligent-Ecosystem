@@ -40,4 +40,4 @@ This implementation does not establish attribution for real personal data, model
 
 ## Completion record
 
-P09-12 is complete for the synthetic daily planning demo. The API returns the source label with each task and reminder. The browser shows the label beside the item with its record reference and revision. The fixed-order explanation remains separate from source provenance. No real personal data, account, model, or external source was used. P09-13 has since completed as a synthetic calendar preview. P09-14 external connection status and reconnect behavior is next. Personal-content use remains NO-GO.
+P09-12 is complete for the synthetic daily planning demo. The API returns the source label with each task and reminder. The browser shows the label beside the item with its record reference and revision. The fixed-order explanation remains separate from source provenance. No real personal data, account, model, or external source was used. P09-13 and P09-14 have since completed within their synthetic/provider-neutral boundaries. P09-15 permission review and disconnect controls is next. Personal-content use remains NO-GO.
