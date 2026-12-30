@@ -27,7 +27,7 @@ Each event is shown with the source label `A.R.C.H.I.E. synthetic calendar fixtu
 - API tests cover missing-session rejection and the exact synthetic read-only response.
 - The Chrome desktop browser test checks the two event labels, UTC timestamp, source attribution, no-account notice, and absence of event creation/edit controls.
 - The full API suite passed 228 tests. Pyright reported zero errors and Ruff passed.
-- Web typecheck and ESLint passed with an unsupported Node 24.22.3 runtime warning because this environment does not provide the project's specified Node 26.15.1 runtime.
+- Web typecheck and ESLint passed with an environment runtime compatibility warning. Focused browser-runner teardown remains a verification limitation.
 - The focused Chrome desktop test reported success. The Playwright process did not exit cleanly during teardown, so only the reported test result is recorded.
 - No account, model, external service, notification, or personal content was used.
 
@@ -37,4 +37,4 @@ The demo does not provide a real connected calendar, calendar-list selection, pr
 
 ## Completion record
 
-P09-13 is complete as a synthetic read-only calendar preview only. A real Google or other calendar integration was not created or authorized by this task. P09-14 has since added an explicit disconnected state and preview-only reconnect guidance. P09-15 permission review and disconnect controls is complete as a provider-neutral preview; P09-16 expired-token behavior is complete as a synthetic preview; P09-17 missing and malformed calendar data is next. Personal-content use remains NO-GO.
+P09-13 is complete as a synthetic read-only calendar preview only. A real Google or other calendar integration was not created or authorized by this task. P09-14 has since added an explicit disconnected state and preview-only reconnect guidance. P09-15 permission review and disconnect controls is complete as a provider-neutral preview; P09-16 expired-token behavior is complete as a synthetic preview; P09-17 missing and malformed calendar data is complete for synthetic calendar responses; P09-18 external action outcomes and failures is next. Personal-content use remains NO-GO.

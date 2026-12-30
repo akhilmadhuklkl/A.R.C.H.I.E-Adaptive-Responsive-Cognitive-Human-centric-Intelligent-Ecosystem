@@ -478,3 +478,89 @@ test("synthetic calendar preview is authenticated, attributed, and read-only", a
   await expect(page.getByRole("button", { name: "Create event" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Edit event" })).toHaveCount(0);
 });
+
+test("calendar preview rejects a missing events list with a generic error", async ({ page }) => {
+  await page.route("http://127.0.0.1:8000/api/v1/sessions", (route) =>
+    route.fulfill({ json: { bearer_token: "synthetic-calendar-session" } }),
+  );
+  await page.route("http://127.0.0.1:8000/api/v1/calendar/demo/events", (route) =>
+    route.fulfill({
+      json: {
+        mode: "synthetic_demo",
+        calendar_label: "A.R.C.H.I.E. sample calendar",
+        source_label: "A.R.C.H.I.E. synthetic calendar fixture",
+        time_zone_id: "Etc/UTC",
+        changes_applied: false,
+      },
+    }),
+  );
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "Synthetic calendar demo" }).click();
+  await expect(page.locator(".task-demo-error")).toHaveText(
+    "The sample calendar could not be loaded from the local API.",
+  );
+  await expect(page.getByText("undefined")).toHaveCount(0);
+});
+
+test("calendar preview hides malformed sample events instead of rendering invalid dates", async ({
+  page,
+}) => {
+  await page.route("http://127.0.0.1:8000/api/v1/sessions", (route) =>
+    route.fulfill({ json: { bearer_token: "synthetic-calendar-session" } }),
+  );
+  await page.route("http://127.0.0.1:8000/api/v1/calendar/demo/events", (route) =>
+    route.fulfill({
+      json: {
+        mode: "synthetic_demo",
+        calendar_label: "A.R.C.H.I.E. sample calendar",
+        source_label: "A.R.C.H.I.E. synthetic calendar fixture",
+        time_zone_id: "Etc/UTC",
+        events: [
+          {
+            event_id: "malformed-calendar-event",
+            title: "Do not render this malformed fixture",
+            starts_at: "not-a-time",
+            ends_at: "2030-04-08T09:30:00Z",
+            time_zone_id: "Etc/UTC",
+            source_revision: 1,
+          },
+        ],
+        changes_applied: false,
+      },
+    }),
+  );
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "Synthetic calendar demo" }).click();
+  await expect(page.locator(".task-demo-error")).toHaveText(
+    "The sample calendar could not be loaded from the local API.",
+  );
+  await expect(
+    page.getByRole("heading", { name: "Do not render this malformed fixture" }),
+  ).toHaveCount(0);
+  await expect(page.getByText("Invalid Date")).toHaveCount(0);
+});
+
+test("calendar preview handles an empty event list as a valid empty state", async ({ page }) => {
+  await page.route("http://127.0.0.1:8000/api/v1/sessions", (route) =>
+    route.fulfill({ json: { bearer_token: "synthetic-calendar-session" } }),
+  );
+  await page.route("http://127.0.0.1:8000/api/v1/calendar/demo/events", (route) =>
+    route.fulfill({
+      json: {
+        mode: "synthetic_demo",
+        calendar_label: "A.R.C.H.I.E. sample calendar",
+        source_label: "A.R.C.H.I.E. synthetic calendar fixture",
+        time_zone_id: "Etc/UTC",
+        events: [],
+        changes_applied: false,
+      },
+    }),
+  );
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "Synthetic calendar demo" }).click();
+  await expect(page.getByRole("status")).toContainText("No sample events are available.");
+  await expect(page.locator(".task-demo-error")).toHaveCount(0);
+});

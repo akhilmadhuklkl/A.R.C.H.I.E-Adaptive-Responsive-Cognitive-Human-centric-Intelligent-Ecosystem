@@ -32,6 +32,62 @@ function formatUtcInstant(value: string): string {
   }).format(new Date(value));
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isUtcInstant(value: unknown): value is string {
+  if (
+    typeof value !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(value)
+  ) {
+    return false;
+  }
+  const parsed = Date.parse(value);
+  return (
+    Number.isFinite(parsed) && new Date(parsed).toISOString().slice(0, 19) === value.slice(0, 19)
+  );
+}
+
+function parseCalendarDemo(value: unknown): CalendarDemo {
+  if (
+    !isRecord(value) ||
+    value.mode !== "synthetic_demo" ||
+    value.calendar_label !== "A.R.C.H.I.E. sample calendar" ||
+    value.source_label !== "A.R.C.H.I.E. synthetic calendar fixture" ||
+    value.time_zone_id !== "Etc/UTC" ||
+    value.changes_applied !== false ||
+    !Array.isArray(value.events) ||
+    value.events.length > 100
+  ) {
+    throw new Error("The calendar response was not a valid synthetic sample.");
+  }
+
+  const seenIds = new Set<string>();
+  for (const event of value.events) {
+    if (
+      !isRecord(event) ||
+      typeof event.event_id !== "string" ||
+      !/^[a-z0-9-]{1,80}$/.test(event.event_id) ||
+      seenIds.has(event.event_id) ||
+      typeof event.title !== "string" ||
+      event.title.trim().length === 0 ||
+      event.title.length > 200 ||
+      !isUtcInstant(event.starts_at) ||
+      !isUtcInstant(event.ends_at) ||
+      Date.parse(event.ends_at) <= Date.parse(event.starts_at) ||
+      event.time_zone_id !== "Etc/UTC" ||
+      !Number.isInteger(event.source_revision) ||
+      (event.source_revision as number) < 1
+    ) {
+      throw new Error("The calendar response was not a valid synthetic sample.");
+    }
+    seenIds.add(event.event_id);
+  }
+
+  return value as CalendarDemo;
+}
+
 export default function CalendarDemoPanel({
   sessionToken,
   onSessionToken,
@@ -50,14 +106,7 @@ export default function CalendarDemoPanel({
       signal,
     });
     if (!response.ok) throw new Error("The sample calendar is unavailable.");
-    const result = (await response.json()) as CalendarDemo;
-    if (
-      result.mode !== "synthetic_demo" ||
-      result.changes_applied !== false ||
-      result.time_zone_id !== "Etc/UTC"
-    ) {
-      throw new Error("The calendar response did not identify a read-only synthetic sample.");
-    }
+    const result = parseCalendarDemo(await response.json());
     setCalendar(result);
   }
 
