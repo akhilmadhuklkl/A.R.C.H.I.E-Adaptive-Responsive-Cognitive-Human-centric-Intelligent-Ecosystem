@@ -49,7 +49,8 @@ These are future prerequisites and tracked follow-ups. This review does not impl
 
 - Source-reviewed task and reminder routes/stores, planning and calendar read paths, conversation execution and error mapping, session lifecycle, database/migration foundation, and external action outcome schema.
 - Added a synthetic browser cancellation safeguard and a focused test for its user-visible recovery behavior.
-- The `test:e2e:chrome` wrapper starts the Next server separately. The complete Chrome desktop and mobile projects passed 30 tests with exit code 0.
+- Source and test-runner revision: `c43179d`.
+- Command `pnpm --filter @archie/web test:e2e:chrome` ran the complete Chrome desktop and mobile projects with 30 tests and exit code 0 on Node.js 26.15.1, Playwright 1.66.1, and Google Chrome 159.0.8154.113.
 - The bundled Chromium projects were not run because the local Playwright browser executable is not installed.
 - Pyright passed through the Node workspace command with 0 errors, warnings, or informations.
 - No personal content, live account, hosted provider, notification, paid request, or external action was used.
