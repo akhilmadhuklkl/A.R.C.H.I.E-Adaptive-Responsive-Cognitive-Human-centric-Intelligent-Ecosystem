@@ -163,7 +163,9 @@ export default function ReminderDemoPanel({
           : current,
       );
       setDraft(null);
-      setNotice("The sample reminder was confirmed in temporary memory. No notification was scheduled.");
+      setNotice(
+        "The sample reminder was confirmed in temporary memory. No notification was scheduled.",
+      );
     } catch {
       setDraft(null);
       setError("The confirmation result is unknown. Review the sample list before trying again.");
@@ -181,7 +183,9 @@ export default function ReminderDemoPanel({
       await loadReminders(sessionToken);
       setDraft(null);
     } catch {
-      setError("The latest sample list is unavailable. Do not retry an uncertain confirmation yet.");
+      setError(
+        "The latest sample list is unavailable. Do not retry an uncertain confirmation yet.",
+      );
     } finally {
       setBusy(false);
     }
@@ -204,8 +208,8 @@ export default function ReminderDemoPanel({
       <section aria-label="Synthetic reminder demo" className="task-demo-card">
         <div className="task-demo-banner" role="note">
           Synthetic demo only. It accepts fixed sample tasks and relative delays. Confirmed samples
-          live only in temporary API memory. No browser or operating-system notification is scheduled.
-          Do not enter or use personal reminder information here.
+          live only in temporary API memory. No browser or operating-system notification is
+          scheduled. Do not enter or use personal reminder information here.
         </div>
         {loading && <p role="status">Loading sample reminder options…</p>}
         {error && (
@@ -261,7 +265,8 @@ export default function ReminderDemoPanel({
                 <span className="panel-kicker">PLEASE REVIEW</span>
                 <h2 id="reminder-preview-title">Confirm this sample reminder?</h2>
                 <p>
-                  Reminder for <strong>{draft.task_title}</strong> {draft.schedule_label.toLowerCase()}.
+                  Reminder for <strong>{draft.task_title}</strong>{" "}
+                  {draft.schedule_label.toLowerCase()}.
                 </p>
                 <div className="reminder-demo-actions">
                   <button
@@ -306,7 +311,9 @@ export default function ReminderDemoPanel({
                     <div>
                       <span className="panel-kicker">CONFIRMED SAMPLE</span>
                       <h2>{reminder.task_title}</h2>
-                      <p>{reminder.schedule_label} · Temporary revision {reminder.revision}</p>
+                      <p>
+                        {reminder.schedule_label} · Temporary revision {reminder.revision}
+                      </p>
                     </div>
                   </li>
                 ))}
