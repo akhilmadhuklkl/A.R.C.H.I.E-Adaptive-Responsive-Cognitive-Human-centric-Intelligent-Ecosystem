@@ -8,6 +8,7 @@ type ActiveConversation = {
   id: string;
   apiId: string | null;
   contextExpired: boolean;
+  recoveryRequired: boolean;
   title: string;
   messages: ChatMessage[];
 };
@@ -69,7 +70,14 @@ export default function ConversationPanel({
   const [apiReady, setApiReady] = useState<boolean | null>(null);
   const [inferenceState, setInferenceState] = useState<string | null>(null);
   const [conversations, setConversations] = useState<ActiveConversation[]>([
-    { id: "initial", apiId: null, contextExpired: false, title: "New conversation", messages: [] },
+    {
+      id: "initial",
+      apiId: null,
+      contextExpired: false,
+      recoveryRequired: false,
+      title: "New conversation",
+      messages: [],
+    },
   ]);
   const [activeConversationId, setActiveConversationId] = useState("initial");
   const [draft, setDraft] = useState("");
@@ -176,7 +184,8 @@ export default function ConversationPanel({
   async function sendMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const prompt = draft.trim();
-    if (!prompt || busy || activeConversation.contextExpired) return;
+    if (!prompt || busy || activeConversation.contextExpired || activeConversation.recoveryRequired)
+      return;
     setDraft("");
     setError("");
     setSafeErrorReport(null);
@@ -236,7 +245,7 @@ export default function ConversationPanel({
     } catch (cause) {
       if (cause instanceof Error && cause.name === "AbortError") {
         const message =
-          "Response cancelled. No answer was saved. The local model could continue after the request disconnects.";
+          "Response cancelled. The outcome is unknown, so this conversation is locked. Reset it or start a new conversation before retrying. The local model may continue after disconnect.";
         setError(message);
         setSafeErrorReport({
           operation: "Generate response",
@@ -250,6 +259,7 @@ export default function ConversationPanel({
             item.id === localId
               ? {
                   ...item,
+                  recoveryRequired: true,
                   messages: item.messages.filter((message) => message.id !== userMessageId),
                 }
               : item,
@@ -332,6 +342,7 @@ export default function ConversationPanel({
               ...item,
               apiId: null,
               contextExpired: false,
+              recoveryRequired: false,
               title: "New conversation",
               messages: [],
             }
@@ -347,6 +358,7 @@ export default function ConversationPanel({
       id: crypto.randomUUID(),
       apiId: null,
       contextExpired: false,
+      recoveryRequired: false,
       title: "New conversation",
       messages: [],
     };
@@ -354,7 +366,7 @@ export default function ConversationPanel({
     setActiveConversationId(next.id);
     setError("");
     setNotice("");
-    setDraft("");
+    setDraft(activeConversation.recoveryRequired ? draft : "");
   }
 
   return (
@@ -403,6 +415,14 @@ export default function ConversationPanel({
           <p>
             The local session expired. Start a new conversation to continue. Earlier server context
             is no longer available.
+          </p>
+        </div>
+      )}
+      {activeConversation.recoveryRequired && (
+        <div className="setup-notice" role="alert">
+          <p>
+            The cancelled response has an unknown outcome. This conversation cannot safely continue
+            until it is reset. Start a new conversation before retrying the prompt.
           </p>
         </div>
       )}
@@ -576,6 +596,7 @@ export default function ConversationPanel({
               disabled={
                 busy ||
                 activeConversation.contextExpired ||
+                activeConversation.recoveryRequired ||
                 !draft.trim() ||
                 apiReady !== true ||
                 inferenceState === "not_configured"

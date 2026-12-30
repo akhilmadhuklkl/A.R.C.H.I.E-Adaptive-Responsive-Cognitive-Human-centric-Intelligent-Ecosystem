@@ -169,7 +169,9 @@ test("initial page does not request third-party resources", async ({ page }) => 
   });
 });
 
-test("cancel response restores the prompt and labels the result incomplete", async ({ page }) => {
+test("cancel response locks its unknown conversation and preserves prompt for a new one", async ({
+  page,
+}) => {
   let releaseResponse: (() => void) | undefined;
   const responseGate = new Promise<void>((resolve) => {
     releaseResponse = resolve;
@@ -194,20 +196,28 @@ test("cancel response restores the prompt and labels the result incomplete", asy
     }
   });
 
-  await page.goto("/");
-  await page.getByLabel("Your message").fill("Synthetic cancellation prompt");
-  await page.getByRole("button", { name: "Send" }).click();
-  const failedRequest = page.waitForEvent("requestfailed", (request) =>
-    request.url().includes("/responses"),
-  );
-  await page.getByRole("button", { name: "Cancel response" }).click();
-  await failedRequest;
-  await expect(page.locator(".conversation-error")).toContainText("Response cancelled");
-  await expect(page.getByLabel("Your message")).toHaveValue("Synthetic cancellation prompt");
-  await expect(
-    page.getByRole("log").getByText("Synthetic cancellation prompt", { exact: true }),
-  ).toHaveCount(0);
-  releaseResponse?.();
+  try {
+    await page.goto("/");
+    await page.getByLabel("Your message").fill("Synthetic cancellation prompt");
+    await page.getByRole("button", { name: "Send" }).click();
+    const failedRequest = page.waitForEvent("requestfailed", (request) =>
+      request.url().includes("/responses"),
+    );
+    await page.getByRole("button", { name: "Cancel response" }).click();
+    await failedRequest;
+    await expect(page.locator(".conversation-error")).toContainText("The outcome is unknown");
+    await expect(page.locator(".setup-notice")).toContainText("cannot safely continue");
+    await expect(page.getByRole("button", { name: "Send" })).toBeDisabled();
+    await expect(page.getByLabel("Your message")).toHaveValue("Synthetic cancellation prompt");
+    await expect(
+      page.getByRole("log").getByText("Synthetic cancellation prompt", { exact: true }),
+    ).toHaveCount(0);
+    await page.getByRole("button", { name: "New" }).click();
+    await expect(page.getByLabel("Your message")).toHaveValue("Synthetic cancellation prompt");
+    await expect(page.getByRole("button", { name: "Send" })).toBeEnabled();
+  } finally {
+    releaseResponse?.();
+  }
 });
 
 test("synthetic task demo reads and changes only fixed sample records", async ({ page }) => {

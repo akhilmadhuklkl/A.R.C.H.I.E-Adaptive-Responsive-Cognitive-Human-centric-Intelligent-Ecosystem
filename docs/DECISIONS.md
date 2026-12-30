@@ -21,7 +21,7 @@ This public register summarizes owner-approved direction and current boundaries.
 
 The project is not ready for personal-content use. No external account is connected, and external actions are not enabled. Synthetic task, reminder, planning, and calendar examples do not satisfy the separate release gates for security, privacy, recovery, or online/offline verification.
 
-P09-17 is complete for synthetic calendar response validation. P09-18 is complete for a provider-neutral outcome schema and synthetic validation. P09-C01 through P09-C06 are complete within their documented boundaries. P09-C05 acceptance criteria and P09-C06 implementation notes are recorded in their respective Phase 9 documents. Personal-content use and live integrations remain NO-GO. P09-C07 failure and recovery review is next in sequence.
+P09-17 is complete for synthetic calendar response validation. P09-18 is complete for a provider-neutral outcome schema and synthetic validation. P09-C01 through P09-C07 are complete within their documented boundaries. P09-C05 acceptance criteria, P09-C06 implementation notes, and P09-C07 failure and recovery review are recorded in their respective Phase 9 documents. Personal-content use and live integrations remain NO-GO. P09-C08 is next in sequence.
 
 ## P09-18 external action outcome records
 
@@ -74,3 +74,10 @@ P09-17 is complete for synthetic calendar response validation. P09-18 is complet
 - **Evidence:** `PHASE9_IMPLEMENTATION_NOTES_AND_REFERENCES.md` records current behavior, limitations, and a guarded future implementation sequence.
 - **Boundary:** Documentation only. No code, schema, dependency, provider, account, notification, personal data, or external action was added.
 - **Next:** P09-C07 failure and recovery review.
+
+## P09-C07 failure and recovery review
+
+- **Decision:** Treat a cancelled browser response as an unknown outcome. The affected conversation is locked against another send and the draft remains available for an intentional retry in a new conversation.
+- **Evidence:** `PHASE9_FAILURE_AND_RECOVERY_REVIEW.md` maps current failure and recovery behavior, source references, test evidence, and remaining gaps. API tests passed 242 cases. The focused Chrome browser assertions passed, but Playwright exited with a plugin teardown timeout, so browser verification remains partial.
+- **Boundary:** Synthetic review only. No personal content, connected account, hosted provider, notification, paid request, or external action was used. Durable receipts, persistence, backup/restore, and online/offline parity remain unimplemented. Personal-content use and live integrations remain NO-GO.
+- **Next:** P09-C08.
