@@ -12,7 +12,7 @@ This public summary tracks the project in phase order. The detailed historical v
 - **Phase 6** is complete for agent orchestration design and governance. A production multi-agent system is not claimed.
 - **Phase 7** is complete for memory design and governance. The owner confirmed its design exit. Persistent personal memory is not enabled.
 - **Phase 8** is complete within its planned AI provider design, implementation, evaluation, and governance scope. Hosted-provider use is not authorized.
-- **Phase 9** is active. P09-01 through P09-18 are complete as documented owner decisions, designs, or synthetic previews. P09-C01 confirmed the scope and dependency order. P09-C02 decisions and open questions is next.
+- **Phase 9** is active. P09-01 through P09-18 are complete as documented owner decisions, designs, or synthetic previews. P09-C01 scope review and P09-C02 decisions and open questions are complete. P09-C03 privacy review is next.
 
 ## Current boundaries
 
@@ -22,8 +22,12 @@ See the [project tracker](../outputs/archie_project_tracker/ARCHIE_Project_Track
 
 ## Phase 9 P09-18 external action outcome records
 
-P09-18 is complete as a provider-neutral outcome schema with synthetic validation tests. Coherent success, failure, cancellation, and unknown states are represented without payload text. Timeouts remain unknown, and extra content fields are rejected. No action was executed, no account was connected, and no record was persisted. P09-C01 confirmed the scope and dependency order. P09-C02 decisions and open questions is next. Personal-content use remains NO-GO.
+P09-18 is complete as a provider-neutral outcome schema with synthetic validation tests. Coherent success, failure, cancellation, and unknown states are represented without payload text. Timeouts remain unknown, and extra content fields are rejected. No action was executed, no account was connected, and no record was persisted. P09-C01 scope review and P09-C02 decisions and open questions are complete. P09-C03 privacy review is next. Personal-content use remains NO-GO.
 
 ## Phase 9 P09-C01 scope and dependency review
 
-P09-C01 is complete as a scope and dependency review in `PHASE9_SCOPE_AND_DEPENDENCY_REVIEW.md`. All P09-01 through P09-18 predecessors are complete within their documented boundaries. The local-first tasks and reminders, daily planning, and synthetic read-only calendar scope remains unchanged. P09-C02 decisions and open questions is next. Personal-content use and live external actions remain NO-GO.
+P09-C01 is complete as a scope and dependency review in `PHASE9_SCOPE_AND_DEPENDENCY_REVIEW.md`. All P09-01 through P09-18 predecessors are complete within their documented boundaries. The local-first tasks and reminders, daily planning, and synthetic read-only calendar scope remains unchanged. P09-C02 decisions and open questions is complete. P09-C03 privacy review is next. Personal-content use and live external actions remain NO-GO.
+
+## Phase 9 P09-C02 decisions and open questions
+
+P09-C02 is complete as a decision register update in `PHASE9_DECISIONS_AND_OPEN_QUESTIONS.md`. Previously confirmed direction is separated from undecided storage, lifecycle, offline, notification, provider, model-processing, external-action, and quality choices. Each open item has an owner and a close condition. No new owner approval was inferred. P09-C03 privacy review is next. Personal-content use remains NO-GO.
