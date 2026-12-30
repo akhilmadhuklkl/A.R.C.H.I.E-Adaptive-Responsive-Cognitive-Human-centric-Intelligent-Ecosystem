@@ -47,6 +47,7 @@ class InMemorySessionStore:
         idle_timeout: timedelta = DEFAULT_IDLE_TIMEOUT,
         absolute_timeout: timedelta = DEFAULT_ABSOLUTE_TIMEOUT,
         clock: Callable[[], datetime] | None = None,
+        on_session_removed: Callable[[str], None] | None = None,
     ) -> None:
         if idle_timeout <= timedelta(0):
             raise ValueError("idle timeout must be positive")
@@ -57,6 +58,7 @@ class InMemorySessionStore:
         self._idle_timeout = idle_timeout
         self._absolute_timeout = absolute_timeout
         self._clock = clock or (lambda: datetime.now(UTC))
+        self._on_session_removed = on_session_removed
         self._sessions: dict[bytes, _StoredSession] = {}
         self._lock = RLock()
 
@@ -84,30 +86,38 @@ class InMemorySessionStore:
             return None
         digest = self._digest(bearer_token)
         now = self._now()
+        expired_session_id: str | None = None
         with self._lock:
             stored = self._sessions.get(digest)
             if stored is None:
                 return None
             if now >= stored.info.idle_expires_at or now >= stored.info.absolute_expires_at:
                 del self._sessions[digest]
-                return None
-            absolute_expiry = stored.info.absolute_expires_at
-            stored.info = SessionInfo(
-                session_id=stored.info.session_id,
-                owner_subject=stored.info.owner_subject,
-                issued_at=stored.info.issued_at,
-                last_seen_at=now,
-                idle_expires_at=min(now + self._idle_timeout, absolute_expiry),
-                absolute_expires_at=absolute_expiry,
-            )
-            return stored.info
+                expired_session_id = stored.info.session_id
+            else:
+                absolute_expiry = stored.info.absolute_expires_at
+                stored.info = SessionInfo(
+                    session_id=stored.info.session_id,
+                    owner_subject=stored.info.owner_subject,
+                    issued_at=stored.info.issued_at,
+                    last_seen_at=now,
+                    idle_expires_at=min(now + self._idle_timeout, absolute_expiry),
+                    absolute_expires_at=absolute_expiry,
+                )
+                return stored.info
+        self._notify_session_removed(expired_session_id)
+        return None
 
     def revoke(self, bearer_token: str) -> bool:
         """Invalidate a session. Return whether an active token was found."""
         if not bearer_token:
             return False
         with self._lock:
-            return self._sessions.pop(self._digest(bearer_token), None) is not None
+            stored = self._sessions.pop(self._digest(bearer_token), None)
+        if stored is None:
+            return False
+        self._notify_session_removed(stored.info.session_id)
+        return True
 
     @property
     def active_count(self) -> int:
@@ -120,6 +130,10 @@ class InMemorySessionStore:
         if value.tzinfo is None or value.utcoffset() is None:
             raise ValueError("session clock must return a timezone-aware datetime")
         return value.astimezone(UTC)
+
+    def _notify_session_removed(self, session_id: str) -> None:
+        if self._on_session_removed is not None:
+            self._on_session_removed(session_id)
 
     @staticmethod
     def _digest(token: str) -> bytes:

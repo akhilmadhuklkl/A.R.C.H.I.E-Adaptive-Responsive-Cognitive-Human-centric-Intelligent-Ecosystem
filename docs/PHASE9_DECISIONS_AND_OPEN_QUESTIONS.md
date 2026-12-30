@@ -32,7 +32,7 @@
 
 The project owner retains product, privacy, consent, provider, retention, and paid-use decisions. Engineering and security provide feasible options and implementation evidence. QA owns repeatable test evidence. A technical recommendation does not close an owner decision or clear a release gate by itself.
 
-P09-C03 is complete and records privacy implications against this register. P09-C04 reviews security boundaries. P09-C05 defines observable acceptance checks. P09-C06 records implementation notes and references. P09-C07 reviews failures and recovery. P09-C08 records evidence and lessons. These tasks must preserve each open decision until its actual owner closes it.
+P09-C03 is complete and records privacy implications against this register. P09-C04 security threat review is complete. P09-C05 defines observable acceptance checks. P09-C06 records implementation notes and references. P09-C07 reviews failures and recovery. P09-C08 records evidence and lessons. These tasks must preserve each open decision until its actual owner closes it.
 
 ## Current boundary
 
@@ -44,12 +44,12 @@ No new provider, account, permission, budget, retention period, storage technolo
 - Each open question has an accountable decision owner and a close condition.
 - The existing spending statement is preserved as no limit set and no paid use authorization.
 - Previously approved backup direction is not misrepresented as verified task/reminder backup coverage.
-- P09-C03 privacy impact review is complete. P09-C04 security review is next. No later phase has started.
+- P09-C03 privacy impact review is complete. P09-C04 security review is complete. P09-C05 measurable acceptance checks is next. No later phase has started.
 
 ## Completion record
 
-P09-C02 is complete as a decision register update. It records confirmed direction, open questions, responsible owners, and close conditions without introducing new owner approvals. P09-C03 privacy impact review is complete. P09-C04 security review is next.
+P09-C02 is complete as a decision register update. It records confirmed direction, open questions, responsible owners, and close conditions without introducing new owner approvals. P09-C03 privacy impact review is complete. P09-C04 security review is complete. P09-C05 measurable acceptance checks is next.
 
 ## P09-C03 completion update
 
-P09-C03 privacy impact review is complete as a source-and-document review in `PHASE9_PRIVACY_IMPACT_REVIEW.md`. The review preserves every open decision and release gate. P09-C04 security review is next.
+P09-C03 privacy impact review is complete as a source-and-document review in `PHASE9_PRIVACY_IMPACT_REVIEW.md`. The review preserves every open decision and release gate. P09-C04 security review is complete. P09-C05 measurable acceptance checks is next.

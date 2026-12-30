@@ -21,7 +21,7 @@ This public register summarizes owner-approved direction and current boundaries.
 
 The project is not ready for personal-content use. No external account is connected, and external actions are not enabled. Synthetic task, reminder, planning, and calendar examples do not satisfy the separate release gates for security, privacy, recovery, or online/offline verification.
 
-P09-17 is complete for synthetic calendar response validation. P09-18 is complete for a provider-neutral outcome schema and synthetic validation. P09-C01 scope and dependency review and P09-C02 decisions are complete. P09-C03 privacy review is complete as a source-and-document review. P09-C04 security review is next in sequence.
+P09-17 is complete for synthetic calendar response validation. P09-18 is complete for a provider-neutral outcome schema and synthetic validation. P09-C01 through P09-C04 are complete within their documented boundaries. P09-C05 measurable acceptance checks is next in sequence. Personal-content use remains NO-GO.
 
 ## P09-18 external action outcome records
 
@@ -52,3 +52,11 @@ P09-17 is complete for synthetic calendar response validation. P09-18 is complet
 - **Boundary:** This review is not a production security test or legal determination. Personal-content use, live providers, and external actions remain NO-GO.
 - **Evidence:** `PHASE9_PRIVACY_IMPACT_REVIEW.md`.
 - **Next:** P09-C04 security review.
+
+## P09-C04 security threat review
+
+- **Status:** Complete as a source-and-document review.
+- **Decision:** Preserve the synthetic-only boundary, record current controls and residual threats, and keep follow-up implementation separate from the review result.
+- **Boundary:** No penetration test, live deployment assessment, account connection, or personal-content workflow was performed. Personal-content use, provider access, and external actions remain NO-GO.
+- **Evidence:** `PHASE9_SECURITY_THREAT_REVIEW.md` records the expiry/revocation cleanup fix, automated evidence, and remaining periodic-sweep and pre-release follow-up.
+- **Next:** P09-C05 measurable acceptance checks.

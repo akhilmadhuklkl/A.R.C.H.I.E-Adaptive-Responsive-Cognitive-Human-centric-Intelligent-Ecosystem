@@ -44,8 +44,5 @@ def delete_current_session(
     session: AuthorizedSession = _session_dependency,
 ) -> Response:
     """Revoke the current process-local application session."""
-    request.app.state.conversation_store.clear_session(session.info.session_id)
-    request.app.state.task_demo_store.clear_session(session.info.session_id)
-    request.app.state.reminder_demo_store.clear_session(session.info.session_id)
     request.app.state.session_store.revoke(session.bearer_token)
     return Response(status_code=status.HTTP_204_NO_CONTENT)

@@ -50,10 +50,19 @@ def create_app(settings: ApiSettings | None = None) -> FastAPI:
     )
     app.state.settings = app_settings
     app.state.database_engine = create_database_engine(app_settings)
-    app.state.session_store = InMemorySessionStore()
-    app.state.task_demo_store = InMemoryTaskDemoStore()
-    app.state.reminder_demo_store = InMemoryReminderDemoStore()
-    app.state.conversation_store = InMemoryConversationStore()
+    conversation_store = InMemoryConversationStore()
+    task_demo_store = InMemoryTaskDemoStore()
+    reminder_demo_store = InMemoryReminderDemoStore()
+
+    def clear_session_state(session_id: str) -> None:
+        conversation_store.clear_session(session_id)
+        task_demo_store.clear_session(session_id)
+        reminder_demo_store.clear_session(session_id)
+
+    app.state.session_store = InMemorySessionStore(on_session_removed=clear_session_state)
+    app.state.task_demo_store = task_demo_store
+    app.state.reminder_demo_store = reminder_demo_store
+    app.state.conversation_store = conversation_store
     app.state.response_service = (
         OllamaResponseService(app_settings)
         if app_settings.inference_enabled

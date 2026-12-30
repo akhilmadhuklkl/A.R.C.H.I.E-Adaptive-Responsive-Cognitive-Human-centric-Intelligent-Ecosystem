@@ -1,8 +1,10 @@
 """Tests for local session authorization and browser-origin controls."""
 
+from datetime import timedelta
 from typing import cast
 
 from archie_api.main import create_app
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from httpx2 import Response
 
@@ -78,6 +80,37 @@ def test_session_can_be_created_inspected_and_revoked() -> None:
     assert "bearer_token" not in _json(current)
     assert revoked.status_code == 204
     assert after_revocation.status_code == 401
+
+
+def test_expired_session_clears_all_associated_in_memory_state() -> None:
+    client = TestClient(create_app())  # pyright: ignore[reportUnknownMemberType]
+    app = cast(FastAPI, client.app)
+    created = _post(client, "/api/v1/sessions", {"Origin": _ALLOWED_ORIGIN})
+    body = _json(created)
+    token = body["bearer_token"]
+    session = app.state.session_store.get(token)
+    assert session is not None
+
+    app.state.task_demo_store.list_for_session(session.session_id)
+    app.state.reminder_demo_store.list_for_session(session.session_id)
+    app.state.conversation_store.create(
+        session.session_id,
+        session.absolute_expires_at,
+    )
+    app.state.session_store._clock = (  # pyright: ignore[reportPrivateUsage]
+        lambda: session.absolute_expires_at + timedelta(seconds=1)
+    )
+
+    expired = _get(
+        client,
+        "/api/v1/sessions/current",
+        {"Origin": _ALLOWED_ORIGIN, "Authorization": f"Bearer {token}"},
+    )
+
+    assert expired.status_code == 401
+    assert app.state.conversation_store.active_count() == 0
+    assert session.session_id not in app.state.task_demo_store._tasks_by_session  # pyright: ignore[reportPrivateUsage]
+    assert session.session_id not in app.state.reminder_demo_store._states  # pyright: ignore[reportPrivateUsage]
 
 
 def test_session_route_rejects_disallowed_origin_even_with_valid_token() -> None:
