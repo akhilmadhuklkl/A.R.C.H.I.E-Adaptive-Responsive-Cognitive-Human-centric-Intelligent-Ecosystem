@@ -22,3 +22,10 @@ This public register summarizes owner-approved direction and current boundaries.
 The project is not ready for personal-content use. No external account is connected, and external actions are not enabled. Synthetic task, reminder, planning, and calendar examples do not satisfy the separate release gates for security, privacy, recovery, or online/offline verification.
 
 P09-17 is complete for synthetic calendar response validation. P09-18 external action outcome and failure records is next in sequence.
+
+## P09-18 external action outcome records
+
+- **Status:** Complete as a provider-neutral schema and synthetic validation only.
+- **Decision:** Keep outcome records content-minimizing and distinguish definitive failure from an unknown outcome. Timeouts must not be reported as success or definitive failure.
+- **Boundary:** No external action, provider, account, persistence, or personal content was used.
+- **Next:** P09-C01 scope and dependencies review.

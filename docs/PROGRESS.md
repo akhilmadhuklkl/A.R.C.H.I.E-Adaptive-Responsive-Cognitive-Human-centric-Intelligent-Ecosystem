@@ -12,10 +12,14 @@ This public summary tracks the project in phase order. The detailed historical v
 - **Phase 6** is complete for agent orchestration design and governance. A production multi-agent system is not claimed.
 - **Phase 7** is complete for memory design and governance. The owner confirmed its design exit. Persistent personal memory is not enabled.
 - **Phase 8** is complete within its planned AI provider design, implementation, evaluation, and governance scope. Hosted-provider use is not authorized.
-- **Phase 9** is active. P09-01 through P09-17 are complete as documented owner decisions, designs, or synthetic previews. P09-18, external action outcome and failure records, is next.
+- **Phase 9** is active. P09-01 through P09-18 are complete as documented owner decisions, designs, or synthetic previews. P09-C01 scope and dependencies is next.
 
 ## Current boundaries
 
 A.R.C.H.I.E. is still in development and is not ready for personal-content use. No personal accounts are connected, and external actions are not enabled. Synthetic examples are used for the current productivity previews. Product-wide online/offline parity and release readiness are not claimed.
 
 See the [project tracker](../outputs/archie_project_tracker/ARCHIE_Project_Tracker.xlsx) for task-level status. Security, recovery, privacy, and real-world verification gates remain open where recorded in the tracker.
+
+## Phase 9 P09-18 external action outcome records
+
+P09-18 is complete as a provider-neutral outcome schema with synthetic validation tests. Coherent success, failure, cancellation, and unknown states are represented without payload text. Timeouts remain unknown, and extra content fields are rejected. No action was executed, no account was connected, and no record was persisted. P09-C01 scope and dependencies is next. Personal-content use remains NO-GO.

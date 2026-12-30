@@ -5,7 +5,7 @@ A.R.C.H.I.E. is in development and is not approved for personal-content use. Pha
 ## Phase status
 
 - Phases 1 through 8 have completed their planned work within the documented boundaries. Phase 7's confirmed exit is for design and governance, not persistent personal memory or a production release.
-- Phase 9 is active. P09-01 through P09-17 are complete as owner decisions, designs, or synthetic previews. P09-18, external action outcome and failure records, is next.
+- Phase 9 is active. P09-01 through P09-18 are complete as owner decisions, designs, or synthetic previews. P09-C01 scope and dependencies is next.
 - No external account connection or external action is enabled.
 
 ## Release gates that remain open
@@ -18,3 +18,7 @@ A.R.C.H.I.E. is in development and is not approved for personal-content use. Pha
 - Resolve automated test-environment lifecycle limitations before treating the full browser suite as clean.
 
 These gates apply across phases and remain tracked as open work. Synthetic examples and preview screens do not satisfy them. Personal-content use remains NO-GO.
+
+## Phase 9 P09-18 external action outcome records
+
+P09-18 is complete as a provider-neutral schema and synthetic validation. The record distinguishes confirmed success, definitive failure, cancellation, and unknown outcome without storing action payloads or raw responses. No external action was performed, and no durable event store or retry mechanism was added. P09-C01 scope and dependencies is next. Personal-content use remains NO-GO.
