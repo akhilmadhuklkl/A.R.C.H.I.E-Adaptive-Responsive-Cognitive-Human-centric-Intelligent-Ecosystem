@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 type PlannedTask = {
   task_id: string;
   title: string;
+  source_label: string;
   sequence: number;
   source_revision: number;
   reason: string;
@@ -12,6 +13,7 @@ type PlannedTask = {
 type PlannedReminder = {
   reminder_id: string;
   task_title: string;
+  source_label: string;
   schedule_label: string;
   delay_minutes: number;
   source_revision: number;
@@ -159,6 +161,10 @@ export default function DailyPlanDemoPanel({
                     <div>
                       <h2>{task.title}</h2>
                       <p>{task.reason}</p>
+                      <p className="source-attribution">
+                        Source: {task.source_label} · record {task.task_id} · revision{" "}
+                        {task.source_revision}
+                      </p>
                     </div>
                   </li>
                 ))}
@@ -179,6 +185,10 @@ export default function DailyPlanDemoPanel({
                       <h2>{reminder.task_title}</h2>
                       <p>
                         {reminder.schedule_label} · Temporary revision {reminder.source_revision}
+                      </p>
+                      <p className="source-attribution">
+                        Source: {reminder.source_label} · record {reminder.reminder_id} · revision{" "}
+                        {reminder.source_revision}
                       </p>
                     </div>
                   </li>

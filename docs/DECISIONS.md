@@ -327,3 +327,11 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Evidence:** `PHASE9_DUPLICATE_AND_CONFLICT_HANDLING.md` records the current demo behavior, proposed idempotency receipts, duplicate review, stale-edit response, privacy limits, and recovery prerequisites. It references RFC 9110 and the active IETF Idempotency-Key draft.
 - **Boundary:** No idempotency code, persistent receipt, duplicate detector, notification, account, personal data, or offline behavior was implemented. Owner review is required before implementing the proposed rules. P09-C07 remains responsible for failure, restore, and ambiguous-outcome verification.
 - **Next:** P09-12 source attribution for productivity answers.
+
+## 2026-12-30 — P09-12 source attribution in productivity answers
+
+- **Status:** Complete for the synthetic daily planning demo.
+- **Decision:** Attribute each planned task and reminder to its known synthetic source collection. Show its record reference and source revision beside the item. Keep source provenance separate from the fixed-order rationale.
+- **Evidence:** `PHASE9_SOURCE_ATTRIBUTION.md` records the source contract and limitations. The daily plan API returns explicit labels, and the browser displays the label, record reference, and revision for tasks and reminders.
+- **Boundary:** Attribution covers only the in-memory synthetic task and reminder demos. No external account, model-generated answer, real personal content, timestamp freshness, or durable revision history is represented. Personal-content use remains NO-GO.
+- **Next:** P09-13 read-only calendar planning, subject to the documented source and permission gates.

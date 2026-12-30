@@ -76,4 +76,4 @@ If an edit races with a delete or cancellation, do not resurrect the deleted ite
 
 ## Completion record
 
-P09-11 is complete as a design proposal. No idempotency key, persistent operation receipt, duplicate detector, or conflict route was implemented. P09-12 source attribution is next in sequence. P09-C07 remains responsible for validating failure, restore, and ambiguous-outcome behavior before production claims. Personal-content use remains NO-GO.
+P09-11 is complete as a design proposal. No idempotency key, persistent operation receipt, duplicate detector, or conflict route was implemented. P09-12 has since completed for the synthetic daily planning demo. P09-13 read-only calendar planning is next in sequence. P09-C07 remains responsible for validating failure, restore, and ambiguous-outcome behavior before production claims. Personal-content use remains NO-GO.

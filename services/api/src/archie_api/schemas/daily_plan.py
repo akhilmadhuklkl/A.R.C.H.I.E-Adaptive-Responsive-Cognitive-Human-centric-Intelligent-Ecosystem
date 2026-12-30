@@ -10,6 +10,7 @@ class DailyPlanTaskView(BaseModel):
 
     task_id: str
     title: str
+    source_label: Literal["A.R.C.H.I.E. synthetic task list"]
     sequence: int
     source_revision: int
     reason: str
@@ -22,6 +23,7 @@ class DailyPlanReminderView(BaseModel):
 
     reminder_id: str
     task_title: str
+    source_label: Literal["A.R.C.H.I.E. synthetic reminder list"]
     schedule_label: str
     delay_minutes: int
     source_revision: int

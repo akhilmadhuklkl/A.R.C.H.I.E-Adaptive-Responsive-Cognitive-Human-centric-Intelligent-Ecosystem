@@ -65,4 +65,4 @@ Reading or planning never authorizes a reminder write. Model output cannot choos
 
 ## Completion record
 
-P09-10 is complete as a design proposal. No recurrence implementation, persistent data, timer, notification, account connection, or live/offline test was performed. P09-11 has since completed as a duplicate and conflict handling design proposal. P09-12, source attribution, is next in sequence. Personal-content use remains NO-GO.
+P09-10 is complete as a design proposal. No recurrence implementation, persistent data, timer, notification, account connection, or live/offline test was performed. P09-11 and P09-12 have since completed. P09-13 read-only calendar planning is next in sequence. Personal-content use remains NO-GO.

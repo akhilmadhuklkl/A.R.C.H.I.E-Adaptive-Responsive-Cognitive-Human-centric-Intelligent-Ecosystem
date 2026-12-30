@@ -61,7 +61,13 @@ def test_daily_plan_is_a_read_only_proposal_from_session_samples() -> None:
         "sample-review-outline",
         "sample-check-calendar",
     ]
+    assert response.json()["tasks"][0]["source_label"] == "A.R.C.H.I.E. synthetic task list"
+    assert response.json()["tasks"][0]["source_revision"] == 1
     assert response.json()["completed_sample_count"] == 1
+    assert response.json()["reminders"][0]["source_label"] == (
+        "A.R.C.H.I.E. synthetic reminder list"
+    )
+    assert response.json()["reminders"][0]["reminder_id"] == "sample-reminder-1"
     assert response.json()["reminders"][0]["schedule_label"] == "In about 1 hour"
     assert "No clock time, timer, or delivery is calculated" in response.json()["reminder_note"]
     assert tasks_after == tasks_before

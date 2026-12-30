@@ -1756,6 +1756,15 @@ h1 em {
   line-height: 1.6;
 }
 
+.daily-plan-item p.source-attribution,
+.task-demo-item p.source-attribution {
+  margin-top: 6px;
+  color: #a2b1ad;
+  font-family: var(--mono);
+  font-size: 9px;
+  overflow-wrap: anywhere;
+}
+
 .daily-plan-reminder-note {
   margin-top: 14px;
 }

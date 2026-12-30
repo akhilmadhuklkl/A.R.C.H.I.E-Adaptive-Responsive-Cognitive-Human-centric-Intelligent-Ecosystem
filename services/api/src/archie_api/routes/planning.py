@@ -42,6 +42,7 @@ def get_daily_plan_proposal(
             DailyPlanTaskView(
                 task_id=task.task_id,
                 title=task.title,
+                source_label="A.R.C.H.I.E. synthetic task list",
                 sequence=sequence,
                 source_revision=task.revision,
                 reason=_TASK_REASON,
@@ -53,6 +54,7 @@ def get_daily_plan_proposal(
             DailyPlanReminderView(
                 reminder_id=reminder.reminder_id,
                 task_title=reminder.task_title,
+                source_label="A.R.C.H.I.E. synthetic reminder list",
                 schedule_label=reminder.schedule_label,
                 delay_minutes=reminder.delay_minutes,
                 source_revision=reminder.revision,

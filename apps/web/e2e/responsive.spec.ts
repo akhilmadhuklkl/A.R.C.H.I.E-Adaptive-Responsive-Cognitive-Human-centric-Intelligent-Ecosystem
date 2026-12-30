@@ -282,6 +282,7 @@ test("synthetic daily plan is read-only and uses the fixed sample order", async 
           {
             task_id: "sample-review-outline",
             title: "Review the sample project outline",
+            source_label: "A.R.C.H.I.E. synthetic task list",
             sequence: 1,
             source_revision: 1,
             reason:
@@ -290,6 +291,7 @@ test("synthetic daily plan is read-only and uses the fixed sample order", async 
           {
             task_id: "sample-check-calendar",
             title: "Check the sample calendar draft",
+            source_label: "A.R.C.H.I.E. synthetic task list",
             sequence: 2,
             source_revision: 1,
             reason:
@@ -301,6 +303,7 @@ test("synthetic daily plan is read-only and uses the fixed sample order", async 
           {
             reminder_id: "sample-reminder-1",
             task_title: "Review the sample project outline",
+            source_label: "A.R.C.H.I.E. synthetic reminder list",
             schedule_label: "In about 1 hour",
             delay_minutes: 60,
             source_revision: 2,
@@ -326,6 +329,16 @@ test("synthetic daily plan is read-only and uses the fixed sample order", async 
     page.locator(".daily-plan-list").getByRole("heading", {
       name: "Check the sample calendar draft",
     }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      "Source: A.R.C.H.I.E. synthetic task list · record sample-review-outline · revision 1",
+    ),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      "Source: A.R.C.H.I.E. synthetic reminder list · record sample-reminder-1 · revision 2",
+    ),
   ).toBeVisible();
   await expect(page.getByText("In about 1 hour · Temporary revision 2")).toBeVisible();
   await expect(page.getByText("No clock time, timer, or delivery is calculated.")).toBeVisible();
