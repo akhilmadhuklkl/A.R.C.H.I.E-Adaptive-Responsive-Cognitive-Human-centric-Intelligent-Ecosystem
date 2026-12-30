@@ -12,7 +12,7 @@ This public summary tracks the project in phase order. The detailed historical v
 - **Phase 6** is complete for agent orchestration design and governance. A production multi-agent system is not claimed.
 - **Phase 7** is complete for memory design and governance. The owner confirmed its design exit. Persistent personal memory is not enabled.
 - **Phase 8** is complete within its planned AI provider design, implementation, evaluation, and governance scope. Hosted-provider use is not authorized.
-- **Phase 9** is active. P09-01 through P09-18 are complete as documented owner decisions, designs, or synthetic previews. P09-C01 through P09-C05 are complete within their documented boundaries. P09-C06 implementation notes and references is next.
+- **Phase 9** is active. P09-01 through P09-18 are complete as documented owner decisions, designs, or synthetic previews. P09-C01 through P09-C06 are complete within their documented boundaries. P09-C07 failure and recovery review is next.
 
 ## Current boundaries
 
@@ -43,3 +43,7 @@ P09-C04 reviewed current source-level trust boundaries and documented the contro
 ## Phase 9 P09-C05 measurable acceptance checks
 
 P09-C05 defines 18 measurable criteria in `PHASE9_ACCEPTANCE_CRITERIA.md`. It covers synthetic task and reminder behavior, read-only planning and calendar previews, source attribution, session cleanup, logging, and the remaining runtime, storage, recovery, offline, provider, notification, and performance gates. Existing evidence is distinguished from partial, design-only, unrun, and blocked criteria. For this task, the 242-test API suite, Ruff lint and formatting, Pyright, Prettier, and `git diff --check` passed. GitHub web lint/build and automated code checks passed on the immediately preceding web-format fix commit, which changed only formatting in a web component. Personal-content use and live integrations remain NO-GO. P09-C06 implementation notes and references is next.
+
+## Phase 9 P09-C06 implementation notes and references
+
+P09-C06 maps the current browser, API, schema, session, database, security, and runtime foundations to their implementation files and design references in `PHASE9_IMPLEMENTATION_NOTES_AND_REFERENCES.md`. The notes distinguish fixed synthetic previews from persistent or connected capabilities that do not exist yet, and lay out prerequisites without selecting new technology or granting new permission. Documentation and link checks passed. Personal-content use and live integrations remain NO-GO. P09-C07 failure and recovery review is next.

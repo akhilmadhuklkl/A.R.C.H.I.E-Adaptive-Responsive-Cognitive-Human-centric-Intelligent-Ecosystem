@@ -21,7 +21,7 @@ This public register summarizes owner-approved direction and current boundaries.
 
 The project is not ready for personal-content use. No external account is connected, and external actions are not enabled. Synthetic task, reminder, planning, and calendar examples do not satisfy the separate release gates for security, privacy, recovery, or online/offline verification.
 
-P09-17 is complete for synthetic calendar response validation. P09-18 is complete for a provider-neutral outcome schema and synthetic validation. P09-C01 through P09-C04 are complete within their documented boundaries. P09-C05 acceptance criteria are recorded in `PHASE9_ACCEPTANCE_CRITERIA.md`, with current synthetic evidence separated from future release gates. Personal-content use and live integrations remain NO-GO. P09-C06 implementation notes and references is next in sequence.
+P09-17 is complete for synthetic calendar response validation. P09-18 is complete for a provider-neutral outcome schema and synthetic validation. P09-C01 through P09-C06 are complete within their documented boundaries. P09-C05 acceptance criteria and P09-C06 implementation notes are recorded in their respective Phase 9 documents. Personal-content use and live integrations remain NO-GO. P09-C07 failure and recovery review is next in sequence.
 
 ## P09-18 external action outcome records
 
@@ -66,4 +66,11 @@ P09-17 is complete for synthetic calendar response validation. P09-18 is complet
 - **Decision:** Define observable pass conditions for synthetic task, reminder, planning, and calendar previews, and keep future personal-content and integration gates separate.
 - **Evidence:** `PHASE9_ACCEPTANCE_CRITERIA.md` records 18 criteria, current evidence states, and follow-up conditions. Runtime-dependent and release checks remain unrun where stated.
 - **Boundary:** This task does not authorize personal content, account connection, hosted processing, paid use, notifications, or external actions.
-- **Next:** P09-C06 implementation notes and references.
+- **Follow-on:** P09-C06 implementation notes and references is complete within its documented boundary.
+
+## P09-C06 implementation notes and references
+
+- **Decision:** Map the current API, browser, database, session, and safety foundations to their source files and design references. Keep synthetic implementations separate from future durable or connected capabilities.
+- **Evidence:** `PHASE9_IMPLEMENTATION_NOTES_AND_REFERENCES.md` records current behavior, limitations, and a guarded future implementation sequence.
+- **Boundary:** Documentation only. No code, schema, dependency, provider, account, notification, personal data, or external action was added.
+- **Next:** P09-C07 failure and recovery review.
