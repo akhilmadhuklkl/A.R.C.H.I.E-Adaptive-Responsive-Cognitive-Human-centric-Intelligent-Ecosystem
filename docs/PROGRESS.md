@@ -259,36 +259,29 @@ The historical Phase 12 entries below record earlier artifacts. The Phase 12 tra
 
 - Phase 8 P08-02 is complete as a review of current public provider terms and data settings in `PHASE8_PROVIDER_TERMS_AND_DATA_REVIEW.md`. It distinguishes developer APIs from consumer products, local Ollama from Ollama cloud, and Google unpaid from paid Gemini API terms. No account, setting, provider route, hosted request, or paid service was used. P08-03 was next at the time this task was completed.
 
-
 ## Phase 8 P08-03 completion and next task
 
 P08-03 defines the provider-neutral adapter contract in `PHASE8_PROVIDER_ADAPTER_INTERFACE.md`. It specifies adapter description, readiness, a single-request generation call, declared capability limits, normalized results and errors, route binding, and later contract tests. The trusted application service retains authorization and route selection. Adapters cannot switch routes, execute tools, or automatically retry requests. This is a design artifact only. No adapter code, provider configuration, credentials, account, hosted request, paid use, tool execution, or personal-content processing was added. P08-04 is next for provider-specific configuration validation. The Phase 7 personal-content release gate remains NO-GO.
-
 
 ## Phase 8 P08-04 completion and next task
 
 P08-04 adds explicit provider configuration validation for the provider currently represented by the API. `ARCHIE_INFERENCE_PROVIDER` accepts only `ollama`; unknown or hosted provider names fail settings validation. The existing loopback URL and local model-tag checks remain in force, and inference stays disabled by default. The `.env.example`, configuration documentation, and tests record this boundary. The focused settings suite passed 41 tests, the full API suite passed 164 tests, and Ruff passed for the changed files. No hosted provider, credential, route switch, network probe, account, or personal content was introduced. P08-05 is next for provider selection policy.
 
-
 ## Phase 8 P08-05 completion and next task
 
 P08-05 implements explicit provider selection in `archie_api.provider_selection`. With inference enabled, `offline_local` and `online_local_preferred` select the configured local Ollama provider. `online_hosted_selected` returns unavailable before dispatch because no hosted provider is configured or authorized. Local failure does not trigger retry or route migration. The full API suite passed 170 tests and Ruff passed for the changed selection and service files. Tests use synthetic local-service behavior only and do not establish whole-machine offline support or product-wide parity. P08-06 was next when P08-05 completed. Hosted provider, account, credentials, paid use, and personal-content processing remain gated.
-
 
 ## Phase 8 P08-06 completion and next task
 
 P08-06 defines and implements typed model capability metadata in `PHASE8_MODEL_CAPABILITY_METADATA.md` and `archie_api.schemas.provider_capabilities`. The metadata builder reports the configured local Ollama model and separates application request limits from model-specific limits. Unverified context size, model output maximum, and provider-side cancellation stay unknown. Current text, structured-output, streaming, cancellation, and audio states are labeled with evidence categories. Metadata generation performs no provider or network calls. The focused tests passed 3 tests, the full API suite passed 173 tests, and Ruff passed. P08-07 was next when P08-06 completed. Personal-content use remains NO-GO.
 
-
 ## Phase 8 P08-07 completion and next task
 
 P08-07 documents and implements the local provider timeout and retry policy in `PHASE8_TIMEOUT_AND_RETRY_POLICY.md`. The asynchronous FastAPI response path now applies one total deadline using the validated 1-to-300-second setting, which defaults to 60 seconds. No inference request is retried automatically or sent to another provider. A valid bounded `Retry-After` value is guidance only. New delayed-server tests verify a single attempt. The full API suite passed 174 tests and Ruff passed. The synchronous compatibility method still uses a socket-operation timeout, while the configured FastAPI route uses the asynchronous total deadline. P08-08 is next for rate-limit and quota handling. Personal-content use remains NO-GO.
 
-
 ## Phase 8 P08-08 completion and next task
 
 P08-08 defines separate handling for A.R.C.H.I.E.’s API request throttle and a local provider 429 in `PHASE8_RATE_LIMIT_AND_QUOTA_POLICY.md`. The API throttle defaults to 120 requests per client IP per 60-second in-memory window. It is process-local and is not a distributed production quota or billing control. A provider `Retry-After` is preserved only when it is a valid numeric value from 1 through 3600 seconds. Neither 429 source starts an automatic retry. Hosted-provider quota and spend values remain unknown, and no monthly spending limit or paid use is authorized. The focused tests passed 48 tests, the full API suite passed 175 tests, and Ruff passed. P08-09 is next for provider health checks. Personal-content use remains NO-GO.
-
 
 ## Phase 8 P08-09 completion and next task
 
@@ -322,76 +315,61 @@ P08-15 reviews the approved Qwen3 0.6B quality screen in `PHASE8_PROVIDER_QUALIT
 
 P08-16 reviews the available latency and cost evidence in `PHASE8_LATENCY_AND_OPERATING_COST.md`. Historical single-prompt smoke observations for Qwen3 0.6B and 1.7B varied and are not a controlled benchmark. Public notes omit host-specific timing and hardware details. Only Qwen3 0.6B is currently installed/configured, and the local Ollama service did not respond for a fresh run. No local electricity use or billing rate was measured, and hosted cost remains unavailable. Cost is recorded as unknown rather than zero. P08-16 is complete as an evidence review, while controlled timing and cost comparisons remain follow-ups. No paid requests were made. Personal-content use remains NO-GO.
 
-
 ## Phase 8 P08-17 completion and next task
 
 P08-17 reconciles Ollama version evidence in `PHASE8_SUPPORTED_PROVIDER_VERSIONS.md`. Ollama 0.40.25 is recorded in the historical synthetic smoke evaluation. A later startup log observed 0.40.26, but no repeat inference test on that version is recorded. The current local service could not be reached for a fresh runtime check, so no formal compatibility range or current runtime claim is made. The document separates Ollama runtime versions from model tags and sets a synthetic-only upgrade review checklist. No provider was installed or upgraded, and no personal or hosted request was made. P08-18 followed with the provider integration change checklist and is now complete. Personal-content use remains NO-GO.
-
 
 ## Phase 8 P08-18 completion and next task
 
 P08-18 records a provider integration change review in `PHASE8_PROVIDER_INTEGRATION_CHANGE_CHECKLIST.md`. It covers change scope, current provider documentation and terms, privacy, security, credentials, adapter behavior, capabilities, reliability, cost, synthetic checks, rollout, rollback, and the evidence to keep. It includes explicit stop conditions and a reusable change record. No provider, model, endpoint, credential, account, runtime setting, application behavior, or payment was changed. P08-C02 follows with the Phase 8 decisions and open-questions register. Personal-content use remains NO-GO under the separate Phase 7 gate.
 
-
 ## Phase 8 P08-C02 completion and next task
 
 P08-C02 updates `PHASE8_DECISIONS_AND_OPEN_QUESTIONS.md` and `DECISIONS.md`. The register separates current boundaries from open owner decisions and technical follow-ups, names who closes each item and when, and records that no new provider or spending choice was made. Ollama and Qwen3 0.6B remain development/evaluation only. No hosted provider, paid use, or personal-content processing is authorized. P08-C03 completed the Phase 8 privacy impact review. P08-C04 completed the security threat review, P08-C05 completed measurable acceptance criteria, P08-C06 completed implementation notes and references, and P08-C07 completed the failure and recovery review. P08-C08 completed phase evidence and lessons. The Phase 8 planned task list is complete, and Phase 9 is next in sequence. The Phase 7 personal-content gate remains NO-GO.
-
 
 ## Phase 8 P08-C03 completion and next task
 
 P08-C03 completed a source-and-document privacy impact review in `PHASE8_PRIVACY_IMPACT_REVIEW.md`. It maps the browser-to-API-to-local-Ollama flow, records browser and API process-memory handling, and distinguishes application deletion from host-level protection. The application route is loopback-only with no hosted fallback, while the installed runtime cloud-disable setting and host-protection evidence remain unverified. Personal-content use remains NO-GO. No code or settings changed, and no live host/provider check was performed. P08-C04 completed the security threat review, P08-C05 completed measurable acceptance criteria, P08-C06 completed implementation notes and references, and P08-C07 completed the failure and recovery review. P08-C08 completed phase evidence and lessons. The planned Phase 8 task list is complete, and Phase 9 is next in sequence. Product-release gates remain open.
 
-
 ## Phase 8 P08-C04 completion and next task
 
 P08-C04 completes a source-and-document security threat review in PHASE8_SECURITY_THREAT_REVIEW.md. It maps the browser, local API, session, Ollama, model output, logs, dependency, host, and possible future hosted-provider and tool boundaries. The review records source-level controls such as loopback settings, local-origin checks, bearer-session authorization, bounded requests, normalized errors, and content-free application logging. It also records residual risks around browser compromise, same-device processes, unverified runtime state, host protection, operational logging, supply chain, and future authority. These are design observations, not results from a live penetration test. No code, provider, credential, runtime setting, account, or host setting changed. P08-C05 completed measurable acceptance criteria, P08-C06 completed implementation notes and references, and P08-C07 completed the failure and recovery review. P08-C08 completed phase evidence and lessons. The planned Phase 8 task list is complete, and Phase 9 is next in sequence. Product-release gates remain open. Phase 7 personal-content use remains NO-GO.
-
 
 ## Phase 8 P08-C05 completion and next task
 
 P08-C05 defines measurable acceptance checks in PHASE8_ACCEPTANCE_CRITERIA.md. The checks cover provider configuration, routes, no-fallback behavior, request and context bounds, throttling, log safety, health, usage and cost labels, model quality, structured output, tool proposals, security scenarios, runtime identity, offline evidence, latency, hosted costs, and the personal-content gate. The owner-approved quality thresholds are recorded for the synthetic 12-case screen. Latency and availability target values remain an owner decision. Existing implementation and synthetic-test evidence is distinguished from checks that still have not run. No application code, provider, model, credential, account, host setting, hosted request, paid use, or personal content changed. P08-C06 completed implementation notes and references, and P08-C07 completed the failure and recovery review. P08-C08 completed phase evidence and lessons. The planned Phase 8 task list is complete, and Phase 9 is next in sequence. Product-release gates remain open. Phase 7 personal-content use remains NO-GO.
 
-
 ## Phase 8 P08-C06 completion and next task
 
 P08-C06 adds `PHASE8_IMPLEMENTATION_NOTES_AND_REFERENCES.md`, which maps the current provider design and source areas to the Phase 8 records and current official Ollama, FastAPI, Pydantic, Python, MDN, and OWASP references. The notes clarify that loopback configuration and model-tag checks alone do not prove that the installed runtime used only local inference, since Ollama documents cloud-model behavior through its local server. No application code, provider, model, account, credential, host or runtime setting, route, or data behavior changed. No live provider, network-isolation, security, or performance test was run. The personal-content gate remains NO-GO. P08-C07, failure and recovery behavior, is next.
-
 
 ## Phase 8 P08-C07 completion and next task
 
 P08-C07 reviews failure and recovery behavior in `PHASE8_FAILURE_AND_RECOVERY_REVIEW.md`. The source review records validation, auth, expired state, throttling, provider errors, timeout, cancellation, unexpected failures, and post-provider commit conflict. It confirms that automatic retries and provider fallback are disabled, while documenting important limits: request IDs are not idempotency keys, the browser can lose a failed prompt from its composer while retaining an optimistic transcript entry, and a 409 does not disclose whether provider work occurred. These are implementation follow-ups before exactly-once, transparent retry, or production-grade recovery claims. The focused API suite passed 81 synthetic tests, and the focused browser cancellation scenario passed once in installed Chrome. The bundled Chromium browser was unavailable, so the full browser matrix was not run. No code or live provider test changed. Phase 7 personal-content use remains NO-GO. P08-C08 completed completion evidence and lessons. The Phase 8 planned task list is complete, and Phase 9 is next in sequence.
 
-
 ## Phase 8 P08-C08 completion and phase transition
 
 P08-C08 consolidates outcomes and follow-ups in `PHASE8_COMPLETION_EVIDENCE_AND_LESSONS.md`. All 18 planned provider tasks and all 8 governance tasks are recorded complete. The tracker shows 26/26 Phase 8 tasks complete. This is completion of the planned task set. No separate Phase 8 owner-exit task exists in the tracker. Phase 9 is next in sequence and has not started. Product release is a separate decision, and personal-content use remains NO-GO. Known recovery gaps, unverified current runtime/cloud setting, partial offline evidence, missing owner performance targets, live security work, and Phase 7 host/backup/lifecycle gates remain visible for their relevant follow-up work. No code or settings changed.
-
 
 ## Phase 9 P09-01 productivity priority decision
 
 The owner approved this priority order in `PHASE9_PRODUCTIVITY_PRIORITIES.md`: tasks and reminders first, daily planning second, and read-only calendar support third. This is a planning decision only. No service, account, API, storage target, permission scope, live data, or write action was selected or used. P09-02 is next. Existing personal-content release restrictions remain in force.
 
-
 ## Phase 9 P09-02 first integration target
 
 The owner selected A.R.C.H.I.E.-managed local tasks and reminders as the first productivity target. External Google or other accounts are deferred. The choice is a scope decision, not evidence that offline operation, notifications, encrypted persistence, backup, or sync work. No account or personal task data was used. P09-03 is next. See `PHASE9_INTEGRATION_TARGET.md`.
-
 
 ## Phase 9 P09-03 API and permission scope review
 
 The current A.R.C.H.I.E.-managed task/reminder target needs no external API or OAuth scope. The documentation review records candidate least-privilege scopes for future read-only Google Calendar work and deferred Google Tasks access, plus Google public-app verification implications. No account, credential, token, API request, or personal content was used. Exact scopes remain contingent on the later selected workflow. P09-04 is next. See `PHASE9_API_AND_PERMISSION_SCOPE_REVIEW.md`.
 
-
 ## Phase 9 P09-04 OAuth connection and revocation design
 
 A provider-neutral connection and disconnect flow is recorded in `PHASE9_OAUTH_CONNECTION_AND_REVOCATION_DESIGN.md`. It covers authorization-code with PKCE, explicit least-scope consent, server-side code exchange, protected token storage prerequisites, local disable/deletion, provider revocation, and cross-service grant effects. No client, credential, account, token, connection, or live request was created. P09-05 is next.
 
-
 ## Phase 9 P09-05 read/write action boundaries
 
 Read, prepare, and write capabilities for the local task/reminder target are separated in `PHASE9_READ_WRITE_ACTION_BOUNDARIES.md`. It specifies direct user-command rules for reversible single-item changes, confirmation for deletion and bulk changes, clarification for ambiguous scheduling, separate platform notification permission, and stricter approvals for any future external write. The remaining proposed tracker order was aligned to tasks/reminders first, daily planning second, and calendar reading third. No code or personal data was used. P09-06 is next.
-
 
 ## Phase 9 P09-06 local task/reminder data and offline design
 
@@ -403,4 +381,6 @@ P09-07 is complete as a fixed-fixture workflow preview in `PHASE9_LOCAL_TASK_REA
 
 P09-08 is complete as a fixed-choice reminder preview and explicit confirmation flow in `PHASE9_REMINDER_CREATION_CONFIRMATION.md`. The browser selects one of three sample tasks and one of three relative-delay options, shows a server-composed preview, and creates a temporary sample only after the owner presses confirm. The API rejects free-text fields, enforces a local session and revision, and prevents repeat confirmation from creating another sample. The full API suite passed 223 tests; Ruff and full repository Pyright passed; web typecheck and ESLint passed under Node 26.15.1. The focused Chrome desktop Playwright test passed, but the runner again did not exit cleanly after reporting success. There are no real notifications, persistence, recurrence, or delivery guarantees. No personal content or external service was used. Personal-content use remains NO-GO. P09-09, daily planning from local items, is next.
 
-P09-09 is complete as a read-only daily planning preview in `PHASE9_DAILY_PLANNING_SYNTHETIC_DEMO.md`. The authenticated route reads fixed per-session sample tasks and confirmed reminders. It excludes completed sample tasks and uses a fixed documented display order rather than inferring personal priorities or due times. Reminder delays are shown as references without calculating time remaining or scheduling delivery. No writes, model calls, or external-service requests occur. The full API suite passed 226 tests. Ruff and full repository Pyright passed, and web typecheck and ESLint passed under Node 26.15.1. The focused Chrome Playwright test passed and exited cleanly with local loopback enabled for the test server. No personal data was used. Personal-content use remains NO-GO. P09-10, time-zone and recurrence rules, is next.
+P09-09 is complete as a read-only daily planning preview in `PHASE9_DAILY_PLANNING_SYNTHETIC_DEMO.md`. The authenticated route reads fixed per-session sample tasks and confirmed reminders. It excludes completed sample tasks and uses a fixed documented display order rather than inferring personal priorities or due times. Reminder delays are shown as references without calculating time remaining or scheduling delivery. No writes, model calls, or external-service requests occur. The full API suite passed 226 tests. Ruff and full repository Pyright passed, and web typecheck and ESLint passed under Node 26.15.1. The focused Chrome Playwright test passed and exited cleanly with local loopback enabled for the test server. No personal data was used. Personal-content use remains NO-GO. P09-10 has since completed as a design proposal. P09-11, duplicate and conflict handling, is next.
+
+P09-10 is complete as a time-zone and recurrence design proposal in `PHASE9_TIME_ZONE_AND_RECURRENCE_RULES.md`. Date-only due dates, one-time instants, and recurring local wall-time intent are distinct. The proposal requires explicit IANA zones, daylight-saving gap/fold choices, month-end policy, bounded recurrence inputs, visible confirmation, and review of future changes after time-zone database updates. Missed notification delivery is not guaranteed. No code or personal data was used. The proposed rules need owner review before implementation, and storage, key protection, recovery, notification, and real offline release gates remain open. P09-11 duplicate and conflict handling is next.

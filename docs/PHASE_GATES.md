@@ -124,7 +124,6 @@ The personal-content release gate remains **NO-GO** until independent backup and
 
 P06-01 through P06-18 and P06-C01 through P06-C08 are complete for the design/governance scope. Phase 5 is accepted as complete for synthetic-only development, with its personal-content safety gate still NO-GO and product-wide online/offline parity unverified. The existing authorization and tool-approval designs provide the predecessor rules for multi-agent work. Phase 6 continues using synthetic data only. P06-01 through P06-18 are complete, and Phase 6 is complete for its design/governance scope. Phase 7 has not started. No Phase 7 task was started. P06-C08 reset 17 prior Phase 12 completion markings to Backlog at the owner’s instruction and retained the artifacts for later review. P06-16 is a manual design-consistency review with no runtime or model evaluation. P06-17 and P06-18 are design-only recovery and prompt-injection reviews. P06-C02 records provisional decisions and open questions, P06-C03 reviews privacy impact, and P06-C04 records security threats and trust boundaries. P06-C05 records measurable design criteria and future-runtime safety gates, with no runtime checks claimed as passed. P06-C06 records implementation guidance and external references without selecting a protocol or dependency. P06-C07 reviewed twelve synthetic failure and recovery cases and clarified that uncertain external-operation outcome is separate from specialist task status. P06-C08 records the phase completion boundary and remaining implementation/release dependencies. No runtime behavior is claimed as verified. See `PHASE6_COMPLETION_EVIDENCE.md`. See `PHASE6_ACCEPTANCE_CRITERIA.md`, `PHASE6_IMPLEMENTATION_NOTES_AND_REFERENCES.md`, and `PHASE6_SCOPE_REVIEW.md`, `PHASE6_DECISIONS_AND_OPEN_QUESTIONS.md`, `PHASE6_PRIVACY_IMPACT_REVIEW.md`, `PHASE6_SECURITY_THREAT_REVIEW.md`, `PHASE6_ROUTING_EVALUATION.md`, `PHASE6_FAILURE_RECOVERY.md`, `PHASE6_PROMPT_INJECTION_REVIEW.md`, `PHASE6_SUPERVISOR_BOUNDARIES.md`, `PHASE6_CANDIDATE_SPECIALIST_ROLES.md`, `PHASE6_AGENT_IO_SCHEMAS.md`, `PHASE6_ROUTING_CRITERIA.md`, `PHASE6_CONTEXT_SHARING.md`, `PHASE6_DELEGATION_LIMITS.md`, `PHASE6_TIMEOUT_CANCELLATION.md`, `PHASE6_INTER_AGENT_MESSAGES.md`, `PHASE6_LOOP_PREVENTION.md`, `PHASE6_AGENT_PERMISSION_BOUNDARIES.md`, `PHASE6_CONSEQUENTIAL_ACTION_APPROVAL.md`, `PHASE6_TRACE_IDENTIFIERS.md`, `PHASE6_CONTENT_MINIMIZING_LOGS.md`, and `PHASE6_AGENT_BEHAVIOR_SCENARIOS.md`.
 
-
 ## Phase 7 entry and current status
 
 Phase 7 Memory has started in sequential order after the Phase 6 design/governance scope reached 26/26 complete. P07-01 defines persistent memory and P07-02 defines proposed consent and opt-out behavior for synthetic planning only. P07-03 defines candidate memory categories and minimization rules. The Phase 5 personal-content gate remains NO-GO, so this phase must not store or process real personal information. Product-wide online/offline parity remains unverified. The prior Phase 12 tracker completion markings were reset to Backlog at the owner’s instruction, and their artifacts are retained for review when Phase 12 is reached. See `PHASE7_PERSISTENT_MEMORY_DEFINITION.md` and `PHASE7_CONSENT_AND_OPTOUT.md`.
@@ -173,66 +172,53 @@ P07-12 defines trust boundaries in `PHASE7_UNTRUSTED_CONTENT_BOUNDARY.md`. Appro
 
 P07-13 defines owner-scoped least privilege in `PHASE7_MEMORY_ACCESS_CONTROLS.md`. A trusted authenticated session supplies owner identity, each operation has a separate permission, and memory inspection stays distinct from assistant retrieval. Agents and tools have no ambient access, while expiry/deletion workers receive only narrow lifecycle privileges. Wrong-owner requests reveal no record existence, and uncertain authorization or lifecycle state fails closed without stale-cache fallback. Ten synthetic scenarios define future expected behavior. No memory endpoint, store, or runtime enforcement was added. P07-14 has since proposed protected storage and backup requirements. The destination and retention values still need owner approval and implementation evidence. The personal-content gate remains NO-GO.
 
-
 ## Phase 7 P07-14 completion and next task
 
 P07-14 defines the future storage, key, backup, and restore requirements in `PHASE7_PROTECTED_STORAGE_AND_BACKUP.md`. Memory and its derivatives must be encrypted at rest, backup payloads encrypted before upload, and keys held separately from provider copies. Restore must verify integrity, owner scope, consent, expiry, and deletion tombstones before activation. Twelve synthetic failure cases define expected behavior. The proposed daily backup cadence, 24-hour recovery target, 30-day rolling retention, and 30-day purge window are not owner-approved settings and have not been implemented or tested. No cloud account or backup was configured. The recorded Windows host-level backup and encryption gap remains unresolved, so personal-content use remains NO-GO. P07-15 through P07-17 have since completed their design tasks. Runtime integration verification remains pending. P07-18 has since completed. P07-C01, review Phase 7 scope and dependencies, is next.
-
 
 ## Phase 7 P07-15 completion and next task
 
 P07-15 defines stale and contradictory memory handling in `PHASE7_STALE_AND_CONTRADICTORY_MEMORY.md`. It separates scope differences and explicit approved replacements from unresolved conflicts, and prohibits resolution by recency, semantic score, repeated use, model confidence, or untrusted source text. Conflicting or materially uncertain items are withheld from retrieval, with owner clarification required when the answer or action depends on them. Fourteen synthetic cases have defined outcomes and a manual design consistency review. No runtime or personal data was used. P07-14 backup values remain proposed, and the Phase 5 personal-content gate remains NO-GO. P07-16 and P07-17 have since completed their design tasks. Runtime integration verification remains pending. P07-18 has since completed. P07-C01, review Phase 7 scope and dependencies, is next.
 
-
 ## Phase 7 P07-16 completion and next task
 
 P07-16 defines dedicated content-free memory access evidence in `PHASE7_MEMORY_ACCESS_EVIDENCE.md`, separate from P06-14 operational logs. Its fixed event and field allowlist records only necessary authorization, lifecycle, and normalized outcome data. Raw memory, transcripts, prompts, secrets, direct identifiers, and arbitrary strings are prohibited. Fourteen synthetic cases were reviewed, including generic wrong-owner denial and fail-closed behavior when evidence storage is unavailable. The owner approved a 90-day default audit-event period and an absolute 180-day cap for narrowly scoped documented security investigations. Implementation and purge verification remain outstanding. No event store or runtime behavior was implemented or tested. P07-14 backup settings also remain proposed, so the Phase 5 personal-content gate remains NO-GO. P07-17 has since defined lifecycle verification across copies. Runtime testing remains pending. P07-18 has since completed. P07-C01, review Phase 7 scope and dependencies, is next.
-
 
 ## Phase 7 P07-17 completion and next task
 
 P07-17 defines a synthetic verification plan in `PHASE7_DELETION_ACROSS_COPIES_VERIFICATION.md` for deletion and expiry across primary storage, revisions, indexes, embeddings, derivatives, caches, replicas, backups, restore staging, and P07-16 audit evidence. Eighteen cases specify observable outcomes for immediate suppression, partial failure, idempotent retry, offline devices, and restoration from old backups. The repository has no persistent memory, index, replica, or backup runtime, so no runtime integration test or actual deletion was performed. The P07-14 backup destination and purge settings remain proposed, and the host backup/encryption gate remains NO-GO for personal content. P07-18 has since completed. P07-C01, review Phase 7 scope and dependencies, is next.
 
-
 ## Phase 7 P07-18 completion and next task
 
 P07-18 documents current memory limitations and planned owner controls in `PHASE7_MEMORY_LIMITATIONS_AND_CONTROLS.md`. It states that persistent personal memory is unavailable in the current application and distinguishes planned controls from implemented ones. It explains consent, exact item approval, inspection, correction, opt-out, deletion, retention, audit history, backup health, offline and provider limits, and honest pending/unavailable states. Twelve synthetic user journeys were reviewed. The README was updated with the current Phase 7 status and a link to this guide. No memory or UI feature was implemented. Backup and host-protection gates remain unresolved, so personal-content use remains NO-GO. P07-C01, review Phase 7 scope and dependencies, is next.
-
 
 ## Phase 7 P07-C01 completion and next task
 
 P07-C01 reviewed the Phase 7 predecessor documents, approved-versus-proposed settings, and outstanding dependencies in `PHASE7_SCOPE_AND_DEPENDENCY_REVIEW.md`. The review confirms that the completed 18 tasks are design or synthetic evidence and that no persistent memory runtime or backup integration is implemented. The recorded host protection/recovery gap, unconfigured backup destination, absent runtime safeguards, and missing integration lifecycle evidence still block personal-content use and release claims. Those dependencies do not block sequential synthetic governance work. P07-C02 is next. No device, cloud account, runtime, or personal data was inspected or changed.
 
-
 ## Phase 7 P07-C02 completion and next task
 
 P07-C02 consolidates confirmed values, open owner decisions, verification responsibilities, and their gating effects in `PHASE7_DECISIONS_AND_OPEN_QUESTIONS.md`. The 365-day active-memory maximum and 90-day/180-day audit-event periods remain approved design values. Saved-history settings, the memory reminder, backup provider and proposed operating values, the provisional retrieval cap, supported-device/offline scope, and category allowlist remain open product choices. Runtime architecture, host protection, recovery, purge, deletion, and restore evidence remain open verification work. No spending limit was set and no paid use was authorized. A cloud backup direction is noted, with no provider selected or configured. P07-C03 is next. Personal-content use remains NO-GO.
-
 
 ## Phase 7 P07-C03 completion and next task
 
 P07-C03 reviews the proposed memory data flow and privacy risks in `PHASE7_PRIVACY_IMPACT_REVIEW.md`. It identifies overcollection, purpose drift, unauthorized access, provider disclosure, incomplete deletion or restore, audit leakage, device/key loss, and stale offline state as material risks. The design records include proposed controls, but none are established by runtime evidence. Provider and data-flow choices, owner decisions, host protection, and implementation/testing of consent, access, retention, deletion, backup, and restore remain open. The review uses repository records and synthetic scenarios only, with no legal-compliance claim. It permits P07-C04 synthetic security review. Personal-content use remains NO-GO.
 
-
 ## Phase 7 P07-C04 completion and next task
 
 P07-C04 consolidates the Phase 7 security threat and trust-boundary review in `PHASE7_SECURITY_THREAT_REVIEW.md`. Threats include identity/scope spoofing, control-state tampering, false approval, disclosure, denial of service, instruction injection, retrieval oracles, stale copies, unsafe rendering, backup rollback, key/device compromise, audit abuse, route substitution, and metadata leakage. Existing safeguards are design requirements only. Runtime enforcement and security tests are absent, and host, provider, recovery, deletion, audit, and offline dependencies remain open. No blocker prevents P07-C05 synthetic acceptance work. Personal-content use and runtime-release claims remain NO-GO.
-
 
 ## Phase 7 P07-C05 completion and next task
 
 P07-C05 defines measurable pass/fail checks in `PHASE7_ACCEPTANCE_CHECKS.md`. Critical behaviors require zero unsafe outcomes, all required deterministic cases passing twice before a future runtime gate is verified, and skipped, missing, timed-out, or inconclusive cases remain unverified. Coverage maps to consent, owner isolation, retrieval, untrusted content, minimization, audit retention, deletion, restore, offline behavior, provider routing, and failures. Owner-approved retention values are not presented as implemented. The retrieval cap and operational/performance numbers remain open. No runtime tests were run. P07-C06 is next. Personal-content use remains NO-GO.
 
-
 ## Phase 7 P07-C06 completion and next task
 
 P07-C06 records implementation boundary notes and primary references in `PHASE7_IMPLEMENTATION_NOTES_AND_REFERENCES.md`. It maps the existing Next.js/React/TypeScript and FastAPI/Python baseline to future authentication, consent, authorization, retrieval, storage, cryptography, browser storage, logging, lifecycle, provider, and test responsibilities. It links current official framework, OWASP, and browser documentation as evaluation sources. It does not choose an authentication provider, database, model or backup provider, key store, device matrix, or deployment environment. No implementation or runtime verification occurred. P07-C07 synthetic failure and recovery review is next. Personal-content use remains NO-GO.
 
-
 ## Phase 7 P07-C07 completion and next task
 
 P07-C07 defines failure and recovery behavior in `PHASE7_FAILURE_AND_RECOVERY_REVIEW.md`. It distinguishes unknown outcomes from durably accepted pending operations, requires fail-closed access when ownership, consent, provenance, or lifecycle is uncertain, and preserves immediate deletion suppression with pending status for unverified copies. Retries must be idempotent and repeat trusted authorization checks. Restore applies tombstones, current consent, owner scope, integrity, expiry, and key checks before activation. Numerical retry, timeout, queue, and backoff values remain undecided. No runtime recovery test was run. P07-C08 completion evidence and lessons are next. Personal-content use remains NO-GO.
-
 
 ## Phase 7 P07-C08 completion and exit decision
 
@@ -242,47 +228,42 @@ P07-C08 records the evidence and lessons for all 26 planned Phase 7 design/gover
 
 P07-C09 in `PHASE7_EXIT_GATE_RECONCILIATION.md` records the owner-approved saved-history policy, reminder timing, retrieval cap, candidate category scope, desktop-browser-first device scope, and OneDrive backup direction and values. The owner confirmed the Phase 7 design/governance exit. This is not a personal-content release approval. Current Windows host protection and OneDrive account readiness could not be verified. No account was connected or configured, and no backup or recovery test ran. The personal-content gate remains BLOCKED / NO-GO. Phase 8 has not started at the owner’s direction.
 
-
 ## Phase 8 AI tools and providers completion and release-gate status
 
 P08-C01 is complete in `PHASE8_SCOPE_AND_DEPENDENCY_REVIEW.md`. Phase 7 design/governance exit is owner-confirmed, while the separate personal-content gate remains NO-GO. P08-01 is complete as a provider-neutral capability requirements list in `PHASE8_PROVIDER_CAPABILITIES.md`. P08-02 is complete as an official-source terms and data-setting review in `PHASE8_PROVIDER_TERMS_AND_DATA_REVIEW.md`. P08-03 is complete as a provider-neutral design contract in `PHASE8_PROVIDER_ADAPTER_INTERFACE.md`. P08-04 is complete for current local-provider configuration validation in `PHASE8_PROVIDER_CONFIGURATION_VALIDATION.md`. P08-05 implements local-only provider selection in `archie_api.provider_selection` and records its boundaries in `REQUEST_ROUTING.md`. P08-06 defines typed model capability metadata in `PHASE8_MODEL_CAPABILITY_METADATA.md`. P08-07 implements the local API timeout and no-automatic-retry policy in `PHASE8_TIMEOUT_AND_RETRY_POLICY.md`. P08-08 defines API throttling and provider quota handling in `PHASE8_RATE_LIMIT_AND_QUOTA_POLICY.md`. P08-09 implements bounded local provider health checks in `PHASE8_PROVIDER_HEALTH_CHECKS.md`. P08-10 adds response-level usage and cost provenance in `PHASE8_PROVIDER_USAGE_AND_COST_RECORDS.md`. P08-11 defines safe fallback rules in `PHASE8_MODEL_FALLBACK_RULES.md`. P08-12 adds bounded structured-output validation in `PHASE8_STRUCTURED_OUTPUT_VALIDATION.md`; the current Ollama provider capability remains unsupported. P08-13 defines and tests synthetic tool-call proposal compatibility in `PHASE8_TOOL_CALL_COMPATIBILITY.md`; no tool execution is enabled. P08-14 hardens current secret/error handling in `PHASE8_PROVIDER_SECRET_HANDLING.md`; there is no credential field or hosted account. P08-15 reviews the approved single-model quality baseline in `PHASE8_PROVIDER_QUALITY_EVALUATION.md`; multi-candidate comparison remains deferred. P08-16 reviews local latency observations and documents unknown operating cost in `PHASE8_LATENCY_AND_OPERATING_COST.md`. P08-17 records Ollama 0.40.25 historical smoke evidence and a 0.40.26 startup-log observation in `PHASE8_SUPPORTED_PROVIDER_VERSIONS.md`; a formal compatibility range and fresh 0.40.26 inference test remain unverified. P08-18 defines the provider integration change checklist in `PHASE8_PROVIDER_INTEGRATION_CHANGE_CHECKLIST.md`. P08-C02 records decisions and open questions in `PHASE8_DECISIONS_AND_OPEN_QUESTIONS.md`. P08-C03 completed the source-and-document privacy impact review in `PHASE8_PRIVACY_IMPACT_REVIEW.md`. P08-C04 completed the source-and-document security threat review in `PHASE8_SECURITY_THREAT_REVIEW.md`. P08-C05 completed measurable acceptance criteria in `PHASE8_ACCEPTANCE_CRITERIA.md`. P08-C06 completed implementation notes and references in `PHASE8_IMPLEMENTATION_NOTES_AND_REFERENCES.md`. P08-C07 completed the source, test, and documentation review in `PHASE8_FAILURE_AND_RECOVERY_REVIEW.md`. P08-C08 completed completion evidence and lessons in `PHASE8_COMPLETION_EVIDENCE_AND_LESSONS.md`. All 26 planned Phase 8 tasks are recorded complete. Phase 8 is complete, and Phase 9 is next in sequence. Phase 9 implementation has not started. Product release remains blocked by the separate unresolved gates below. No hosted provider or account is connected, no hosted request or paid use is authorized, and no monthly spending limit is set. Provider terms, privacy, security, configuration, and cost decisions remain assigned to their Phase 8 tasks. Tool calling may be evaluated with fake or synthetic tools only until permissions and execution are separately reviewed.
 
-
 Phase 8 task completion does not mark hosted inference, paid use, account access, personal-content use, external tools, full offline parity, current-runtime compatibility, production-grade recovery, or live security as approved or verified. No separate owner-exit task is required for Phase 8. Begin Phase 9 only when the project owner asks to start it.
-
 
 ## Phase 9 P09-01 productivity priorities
 
 P09-01 is complete as an owner-approved planning decision recorded in `PHASE9_PRODUCTIVITY_PRIORITIES.md`. The approved order is tasks and reminders first, daily planning second, and read-only calendar support third. P09-02 is next in sequence. This decision does not select a provider or account, authorize personal-content use, or clear the product-release gates.
 
-
 ## Phase 9 P09-02 first integration target
 
 P09-02 is complete as an owner-approved scope decision. A.R.C.H.I.E.-managed local tasks and reminders are the first productivity target; Google or other external account connections are deferred. No account access, personal-content use, offline capability claim, or external write was authorized. P09-03 is next.
-
 
 ## Phase 9 P09-03 API and permission scope review
 
 P09-03 is complete as an official-documentation review in `PHASE9_API_AND_PERMISSION_SCOPE_REVIEW.md`. The current local target uses no external API or OAuth scope. Future Google Calendar and Google Tasks scope candidates and public-app verification implications are documented. No account or service was connected. P09-04 is next.
 
-
 ## Phase 9 P09-04 OAuth connection and revocation design
 
 P09-04 is complete as a provider-neutral design record in `PHASE9_OAUTH_CONNECTION_AND_REVOCATION_DESIGN.md`. No live client, account, token, service connection, or personal data was used. The design documents token-storage prerequisites, truthful disconnect outcomes, and the provider-wide effect of revocation. P09-05 is next.
-
 
 ## Phase 9 P09-05 read/write action boundaries
 
 P09-05 is complete as a local task/reminder authorization design in `PHASE9_READ_WRITE_ACTION_BOUNDARIES.md`. It separates read, prepare, and write capabilities and sets confirmation requirements. The remaining Phase 9 implementation tasks are sequenced to match the owner-approved P09-01 priorities; no later task was marked complete. P09-06 is next.
 
-
 ## Phase 9 P09-06 local task/reminder data and offline design
 
 P09-06 is complete as a synthetic-only design in `PHASE9_LOCAL_TASK_REMINDER_DATA_AND_OFFLINE_DESIGN.md`. It proposes owner-scoped local task and reminder records and documents offline limits, encryption/key requirements, backup and retention open items, and notification uncertainty. No schema, store, notification, account, or personal data was created. P09-07 is next.
-
 
 ## Phase 9 P09-07 synthetic task read/write workflow
 
 P09-07 is complete as a fixed-fixture preview in `PHASE9_LOCAL_TASK_READ_WRITE_WORKFLOW.md`. The local API and browser view support reading three fixed sample tasks and changing only a sample task’s active/completed state. The routes require a temporary local session, reject extra task content, isolate temporary state per session, use expected revisions, and discard sample changes when the session is revoked. The API suite passed 218 tests, Ruff passed, and web typecheck and ESLint pass under the required Node 26.15.1 runtime. The two repository-wide Pyright findings were corrected in a verification follow-up, and the full repository Pyright check now reports zero errors. Focused API tests passed (49 tests), with Ruff passing on the changed files. The targeted task-demo browser test passed in installed desktop Chrome, but Playwright did not exit cleanly during teardown. The bundled Chromium binary is absent and the broader browser suite has no confirmed final result. The preview does not clear the release gate for real personal tasks. Persistence, encryption/key protection, idempotency and ambiguous-write recovery, retention, backups, notification behavior, and real offline operation remain open. Personal-content use remains NO-GO. P09-08 has since completed as a fixed-choice reminder preview with a separate explicit confirmation. Its API and browser checks passed, although the Playwright runner again did not exit cleanly after the focused Chrome test. Notification delivery is not implemented. P09-09 is next.
 
-P09-09 is complete as a read-only daily planning preview in `PHASE9_DAILY_PLANNING_SYNTHETIC_DEMO.md`. The authenticated API reads fixed sample tasks and reminders, omits completed tasks, and returns an ordered proposal using a documented fixed demo sequence. It makes no changes and does not call a model or schedule notifications. The full API suite passed 226 tests; Ruff, full Pyright, web typecheck, and ESLint passed. The focused Chrome Playwright test passed and exited cleanly with loopback available to the local test server. Personal-content use remains NO-GO. P09-10 is next.
+P09-09 is complete as a read-only daily planning preview in `PHASE9_DAILY_PLANNING_SYNTHETIC_DEMO.md`. The authenticated API reads fixed sample tasks and reminders, omits completed tasks, and returns an ordered proposal using a documented fixed demo sequence. It makes no changes and does not call a model or schedule notifications. The full API suite passed 226 tests; Ruff, full Pyright, web typecheck, and ESLint passed. The focused Chrome Playwright test passed and exited cleanly with loopback available to the local test server. Personal-content use remains NO-GO. P09-10 has since completed as a design proposal. P09-11 is next.
+
+## Phase 9 P09-10 time-zone and recurrence rules
+
+P09-10 is complete as a design proposal in `PHASE9_TIME_ZONE_AND_RECURRENCE_RULES.md`. It separates date-only due dates, one-time instants, and recurring local-time intent. It requires a validated IANA time-zone identifier, explicit handling of daylight-saving gaps and repeated times, owner-selected month-end behavior, and review when updated time-zone rules change future occurrences. Missed notifications and unavailable local runtime behavior remain explicitly unguaranteed. No recurrence implementation, persistent data, notification, or personal content was used. The design needs owner review before implementation, and persistence, key protection, backup/recovery, notification, and real offline gates remain open. P09-11 duplicate and conflict handling is next.

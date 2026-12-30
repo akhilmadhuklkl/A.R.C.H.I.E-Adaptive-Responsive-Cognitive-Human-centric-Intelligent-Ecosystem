@@ -213,7 +213,6 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Boundary** Prompt instructions are not an enforcement or security boundary, and do not guarantee model compliance. Changes require a version update and regression review. The active version is returned with response metadata. No prompt text or conversation content is logged or persisted.
 - **Evidence** `services/api/src/archie_api/prompts.py`, `API_CONVENTIONS.md`, and the API tests.
 
-
 ## 2026-12-29 — P08-C03 privacy impact review
 
 - **Status:** Source-and-document review complete.
@@ -222,14 +221,12 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Open privacy conditions:** Verify Ollama cloud-disabled state on the actual host, close Phase 7 host protection and backup/recovery gaps, and review operational logging before considering real personal content. No live host or provider check was performed for this task.
 - **Next:** P08-C04 security threat review.
 
-
 ## 2026-12-29 — P08-C04 security threat review
 
 - **Status:** Source-and-document threat review complete.
 - **Decision:** Continue with synthetic-data provider work and keep personal-content, hosted, and external-action capabilities behind their existing gates.
 - **Evidence:** PHASE8_SECURITY_THREAT_REVIEW.md records assets, trust boundaries, current controls, residual risks, and proposed synthetic security scenarios. No live penetration test or host/provider verification was performed.
 - **Next:** P08-C05 measurable acceptance checks.
-
 
 ## 2026-12-29 — P08-C05 measurable acceptance criteria
 
@@ -239,7 +236,6 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Boundary:** This task defines how to evaluate implementation and provider behavior. It does not claim live security, runtime, device, provider, or offline-parity checks passed. Personal-content use remains NO-GO.
 - **Next:** P08-C06 implementation notes and references.
 
-
 ## 2026-12-29 — P08-C06 implementation notes and references
 
 - **Status:** Complete as documentation and reference review.
@@ -247,7 +243,6 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Evidence:** `PHASE8_IMPLEMENTATION_NOTES_AND_REFERENCES.md` links source areas and internal records to the Ollama API, FastAPI, Pydantic, Python async, browser CORS, and OWASP API security references.
 - **Boundary:** Current Ollama cloud behavior through a local signed-in server means loopback settings and model-tag validation alone do not establish local-only runtime behavior. Fresh runtime/route verification remains required. No live test or runtime setting change occurred. Personal-content use remains NO-GO.
 - **Next:** P08-C07 subsequently completed the failure and recovery review. P08-C08 completion evidence and lessons is next.
-
 
 ## 2026-12-29 — P08-C07 failure and recovery review
 
@@ -257,7 +252,6 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Boundary:** No code was changed. The bundled Chromium executable was unavailable, so the focused browser test used installed Chrome and the full browser matrix was not run. These gaps block exactly-once, transparent automatic retry, and production-grade recovery claims, but they do not block the next governance record. Personal-content use remains NO-GO.
 - **Next:** P08-C08 completed phase evidence and lessons. The Phase 8 planned task list is complete, and Phase 9 is next in sequence.
 
-
 ## 2026-12-29 — P08-C08 completion evidence and lessons
 
 - **Status:** Complete as the final planned Phase 8 tracker task.
@@ -266,14 +260,12 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Boundary:** Current runtime/cloud state, full offline parity, live security, owner performance targets, recovery follow-ups, and Phase 7 personal-content safeguards remain open. Hosted, paid, account, personal-content, and tool-execution use are not authorized.
 - **Next:** Phase 9 is next in sequence. It remains unstarted until the owner asks to begin work. Product-release gates remain open.
 
-
 ## 2026-12-29 — P09-01 productivity priorities
 
 - **Status:** Complete as an owner-approved planning decision.
 - **Decision:** Prioritize tasks and reminders first, daily planning second, and read-only calendar support third.
 - **Boundary:** This does not select a service, API, storage target, account, or permission scope, and does not authorize personal-content processing or external writes.
 - **Next:** P09-02 selects the first calendar or task integration target.
-
 
 ## 2026-12-29 — P09-02 first integration target
 
@@ -283,7 +275,6 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Boundary:** No account, live service, personal task data, notification, offline behavior, sync, or persistence behavior was tested or enabled. Existing personal-content release restrictions remain in force.
 - **Next:** P09-03 reviews future-service APIs and permission scopes without connecting an account.
 
-
 ## 2026-12-29 — P09-03 API and permission scope review
 
 - **Status:** Complete as an official-documentation review.
@@ -291,14 +282,12 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Boundary:** No exact OAuth scope set is selected for implementation. No account, credential, token, live API, or personal data was used.
 - **Next:** P09-04 designs connection and revocation behavior for a future approved service.
 
-
 ## 2026-12-29 — P09-04 OAuth connection and revocation design
 
 - **Status:** Complete as a provider-neutral design.
 - **Evidence:** `PHASE9_OAUTH_CONNECTION_AND_REVOCATION_DESIGN.md` records the proposed code-with-PKCE flow, consent, token handling prerequisites, disconnect behavior, and failure cases.
 - **Boundary:** No client, credentials, account, token, service connection, live API request, or personal content was used. The exact client type and token store remain future implementation decisions.
 - **Next:** P09-05 defines read and write operations separately.
-
 
 ## 2026-12-29 — P09-05 read/write action boundaries
 
@@ -308,14 +297,12 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Plan alignment:** Remaining Phase 9 task descriptions were ordered to match the approved tasks/reminders → daily planning → read-only calendar sequence. No later task was completed by this adjustment.
 - **Next:** P09-06 local task/reminder data and offline design.
 
-
 ## 2026-12-29 — P09-06 local task/reminder data and offline design
 
 - **Status:** Complete as a synthetic-only data and behavior design.
 - **Evidence:** `PHASE9_LOCAL_TASK_REMINDER_DATA_AND_OFFLINE_DESIGN.md` proposes owner-scoped Task and Reminder records and describes local-only offline behavior and limitations.
 - **Boundary:** Existing SQLite/SQLAlchemy is a candidate foundation only. Encryption, key protection, retention, backup scope, recovery, notifications, sync, and runtime behavior remain unimplemented or unverified. No real task data or schema was created.
 - **Next:** P09-07 local task read/write workflow.
-
 
 ## 2026-12-29 — P09-07 synthetic task workflow boundary
 
@@ -324,3 +311,11 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Evidence** `PHASE9_LOCAL_TASK_READ_WRITE_WORKFLOW.md` records the UI and local API behavior, session isolation, revision checks, and test evidence.
 - **Boundary** The preview is in-memory and resets at session revocation or API restart. Encryption, owner authentication for real data, durable recovery, idempotency, notifications, backups, and offline parity remain unverified. P09-11 and P09-C07 cover duplicate and ambiguous-write handling before reliability claims.
 - **Next** P09-08 reminder workflow and confirmation, under the same synthetic-only limit.
+
+## 2026-12-30 — P09-10 time-zone and recurrence rules
+
+- **Status:** Complete as a design proposal.
+- **Decision:** Separate date-only values, one-time instants, and recurring local-time intent. Require explicit zone and ambiguity handling rather than silently guessing a time zone, daylight-saving occurrence, or month-end date.
+- **Evidence:** `PHASE9_TIME_ZONE_AND_RECURRENCE_RULES.md` records supported recurrence families, local-time semantics, daylight-saving policies, time-zone database updates, missed-occurrence behavior, confirmation requirements, and release prerequisites. It references RFC 5545 and the IANA Time Zone Database.
+- **Boundary:** This task creates no recurrence code, persistent data, notification, account access, or personal-content workflow. Owner review is required before implementing these proposed rules. Encryption/key protection, backup/recovery, notification delivery, and real offline operation remain open release gates.
+- **Next:** P09-11 duplicate and conflict handling.
