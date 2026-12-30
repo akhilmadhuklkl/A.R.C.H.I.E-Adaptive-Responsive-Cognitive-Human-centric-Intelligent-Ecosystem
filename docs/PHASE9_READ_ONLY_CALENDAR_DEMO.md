@@ -37,4 +37,4 @@ The demo does not provide a real connected calendar, calendar-list selection, pr
 
 ## Completion record
 
-P09-13 is complete as a synthetic read-only calendar preview only. A real Google or other calendar integration was not created or authorized by this task. P09-14 has since added an explicit disconnected state and preview-only reconnect guidance. P09-15 permission review and disconnect controls is next. Personal-content use remains NO-GO.
+P09-13 is complete as a synthetic read-only calendar preview only. A real Google or other calendar integration was not created or authorized by this task. P09-14 has since added an explicit disconnected state and preview-only reconnect guidance. P09-15 permission review and disconnect controls is complete as a provider-neutral preview; P09-16 expired-token behavior is next. Personal-content use remains NO-GO.

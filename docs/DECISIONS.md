@@ -351,3 +351,11 @@ Architecture choices, alternatives, consequences, and open items are consolidate
 - **Evidence:** `PHASE9_CONNECTION_STATUS_AND_RECONNECT_PREVIEW.md` defines status meanings and reconnect requirements. The Integrations screen shows the disconnected state and clearly labeled preview steps. A browser test confirms the preview sends no Google request.
 - **Boundary:** No provider state check, OAuth transaction, account, credential, permission, token, or personal content was used. Real connection and reconnect remain unimplemented and gated.
 - **Next:** P09-15 permission review and disconnect controls, still without enabling a live account connection.
+
+## 2026-12-30 — P09-15 permission review and disconnect preview
+
+- **Status:** Complete as a provider-neutral preview only.
+- **Decision:** Show no granted permissions when no service is connected. Keep disconnect unavailable, and describe the future least-privilege permission review and local/provider revocation distinction.
+- **Evidence:** `PHASE9_PERMISSION_REVIEW_AND_DISCONNECT_PREVIEW.md` defines the review and disconnect requirements. Browser coverage checks the empty permission state, disabled disconnect control, and absence of provider requests.
+- **Boundary:** No permission request, connection, credential, provider revocation, local data deletion, or personal content was used.
+- **Next:** P09-16 expired-token behavior, still without a live provider connection.

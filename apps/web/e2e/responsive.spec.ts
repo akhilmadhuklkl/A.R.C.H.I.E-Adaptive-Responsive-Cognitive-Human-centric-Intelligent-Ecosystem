@@ -92,6 +92,35 @@ test("integrations exposes an honest disconnected status and preview-only reconn
   expect(providerRequests).toEqual([]);
 });
 
+test("integrations explains permission review and keeps disconnect unavailable without a connection", async ({
+  page,
+}) => {
+  const providerRequests: string[] = [];
+  page.on("request", (request) => {
+    if (/google\.com|googleapis\.com/.test(request.url())) providerRequests.push(request.url());
+  });
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "Integrations" }).click();
+  await expect(
+    page.getByText("No service is connected, so this build has no granted permissions"),
+  ).toBeVisible();
+  const disconnect = page.getByRole("button", {
+    name: "Disconnect unavailable — no service connected",
+  });
+  await expect(disconnect).toBeDisabled();
+  const reviewButton = page.getByRole("button", {
+    name: "Review permission and disconnect guidance",
+  });
+  await expect(reviewButton).toHaveAttribute("aria-expanded", "false");
+  await reviewButton.click();
+  const preview = page.getByRole("region", { name: "Permission and disconnect preview" });
+  await expect(preview).toBeVisible();
+  await expect(preview.getByRole("listitem")).toHaveCount(4);
+  await expect(preview).toContainText("No permission is currently granted");
+  expect(providerRequests).toEqual([]);
+});
+
 test("initial page does not request third-party resources", async ({ page }) => {
   const remoteRequests: string[] = [];
   page.on("request", (request) => {
