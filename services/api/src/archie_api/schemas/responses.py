@@ -50,7 +50,9 @@ class ResponseMetrics(BaseModel):
         """Keep absent measurements distinct from zero and validate declared sources."""
         counts_present = self.input_tokens is not None or self.output_tokens is not None
         counts_complete = self.input_tokens is not None and self.output_tokens is not None
-        if self.usage_status != ("complete" if counts_complete else "partial" if counts_present else "unavailable"):
+        if self.usage_status != (
+            "complete" if counts_complete else "partial" if counts_present else "unavailable"
+        ):
             raise ValueError("usage_status must match the available token counts")
         if self.total_tokens_basis == "derived":
             if self.input_tokens is None or self.output_tokens is None:
@@ -64,7 +66,9 @@ class ResponseMetrics(BaseModel):
             raise ValueError("provider-reported total_tokens must be present")
         if self.cost_status == "unavailable" and self.cost is not None:
             raise ValueError("unavailable cost must not include an amount")
-        if self.cost_status == "provider_reported" and (self.cost is None or self.cost.basis != "provider_reported"):
+        if self.cost_status == "provider_reported" and (
+            self.cost is None or self.cost.basis != "provider_reported"
+        ):
             raise ValueError("provider-reported cost status requires a matching record")
         if self.cost_status == "estimated" and (self.cost is None or self.cost.basis != "estimate"):
             raise ValueError("estimated cost status requires a matching record")

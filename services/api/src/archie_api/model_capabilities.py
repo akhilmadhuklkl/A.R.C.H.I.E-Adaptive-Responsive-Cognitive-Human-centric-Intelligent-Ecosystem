@@ -17,9 +17,7 @@ def describe_configured_model(settings: ApiSettings) -> ModelCapabilityMetadata:
         configured_context_tokens=_CONFIGURED_CONTEXT_TOKENS,
         model_max_output_tokens=None,
         configured_max_output_tokens=settings.inference_max_output_tokens,
-        structured_output=CapabilityClaim(
-            status="unsupported", evidence="adapter_configuration"
-        ),
+        structured_output=CapabilityClaim(status="unsupported", evidence="adapter_configuration"),
         streaming=CapabilityClaim(status="unsupported", evidence="adapter_configuration"),
         client_cancellation=CapabilityClaim(status="supported", evidence="adapter_tested"),
         provider_cancellation=CapabilityClaim(

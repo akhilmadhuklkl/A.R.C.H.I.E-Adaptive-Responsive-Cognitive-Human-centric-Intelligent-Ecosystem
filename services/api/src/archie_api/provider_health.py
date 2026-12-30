@@ -25,7 +25,9 @@ async def check_ollama_health(settings: ApiSettings) -> InferenceHealth:
             trust_env=False,
         ) as client:
             async with client.stream(
-                "GET", f"{settings.ollama_base_url}/api/tags", headers={"Accept": "application/json"}
+                "GET",
+                f"{settings.ollama_base_url}/api/tags",
+                headers={"Accept": "application/json"},
             ) as response:
                 if response.status_code != 200:
                     return "unavailable"
@@ -33,12 +35,12 @@ async def check_ollama_health(settings: ApiSettings) -> InferenceHealth:
                     if len(body) + len(chunk) > _MAX_HEALTH_RESPONSE_BYTES:
                         return "unavailable"
                     body.extend(chunk)
-    except (RequestError, TimeoutException, TimeoutError):
+    except RequestError, TimeoutException, TimeoutError:
         return "unavailable"
 
     try:
         payload = json.loads(body)
-    except (ValueError, json.JSONDecodeError):
+    except ValueError, json.JSONDecodeError:
         return "unavailable"
     if not isinstance(payload, dict):
         return "unavailable"

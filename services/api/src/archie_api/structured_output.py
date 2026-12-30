@@ -36,13 +36,15 @@ def validate_structured_output[StructuredModel: BaseModel](
             object_pairs_hook=_unique_object,
             parse_constant=_reject_nonstandard_number,
         )
-    except (json.JSONDecodeError, ValueError, RecursionError):
+    except json.JSONDecodeError, ValueError, RecursionError:
         raise StructuredOutputValidationError("structured output is not valid JSON") from None
 
     try:
         return schema.model_validate(parsed, strict=True)
     except ValidationError:
-        raise StructuredOutputValidationError("structured output does not match its declared schema") from None
+        raise StructuredOutputValidationError(
+            "structured output does not match its declared schema"
+        ) from None
 
 
 def _unique_object(pairs: list[tuple[str, object]]) -> dict[str, object]:

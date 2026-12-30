@@ -16,10 +16,10 @@ _TASK_ORDER = {
     "sample-check-calendar": 2,
     "sample-organize-notes": 3,
 }
-_TASK_REASON = "Active sample task placed in the fixed demo order; no personal priority is inferred."
-_REMINDER_NOTE = (
-    "Confirmed sample reminders are references only. No clock time, timer, or delivery is calculated."
+_TASK_REASON = (
+    "Active sample task placed in the fixed demo order; no personal priority is inferred."
 )
+_REMINDER_NOTE = "Confirmed sample reminders are references only. No clock time, timer, or delivery is calculated."
 
 
 @router.get("/daily", response_model=DailyPlanResponse)

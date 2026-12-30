@@ -26,9 +26,7 @@ class ExternalActionOutcome(BaseModel):
         "ambiguous",
     ]
     recorded_at: datetime
-    result_reference: str | None = Field(
-        default=None, max_length=80, pattern=r"^[A-Za-z0-9_-]+$"
-    )
+    result_reference: str | None = Field(default=None, max_length=80, pattern=r"^[A-Za-z0-9_-]+$")
 
     @model_validator(mode="after")
     def validate_outcome(self) -> ExternalActionOutcome:
@@ -44,7 +42,7 @@ class ExternalActionOutcome(BaseModel):
                 "provider_rejected",
             },
             "cancelled": {"user_cancelled"},
-        "unknown": {"timeout", "connection_lost", "provider_unavailable", "ambiguous"},
+            "unknown": {"timeout", "connection_lost", "provider_unavailable", "ambiguous"},
         }
         if self.failure_code not in allowed_codes[self.status]:
             raise ValueError("outcome status and failure code do not match")

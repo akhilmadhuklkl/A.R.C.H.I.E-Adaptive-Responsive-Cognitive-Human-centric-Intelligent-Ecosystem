@@ -21,19 +21,22 @@ class ToolCallOutcome(BaseModel):
 
     status: Literal["proposed", "refused", "invalid"]
     proposal: ToolCallProposal | None = None
-    reason_code: Literal[
-        "model_refusal", "malformed_output", "unknown_tool", "invalid_arguments"
-    ] | None = None
+    reason_code: (
+        Literal["model_refusal", "malformed_output", "unknown_tool", "invalid_arguments"] | None
+    ) = None
 
     @model_validator(mode="after")
     def validate_state(self) -> ToolCallOutcome:
         """Ensure the fields match the normalized outcome state."""
         if self.status == "proposed" and (self.proposal is None or self.reason_code is not None):
             raise ValueError("proposed outcomes require only a proposal")
-        if self.status == "refused" and (self.proposal is not None or self.reason_code != "model_refusal"):
+        if self.status == "refused" and (
+            self.proposal is not None or self.reason_code != "model_refusal"
+        ):
             raise ValueError("refused outcomes require the model_refusal reason code")
-        if self.status == "invalid" and (self.proposal is not None or self.reason_code not in {
-            "malformed_output", "unknown_tool", "invalid_arguments"
-        }):
+        if self.status == "invalid" and (
+            self.proposal is not None
+            or self.reason_code not in {"malformed_output", "unknown_tool", "invalid_arguments"}
+        ):
             raise ValueError("invalid outcomes require an application validation reason code")
         return self

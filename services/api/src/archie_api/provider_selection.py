@@ -18,9 +18,7 @@ class ProviderSelection:
     route: ProviderRoute
 
 
-def select_provider(
-    settings: ApiSettings, route_mode: RouteMode
-) -> ProviderSelection | None:
+def select_provider(settings: ApiSettings, route_mode: RouteMode) -> ProviderSelection | None:
     """Select only enabled local Ollama for explicitly local route modes.
 
     A missing selection means the caller must return its normal unavailable result.

@@ -61,11 +61,11 @@ Priority describes the need to resolve a finding before personal-content use. â€
 ## Validation performed
 
 - The full API suite passed with 242 tests, including idle expiry, absolute expiry, revocation, and API-level cleanup coverage.
-- Ruff lint passed for `services/api`. Ruff formatting passed for the five changed Python files.
+- Ruff lint and repository-wide formatting passed for `services/api` (77 files).
 - Pyright passed with zero errors. The command emitted a warning because the active Node version is below the repository's declared Node range.
 - Prettier and `git diff --check` passed for changed documentation.
 - The tracker was recalculated and inspected. It has 30 sheets, and the public workbook XML scan found none of the excluded host, interpreter, model, or test-address markers.
-- No penetration test, live deployment test, connected account check, or personal-content workflow was performed. A repository-wide Ruff format check still reports 23 unrelated Python files as unformatted.
+- No penetration test, live deployment test, connected account check, or personal-content workflow was performed.
 
 ## Reviewed source references
 

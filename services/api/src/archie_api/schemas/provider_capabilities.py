@@ -5,9 +5,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 CapabilityStatus = Literal["supported", "unsupported", "unknown"]
-CapabilityEvidence = Literal[
-    "adapter_tested", "adapter_configuration", "provider_limit_unverified"
-]
+CapabilityEvidence = Literal["adapter_tested", "adapter_configuration", "provider_limit_unverified"]
 
 
 class CapabilityClaim(BaseModel):

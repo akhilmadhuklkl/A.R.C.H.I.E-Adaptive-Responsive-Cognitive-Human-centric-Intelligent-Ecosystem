@@ -177,7 +177,7 @@ class OllamaResponseService:
             if isinstance(error.reason, TimeoutError):
                 raise InferenceTimeoutError from None
             raise InferenceUnavailableError from None
-        except (OSError, json.JSONDecodeError):
+        except OSError, json.JSONDecodeError:
             raise InferenceExecutionError from None
 
         if not isinstance(result, dict):
@@ -278,7 +278,7 @@ class OllamaResponseService:
                         json=payload,
                         headers={"Accept": "application/json"},
                     )
-        except (TimeoutException, TimeoutError):
+        except TimeoutException, TimeoutError:
             raise InferenceTimeoutError from None
         except ConnectError:
             raise InferenceUnavailableError from None
@@ -294,7 +294,7 @@ class OllamaResponseService:
             raise InferenceExecutionError
         try:
             result = result_response.json()
-        except (ValueError, json.JSONDecodeError):
+        except ValueError, json.JSONDecodeError:
             raise InferenceExecutionError from None
 
         if not isinstance(result, dict):

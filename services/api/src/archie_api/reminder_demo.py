@@ -81,7 +81,12 @@ class InMemoryReminderDemoStore:
 
     def list_for_session(
         self, session_id: str
-    ) -> tuple[int, tuple[ReminderTaskOption, ...], tuple[ReminderScheduleOption, ...], tuple[DemoReminder, ...]]:
+    ) -> tuple[
+        int,
+        tuple[ReminderTaskOption, ...],
+        tuple[ReminderScheduleOption, ...],
+        tuple[DemoReminder, ...],
+    ]:
         """Return fixed choices and the session's temporary confirmed samples."""
         with self._lock:
             state = self._states.setdefault(session_id, _SessionReminderState())
@@ -134,7 +139,10 @@ class InMemoryReminderDemoStore:
             preview = state.draft
             if preview is None or preview.draft_id != draft_id:
                 return "not_found", None
-            if state.revision != expected_revision or preview.expected_revision != expected_revision:
+            if (
+                state.revision != expected_revision
+                or preview.expected_revision != expected_revision
+            ):
                 return "stale", None
             reminder = DemoReminder(
                 reminder_id=f"sample-reminder-{len(state.reminders) + 1}",

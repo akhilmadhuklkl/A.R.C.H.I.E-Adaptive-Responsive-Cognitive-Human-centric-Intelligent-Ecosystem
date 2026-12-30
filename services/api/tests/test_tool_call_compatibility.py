@@ -39,8 +39,7 @@ def test_synthetic_refusal_state_is_represented_without_a_proposal() -> None:
         '{"status":"invalid"}',
         '{"status":"invalid","reason_code":"invalid_arguments",'
         '"proposal":{"tool_name":"calendar_search","arguments":{}}}',
-        '{"status":"proposed","proposal":{"tool_name":"CalendarSearch",'
-        '"arguments":{}}}',
+        '{"status":"proposed","proposal":{"tool_name":"CalendarSearch","arguments":{}}}',
         '{"status":"proposed","proposal":{"tool_name":"calendar_search",'
         '"arguments":{},"approved":true}}',
     ],
