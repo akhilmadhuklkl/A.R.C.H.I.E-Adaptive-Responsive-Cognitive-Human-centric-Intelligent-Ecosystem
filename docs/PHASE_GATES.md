@@ -6,7 +6,7 @@ A.R.C.H.I.E. is in development and is not approved for personal-content use. Pha
 
 - Phases 1 through 8 have completed their planned work within the documented boundaries. Phase 7's confirmed exit is for design and governance, not persistent personal memory or a production release.
 - Phase 9 planned work is complete. P09-01 through P09-18 and P09-C01 through P09-C08 are complete within their documented boundaries. The phase completion record is `PHASE9_COMPLETION_EVIDENCE_AND_LESSONS.md`.
-- Phase 10 is in progress with P10-C01 and P10-01 through P10-11 complete within documented design and synthetic-preview boundaries. P10-09's simulated approval gate, P10-10's proposed execution/retry limits, and P10-11's in-memory duplicate-key preview are documented in their corresponding records. No runtime enforcement or durable duplicate prevention exists, and real approval-policy choices remain open under P10-C02. P10-12 is next.
+- Phase 10 is in progress with P10-C01 and P10-01 through P10-12 complete within documented design and synthetic-preview boundaries. P10-09's simulated approval gate, P10-10's proposed execution/retry limits, P10-11's in-memory duplicate-key preview, and P10-12's fixed schedule edge cases are documented in their corresponding records. No runtime enforcement, durable duplicate prevention, or scheduler exists, and real approval-policy choices remain open under P10-C02. P10-13 is next.
 - No external account connection or external action is enabled.
 
 ## Release gates that remain open
@@ -91,3 +91,7 @@ P09-C08 is complete. The Phase 9 tracker now shows 26 of 26 planned Phase 9 task
 ## Phase 10 P10-11 duplicate action prevention
 
 P10-11 demonstrates acceptance of the first synthetic delivery key and suppression of an identical duplicate key in one in-memory preview. The preview resets and cannot protect real actions. A future runner needs a durable owner-scoped unique claim and must reconcile unknown provider outcomes before retrying. Exactly-once or at-most-once execution is not claimed. Nine unit tests and 42 browser tests pass. P10-12 is next.
+
+## Phase 10 P10-12 missed schedules and time zones
+
+P10-12 presents fixed examples for a missed occurrence, a daylight-saving gap, and a daylight-saving overlap in America/New_York. The preview says to mark missed occurrences without automatic catch-up and offers explicit skip/shift or first/second occurrence choices for daylight-saving ambiguity. It uses static text, not time-zone calculations or saved owner choices, and does not run a scheduler. Ten unit tests and 44 browser tests pass. P10-13 is next.

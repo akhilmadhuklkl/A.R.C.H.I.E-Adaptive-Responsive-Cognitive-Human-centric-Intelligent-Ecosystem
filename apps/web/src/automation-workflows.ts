@@ -45,6 +45,64 @@ export function classifyDuplicateDeliveryKeys(keys: readonly string[]) {
   });
 }
 
+export type ScheduleEdgeCaseExample = {
+  id: "missed" | "gap" | "overlap";
+  label: string;
+  timeZone: string;
+  localTime: string;
+  choices: { label: string; outcome: string }[];
+};
+
+export const scheduleEdgeCaseExamples: ScheduleEdgeCaseExample[] = [
+  {
+    id: "missed",
+    label: "Missed scheduled occurrence",
+    timeZone: "America/New_York",
+    localTime: "2030-04-08 09:00",
+    choices: [
+      {
+        label: "Mark missed, then calculate the next future occurrence",
+        outcome:
+          "Do not catch up automatically. Preserve the 09:00 local wall time in America/New_York.",
+      },
+    ],
+  },
+  {
+    id: "gap",
+    label: "Clock-forward daylight-saving gap",
+    timeZone: "America/New_York",
+    localTime: "2025-03-09 02:30",
+    choices: [
+      {
+        label: "Skip this occurrence",
+        outcome: "No occurrence runs for this date. Continue with the next valid scheduled date.",
+      },
+      {
+        label: "Shift forward by the one-hour gap",
+        outcome: "Resolve this occurrence at 03:30 local time after the clock change.",
+      },
+    ],
+  },
+  {
+    id: "overlap",
+    label: "Clock-back daylight-saving overlap",
+    timeZone: "America/New_York",
+    localTime: "2025-11-02 01:30",
+    choices: [
+      {
+        label: "Choose the first 01:30 occurrence",
+        outcome:
+          "Resolve at 01:30 EDT (UTC−04:00), the earlier occurrence before the clock changes back.",
+      },
+      {
+        label: "Choose the second 01:30 occurrence",
+        outcome:
+          "Resolve at 01:30 EST (UTC−05:00), the later occurrence after the clock changes back.",
+      },
+    ],
+  },
+];
+
 export const workflowExamples: WorkflowExample[] = [
   {
     id: "morning-plan",

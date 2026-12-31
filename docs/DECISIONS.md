@@ -25,7 +25,7 @@ P09-17 is complete for synthetic calendar response validation. P09-18 is complet
 
 ## Phase 10 automation planning boundary
 
-- **Status:** P10-C01 and P10-01 through P10-11 are complete. P10-12 is next.
+- **Status:** P10-C01 and P10-01 through P10-12 are complete. P10-13 is next.
 - **Decision:** Define allowed automation categories before trigger/action design. Keep event sources, approval thresholds, notification behavior, audit retention, and execution limits open for their planned decision and acceptance reviews.
 - **Boundary:** The entry review authorizes planning and synthetic-only validation. It does not authorize personal-content use, connected accounts, paid services, notification delivery, or consequential external actions.
 - **Evidence:** `PHASE10_SCOPE_AND_DEPENDENCY_REVIEW.md` records predecessor outputs, scope, open choices, and remaining release gates.
@@ -110,13 +110,21 @@ P09-17 is complete for synthetic calendar response validation. P09-18 is complet
 - **Evidence:** `PHASE10_EXECUTION_RETRY_LIMITS_PREVIEW.md`, seven unit tests, and the 40-test Chrome desktop/mobile browser suite.
 - **Next:** P10-11.
 
+## P10-12 missed schedules and time zones
+
+- **Status:** Complete as a fixed-example browser preview grounded in the P10-03 schedule schema.
+- **Decision:** Show a missed run as missed with no automatic catch-up. Show daylight-saving gaps and overlaps with explicit alternatives, and retain a named IANA zone with the original local wall time.
+- **Boundary:** The examples are static strings, not time-zone calculations. No schedule, saved user choice, notification, provider, or external action exists.
+- **Evidence:** `PHASE10_SCHEDULE_TIMEZONE_EDGE_CASES_PREVIEW.md`, ten unit tests, and the 44-test Chrome desktop/mobile browser suite.
+- **Next:** P10-13.
+
 ## P10-11 duplicate action prevention
 
 - **Status:** Complete as a synthetic in-memory duplicate-key preview and future-service design note.
 - **Decision:** Demonstrate first-key acceptance and duplicate-key suppression. A future service must use a durable owner-scoped unique claim and reconcile unknown external outcomes before any retry.
 - **Boundary:** Browser memory resets on reload and cannot prevent real duplicate actions. Exactly-once or at-most-once execution is not claimed. No provider or external action is involved.
 - **Evidence:** `PHASE10_DUPLICATE_ACTION_PREVENTION_PREVIEW.md`, nine unit tests, and the 42-test Chrome desktop/mobile browser suite.
-- **Next:** P10-12.
+- **Next:** P10-13.
 
 ## P09-18 external action outcome records
 

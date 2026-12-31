@@ -22,4 +22,4 @@ Three Vitest unit tests verify the three fixture identities, unique IDs, sample/
 
 ## Follow-on
 
-P10-07 is complete as a separate simulated pause/resume preview. P10-08 is complete as a synthetic dry-run preview. P10-09 is complete as a simulated approval-gate preview, documented in `PHASE10_CONSEQUENTIAL_APPROVAL_PREVIEW.md`. P10-10 is complete as a proposed execution-limit preview, documented in `PHASE10_EXECUTION_RETRY_LIMITS_PREVIEW.md`. P10-12 is next. Other cross-phase product release gates remain open, and these previews do not authorize personal-content use or external actions.
+P10-07 is complete as a separate simulated pause/resume preview. P10-08 is complete as a synthetic dry-run preview. P10-09 is complete as a simulated approval-gate preview, documented in `PHASE10_CONSEQUENTIAL_APPROVAL_PREVIEW.md`. P10-10 is complete as a proposed execution-limit preview, documented in `PHASE10_EXECUTION_RETRY_LIMITS_PREVIEW.md`. P10-12 is complete as a fixed schedule edge-case preview. P10-13 is next. Other cross-phase product release gates remain open, and these previews do not authorize personal-content use or external actions.

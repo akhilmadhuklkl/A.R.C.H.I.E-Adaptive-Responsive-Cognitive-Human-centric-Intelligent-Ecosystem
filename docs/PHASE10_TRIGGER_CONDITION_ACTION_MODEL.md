@@ -76,7 +76,7 @@ This is a design sequence, not evidence that the application implements these st
 - P10-05 specifies execution history and audit events in `PHASE10_EXECUTION_HISTORY_AND_AUDIT_EVENTS.md`.
 - P10-09 and P10-10 will define approval and run limits.
 - P10-11 will define duplicate prevention.
-- P10-12 will cover missed schedules and time zones.
+- P10-12 is complete as a fixed missed-run and daylight-saving preview, documented in `PHASE10_SCHEDULE_TIMEZONE_EDGE_CASES_PREVIEW.md`.
 - P10-14 will cover hostile or misleading event data.
 - P10-16 will test pause, retry, and cancellation paths.
 

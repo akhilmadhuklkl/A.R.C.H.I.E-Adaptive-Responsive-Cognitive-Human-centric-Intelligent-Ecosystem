@@ -221,6 +221,35 @@ test("duplicate delivery preview suppresses only the repeated synthetic key", as
   expect(externalRequests).toEqual([]);
 });
 
+test("schedule preview explains missed runs and explicit daylight-saving choices", async ({
+  page,
+}) => {
+  const externalRequests: string[] = [];
+  page.on("request", (request) => {
+    if (/google\.com|googleapis\.com/.test(request.url())) externalRequests.push(request.url());
+  });
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "Automation" }).click();
+  const preview = page.getByRole("region", { name: "Missed runs and time-zone changes" });
+  await expect(preview).toContainText("America/New_York");
+  await expect(preview).toContainText("Do not catch up automatically");
+
+  const scenarios = preview.getByRole("group", { name: "Schedule scenario" });
+  await scenarios.getByRole("button", { name: "Clock-forward daylight-saving gap" }).click();
+  await expect(preview).toContainText("2025-03-09 02:30");
+  await expect(preview).toContainText("Skip this occurrence");
+  await expect(preview).toContainText("Shift forward by the one-hour gap");
+  await expect(preview).toContainText("03:30 local time");
+
+  await scenarios.getByRole("button", { name: "Clock-back daylight-saving overlap" }).click();
+  await expect(preview).toContainText("2025-11-02 01:30");
+  await expect(preview).toContainText("UTC−04:00");
+  await expect(preview).toContainText("UTC−05:00");
+  await expect(preview).toContainText("not time-zone calculations or saved user choices");
+  expect(externalRequests).toEqual([]);
+});
+
 test("skip link moves keyboard users to the main content", async ({ page }) => {
   await page.goto("/");
   await page.keyboard.press("Tab");

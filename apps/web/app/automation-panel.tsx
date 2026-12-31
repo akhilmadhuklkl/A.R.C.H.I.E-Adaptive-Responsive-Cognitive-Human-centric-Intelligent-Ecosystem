@@ -6,6 +6,7 @@ import {
   consequentialActionApprovalExample,
   duplicateDeliveryExample,
   executionLimitPolicyExample,
+  scheduleEdgeCaseExamples,
   workflowExamples,
 } from "../src/automation-workflows";
 
@@ -16,6 +17,10 @@ export default function AutomationPanel() {
     "pending" | "approved" | "denied"
   >("pending");
   const [duplicatePreviewComplete, setDuplicatePreviewComplete] = useState(false);
+  const [scheduleEdgeCaseId, setScheduleEdgeCaseId] = useState("missed");
+  const scheduleEdgeCase =
+    scheduleEdgeCaseExamples.find(({ id }) => id === scheduleEdgeCaseId) ??
+    scheduleEdgeCaseExamples[0];
 
   function togglePreviewPause(workflowId: string) {
     setPausedPreviews((current) => {
@@ -370,6 +375,64 @@ export default function AutomationPanel() {
         <p className="automation-approval-boundary">
           This in-memory example does not prevent real duplicates. A future service needs durable
           idempotency records, a unique constraint, and outcome reconciliation across restarts.
+        </p>
+      </section>
+
+      <section
+        aria-labelledby="automation-schedule-edge-title"
+        className="automation-schedule-edge"
+      >
+        <div className="automation-approval-heading">
+          <div>
+            <span className="automation-dry-run-label">SCHEDULE EDGE CASES · SYNTHETIC</span>
+            <h2 id="automation-schedule-edge-title">Missed runs and time-zone changes</h2>
+          </div>
+          <span className="automation-approval-status">NO SCHEDULER</span>
+        </div>
+        <p className="automation-approval-copy">
+          These fixed examples show why schedules keep a named IANA time zone and ask how to handle
+          daylight-saving gaps or overlaps. No clock or schedule is being evaluated.
+        </p>
+        <div aria-label="Schedule scenario" className="automation-schedule-options" role="group">
+          {scheduleEdgeCaseExamples.map((example) => (
+            <button
+              aria-pressed={scheduleEdgeCaseId === example.id}
+              className="automation-approval-button automation-approval-button-secondary"
+              key={example.id}
+              onClick={() => setScheduleEdgeCaseId(example.id)}
+              type="button"
+            >
+              {example.label}
+            </button>
+          ))}
+        </div>
+        {scheduleEdgeCase && (
+          <div aria-live="polite" className="automation-schedule-scenario">
+            <dl className="automation-approval-details automation-schedule-details">
+              <div>
+                <dt>Named time zone</dt>
+                <dd>{scheduleEdgeCase.timeZone}</dd>
+              </div>
+              <div>
+                <dt>Sample local wall time</dt>
+                <dd>{scheduleEdgeCase.localTime}</dd>
+              </div>
+            </dl>
+            <h3>Explicit handling choices</h3>
+            <ul>
+              {scheduleEdgeCase.choices.map(({ label, outcome }) => (
+                <li key={label}>
+                  <strong>{label}</strong>
+                  <span>{outcome}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <p className="automation-approval-boundary">
+          The missed-run example marks the old occurrence and moves to the next future one without
+          catch-up. These fixed outcomes are documentation, not time-zone calculations or saved user
+          choices.
         </p>
       </section>
 

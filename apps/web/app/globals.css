@@ -1987,6 +1987,62 @@ h1 em {
   padding-left: 20px;
 }
 
+.automation-schedule-edge {
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid rgba(197, 177, 118, 0.15);
+  border-radius: 10px;
+  background: rgba(197, 177, 118, 0.035);
+}
+
+.automation-schedule-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0;
+}
+
+.automation-schedule-options button[aria-pressed="true"] {
+  border-color: rgba(226, 180, 111, 0.55);
+  background: rgba(226, 180, 111, 0.12);
+  color: #e3d1ac;
+}
+
+.automation-schedule-details {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.automation-schedule-scenario h3 {
+  margin: 12px 0 8px;
+  color: #cfbea0;
+  font-size: 11px;
+}
+
+.automation-schedule-scenario ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.automation-schedule-scenario li {
+  display: grid;
+  gap: 3px;
+  padding: 9px 10px;
+  border: 1px solid rgba(197, 177, 118, 0.1);
+  border-radius: 7px;
+  background: rgba(9, 15, 16, 0.16);
+  color: #b9c4bd;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.automation-schedule-scenario li strong {
+  color: #e3d1ac;
+  font-weight: 600;
+}
+
 .automation-approval-heading {
   display: flex;
   align-items: flex-start;
@@ -2553,6 +2609,10 @@ h1 em {
   }
 
   .automation-dedupe-details {
+    grid-template-columns: 1fr;
+  }
+
+  .automation-schedule-details {
     grid-template-columns: 1fr;
   }
 

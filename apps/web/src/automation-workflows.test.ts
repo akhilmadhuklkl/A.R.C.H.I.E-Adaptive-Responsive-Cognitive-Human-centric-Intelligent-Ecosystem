@@ -4,6 +4,7 @@ import {
   consequentialActionApprovalExample,
   duplicateDeliveryExample,
   executionLimitPolicyExample,
+  scheduleEdgeCaseExamples,
   workflowExamples,
 } from "./automation-workflows";
 
@@ -97,6 +98,24 @@ describe("automation inventory examples", () => {
     expect(classifyDuplicateDeliveryKeys(["synthetic:first", "synthetic:second"])).toEqual([
       "accepted",
       "accepted",
+    ]);
+  });
+
+  it("covers missed runs and both daylight-saving ambiguity types with explicit choices", () => {
+    expect(scheduleEdgeCaseExamples.map(({ id }) => id)).toEqual(["missed", "gap", "overlap"]);
+    expect(scheduleEdgeCaseExamples.every(({ timeZone }) => timeZone === "America/New_York")).toBe(
+      true,
+    );
+    expect(scheduleEdgeCaseExamples[0]?.choices[0]?.outcome).toContain(
+      "Do not catch up automatically",
+    );
+    expect(scheduleEdgeCaseExamples[1]?.choices.map(({ label }) => label)).toEqual([
+      "Skip this occurrence",
+      "Shift forward by the one-hour gap",
+    ]);
+    expect(scheduleEdgeCaseExamples[2]?.choices.map(({ label }) => label)).toEqual([
+      "Choose the first 01:30 occurrence",
+      "Choose the second 01:30 occurrence",
     ]);
   });
 });
