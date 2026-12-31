@@ -54,10 +54,13 @@ test("automation inventory is synthetic with simulated controls only", async ({ 
   await expect(examples.getByRole("heading", { name: "Task follow-up preview" })).toBeVisible();
   await expect(examples.getByText("Sample · not enabled", { exact: true })).toHaveCount(2);
   await expect(examples.getByText("Deferred · no provider")).toBeVisible();
-  const controls = examples.getByRole("button");
-  await expect(controls).toHaveCount(2);
-  await expect(controls.nth(0)).toHaveAccessibleName(/^Simulate pause /);
-  await expect(controls.nth(1)).toHaveAccessibleName(/^Simulate pause /);
+  await expect(examples.getByRole("button")).toHaveCount(4);
+  await expect(
+    examples.getByRole("article", { name: "Morning plan preview" }).getByRole("button"),
+  ).toHaveCount(2);
+  await expect(
+    examples.getByRole("article", { name: "Task follow-up preview" }).getByRole("button"),
+  ).toHaveCount(2);
   await expect(
     examples.getByRole("article", { name: "Calendar change review" }).getByRole("button"),
   ).toHaveCount(0);
@@ -97,6 +100,42 @@ test("automation pause and resume change only temporary sample preview state", a
   await expect(
     page.getByRole("article", { name: "Morning plan preview" }).getByText("Preview state: ready"),
   ).toBeVisible();
+  expect(providerRequests).toEqual([]);
+});
+
+test("automation dry-run preview shows sample evaluation without performing an action", async ({
+  page,
+}) => {
+  const providerRequests: string[] = [];
+  page.on("request", (request) => {
+    if (/google\.com|googleapis\.com/.test(request.url())) providerRequests.push(request.url());
+  });
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "Automation" }).click();
+  const examples = page.getByRole("list", { name: "Synthetic workflow examples" });
+  const morningPlan = examples.getByRole("article", { name: "Morning plan preview" });
+  const previewButton = morningPlan.getByRole("button", {
+    name: /dry run for Morning plan preview/,
+  });
+  await expect(previewButton).toHaveAttribute("aria-expanded", "false");
+  await previewButton.click();
+
+  const preview = morningPlan.getByRole("region", {
+    name: "Dry-run preview for Morning plan preview",
+  });
+  await expect(previewButton).toHaveAttribute("aria-expanded", "true");
+  await expect(preview.getByText("SYNTHETIC DRY RUN")).toBeVisible();
+  await expect(preview).toContainText("No workflow was executed and no data was changed");
+  await expect(preview).toContainText("Synthetic schedule event");
+  await expect(preview).toContainText("Assumed match: sample tasks remain open");
+  await expect(preview).toContainText("A daily plan preview would be prepared");
+
+  const deferred = examples.getByRole("article", { name: "Calendar change review" });
+  await expect(deferred.getByRole("button", { name: /dry run/i })).toHaveCount(0);
+  await previewButton.click();
+  await expect(previewButton).toHaveAttribute("aria-expanded", "false");
+  await expect(preview).toHaveCount(0);
   expect(providerRequests).toEqual([]);
 });
 

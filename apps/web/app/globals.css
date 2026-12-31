@@ -1870,6 +1870,79 @@ h1 em {
   text-align: right;
 }
 
+.automation-dry-run-trigger {
+  width: 100%;
+  margin-top: 9px;
+  padding: 8px 10px;
+  border: 1px solid rgba(130, 183, 223, 0.19);
+  border-radius: 7px;
+  background: rgba(130, 183, 223, 0.06);
+  color: #b4cbd3;
+  font-size: 9px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.automation-dry-run-trigger:hover {
+  border-color: rgba(130, 183, 223, 0.4);
+  background: rgba(130, 183, 223, 0.11);
+}
+
+.automation-dry-run-trigger:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 3px;
+}
+
+.automation-dry-run-panel {
+  margin-top: 9px;
+  padding: 12px;
+  border: 1px solid rgba(130, 183, 223, 0.16);
+  border-radius: 8px;
+  background: rgba(13, 21, 27, 0.65);
+}
+
+.automation-dry-run-label {
+  color: var(--sky);
+  font-family: var(--mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+}
+
+.automation-dry-run-boundary {
+  margin: 6px 0 10px;
+  color: #9eafb2;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.automation-dry-run-details {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+}
+
+.automation-dry-run-details div {
+  display: grid;
+  grid-template-columns: 94px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.automation-dry-run-details dt {
+  color: #7f9092;
+  font-family: var(--mono);
+  font-size: 8px;
+  text-transform: uppercase;
+}
+
+.automation-dry-run-details dd {
+  margin: 0;
+  color: #c0cecb;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
 .task-demo-card {
   max-width: 760px;
   padding: 18px;
@@ -2305,6 +2378,10 @@ h1 em {
 
   .automation-workflow-controls span {
     text-align: left;
+  }
+
+  .automation-dry-run-details div {
+    grid-template-columns: 82px minmax(0, 1fr);
   }
 
   .automation-workflow-details div {

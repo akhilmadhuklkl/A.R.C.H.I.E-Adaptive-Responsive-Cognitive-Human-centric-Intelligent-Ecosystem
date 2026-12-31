@@ -6,7 +6,7 @@ A.R.C.H.I.E. is in development and is not approved for personal-content use. Pha
 
 - Phases 1 through 8 have completed their planned work within the documented boundaries. Phase 7's confirmed exit is for design and governance, not persistent personal memory or a production release.
 - Phase 9 planned work is complete. P09-01 through P09-18 and P09-C01 through P09-C08 are complete within their documented boundaries. The phase completion record is `PHASE9_COMPLETION_EVIDENCE_AND_LESSONS.md`.
-- Phase 10 is in progress with P10-C01 and P10-01 through P10-07 complete within documented design and synthetic-preview boundaries. The P10-06 inventory and P10-07 simulated pause/resume preview are documented in `PHASE10_AUTOMATION_INVENTORY_PREVIEW.md` and `PHASE10_PAUSE_RESUME_CONTROL_PREVIEW.md`. P10-08 is next.
+- Phase 10 is in progress with P10-C01 and P10-01 through P10-08 complete within documented design and synthetic-preview boundaries. The P10-06 inventory, P10-07 simulated pause/resume, and P10-08 dry-run preview are documented in the corresponding Phase 10 records. P10-09 is next.
 - No external account connection or external action is enabled.
 
 ## Release gates that remain open
@@ -16,7 +16,7 @@ A.R.C.H.I.E. is in development and is not approved for personal-content use. Pha
 - Complete security, privacy, failure-handling, and recovery reviews for the final implementation.
 - Approve each external provider, permission scope, credential lifecycle, and data-handling path before connecting an account.
 - Keep external writes and other consequential actions behind clear user review and approval.
-- Install the bundled Playwright Chromium browser and run its configured projects before claiming that browser coverage. Chrome desktop and mobile currently pass 34 tests through the isolated E2E runner.
+- Install the bundled Playwright Chromium browser and run its configured projects before claiming that browser coverage. Chrome desktop and mobile currently pass 36 tests through the isolated E2E runner.
 
 These gates apply across phases and remain tracked as open work. Synthetic examples and preview screens do not satisfy them. Personal-content use remains NO-GO.
 
@@ -50,7 +50,11 @@ P10-06 added a synthetic, read-only browser inventory preview. At P10-06 complet
 
 ## Phase 10 P10-07 pause and resume control preview
 
-P10-07 adds local in-page demonstrations that toggle the two synthetic local examples between preview states named ready and paused. Their controls are clearly labeled as simulations. They do not change workflow configuration, persist state, schedule, or execute work. The deferred calendar example has no pause/resume control. Playwright verifies toggling, the accessible pressed state, reset after reload, absence of a deferred-item control, and no provider request. The full Chrome desktop/mobile suite passes 34 tests. This is not real workflow pause/resume behavior and does not clear release gates. P10-08 is next.
+P10-07 adds local in-page demonstrations that toggle the two synthetic local examples between preview states named ready and paused. Their controls are clearly labeled as simulations. They do not change workflow configuration, persist state, schedule, or execute work. The deferred calendar example has no pause/resume control. Playwright verifies toggling, the accessible pressed state, reset after reload, absence of a deferred-item control, and no provider request. This is not real workflow pause/resume behavior.
+
+## Phase 10 P10-08 dry-run preview
+
+P10-08 adds an expandable, fixture-only dry-run preview to the two local synthetic examples. It shows a simulated trigger, an assumed sample condition, and a proposed result. It does not evaluate live data, execute a workflow, change state, or send a request. The deferred calendar example has no preview because there is no provider or sample event. Unit tests verify the dry-run definitions are restricted to the synthetic local examples, and browser tests verify preview contents and provider isolation. This is not a runtime evaluator and does not clear release gates. P10-09 is next.
 
 ## Phase 9 P09-18 external action outcome records
 

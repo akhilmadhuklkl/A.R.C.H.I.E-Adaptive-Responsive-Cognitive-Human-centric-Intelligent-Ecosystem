@@ -8,6 +8,11 @@ export type WorkflowExample = {
   category: string;
   status: string;
   statusTone: "preview" | "deferred";
+  dryRun?: {
+    trigger: string;
+    condition: string;
+    proposedAction: string;
+  };
 };
 
 export const workflowExamples: WorkflowExample[] = [
@@ -21,6 +26,11 @@ export const workflowExamples: WorkflowExample[] = [
     category: "Prepare for review",
     status: "Sample · not enabled",
     statusTone: "preview",
+    dryRun: {
+      trigger: "Synthetic schedule event",
+      condition: "Assumed match: sample tasks remain open",
+      proposedAction: "A daily plan preview would be prepared",
+    },
   },
   {
     id: "task-follow-up",
@@ -32,6 +42,11 @@ export const workflowExamples: WorkflowExample[] = [
     category: "Informational",
     status: "Sample · not enabled",
     statusTone: "preview",
+    dryRun: {
+      trigger: "Synthetic task status event",
+      condition: "Assumed match: sample task is overdue and incomplete",
+      proposedAction: "A review prompt would be shown",
+    },
   },
   {
     id: "calendar-review",

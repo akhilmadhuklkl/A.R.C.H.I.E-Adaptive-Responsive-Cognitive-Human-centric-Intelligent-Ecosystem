@@ -5,6 +5,7 @@ import { workflowExamples } from "../src/automation-workflows";
 
 export default function AutomationPanel() {
   const [pausedPreviews, setPausedPreviews] = useState<Set<string>>(() => new Set());
+  const [openDryRunId, setOpenDryRunId] = useState<string | null>(null);
 
   function togglePreviewPause(workflowId: string) {
     setPausedPreviews((current) => {
@@ -16,6 +17,10 @@ export default function AutomationPanel() {
       }
       return next;
     });
+  }
+
+  function toggleDryRun(workflowId: string) {
+    setOpenDryRunId((current) => (current === workflowId ? null : workflowId));
   }
 
   return (
@@ -128,6 +133,45 @@ export default function AutomationPanel() {
                     </button>
                     <span aria-live="polite">Preview state: {isPaused ? "paused" : "ready"}</span>
                   </div>
+                )}
+                {workflow.dryRun && (
+                  <>
+                    <button
+                      aria-controls={`workflow-dry-run-${workflow.id}`}
+                      aria-expanded={openDryRunId === workflow.id}
+                      aria-label={`${openDryRunId === workflow.id ? "Close" : "Preview"} dry run for ${workflow.name}`}
+                      className="automation-dry-run-trigger"
+                      onClick={() => toggleDryRun(workflow.id)}
+                      type="button"
+                    >
+                      {openDryRunId === workflow.id ? "Close dry-run preview" : "Preview dry run"}
+                    </button>
+                    <section
+                      aria-label={`Dry-run preview for ${workflow.name}`}
+                      className="automation-dry-run-panel"
+                      hidden={openDryRunId !== workflow.id}
+                      id={`workflow-dry-run-${workflow.id}`}
+                    >
+                      <span className="automation-dry-run-label">SYNTHETIC DRY RUN</span>
+                      <p className="automation-dry-run-boundary">
+                        No workflow was executed and no data was changed.
+                      </p>
+                      <dl className="automation-dry-run-details">
+                        <div>
+                          <dt>Simulated trigger</dt>
+                          <dd>{workflow.dryRun.trigger}</dd>
+                        </div>
+                        <div>
+                          <dt>Assumed condition</dt>
+                          <dd>{workflow.dryRun.condition}</dd>
+                        </div>
+                        <div>
+                          <dt>Prepared result</dt>
+                          <dd>{workflow.dryRun.proposedAction}</dd>
+                        </div>
+                      </dl>
+                    </section>
+                  </>
                 )}
               </article>
             </li>

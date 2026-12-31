@@ -40,4 +40,14 @@ describe("automation inventory examples", () => {
       }
     }
   });
+
+  it("provides synthetic dry-run details for local examples only", () => {
+    const localExamples = workflowExamples.filter(({ statusTone }) => statusTone === "preview");
+    expect(localExamples).toHaveLength(2);
+    expect(localExamples.every(({ dryRun }) => dryRun !== undefined)).toBe(true);
+    expect(
+      localExamples.every(({ dryRun }) => dryRun?.condition.startsWith("Assumed match: ")),
+    ).toBe(true);
+    expect(workflowExamples.find(({ id }) => id === "calendar-review")?.dryRun).toBeUndefined();
+  });
 });

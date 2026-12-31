@@ -16,4 +16,4 @@ The Playwright check pauses and resumes a synthetic sample, confirms its visible
 
 ## Follow-on
 
-P10-08 is next in numerical order. Personal-content use, live integrations, notifications, and external actions remain disabled or unauthorized.
+P10-08 is complete as a separate synthetic dry-run preview. P10-09 is next in numerical order. Personal-content use, live integrations, notifications, and external actions remain disabled or unauthorized.
