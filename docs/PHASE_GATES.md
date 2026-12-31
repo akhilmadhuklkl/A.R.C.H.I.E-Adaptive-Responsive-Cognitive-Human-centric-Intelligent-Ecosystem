@@ -6,7 +6,7 @@ A.R.C.H.I.E. is in development and is not approved for personal-content use. Pha
 
 - Phases 1 through 8 have completed their planned work within the documented boundaries. Phase 7's confirmed exit is for design and governance, not persistent personal memory or a production release.
 - Phase 9 planned work is complete. P09-01 through P09-18 and P09-C01 through P09-C08 are complete within their documented boundaries. The phase completion record is `PHASE9_COMPLETION_EVIDENCE_AND_LESSONS.md`.
-- Phase 10 has started with P10-C01 complete. The Phase 10 entry and dependency review is `PHASE10_SCOPE_AND_DEPENDENCY_REVIEW.md`. P10-01 is next, and its phase-entry dependency is satisfied.
+- Phase 10 is in progress with P10-C01 and P10-01 complete. The entry review is `PHASE10_SCOPE_AND_DEPENDENCY_REVIEW.md`, and the proposed category model is `PHASE10_AUTOMATION_CATEGORIES.md`. P10-02 is next.
 - No external account connection or external action is enabled.
 
 ## Release gates that remain open
@@ -22,7 +22,11 @@ These gates apply across phases and remain tracked as open work. Synthetic examp
 
 ## Phase 10 entry review
 
-P10-C01 reviewed the completed Phase 9 outputs and confirmed the scope for Phase 10 planning. Automation categories, event sources, approval requirements, notification behavior, audit retention, and execution limits remain choices for their planned decision and acceptance tasks. P10-01 is next. This entry review does not clear release gates or authorize account connections, personal-content processing, notifications, or external actions.
+P10-C01 reviewed the completed Phase 9 outputs and confirmed the scope for Phase 10 planning. P10-01 documented proposed categories and minimum controls. Event sources, approval requirements, notification behavior, audit retention, and execution limits remain choices for their planned decision and acceptance tasks. This entry review does not clear release gates or authorize account connections, personal-content processing, notifications, or external actions.
+
+## Phase 10 P10-01 automation categories
+
+P10-01 defines informational, prepare-for-review, local low-impact, external read-only, consequential external, and high-impact/destructive categories. Each has an explicit current disposition and minimum controls. Only design and synthetic examples are in scope now. Owner choices remain open for P10-C02. P10-02 is next.
 
 ## Phase 9 P09-18 external action outcome records
 

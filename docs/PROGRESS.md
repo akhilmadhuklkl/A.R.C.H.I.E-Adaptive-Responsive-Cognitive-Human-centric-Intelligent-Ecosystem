@@ -13,7 +13,7 @@ This public summary tracks the project in phase order. The detailed historical v
 - **Phase 7** is complete for memory design and governance. The owner confirmed its design exit. Persistent personal memory is not enabled.
 - **Phase 8** is complete within its planned AI provider design, implementation, evaluation, and governance scope. Hosted-provider use is not authorized.
 - **Phase 9 planned work is complete.** P09-01 through P09-18 and P09-C01 through P09-C08 are complete within their documented design, synthetic, review, and evidence boundaries. The final completion record is in `PHASE9_COMPLETION_EVIDENCE_AND_LESSONS.md`. The isolated E2E runner exits cleanly, and 30 Chrome desktop and mobile browser tests pass. Bundled Chromium projects await browser installation. Release gates remain open.
-- **Phase 10 has started with its entry review.** P10-C01 reviewed Phase 9 predecessor outputs and confirmed the current automation planning boundary. The tracker shows 236 of 391 planned tasks complete overall and Phase 10 at 1 of 26. P10-01, defining allowed automation categories, is next. No live integration, personal-content use, notification delivery, or external action was added or authorized. See `PHASE10_SCOPE_AND_DEPENDENCY_REVIEW.md`.
+- **Phase 10 is in progress.** P10-C01 completed the entry review, and P10-01 documented a proposed automation category and control model. The tracker shows 237 of 391 planned tasks complete overall and Phase 10 at 2 of 26. P10-02, separating triggers, conditions, and actions, is next. Live integration, real personal-content use, notification delivery, and external actions remain disabled or unauthorized. See `PHASE10_SCOPE_AND_DEPENDENCY_REVIEW.md` and `PHASE10_AUTOMATION_CATEGORIES.md`.
 
 ## Current boundaries
 
