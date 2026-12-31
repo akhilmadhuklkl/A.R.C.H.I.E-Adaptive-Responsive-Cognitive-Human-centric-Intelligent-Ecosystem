@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import {
+  classifyDuplicateDeliveryKeys,
   consequentialActionApprovalExample,
+  duplicateDeliveryExample,
   executionLimitPolicyExample,
   workflowExamples,
 } from "../src/automation-workflows";
@@ -13,6 +15,7 @@ export default function AutomationPanel() {
   const [approvalPreviewState, setApprovalPreviewState] = useState<
     "pending" | "approved" | "denied"
   >("pending");
+  const [duplicatePreviewComplete, setDuplicatePreviewComplete] = useState(false);
 
   function togglePreviewPause(workflowId: string) {
     setPausedPreviews((current) => {
@@ -301,6 +304,72 @@ export default function AutomationPanel() {
         <p className="automation-approval-boundary">
           A real service must enforce limits on the server, stop timed-out work, and prove retries
           cannot duplicate an external effect. No workflow runs from this screen.
+        </p>
+      </section>
+
+      <section aria-labelledby="automation-duplicate-title" className="automation-dedupe">
+        <div className="automation-approval-heading">
+          <div>
+            <span className="automation-dry-run-label">DUPLICATE CHECK · SYNTHETIC</span>
+            <h2 id="automation-duplicate-title">Duplicate delivery preview</h2>
+          </div>
+          <span className="automation-approval-status">NO ACTIONS RUN</span>
+        </div>
+        <p className="automation-approval-copy">
+          The same synthetic workflow occurrence is presented twice. The preview uses an opaque
+          sample key and changes only local page state.
+        </p>
+        <dl className="automation-approval-details automation-dedupe-details">
+          <div>
+            <dt>Workflow</dt>
+            <dd>{duplicateDeliveryExample.workflowLabel}</dd>
+          </div>
+          <div>
+            <dt>Sample idempotency key</dt>
+            <dd>{duplicateDeliveryExample.idempotencyKey}</dd>
+          </div>
+        </dl>
+        <div aria-live="polite" className="automation-approval-result" role="status">
+          {duplicatePreviewComplete ? (
+            <ol
+              aria-label="Simulated duplicate delivery results"
+              className="automation-dedupe-results"
+            >
+              {classifyDuplicateDeliveryKeys([
+                duplicateDeliveryExample.idempotencyKey,
+                duplicateDeliveryExample.idempotencyKey,
+              ]).map((result, index) => (
+                <li key={`${result}-${index}`}>
+                  Delivery {index + 1}:{" "}
+                  {result === "accepted" ? "eligible once" : "suppressed as duplicate"}
+                </li>
+              ))}
+            </ol>
+          ) : (
+            "Preview status: waiting for a simulated duplicate check."
+          )}
+        </div>
+        <div className="automation-approval-controls">
+          <button
+            className="automation-approval-button"
+            onClick={() => setDuplicatePreviewComplete(true)}
+            type="button"
+          >
+            Simulate duplicate delivery
+          </button>
+          {duplicatePreviewComplete && (
+            <button
+              className="automation-approval-button automation-approval-button-secondary"
+              onClick={() => setDuplicatePreviewComplete(false)}
+              type="button"
+            >
+              Reset duplicate preview
+            </button>
+          )}
+        </div>
+        <p className="automation-approval-boundary">
+          This in-memory example does not prevent real duplicates. A future service needs durable
+          idempotency records, a unique constraint, and outcome reconciliation across restarts.
         </p>
       </section>
 

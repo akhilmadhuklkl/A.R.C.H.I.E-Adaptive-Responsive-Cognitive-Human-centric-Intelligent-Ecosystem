@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  classifyDuplicateDeliveryKeys,
   consequentialActionApprovalExample,
+  duplicateDeliveryExample,
   executionLimitPolicyExample,
   workflowExamples,
 } from "./automation-workflows";
@@ -80,5 +82,21 @@ describe("automation inventory examples", () => {
       ambiguousOutcomePolicy: "Stop and require owner review before any retry",
     });
     expect(executionLimitPolicyExample.maxAutomaticAttemptsForConsequentialActions).toBe(1);
+  });
+
+  it("accepts the first delivery key and suppresses an identical duplicate", () => {
+    expect(
+      classifyDuplicateDeliveryKeys([
+        duplicateDeliveryExample.idempotencyKey,
+        duplicateDeliveryExample.idempotencyKey,
+      ]),
+    ).toEqual(["accepted", "suppressed"]);
+  });
+
+  it("keeps distinct delivery keys eligible for separate evaluation", () => {
+    expect(classifyDuplicateDeliveryKeys(["synthetic:first", "synthetic:second"])).toEqual([
+      "accepted",
+      "accepted",
+    ]);
   });
 });

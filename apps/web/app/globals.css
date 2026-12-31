@@ -1968,6 +1968,25 @@ h1 em {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.automation-dedupe {
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid rgba(108, 184, 224, 0.14);
+  border-radius: 10px;
+  background: rgba(108, 184, 224, 0.035);
+}
+
+.automation-dedupe-details {
+  grid-template-columns: 1fr;
+}
+
+.automation-dedupe-results {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding-left: 20px;
+}
+
 .automation-approval-heading {
   display: flex;
   align-items: flex-start;
@@ -2530,6 +2549,10 @@ h1 em {
   }
 
   .automation-limit-details {
+    grid-template-columns: 1fr;
+  }
+
+  .automation-dedupe-details {
     grid-template-columns: 1fr;
   }
 

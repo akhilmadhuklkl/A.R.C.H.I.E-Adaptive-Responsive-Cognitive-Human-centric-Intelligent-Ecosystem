@@ -194,6 +194,33 @@ test("execution and retry limits are a synthetic proposal and are not enforced",
   expect(externalRequests).toEqual([]);
 });
 
+test("duplicate delivery preview suppresses only the repeated synthetic key", async ({ page }) => {
+  const externalRequests: string[] = [];
+  page.on("request", (request) => {
+    if (/google\.com|googleapis\.com/.test(request.url())) externalRequests.push(request.url());
+  });
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "Automation" }).click();
+  const preview = page.getByRole("region", { name: "Duplicate delivery preview" });
+  await expect(preview).toContainText("synthetic:workflow-001:occurrence-001:action-001");
+  await expect(preview.getByRole("status")).toContainText(
+    "waiting for a simulated duplicate check",
+  );
+  await preview.getByRole("button", { name: "Simulate duplicate delivery" }).click();
+  const results = preview.getByRole("list", { name: "Simulated duplicate delivery results" });
+  await expect(results.getByRole("listitem")).toHaveText([
+    "Delivery 1: eligible once",
+    "Delivery 2: suppressed as duplicate",
+  ]);
+  await expect(preview).toContainText("does not prevent real duplicates");
+  await preview.getByRole("button", { name: "Reset duplicate preview" }).click();
+  await expect(preview.getByRole("status")).toContainText(
+    "waiting for a simulated duplicate check",
+  );
+  expect(externalRequests).toEqual([]);
+});
+
 test("skip link moves keyboard users to the main content", async ({ page }) => {
   await page.goto("/");
   await page.keyboard.press("Tab");

@@ -21,11 +21,11 @@ This public register summarizes owner-approved direction and current boundaries.
 
 The project is not ready for personal-content use. No external account is connected, and external actions are not enabled. Synthetic task, reminder, planning, and calendar examples do not satisfy the separate release gates for security, privacy, recovery, or online/offline verification.
 
-P09-17 is complete for synthetic calendar response validation. P09-18 is complete for a provider-neutral outcome schema and synthetic validation. P09-C01 through P09-C08 are complete within their documented boundaries. `PHASE9_COMPLETION_EVIDENCE_AND_LESSONS.md` records the final task outcomes, test evidence, lessons, and open follow-ups. All 26 planned Phase 9 tasks are complete, while personal-content use and live integrations remain NO-GO. Phase 10 has P10-C01 and P10-01 through P10-10 complete. P10-11 is next.
+P09-17 is complete for synthetic calendar response validation. P09-18 is complete for a provider-neutral outcome schema and synthetic validation. P09-C01 through P09-C08 are complete within their documented boundaries. `PHASE9_COMPLETION_EVIDENCE_AND_LESSONS.md` records the final task outcomes, test evidence, lessons, and open follow-ups. All 26 planned Phase 9 tasks are complete, while personal-content use and live integrations remain NO-GO. Phase 10 has P10-C01 and P10-01 through P10-11 complete. P10-12 is next.
 
 ## Phase 10 automation planning boundary
 
-- **Status:** P10-C01 and P10-01 through P10-10 are complete. P10-11 is next.
+- **Status:** P10-C01 and P10-01 through P10-11 are complete. P10-12 is next.
 - **Decision:** Define allowed automation categories before trigger/action design. Keep event sources, approval thresholds, notification behavior, audit retention, and execution limits open for their planned decision and acceptance reviews.
 - **Boundary:** The entry review authorizes planning and synthetic-only validation. It does not authorize personal-content use, connected accounts, paid services, notification delivery, or consequential external actions.
 - **Evidence:** `PHASE10_SCOPE_AND_DEPENDENCY_REVIEW.md` records predecessor outputs, scope, open choices, and remaining release gates.
@@ -109,6 +109,14 @@ P09-17 is complete for synthetic calendar response validation. P09-18 is complet
 - **Boundary:** These values are proposals and are not enforced by a runtime. Durable deduplication, outcome reconciliation, server-side deadline enforcement, and production reliability review remain required before real workflows.
 - **Evidence:** `PHASE10_EXECUTION_RETRY_LIMITS_PREVIEW.md`, seven unit tests, and the 40-test Chrome desktop/mobile browser suite.
 - **Next:** P10-11.
+
+## P10-11 duplicate action prevention
+
+- **Status:** Complete as a synthetic in-memory duplicate-key preview and future-service design note.
+- **Decision:** Demonstrate first-key acceptance and duplicate-key suppression. A future service must use a durable owner-scoped unique claim and reconcile unknown external outcomes before any retry.
+- **Boundary:** Browser memory resets on reload and cannot prevent real duplicate actions. Exactly-once or at-most-once execution is not claimed. No provider or external action is involved.
+- **Evidence:** `PHASE10_DUPLICATE_ACTION_PREVENTION_PREVIEW.md`, nine unit tests, and the 42-test Chrome desktop/mobile browser suite.
+- **Next:** P10-12.
 
 ## P09-18 external action outcome records
 

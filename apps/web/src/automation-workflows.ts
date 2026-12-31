@@ -31,6 +31,20 @@ export const executionLimitPolicyExample = {
   ambiguousOutcomePolicy: "Stop and require owner review before any retry",
 } as const;
 
+export const duplicateDeliveryExample = {
+  workflowLabel: "Synthetic sample workflow",
+  idempotencyKey: "synthetic:workflow-001:occurrence-001:action-001",
+} as const;
+
+export function classifyDuplicateDeliveryKeys(keys: readonly string[]) {
+  const seenKeys = new Set<string>();
+  return keys.map((key) => {
+    if (seenKeys.has(key)) return "suppressed" as const;
+    seenKeys.add(key);
+    return "accepted" as const;
+  });
+}
+
 export const workflowExamples: WorkflowExample[] = [
   {
     id: "morning-plan",
