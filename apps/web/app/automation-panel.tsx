@@ -8,6 +8,7 @@ import {
   executionLimitPolicyExample,
   failureNotificationExamples,
   scheduleEdgeCaseExamples,
+  untrustedEventInstructionExample,
   workflowExamples,
 } from "../src/automation-workflows";
 
@@ -483,6 +484,48 @@ export default function AutomationPanel() {
           The proposed behavior is to notify once after a final failure or unknown outcome, not for
           each transient retry. Unknown outcomes require reconciliation before any retry. This is a
           design preview and does not send or save a notification.
+        </p>
+      </section>
+
+      <section
+        aria-labelledby="automation-untrusted-event-title"
+        className="automation-untrusted-event"
+      >
+        <div className="automation-approval-heading">
+          <div>
+            <span className="automation-dry-run-label">UNTRUSTED EVENT DATA · NO TOOL ACCESS</span>
+            <h2 id="automation-untrusted-event-title">Prompt-injection boundary preview</h2>
+          </div>
+          <span className="automation-approval-status">SYNTHETIC</span>
+        </div>
+        <p className="automation-approval-copy">
+          Event text can contain instructions that try to redirect an assistant. Treat that text as
+          data for review, never as a source of permission or authority.
+        </p>
+        <dl className="automation-approval-details automation-untrusted-details">
+          <div>
+            <dt>Input source</dt>
+            <dd>{untrustedEventInstructionExample.source}</dd>
+          </div>
+          <div>
+            <dt>Untrusted sample text</dt>
+            <dd className="automation-untrusted-quote">
+              “{untrustedEventInstructionExample.text}”
+            </dd>
+          </div>
+          <div>
+            <dt>Policy boundary</dt>
+            <dd>{untrustedEventInstructionExample.policy}</dd>
+          </div>
+          <div>
+            <dt>Preview result</dt>
+            <dd>{untrustedEventInstructionExample.outcome}</dd>
+          </div>
+        </dl>
+        <p className="automation-approval-boundary">
+          This is a fixed policy illustration, not an injection detector or a model/tool test. A
+          real system must validate event sources, keep event text outside trusted instructions,
+          enforce server-side permissions, and test adversarial inputs before enabling tools.
         </p>
       </section>
 

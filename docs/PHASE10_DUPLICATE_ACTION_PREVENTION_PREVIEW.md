@@ -20,4 +20,4 @@ Unit tests verify that a repeated synthetic key is suppressed and distinct keys 
 
 ## Follow-on
 
-P10-12 is complete as a fixed schedule edge-case preview. P10-13 is complete as a content-minimizing failure-notice preview. P10-14 is next in numerical order. P10-C02 approval-policy questions and all production durability, security, privacy, and recovery gates remain open.
+P10-12 is complete as a fixed schedule edge-case preview. P10-13 is complete as a content-minimizing failure-notice preview. P10-14 is complete as a static event-data security preview. P10-15 is next in numerical order. P10-C02 approval-policy questions and all production durability, security, privacy, and recovery gates remain open.

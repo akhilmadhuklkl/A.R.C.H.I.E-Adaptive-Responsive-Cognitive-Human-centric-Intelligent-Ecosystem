@@ -25,4 +25,4 @@ Unit tests check the message distinction and content-minimizing text. Browser te
 
 ## Follow-on
 
-P10-14 is next in numerical order. This preview does not authorize notifications, personal-content use, connected accounts, or external actions.
+P10-14 is complete as a static event-data security preview. P10-15 is next in numerical order. This preview does not authorize notifications, personal-content use, connected accounts, or external actions.

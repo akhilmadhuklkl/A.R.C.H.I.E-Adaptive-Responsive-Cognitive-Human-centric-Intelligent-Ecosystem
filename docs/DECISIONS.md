@@ -25,7 +25,7 @@ P09-17 is complete for synthetic calendar response validation. P09-18 is complet
 
 ## Phase 10 automation planning boundary
 
-- **Status:** P10-C01 and P10-01 through P10-13 are complete. P10-14 is next.
+- **Status:** P10-C01 and P10-01 through P10-14 are complete. P10-15 is next.
 - **Decision:** Define allowed automation categories before trigger/action design. Keep event sources, approval thresholds, notification behavior, audit retention, and execution limits open for their planned decision and acceptance reviews.
 - **Boundary:** The entry review authorizes planning and synthetic-only validation. It does not authorize personal-content use, connected accounts, paid services, notification delivery, or consequential external actions.
 - **Evidence:** `PHASE10_SCOPE_AND_DEPENDENCY_REVIEW.md` records predecessor outputs, scope, open choices, and remaining release gates.
@@ -133,6 +133,14 @@ P09-17 is complete for synthetic calendar response validation. P09-18 is complet
 - **Boundary:** No notice is stored or delivered. Copy excludes action content, destinations, raw errors, and provider response details. No notification channel is owner-approved by this preview.
 - **Evidence:** `PHASE10_FAILURE_NOTIFICATION_PREVIEW.md`, eleven unit tests, and the 46-test Chrome desktop/mobile browser suite.
 - **Next:** P10-14.
+
+## P10-14 prompt injection through event data
+
+- **Status:** Complete as a static security-boundary illustration and design note.
+- **Decision:** Treat event text as untrusted data. It cannot change instructions, permissions, tool access, or the approved action. Require trusted source validation, structured fields, server-side action policy, and adversarial tests before a real model/tool boundary is enabled.
+- **Boundary:** The fixture is not a detector or security test. No event, model, tool, provider, personal content, or external action was used.
+- **Evidence:** `PHASE10_PROMPT_INJECTION_EVENT_DATA_PREVIEW.md`, twelve unit tests, and the 48-test Chrome desktop/mobile browser suite.
+- **Next:** P10-15.
 
 ## P09-18 external action outcome records
 

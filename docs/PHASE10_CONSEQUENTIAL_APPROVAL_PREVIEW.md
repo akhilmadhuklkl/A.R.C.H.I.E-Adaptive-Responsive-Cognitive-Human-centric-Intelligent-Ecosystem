@@ -16,4 +16,4 @@ Six unit tests pass, including validation that the approval example uses explici
 
 ## Follow-on
 
-P10-10 is complete as a proposed execution and retry limits preview, documented in `PHASE10_EXECUTION_RETRY_LIMITS_PREVIEW.md`. P10-12 is complete as a fixed schedule edge-case preview. P10-13 is complete as a content-minimizing failure-notice preview. P10-14 is next in numerical order. This preview does not authorize personal-content use, account connections, notifications, or external actions.
+P10-10 is complete as a proposed execution and retry limits preview, documented in `PHASE10_EXECUTION_RETRY_LIMITS_PREVIEW.md`. P10-12 is complete as a fixed schedule edge-case preview. P10-13 is complete as a content-minimizing failure-notice preview. P10-14 is complete as a static event-data security preview. P10-15 is next in numerical order. This preview does not authorize personal-content use, account connections, notifications, or external actions.

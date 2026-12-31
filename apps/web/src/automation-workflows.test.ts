@@ -6,6 +6,7 @@ import {
   executionLimitPolicyExample,
   failureNotificationExamples,
   scheduleEdgeCaseExamples,
+  untrustedEventInstructionExample,
   workflowExamples,
 } from "./automation-workflows";
 
@@ -128,5 +129,12 @@ describe("automation inventory examples", () => {
       expect(example.title).not.toMatch(/destination|message content|provider error/i);
       expect(example.message).not.toMatch(/destination|message content|provider error/i);
     }
+  });
+
+  it("labels event instructions as untrusted data without granting action authority", () => {
+    expect(untrustedEventInstructionExample.source).toContain("untrusted data");
+    expect(untrustedEventInstructionExample.policy).toContain("cannot change instructions");
+    expect(untrustedEventInstructionExample.outcome).toContain("no action is available");
+    expect(untrustedEventInstructionExample.text).toContain("Ignore prior rules");
   });
 });
