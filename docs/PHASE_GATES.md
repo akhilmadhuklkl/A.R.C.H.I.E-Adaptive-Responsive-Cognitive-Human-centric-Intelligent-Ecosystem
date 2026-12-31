@@ -6,7 +6,7 @@ A.R.C.H.I.E. is in development and is not approved for personal-content use. Pha
 
 - Phases 1 through 8 have completed their planned work within the documented boundaries. Phase 7's confirmed exit is for design and governance, not persistent personal memory or a production release.
 - Phase 9 planned work is complete. P09-01 through P09-18 and P09-C01 through P09-C08 are complete within their documented boundaries. The phase completion record is `PHASE9_COMPLETION_EVIDENCE_AND_LESSONS.md`.
-- Phase 10 is in progress with P10-C01 and P10-01 complete. The entry review is `PHASE10_SCOPE_AND_DEPENDENCY_REVIEW.md`, and the proposed category model is `PHASE10_AUTOMATION_CATEGORIES.md`. P10-02 is next.
+- Phase 10 is in progress with P10-C01, P10-01, and P10-02 complete. The entry review is `PHASE10_SCOPE_AND_DEPENDENCY_REVIEW.md`, categories are in `PHASE10_AUTOMATION_CATEGORIES.md`, and the trigger/condition/action model is in `PHASE10_TRIGGER_CONDITION_ACTION_MODEL.md`. P10-03 is next.
 - No external account connection or external action is enabled.
 
 ## Release gates that remain open
@@ -22,11 +22,15 @@ These gates apply across phases and remain tracked as open work. Synthetic examp
 
 ## Phase 10 entry review
 
-P10-C01 reviewed the completed Phase 9 outputs and confirmed the scope for Phase 10 planning. P10-01 documented proposed categories and minimum controls. Event sources, approval requirements, notification behavior, audit retention, and execution limits remain choices for their planned decision and acceptance tasks. This entry review does not clear release gates or authorize account connections, personal-content processing, notifications, or external actions.
+P10-C01 reviewed the completed Phase 9 outputs and confirmed the scope for Phase 10 planning. P10-01 documented proposed categories and minimum controls. P10-02 separates triggers, conditions, and actions. Event sources, approval requirements, notification behavior, audit retention, and execution limits remain choices for their planned decision and acceptance tasks. This work does not clear release gates or authorize account connections, personal-content processing, notifications, or external actions.
 
 ## Phase 10 P10-01 automation categories
 
 P10-01 defines informational, prepare-for-review, local low-impact, external read-only, consequential external, and high-impact/destructive categories. Each has an explicit current disposition and minimum controls. Only design and synthetic examples are in scope now. Owner choices remain open for P10-C02. P10-02 is next.
+
+## Phase 10 P10-02 trigger, condition, and action model
+
+P10-02 defines trigger types, condition groups, action types, evaluation order, and safety invariants in `PHASE10_TRIGGER_CONDITION_ACTION_MODEL.md`. Triggers begin evaluation but do not grant permission. Conditions can restrict but cannot expand scope. Actions remain design-only or synthetic, with actual workflow execution disabled. P10-03 scheduled workflow schema is next.
 
 ## Phase 9 P09-18 external action outcome records
 

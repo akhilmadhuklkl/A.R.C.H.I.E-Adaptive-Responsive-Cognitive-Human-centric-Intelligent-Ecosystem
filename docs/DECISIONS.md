@@ -21,11 +21,11 @@ This public register summarizes owner-approved direction and current boundaries.
 
 The project is not ready for personal-content use. No external account is connected, and external actions are not enabled. Synthetic task, reminder, planning, and calendar examples do not satisfy the separate release gates for security, privacy, recovery, or online/offline verification.
 
-P09-17 is complete for synthetic calendar response validation. P09-18 is complete for a provider-neutral outcome schema and synthetic validation. P09-C01 through P09-C08 are complete within their documented boundaries. `PHASE9_COMPLETION_EVIDENCE_AND_LESSONS.md` records the final task outcomes, test evidence, lessons, and open follow-ups. All 26 planned Phase 9 tasks are complete, while personal-content use and live integrations remain NO-GO. Phase 10 has P10-C01 and P10-01 complete. P10-02 is next.
+P09-17 is complete for synthetic calendar response validation. P09-18 is complete for a provider-neutral outcome schema and synthetic validation. P09-C01 through P09-C08 are complete within their documented boundaries. `PHASE9_COMPLETION_EVIDENCE_AND_LESSONS.md` records the final task outcomes, test evidence, lessons, and open follow-ups. All 26 planned Phase 9 tasks are complete, while personal-content use and live integrations remain NO-GO. Phase 10 has P10-C01, P10-01, and P10-02 complete. P10-03 is next.
 
 ## Phase 10 automation planning boundary
 
-- **Status:** P10-C01 and P10-01 are complete. P10-02 is next.
+- **Status:** P10-C01, P10-01, and P10-02 are complete. P10-03 is next.
 - **Decision:** Define allowed automation categories before trigger/action design. Keep event sources, approval thresholds, notification behavior, audit retention, and execution limits open for their planned decision and acceptance reviews.
 - **Boundary:** The entry review authorizes planning and synthetic-only validation. It does not authorize personal-content use, connected accounts, paid services, notification delivery, or consequential external actions.
 - **Evidence:** `PHASE10_SCOPE_AND_DEPENDENCY_REVIEW.md` records predecessor outputs, scope, open choices, and remaining release gates.
@@ -37,6 +37,14 @@ P09-17 is complete for synthetic calendar response validation. P09-18 is complet
 - **Boundary:** The model is a design proposal. Runtime automation, real personal-content use, provider access, notifications, and external actions remain disabled or unauthorized.
 - **Evidence:** `PHASE10_AUTOMATION_CATEGORIES.md` records current dispositions, safeguards, and decisions reserved for P10-C02.
 - **Next:** P10-02 triggers, conditions, and actions.
+
+## P10-02 triggers, conditions, and actions
+
+- **Status:** Complete as a provider-neutral design model.
+- **Decision:** A trigger can start evaluation but cannot grant permissions. Conditions can restrict but never expand workflow scope. Each action must map to a defined category and explicit effect.
+- **Boundary:** Only design and synthetic examples are in scope. No scheduler, event listener, provider connection, notification system, or action executor was added.
+- **Evidence:** `PHASE10_TRIGGER_CONDITION_ACTION_MODEL.md` defines input trust, conditions, action classes, failure states, and related Phase 10 tasks.
+- **Next:** P10-03 scheduled workflow schema.
 
 ## P09-18 external action outcome records
 
