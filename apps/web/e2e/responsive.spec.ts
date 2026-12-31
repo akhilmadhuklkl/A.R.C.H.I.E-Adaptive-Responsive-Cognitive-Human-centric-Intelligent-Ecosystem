@@ -172,6 +172,28 @@ test("consequential-action approval preview never sends the synthetic action", a
   expect(providerRequests).toEqual([]);
 });
 
+test("execution and retry limits are a synthetic proposal and are not enforced", async ({
+  page,
+}) => {
+  const externalRequests: string[] = [];
+  page.on("request", (request) => {
+    if (/google\.com|googleapis\.com/.test(request.url())) externalRequests.push(request.url());
+  });
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "Automation" }).click();
+  const preview = page.getByRole("region", { name: "Execution and retry limits" });
+  await expect(preview.getByText("PROPOSED POLICY · NOT ENFORCED")).toBeVisible();
+  await expect(preview).toContainText("Maximum run time");
+  await expect(preview).toContainText("60 seconds");
+  await expect(preview).toContainText("3 total, with retry delays of 1 and 5 seconds");
+  await expect(preview).toContainText("1 total, with no automatic retry");
+  await expect(preview).toContainText("Mark missed; never catch up automatically");
+  await expect(preview).toContainText("Stop and require owner review before any retry");
+  await expect(preview).toContainText("No workflow runs from this screen");
+  expect(externalRequests).toEqual([]);
+});
+
 test("skip link moves keyboard users to the main content", async ({ page }) => {
   await page.goto("/");
   await page.keyboard.press("Tab");

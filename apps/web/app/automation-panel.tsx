@@ -1,7 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { consequentialActionApprovalExample, workflowExamples } from "../src/automation-workflows";
+import {
+  consequentialActionApprovalExample,
+  executionLimitPolicyExample,
+  workflowExamples,
+} from "../src/automation-workflows";
 
 export default function AutomationPanel() {
   const [pausedPreviews, setPausedPreviews] = useState<Set<string>>(() => new Set());
@@ -248,6 +252,56 @@ export default function AutomationPanel() {
             </button>
           )}
         </div>
+      </section>
+
+      <section aria-labelledby="automation-execution-limits-title" className="automation-limits">
+        <div className="automation-approval-heading">
+          <div>
+            <span className="automation-dry-run-label">PROPOSED POLICY · NOT ENFORCED</span>
+            <h2 id="automation-execution-limits-title">Execution and retry limits</h2>
+          </div>
+          <span className="automation-approval-status">SYNTHETIC</span>
+        </div>
+        <p className="automation-approval-copy">
+          These sample limits show how a future runner could stop stalled or repeated work. They are
+          documentation for review, not active controls.
+        </p>
+        <dl className="automation-approval-details automation-limit-details">
+          <div>
+            <dt>Maximum run time</dt>
+            <dd>{executionLimitPolicyExample.maxRunDurationSeconds} seconds</dd>
+          </div>
+          <div>
+            <dt>Runs at once per workflow</dt>
+            <dd>{executionLimitPolicyExample.maxConcurrentRunsPerWorkflow}</dd>
+          </div>
+          <div>
+            <dt>Read-only action attempts</dt>
+            <dd>
+              {executionLimitPolicyExample.maxAttemptsForReadOnlyActions} total, with retry delays
+              of {executionLimitPolicyExample.retryDelaysSeconds.join(" and ")} seconds
+            </dd>
+          </div>
+          <div>
+            <dt>Consequential action attempts</dt>
+            <dd>
+              {executionLimitPolicyExample.maxAutomaticAttemptsForConsequentialActions} total, with
+              no automatic retry
+            </dd>
+          </div>
+          <div>
+            <dt>Missed scheduled run</dt>
+            <dd>{executionLimitPolicyExample.missedRunPolicy}</dd>
+          </div>
+          <div>
+            <dt>Unclear outcome</dt>
+            <dd>{executionLimitPolicyExample.ambiguousOutcomePolicy}</dd>
+          </div>
+        </dl>
+        <p className="automation-approval-boundary">
+          A real service must enforce limits on the server, stop timed-out work, and prove retries
+          cannot duplicate an external effect. No workflow runs from this screen.
+        </p>
       </section>
 
       <p className="automation-boundary-note">

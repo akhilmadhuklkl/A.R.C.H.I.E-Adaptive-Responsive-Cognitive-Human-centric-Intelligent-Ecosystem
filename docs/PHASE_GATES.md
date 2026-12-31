@@ -6,7 +6,7 @@ A.R.C.H.I.E. is in development and is not approved for personal-content use. Pha
 
 - Phases 1 through 8 have completed their planned work within the documented boundaries. Phase 7's confirmed exit is for design and governance, not persistent personal memory or a production release.
 - Phase 9 planned work is complete. P09-01 through P09-18 and P09-C01 through P09-C08 are complete within their documented boundaries. The phase completion record is `PHASE9_COMPLETION_EVIDENCE_AND_LESSONS.md`.
-- Phase 10 is in progress with P10-C01 and P10-01 through P10-09 complete within documented design and synthetic-preview boundaries. P10-09's simulated approval gate is documented in `PHASE10_CONSEQUENTIAL_APPROVAL_PREVIEW.md`. Real approval-policy choices remain open under P10-C02. P10-10 is next.
+- Phase 10 is in progress with P10-C01 and P10-01 through P10-10 complete within documented design and synthetic-preview boundaries. P10-09's simulated approval gate and P10-10's proposed execution/retry limits are documented in their corresponding preview records. The limits are not enforced by a runtime, and real approval-policy choices remain open under P10-C02. P10-11 is next.
 - No external account connection or external action is enabled.
 
 ## Release gates that remain open
@@ -59,6 +59,10 @@ P10-08 adds an expandable, fixture-only dry-run preview to the two local synthet
 ## Phase 10 P10-09 consequential-action approval preview
 
 P10-09 demonstrates an action-specific approval gate with an exact synthetic action, destination, and content. Local preview buttons simulate approval or denial and show that neither result sends the sample action. Reload resets the simulated choice. No provider or external effect is involved. P10-C02 still owns approval duration, standing authorization, and the allowed-action policy, so real approvals remain unavailable. Six unit tests and 38 browser tests pass. P10-10 is next.
+
+## Phase 10 P10-10 execution and retry limits
+
+P10-10 records proposed bounds of 60 seconds per run, one concurrent run per workflow, up to three total read-only attempts with short delays, and one attempt with no automatic retry for consequential actions. Missed runs are marked without catch-up. Ambiguous outcomes stop for owner review. These limits are displayed in a synthetic, non-enforced preview. A future trusted runtime needs server-side enforcement, durable deduplication, and outcome reconciliation. Seven unit tests and 39 browser tests pass. P10-11 is next.
 
 ## Phase 9 P09-18 external action outcome records
 

@@ -21,6 +21,16 @@ export const consequentialActionApprovalExample = {
   content: "This is a synthetic approval example.",
 } as const;
 
+export const executionLimitPolicyExample = {
+  maxRunDurationSeconds: 60,
+  maxConcurrentRunsPerWorkflow: 1,
+  maxAttemptsForReadOnlyActions: 3,
+  retryDelaysSeconds: [1, 5],
+  maxAutomaticAttemptsForConsequentialActions: 1,
+  missedRunPolicy: "Mark missed; never catch up automatically",
+  ambiguousOutcomePolicy: "Stop and require owner review before any retry",
+} as const;
+
 export const workflowExamples: WorkflowExample[] = [
   {
     id: "morning-plan",

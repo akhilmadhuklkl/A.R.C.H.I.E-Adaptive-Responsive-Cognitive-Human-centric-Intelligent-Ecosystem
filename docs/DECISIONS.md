@@ -21,11 +21,11 @@ This public register summarizes owner-approved direction and current boundaries.
 
 The project is not ready for personal-content use. No external account is connected, and external actions are not enabled. Synthetic task, reminder, planning, and calendar examples do not satisfy the separate release gates for security, privacy, recovery, or online/offline verification.
 
-P09-17 is complete for synthetic calendar response validation. P09-18 is complete for a provider-neutral outcome schema and synthetic validation. P09-C01 through P09-C08 are complete within their documented boundaries. `PHASE9_COMPLETION_EVIDENCE_AND_LESSONS.md` records the final task outcomes, test evidence, lessons, and open follow-ups. All 26 planned Phase 9 tasks are complete, while personal-content use and live integrations remain NO-GO. Phase 10 has P10-C01 and P10-01 through P10-09 complete. P10-10 is next.
+P09-17 is complete for synthetic calendar response validation. P09-18 is complete for a provider-neutral outcome schema and synthetic validation. P09-C01 through P09-C08 are complete within their documented boundaries. `PHASE9_COMPLETION_EVIDENCE_AND_LESSONS.md` records the final task outcomes, test evidence, lessons, and open follow-ups. All 26 planned Phase 9 tasks are complete, while personal-content use and live integrations remain NO-GO. Phase 10 has P10-C01 and P10-01 through P10-10 complete. P10-11 is next.
 
 ## Phase 10 automation planning boundary
 
-- **Status:** P10-C01 and P10-01 through P10-09 are complete. P10-10 is next.
+- **Status:** P10-C01 and P10-01 through P10-10 are complete. P10-11 is next.
 - **Decision:** Define allowed automation categories before trigger/action design. Keep event sources, approval thresholds, notification behavior, audit retention, and execution limits open for their planned decision and acceptance reviews.
 - **Boundary:** The entry review authorizes planning and synthetic-only validation. It does not authorize personal-content use, connected accounts, paid services, notification delivery, or consequential external actions.
 - **Evidence:** `PHASE10_SCOPE_AND_DEPENDENCY_REVIEW.md` records predecessor outputs, scope, open choices, and remaining release gates.
@@ -101,6 +101,14 @@ P09-17 is complete for synthetic calendar response validation. P09-18 is complet
 - **Boundary:** Real approval duration, standing authorization, permitted consequential actions, and external execution remain unresolved or disabled. P10-C02 owns the real approval policy choices.
 - **Evidence:** `PHASE10_CONSEQUENTIAL_APPROVAL_PREVIEW.md`, six unit tests, and the 38-test Chrome desktop/mobile browser suite.
 - **Next:** P10-10.
+
+## P10-10 execution and retry limits
+
+- **Status:** Complete as a documented candidate policy and synthetic, non-enforced preview.
+- **Decision:** Propose a 60-second run limit, one concurrent run per workflow, at most three total attempts for allowlisted read-only work, and one attempt with no automatic retry for consequential actions. Mark missed scheduled runs without catch-up and stop for owner review after an ambiguous outcome.
+- **Boundary:** These values are proposals and are not enforced by a runtime. Durable deduplication, outcome reconciliation, server-side deadline enforcement, and production reliability review remain required before real workflows.
+- **Evidence:** `PHASE10_EXECUTION_RETRY_LIMITS_PREVIEW.md`, seven unit tests, and the 40-test Chrome desktop/mobile browser suite.
+- **Next:** P10-11.
 
 ## P09-18 external action outcome records
 

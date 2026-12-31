@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { consequentialActionApprovalExample, workflowExamples } from "./automation-workflows";
+import {
+  consequentialActionApprovalExample,
+  executionLimitPolicyExample,
+  workflowExamples,
+} from "./automation-workflows";
 
 describe("automation inventory examples", () => {
   it("contains the three planned sample designs with unique identifiers", () => {
@@ -63,5 +67,18 @@ describe("automation inventory examples", () => {
     expect(consequentialActionApprovalExample.destination).toContain("synthetic");
     expect(consequentialActionApprovalExample.action).toContain("sample");
     expect(consequentialActionApprovalExample.content).toContain("synthetic");
+  });
+
+  it("defines conservative execution and retry limits for the synthetic policy preview", () => {
+    expect(executionLimitPolicyExample).toEqual({
+      maxRunDurationSeconds: 60,
+      maxConcurrentRunsPerWorkflow: 1,
+      maxAttemptsForReadOnlyActions: 3,
+      retryDelaysSeconds: [1, 5],
+      maxAutomaticAttemptsForConsequentialActions: 1,
+      missedRunPolicy: "Mark missed; never catch up automatically",
+      ambiguousOutcomePolicy: "Stop and require owner review before any retry",
+    });
+    expect(executionLimitPolicyExample.maxAutomaticAttemptsForConsequentialActions).toBe(1);
   });
 });
