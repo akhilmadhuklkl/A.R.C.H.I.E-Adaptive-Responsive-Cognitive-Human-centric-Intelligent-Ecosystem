@@ -14,7 +14,7 @@ Each card labels its state. The first two say they are samples and are not enabl
 
 ## Runtime and data boundary
 
-The examples are static frontend fixtures in `apps/web/src/automation-workflows.ts`. They do not come from an API or persistent store. The page has no enable, run, pause, edit, or delete control and does not send provider requests. It does not create notifications or execute actions. Execution history, workflow storage, and approval controls remain future work.
+The examples are static frontend fixtures in `apps/web/src/automation-workflows.ts`. They do not come from an API or persistent store. At the P10-06 completion point, the page had no enable, run, pause, edit, or delete controls and sent no provider requests. It did not create notifications or execute actions. P10-07 later adds a separate simulated pause/resume preview. Execution history, workflow storage, and real control behavior remain future work.
 
 ## Verification
 
@@ -22,4 +22,4 @@ Three Vitest unit tests verify the three fixture identities, unique IDs, sample/
 
 ## Follow-on
 
-P10-07 is next in numerical order. Other cross-phase product release gates remain open, and this preview does not authorize personal-content use or external actions.
+P10-07 is complete as a separate simulated pause/resume preview. P10-08 is next in numerical order. Other cross-phase product release gates remain open, and this preview does not authorize personal-content use or external actions.

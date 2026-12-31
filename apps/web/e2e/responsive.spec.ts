@@ -30,9 +30,7 @@ test("workspace navigation remains usable without horizontal overflow", async ({
   }
 });
 
-test("automation inventory is visibly synthetic and has no execution controls", async ({
-  page,
-}) => {
+test("automation inventory is synthetic with simulated controls only", async ({ page }) => {
   const providerRequests: string[] = [];
   page.on("request", (request) => {
     if (/google\.com|googleapis\.com/.test(request.url())) providerRequests.push(request.url());
@@ -56,7 +54,49 @@ test("automation inventory is visibly synthetic and has no execution controls", 
   await expect(examples.getByRole("heading", { name: "Task follow-up preview" })).toBeVisible();
   await expect(examples.getByText("Sample · not enabled", { exact: true })).toHaveCount(2);
   await expect(examples.getByText("Deferred · no provider")).toBeVisible();
-  await expect(page.getByRole("button", { name: /run|enable|pause|edit|delete/i })).toHaveCount(0);
+  const controls = examples.getByRole("button");
+  await expect(controls).toHaveCount(2);
+  await expect(controls.nth(0)).toHaveAccessibleName(/^Simulate pause /);
+  await expect(controls.nth(1)).toHaveAccessibleName(/^Simulate pause /);
+  await expect(
+    examples.getByRole("article", { name: "Calendar change review" }).getByRole("button"),
+  ).toHaveCount(0);
+  expect(providerRequests).toEqual([]);
+});
+
+test("automation pause and resume change only temporary sample preview state", async ({ page }) => {
+  const providerRequests: string[] = [];
+  page.on("request", (request) => {
+    if (/google\.com|googleapis\.com/.test(request.url())) providerRequests.push(request.url());
+  });
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "Automation" }).click();
+  await expect(page.getByText("Pause and resume are simulated on this page only.")).toBeVisible();
+
+  const examples = page.getByRole("list", { name: "Synthetic workflow examples" });
+  const morningPlan = examples.getByRole("article", { name: "Morning plan preview" });
+  const pause = morningPlan.getByRole("button", {
+    name: "Simulate pause Morning plan preview",
+  });
+  await expect(pause).toHaveAttribute("aria-pressed", "false");
+  await expect(morningPlan.getByText("Preview state: ready")).toBeVisible();
+  await pause.click();
+  const resume = morningPlan.getByRole("button", {
+    name: "Simulate resume Morning plan preview",
+  });
+  await expect(resume).toHaveAttribute("aria-pressed", "true");
+  await expect(morningPlan.getByText("Preview state: paused")).toBeVisible();
+  await resume.click();
+  await expect(morningPlan.getByText("Preview state: ready")).toBeVisible();
+
+  const deferred = examples.getByRole("article", { name: "Calendar change review" });
+  await expect(deferred.getByRole("button")).toHaveCount(0);
+  await page.reload();
+  await page.getByRole("button", { name: "Automation" }).click();
+  await expect(
+    page.getByRole("article", { name: "Morning plan preview" }).getByText("Preview state: ready"),
+  ).toBeVisible();
   expect(providerRequests).toEqual([]);
 });
 
