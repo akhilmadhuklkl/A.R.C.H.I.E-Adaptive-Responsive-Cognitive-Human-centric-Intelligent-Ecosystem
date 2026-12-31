@@ -16,4 +16,4 @@ The Playwright check pauses and resumes a synthetic sample, confirms its visible
 
 ## Follow-on
 
-P10-08 is complete as a separate synthetic dry-run preview. P10-09 is complete as a simulated consequential-action approval gate. P10-10 is complete as a proposed execution and retry limits preview. P10-12 is complete as a fixed schedule edge-case preview. P10-13 is next in numerical order. Personal-content use, live integrations, notifications, and external actions remain disabled or unauthorized.
+P10-08 is complete as a separate synthetic dry-run preview. P10-09 is complete as a simulated consequential-action approval gate. P10-10 is complete as a proposed execution and retry limits preview. P10-12 is complete as a fixed schedule edge-case preview. P10-13 is complete as a content-minimizing failure-notice preview. P10-14 is next in numerical order. Personal-content use, live integrations, notifications, and external actions remain disabled or unauthorized.

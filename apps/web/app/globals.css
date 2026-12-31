@@ -2043,6 +2043,41 @@ h1 em {
   font-weight: 600;
 }
 
+.automation-failure-notice {
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid rgba(218, 132, 118, 0.16);
+  border-radius: 10px;
+  background: rgba(218, 132, 118, 0.035);
+}
+
+.automation-failure-notice-card {
+  display: grid;
+  gap: 7px;
+  padding: 13px;
+  border: 1px solid rgba(218, 132, 118, 0.12);
+  border-radius: 8px;
+  background: rgba(9, 15, 16, 0.18);
+}
+
+.automation-failure-notice-card h3,
+.automation-failure-notice-card p {
+  margin: 0;
+}
+
+.automation-failure-notice-card h3 {
+  color: #e7d8d2;
+  font-size: 13px;
+}
+
+.automation-failure-notice-card p,
+.automation-failure-notice-card strong {
+  color: #afbcba;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
 .automation-approval-heading {
   display: flex;
   align-items: flex-start;

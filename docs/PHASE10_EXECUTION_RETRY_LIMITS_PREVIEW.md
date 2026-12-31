@@ -37,4 +37,4 @@ Unit tests assert the fixed candidate values. The browser test checks their disp
 
 ## Follow-on
 
-P10-11 is complete as an in-memory duplicate-key preview, documented in `PHASE10_DUPLICATE_ACTION_PREVENTION_PREVIEW.md`. P10-12 is complete as a fixed schedule edge-case preview. P10-13 is next in numerical order. This proposal does not authorize personal-content use, connected accounts, notifications, or external actions.
+P10-11 is complete as an in-memory duplicate-key preview, documented in `PHASE10_DUPLICATE_ACTION_PREVENTION_PREVIEW.md`. P10-12 is complete as a fixed schedule edge-case preview. P10-13 is complete as a content-minimizing failure-notice preview. P10-14 is next in numerical order. This proposal does not authorize personal-content use, connected accounts, notifications, or external actions.

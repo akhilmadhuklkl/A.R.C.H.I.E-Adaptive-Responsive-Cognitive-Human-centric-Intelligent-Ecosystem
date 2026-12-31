@@ -4,6 +4,7 @@ import {
   consequentialActionApprovalExample,
   duplicateDeliveryExample,
   executionLimitPolicyExample,
+  failureNotificationExamples,
   scheduleEdgeCaseExamples,
   workflowExamples,
 } from "./automation-workflows";
@@ -117,5 +118,15 @@ describe("automation inventory examples", () => {
       "Choose the first 01:30 occurrence",
       "Choose the second 01:30 occurrence",
     ]);
+  });
+
+  it("keeps failure notices concise and distinguishes unknown outcomes from confirmed failures", () => {
+    expect(failureNotificationExamples.failed.message).toContain("did not complete");
+    expect(failureNotificationExamples.unknown.message).toContain("could not be confirmed");
+    expect(failureNotificationExamples.unknown.nextStep).toContain("Do not automatically retry");
+    for (const example of Object.values(failureNotificationExamples)) {
+      expect(example.title).not.toMatch(/destination|message content|provider error/i);
+      expect(example.message).not.toMatch(/destination|message content|provider error/i);
+    }
   });
 });

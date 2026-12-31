@@ -250,6 +250,32 @@ test("schedule preview explains missed runs and explicit daylight-saving choices
   expect(externalRequests).toEqual([]);
 });
 
+test("failure notice preview separates confirmed failure and unknown outcome without sending", async ({
+  page,
+}) => {
+  const externalRequests: string[] = [];
+  page.on("request", (request) => {
+    if (/google\.com|googleapis\.com/.test(request.url())) externalRequests.push(request.url());
+  });
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "Automation" }).click();
+  const preview = page.getByRole("region", { name: "Failure notification preview" });
+  await expect(preview.getByText("FAILURE NOTICE · DELIVERY DISABLED")).toBeVisible();
+  await expect(preview).toContainText(
+    "Email, push, and social notifications are not configured or sent",
+  );
+  const notice = preview.getByRole("article");
+  await expect(notice).toContainText("A workflow run did not complete");
+  await expect(notice).not.toContainText("provider error");
+
+  await preview.getByRole("button", { name: "Unknown outcome" }).click();
+  await expect(notice).toContainText("A workflow outcome could not be confirmed");
+  await expect(notice).toContainText("Do not automatically retry this run");
+  await expect(notice).not.toContainText("message content");
+  expect(externalRequests).toEqual([]);
+});
+
 test("skip link moves keyboard users to the main content", async ({ page }) => {
   await page.goto("/");
   await page.keyboard.press("Tab");

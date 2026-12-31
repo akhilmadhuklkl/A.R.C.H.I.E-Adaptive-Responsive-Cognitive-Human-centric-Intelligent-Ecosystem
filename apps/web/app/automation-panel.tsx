@@ -6,6 +6,7 @@ import {
   consequentialActionApprovalExample,
   duplicateDeliveryExample,
   executionLimitPolicyExample,
+  failureNotificationExamples,
   scheduleEdgeCaseExamples,
   workflowExamples,
 } from "../src/automation-workflows";
@@ -18,6 +19,9 @@ export default function AutomationPanel() {
   >("pending");
   const [duplicatePreviewComplete, setDuplicatePreviewComplete] = useState(false);
   const [scheduleEdgeCaseId, setScheduleEdgeCaseId] = useState("missed");
+  const [failureNotificationType, setFailureNotificationType] = useState<"failed" | "unknown">(
+    "failed",
+  );
   const scheduleEdgeCase =
     scheduleEdgeCaseExamples.find(({ id }) => id === scheduleEdgeCaseId) ??
     scheduleEdgeCaseExamples[0];
@@ -433,6 +437,52 @@ export default function AutomationPanel() {
           The missed-run example marks the old occurrence and moves to the next future one without
           catch-up. These fixed outcomes are documentation, not time-zone calculations or saved user
           choices.
+        </p>
+      </section>
+
+      <section
+        aria-labelledby="automation-failure-notice-title"
+        className="automation-failure-notice"
+      >
+        <div className="automation-approval-heading">
+          <div>
+            <span className="automation-dry-run-label">FAILURE NOTICE · DELIVERY DISABLED</span>
+            <h2 id="automation-failure-notice-title">Failure notification preview</h2>
+          </div>
+          <span className="automation-approval-status">SYNTHETIC</span>
+        </div>
+        <p className="automation-approval-copy">
+          Proposed notices are brief and content-free. The preview shows an in-app message only.
+          Email, push, and social notifications are not configured or sent.
+        </p>
+        <div aria-label="Failure outcome" className="automation-schedule-options" role="group">
+          <button
+            aria-pressed={failureNotificationType === "failed"}
+            className="automation-approval-button automation-approval-button-secondary"
+            onClick={() => setFailureNotificationType("failed")}
+            type="button"
+          >
+            Confirmed failure
+          </button>
+          <button
+            aria-pressed={failureNotificationType === "unknown"}
+            className="automation-approval-button automation-approval-button-secondary"
+            onClick={() => setFailureNotificationType("unknown")}
+            type="button"
+          >
+            Unknown outcome
+          </button>
+        </div>
+        <article aria-live="polite" className="automation-failure-notice-card">
+          <span className="automation-dry-run-label">SAMPLE IN-APP NOTICE</span>
+          <h3>{failureNotificationExamples[failureNotificationType].title}</h3>
+          <p>{failureNotificationExamples[failureNotificationType].message}</p>
+          <strong>{failureNotificationExamples[failureNotificationType].nextStep}</strong>
+        </article>
+        <p className="automation-approval-boundary">
+          The proposed behavior is to notify once after a final failure or unknown outcome, not for
+          each transient retry. Unknown outcomes require reconciliation before any retry. This is a
+          design preview and does not send or save a notification.
         </p>
       </section>
 

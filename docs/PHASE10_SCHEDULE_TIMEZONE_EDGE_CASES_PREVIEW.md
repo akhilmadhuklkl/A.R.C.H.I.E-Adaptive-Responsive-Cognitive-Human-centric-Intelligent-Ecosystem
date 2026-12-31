@@ -28,4 +28,4 @@ Unit tests check that all three scenarios include the expected IANA zone and exp
 
 ## Follow-on
 
-P10-13 is next in numerical order. This preview does not authorize personal-content use, live schedules, notifications, connected accounts, or external actions.
+P10-13 is complete as a content-minimizing failure-notice preview. P10-14 is next in numerical order. This preview does not authorize personal-content use, live schedules, notifications, connected accounts, or external actions.

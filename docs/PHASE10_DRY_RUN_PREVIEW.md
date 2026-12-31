@@ -14,4 +14,4 @@ Four unit tests cover the inventory fixture data and ensure dry-run definitions 
 
 ## Follow-on
 
-P10-09 is complete as a simulated consequential-action approval gate. P10-10 is complete as a proposed execution and retry limits preview. P10-12 is complete as a fixed schedule edge-case preview. P10-13 is next in numerical order. A real dry-run engine would need an approved workflow definition, validated input data, and a trusted evaluator. This preview does not supply those runtime components or authorize personal-content use or external actions.
+P10-09 is complete as a simulated consequential-action approval gate. P10-10 is complete as a proposed execution and retry limits preview. P10-12 is complete as a fixed schedule edge-case preview. P10-13 is complete as a content-minimizing failure-notice preview. P10-14 is next in numerical order. A real dry-run engine would need an approved workflow definition, validated input data, and a trusted evaluator. This preview does not supply those runtime components or authorize personal-content use or external actions.

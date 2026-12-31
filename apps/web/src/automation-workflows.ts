@@ -103,6 +103,20 @@ export const scheduleEdgeCaseExamples: ScheduleEdgeCaseExample[] = [
   },
 ];
 
+export const failureNotificationExamples = {
+  failed: {
+    title: "Automation needs review",
+    message: "A workflow run did not complete. Review the run before deciding what to do next.",
+    nextStep: "Open run status and review the normalized failure reason.",
+  },
+  unknown: {
+    title: "Automation outcome is unknown",
+    message:
+      "A workflow outcome could not be confirmed. Check its status before considering another attempt.",
+    nextStep: "Reconcile the outcome first. Do not automatically retry this run.",
+  },
+} as const;
+
 export const workflowExamples: WorkflowExample[] = [
   {
     id: "morning-plan",
