@@ -1,0 +1,43 @@
+import { describe, expect, it } from "vitest";
+import { workflowExamples } from "./automation-workflows";
+
+describe("automation inventory examples", () => {
+  it("contains the three planned sample designs with unique identifiers", () => {
+    expect(workflowExamples.map(({ id }) => id)).toEqual([
+      "morning-plan",
+      "task-follow-up",
+      "calendar-review",
+    ]);
+    expect(new Set(workflowExamples.map(({ id }) => id)).size).toBe(workflowExamples.length);
+  });
+
+  it("marks local examples as samples and the calendar example as deferred", () => {
+    expect(
+      workflowExamples
+        .filter(({ statusTone }) => statusTone === "preview")
+        .map(({ status }) => status),
+    ).toEqual(["Sample · not enabled", "Sample · not enabled"]);
+
+    expect(
+      workflowExamples
+        .filter(({ statusTone }) => statusTone === "deferred")
+        .map(({ id, status }) => ({ id, status })),
+    ).toEqual([{ id: "calendar-review", status: "Deferred · no provider" }]);
+  });
+
+  it("provides all inventory details needed to explain each workflow", () => {
+    for (const workflow of workflowExamples) {
+      for (const value of [
+        workflow.name,
+        workflow.summary,
+        workflow.trigger,
+        workflow.condition,
+        workflow.action,
+        workflow.category,
+        workflow.status,
+      ]) {
+        expect(value.trim()).not.toBe("");
+      }
+    }
+  });
+});

@@ -46,7 +46,7 @@ P10-05 separates owner-facing run history from restricted content-free security 
 
 ## Phase 10 P10-06 user-visible automation inventory
 
-P10-06 adds a synthetic, read-only browser inventory preview. It shows three sample designs with trigger, condition, prepared action, category, and explicit sample or deferred status. The page reports zero enabled workflows and unavailable execution history. It contains no execution controls, does not persist workflow data, and sends no provider requests. The responsive browser test verifies these limits. This task does not add an automation runtime or clear product release gates. P10-07 is next.
+P10-06 adds a synthetic, read-only browser inventory preview. It shows three sample designs with trigger, condition, prepared action, category, and explicit sample or deferred status. The page reports zero enabled workflows and unavailable execution history. It contains no execution controls, does not persist workflow data, and sends no provider requests. Three unit tests verify sample data and status labels, and the 32-test responsive browser suite verifies the visible limits. This task does not add an automation runtime or clear product release gates. P10-07 is next.
 
 ## Phase 9 P09-18 external action outcome records
 

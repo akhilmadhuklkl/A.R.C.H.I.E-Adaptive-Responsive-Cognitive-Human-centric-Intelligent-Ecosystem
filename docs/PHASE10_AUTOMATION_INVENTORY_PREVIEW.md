@@ -14,11 +14,11 @@ Each card labels its state. The first two say they are samples and are not enabl
 
 ## Runtime and data boundary
 
-The examples are static frontend fixtures in `apps/web/app/automation-panel.tsx`. They do not come from an API or persistent store. The page has no enable, run, pause, edit, or delete control and does not send provider requests. It does not create notifications or execute actions. Execution history, workflow storage, and approval controls remain future work.
+The examples are static frontend fixtures in `apps/web/src/automation-workflows.ts`. They do not come from an API or persistent store. The page has no enable, run, pause, edit, or delete control and does not send provider requests. It does not create notifications or execute actions. Execution history, workflow storage, and approval controls remain future work.
 
 ## Verification
 
-The responsive browser test checks that the inventory is clearly synthetic, reports zero enabled workflows and unavailable execution history, shows all three examples, exposes no execution controls, and makes no Google provider request. This verifies the preview behavior only. It does not establish a workflow engine, persistence, provider access, notification delivery, personal-content safety, or release readiness.
+Three Vitest unit tests verify the three fixture identities, unique IDs, sample/deferred labels, and the required descriptive fields. The responsive browser suite checks that the inventory is clearly synthetic, reports zero enabled workflows and unavailable execution history, shows all three examples, exposes no execution controls, and makes no Google provider request. All 32 Chrome desktop and mobile browser tests pass. These checks verify the preview behavior only. They do not establish a workflow engine, persistence, provider access, notification delivery, personal-content safety, or release readiness.
 
 ## Follow-on
 

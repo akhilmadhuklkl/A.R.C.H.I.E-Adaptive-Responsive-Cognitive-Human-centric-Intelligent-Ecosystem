@@ -75,7 +75,7 @@ P09-17 is complete for synthetic calendar response validation. P09-18 is complet
 - **Status:** Complete as a synthetic, read-only browser preview.
 - **Decision:** Make workflow fields and current status visible while reporting zero enabled workflows and unavailable execution history.
 - **Boundary:** Three static examples are shown as samples or deferred. No workflow storage, execution control, provider request, notification, or external action was added.
-- **Evidence:** `PHASE10_AUTOMATION_INVENTORY_PREVIEW.md` and the responsive browser test document and verify the preview boundary.
+- **Evidence:** `PHASE10_AUTOMATION_INVENTORY_PREVIEW.md` records the three passing unit tests and responsive browser verification for the preview boundary.
 - **Next:** P10-07.
 
 ## P09-18 external action outcome records
