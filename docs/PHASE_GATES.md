@@ -6,7 +6,7 @@ A.R.C.H.I.E. is in development and is not approved for personal-content use. Pha
 
 - Phases 1 through 8 have completed their planned work within the documented boundaries. Phase 7's confirmed exit is for design and governance, not persistent personal memory or a production release.
 - Phase 9 planned work is complete. P09-01 through P09-18 and P09-C01 through P09-C08 are complete within their documented boundaries. The phase completion record is `PHASE9_COMPLETION_EVIDENCE_AND_LESSONS.md`.
-- Phase 10 is in progress with P10-C01 and P10-01 through P10-05 complete. The scheduled schema is in `PHASE10_SCHEDULED_WORKFLOW_SCHEMA.md`, the event-driven schema is in `PHASE10_EVENT_DRIVEN_WORKFLOW_SCHEMA.md`, and execution history/audit design is in `PHASE10_EXECUTION_HISTORY_AND_AUDIT_EVENTS.md`. P10-06 is next.
+- Phase 10 is in progress with P10-C01 and P10-01 through P10-06 complete within documented design and synthetic-preview boundaries. P10-06's read-only inventory preview is documented in `PHASE10_AUTOMATION_INVENTORY_PREVIEW.md`. P10-07 is next.
 - No external account connection or external action is enabled.
 
 ## Release gates that remain open
@@ -16,7 +16,7 @@ A.R.C.H.I.E. is in development and is not approved for personal-content use. Pha
 - Complete security, privacy, failure-handling, and recovery reviews for the final implementation.
 - Approve each external provider, permission scope, credential lifecycle, and data-handling path before connecting an account.
 - Keep external writes and other consequential actions behind clear user review and approval.
-- Install the bundled Playwright Chromium browser and run its configured projects before claiming that browser coverage. Chrome desktop and mobile currently pass 30 tests through the isolated E2E runner.
+- Install the bundled Playwright Chromium browser and run its configured projects before claiming that browser coverage. Chrome desktop and mobile currently pass 32 tests through the isolated E2E runner.
 
 These gates apply across phases and remain tracked as open work. Synthetic examples and preview screens do not satisfy them. Personal-content use remains NO-GO.
 
@@ -42,7 +42,11 @@ P10-04 defines exact event source/type selectors, a minimized normalized event e
 
 ## Phase 10 P10-05 execution history and audit events
 
-P10-05 separates owner-facing run history from restricted content-free security audit events. It defines a fixed event and field allowlist, access and failure boundaries, and a proposed 90-day ordinary retention period with a documented-investigation maximum of 180 days for owner review. The existing P07 policy remains specifically approved for memory-access evidence. No workflow event store or retention behavior is implemented. P10-06 user-visible automation inventory is next.
+P10-05 separates owner-facing run history from restricted content-free security audit events. It defines a fixed event and field allowlist, access and failure boundaries, and a proposed 90-day ordinary retention period with a documented-investigation maximum of 180 days for owner review. The existing P07 policy remains specifically approved for memory-access evidence. No workflow event store or retention behavior is implemented.
+
+## Phase 10 P10-06 user-visible automation inventory
+
+P10-06 adds a synthetic, read-only browser inventory preview. It shows three sample designs with trigger, condition, prepared action, category, and explicit sample or deferred status. The page reports zero enabled workflows and unavailable execution history. It contains no execution controls, does not persist workflow data, and sends no provider requests. The responsive browser test verifies these limits. This task does not add an automation runtime or clear product release gates. P10-07 is next.
 
 ## Phase 9 P09-18 external action outcome records
 

@@ -16,7 +16,7 @@ test("workspace navigation remains usable without horizontal overflow", async ({
   const navigation = [
     ["Settings and privacy", /settings.*privacy/i],
     ["Integrations", /your services/i],
-    ["Automation", /intentional.*actions only/i],
+    ["Automation", /every workflow.*in view/i],
   ] as const;
   for (const [label, heading] of navigation) {
     await page.getByRole("button", { name: label }).click();
@@ -28,6 +28,36 @@ test("workspace navigation remains usable without horizontal overflow", async ({
     }));
     expect(size.document, `${label} overflows viewport`).toBeLessThanOrEqual(size.viewport);
   }
+});
+
+test("automation inventory is visibly synthetic and has no execution controls", async ({
+  page,
+}) => {
+  const providerRequests: string[] = [];
+  page.on("request", (request) => {
+    if (/google\.com|googleapis\.com/.test(request.url())) providerRequests.push(request.url());
+  });
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "Automation" }).click();
+  await expect(page.getByRole("heading", { name: "Every workflow, in view." })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "No workflows are stored or running" }),
+  ).toBeVisible();
+  await expect(page.getByText("SYNTHETIC PREVIEW")).toBeVisible();
+  await expect(page.getByText("Enabled workflows").locator("..")).toContainText("0");
+  await expect(
+    page.locator(".automation-summary-card").filter({ hasText: "Execution history" }),
+  ).toContainText("Not available");
+
+  const examples = page.getByRole("list", { name: "Synthetic workflow examples" });
+  await expect(examples.getByRole("article")).toHaveCount(3);
+  await expect(examples.getByRole("heading", { name: "Morning plan preview" })).toBeVisible();
+  await expect(examples.getByRole("heading", { name: "Task follow-up preview" })).toBeVisible();
+  await expect(examples.getByText("Sample · not enabled", { exact: true })).toHaveCount(2);
+  await expect(examples.getByText("Deferred · no provider")).toBeVisible();
+  await expect(page.getByRole("button", { name: /run|enable|pause|edit|delete/i })).toHaveCount(0);
+  expect(providerRequests).toEqual([]);
 });
 
 test("skip link moves keyboard users to the main content", async ({ page }) => {
@@ -147,7 +177,8 @@ test("integrations previews expired-credential handling without claiming a real 
 test("initial page does not request third-party resources", async ({ page }) => {
   const remoteRequests: string[] = [];
   page.on("request", (request) => {
-    if (new URL(request.url()).origin !== "http://127.0.0.1:3100") {
+    const hostname = new URL(request.url()).hostname;
+    if (!["localhost", "127.0.0.1", "::1"].includes(hostname)) {
       remoteRequests.push(request.url());
     }
   });
