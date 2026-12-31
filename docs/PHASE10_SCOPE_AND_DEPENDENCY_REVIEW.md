@@ -1,0 +1,40 @@
+# Phase 10 scope and dependency review
+
+**Task:** P10-C01  
+**Status:** Complete as a phase-entry and predecessor review  
+**Phase:** Automation engine
+
+## Review outcome
+
+Phase 9's planned task list is complete at 26 of 26. Its outputs provide design records, synthetic productivity previews, provider-neutral schemas, and documented privacy, security, acceptance, implementation, and failure/recovery findings. They do not provide a persistent personal-data store, connected account, notification delivery service, or external-action executor. The remaining product release gates stay open.
+
+Phase 10 may proceed with automation scope definition and design. Work must preserve the current no-personal-content and no-live-integration boundary unless a later task receives the necessary owner decisions and privacy, security, permission, and recovery review. Synthetic examples and local test fixtures are suitable for early design and validation. Phase 10 task completion will not itself approve a product release or clear the cross-phase release gates.
+
+## Predecessor outputs reviewed
+
+| Phase 9 output                                                                             | Relevance to Phase 10                                                                                      | Limit carried forward                                                                                       |
+| ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Owner-approved order of local tasks and reminders, daily planning, then read-only calendar | Establishes existing productivity scope and browser-first starting point                                   | These workflows remain synthetic previews without protected persistence or live service access              |
+| Provider-neutral connection, permission, expiry, validation, and outcome records           | Offers concepts for future automation inputs and outcomes                                                  | No provider is selected or connected, and there is no action executor or durable outcome store              |
+| Privacy and security reviews                                                               | Identify data minimization, trust boundaries, untrusted input, approval, and residual-risk needs           | They are source-and-document reviews and do not approve real personal-content processing                    |
+| Acceptance and failure/recovery reviews                                                    | Require clear pass conditions and truthful treatment of timeout, cancellation, retry, and unknown outcomes | Durable recovery, offline parity, production logging, and the full browser matrix remain unverified or open |
+| Phase 9 completion evidence                                                                | Confirms all 26 planned tasks are complete and keeps release gates distinct                                | Bundled Chromium projects remain unrun because the local browser executable is not installed                |
+
+## Phase 10 planned scope
+
+The tracker currently lists 18 automation-engine tasks and 8 project, governance, privacy, security, quality, documentation, and reliability tasks. The planned engine work covers allowed automation categories, triggers/conditions/actions, scheduled and event-driven workflow designs, execution history, a visible inventory, pause/resume controls, previews, approval for consequential actions, retry and rate limits, duplicate prevention, time-zone behavior, failure notifications, prompt-injection defenses, version history, and failure-path testing.
+
+The task list is a plan. It does not settle the allowed categories, event sources, approval rules, notification behavior, retained audit fields, or limits for future integrations. Those decisions must be recorded through the Phase 10 decision and acceptance tasks before implementation depends on them. No connected account, external write, paid service, or personal-content use is authorized by this review.
+
+## Dependency and entry decisions
+
+- P10-C01 reviewed and confirmed the Phase 9 predecessor outputs and the current product boundary.
+- P10-01's recorded dependency, “Phase entry review,” is satisfied by this P10-C01 record.
+- P10-01, “Define allowed automation categories,” is the next task. It remains Backlog until that task is completed.
+- Other task-specific acceptance criteria remain to be made observable and testable through P10-C05 before their respective tasks are treated as complete.
+- Phase 10 planning and synthetic-only design can continue while cross-phase product release gates remain open.
+- Any future use of real personal content, connected providers, notifications, or consequential external actions requires its own explicit decisions and applicable reviews.
+
+## Completion evidence
+
+The Phase 9 completion record and tracker were reviewed. The tracker records P10-C01 as complete, keeps P10-01 as the next backlog item, and shows 236 of 391 planned tasks complete overall and 1 of 26 Phase 10 tasks complete in Overview and Progress Report. No application behavior, provider integration, notification, or external action was added or exercised for this review.

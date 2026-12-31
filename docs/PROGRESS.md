@@ -12,13 +12,16 @@ This public summary tracks the project in phase order. The detailed historical v
 - **Phase 6** is complete for agent orchestration design and governance. A production multi-agent system is not claimed.
 - **Phase 7** is complete for memory design and governance. The owner confirmed its design exit. Persistent personal memory is not enabled.
 - **Phase 8** is complete within its planned AI provider design, implementation, evaluation, and governance scope. Hosted-provider use is not authorized.
-- **Phase 9 planned work is complete.** P09-01 through P09-18 and P09-C01 through P09-C08 are complete within their documented design, synthetic, review, and evidence boundaries. The final completion record is in `PHASE9_COMPLETION_EVIDENCE_AND_LESSONS.md`. The isolated E2E runner exits cleanly, and 30 Chrome desktop and mobile browser tests pass. Bundled Chromium projects await browser installation. Release gates remain open, and Phase 10 has not started.
+- **Phase 9 planned work is complete.** P09-01 through P09-18 and P09-C01 through P09-C08 are complete within their documented design, synthetic, review, and evidence boundaries. The final completion record is in `PHASE9_COMPLETION_EVIDENCE_AND_LESSONS.md`. The isolated E2E runner exits cleanly, and 30 Chrome desktop and mobile browser tests pass. Bundled Chromium projects await browser installation. Release gates remain open.
+- **Phase 10 has started with its entry review.** P10-C01 reviewed Phase 9 predecessor outputs and confirmed the current automation planning boundary. The tracker shows 236 of 391 planned tasks complete overall and Phase 10 at 1 of 26. P10-01, defining allowed automation categories, is next. No live integration, personal-content use, notification delivery, or external action was added or authorized. See `PHASE10_SCOPE_AND_DEPENDENCY_REVIEW.md`.
 
 ## Current boundaries
 
 A.R.C.H.I.E. is still in development and is not ready for personal-content use. No personal accounts are connected, and external actions are not enabled. Synthetic examples are used for the current productivity previews. Product-wide online/offline parity and release readiness are not claimed.
 
 See the [project tracker](../outputs/archie_project_tracker/ARCHIE_Project_Tracker.xlsx) for task-level status. Security, recovery, privacy, and real-world verification gates remain open where recorded in the tracker.
+
+The Phase 9 task summaries below preserve the sequence and state recorded as those reviews were completed. Their historical “next” references are superseded by the current phase status above and the tracker.
 
 ## Phase 9 P09-18 external action outcome records
 
