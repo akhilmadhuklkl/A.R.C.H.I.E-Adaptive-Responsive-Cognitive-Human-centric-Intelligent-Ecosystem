@@ -73,7 +73,7 @@ This is a design sequence, not evidence that the application implements these st
 
 - P10-03 will define scheduled workflow data.
 - P10-04 will define event-driven workflow data.
-- P10-05 will specify execution history and audit events.
+- P10-05 specifies execution history and audit events in `PHASE10_EXECUTION_HISTORY_AND_AUDIT_EVENTS.md`.
 - P10-09 and P10-10 will define approval and run limits.
 - P10-11 will define duplicate prevention.
 - P10-12 will cover missed schedules and time zones.

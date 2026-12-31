@@ -34,11 +34,12 @@ The task list is a plan. It does not settle the allowed categories, event source
 - P10-02, “Separate triggers, conditions, and actions,” was the next task after P10-01 and is now complete. Its model is recorded in `PHASE10_TRIGGER_CONDITION_ACTION_MODEL.md`.
 - P10-03, “Design scheduled workflow schema,” was completed after P10-02. Its provider-neutral definition is recorded in `PHASE10_SCHEDULED_WORKFLOW_SCHEMA.md`.
 - P10-04, “Design event-driven workflow schema,” was completed after P10-03. Its provider-neutral definition is recorded in `PHASE10_EVENT_DRIVEN_WORKFLOW_SCHEMA.md`.
-- P10-05, “Define execution history and audit events,” is now the next task.
+- P10-05, “Define execution history and audit events,” was completed after P10-04. Its content-minimizing record design is in `PHASE10_EXECUTION_HISTORY_AND_AUDIT_EVENTS.md`.
+- P10-06, “Add user-visible automation inventory,” is now the next task.
 - Other task-specific acceptance criteria remain to be made observable and testable through P10-C05 before their respective tasks are treated as complete.
 - Phase 10 planning and synthetic-only design can continue while cross-phase product release gates remain open.
 - Any future use of real personal content, connected providers, notifications, or consequential external actions requires its own explicit decisions and applicable reviews.
 
 ## Completion evidence
 
-The Phase 9 completion record and tracker were reviewed. At completion of P10-C01, the tracker showed 236 of 391 planned tasks complete overall and 1 of 26 Phase 10 tasks complete. P10-01 through P10-04 were then completed in order, bringing the current totals to 240 of 391 and 5 of 26. No application behavior, provider integration, notification, or external action was added or exercised for these design tasks.
+The Phase 9 completion record and tracker were reviewed. At completion of P10-C01, the tracker showed 236 of 391 planned tasks complete overall and 1 of 26 Phase 10 tasks complete. P10-01 through P10-05 were then completed in order, bringing the current totals to 241 of 391 and 6 of 26. No application behavior, provider integration, notification, or external action was added or exercised for these design tasks.

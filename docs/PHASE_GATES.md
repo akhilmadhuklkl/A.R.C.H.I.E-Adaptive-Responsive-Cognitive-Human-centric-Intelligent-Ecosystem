@@ -6,7 +6,7 @@ A.R.C.H.I.E. is in development and is not approved for personal-content use. Pha
 
 - Phases 1 through 8 have completed their planned work within the documented boundaries. Phase 7's confirmed exit is for design and governance, not persistent personal memory or a production release.
 - Phase 9 planned work is complete. P09-01 through P09-18 and P09-C01 through P09-C08 are complete within their documented boundaries. The phase completion record is `PHASE9_COMPLETION_EVIDENCE_AND_LESSONS.md`.
-- Phase 10 is in progress with P10-C01 and P10-01 through P10-04 complete. The scheduled schema is in `PHASE10_SCHEDULED_WORKFLOW_SCHEMA.md`, and the event-driven schema is in `PHASE10_EVENT_DRIVEN_WORKFLOW_SCHEMA.md`. P10-05 is next.
+- Phase 10 is in progress with P10-C01 and P10-01 through P10-05 complete. The scheduled schema is in `PHASE10_SCHEDULED_WORKFLOW_SCHEMA.md`, the event-driven schema is in `PHASE10_EVENT_DRIVEN_WORKFLOW_SCHEMA.md`, and execution history/audit design is in `PHASE10_EXECUTION_HISTORY_AND_AUDIT_EVENTS.md`. P10-06 is next.
 - No external account connection or external action is enabled.
 
 ## Release gates that remain open
@@ -39,6 +39,10 @@ P10-03 defines a provider-neutral schedule shape with explicit local date/time, 
 ## Phase 10 P10-04 event-driven workflow schema
 
 P10-04 defines exact event source/type selectors, a minimized normalized event envelope, source trust checks, and duplicate, ordering, and failure boundaries. Provider events remain deferred. No event listener, webhook, persistent event store, or action executor is enabled. P10-05 execution history and audit events is next.
+
+## Phase 10 P10-05 execution history and audit events
+
+P10-05 separates owner-facing run history from restricted content-free security audit events. It defines a fixed event and field allowlist, access and failure boundaries, and a proposed 90-day ordinary retention period with a documented-investigation maximum of 180 days for owner review. The existing P07 policy remains specifically approved for memory-access evidence. No workflow event store or retention behavior is implemented. P10-06 user-visible automation inventory is next.
 
 ## Phase 9 P09-18 external action outcome records
 

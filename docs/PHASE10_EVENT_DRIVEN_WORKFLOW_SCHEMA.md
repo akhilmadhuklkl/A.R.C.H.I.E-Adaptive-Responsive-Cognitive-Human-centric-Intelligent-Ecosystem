@@ -102,7 +102,7 @@ An event envelope for that fictional selector could contain an opaque event ID, 
 
 P10-C02 must record which event source families and event types could be considered, how users consent to a source, and what disable/revocation means. Provider-specific authentication, scopes, retention, and failure handling remain unresolved until a provider is proposed. No current choice authorizes listening to Google, WhatsApp, social media, or other real accounts.
 
-P10-05 will define execution history and audit events. P10-10 will set size, rate, concurrency, and queue limits. P10-11 will define deduplication and run identity. P10-14 will test hostile or misleading event content. P10-16 will cover pause, retry, and cancellation. P10-C05 will define measurable acceptance criteria.
+P10-05 defines execution history and audit events in `PHASE10_EXECUTION_HISTORY_AND_AUDIT_EVENTS.md`. P10-10 will set size, rate, concurrency, and queue limits. P10-11 will define deduplication and run identity. P10-14 will test hostile or misleading event content. P10-16 will cover pause, retry, and cancellation. P10-C05 will define measurable acceptance criteria.
 
 ## Completion evidence
 

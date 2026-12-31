@@ -101,7 +101,7 @@ This example is a schema illustration only. It is not a real reminder and will n
 3. Require an explicit end choice and the recurrence-specific policies before a recurring definition can be saved in a future implementation.
 4. Tie any user confirmation to the exact version, action reference, schedule, time zone, and recurrence preview. A material edit requires a fresh review.
 5. A paused, retired, revoked, or stale-version definition must not start evaluation.
-6. Keep execution history and content-minimizing audit records separate from the schedule definition. P10-05 will specify event records, and P10-11 will define duplicate/run identity behavior.
+6. Keep execution history and content-minimizing audit records separate from the schedule definition. P10-05 defines event records in `PHASE10_EXECUTION_HISTORY_AND_AUDIT_EVENTS.md`, and P10-11 will define duplicate/run identity behavior.
 7. If a future schedule run times out, is cancelled, or loses its response, record an unknown outcome until reconciled. Do not treat uncertainty as permission to retry a side effect.
 
 ## Open design choices
