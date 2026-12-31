@@ -6,7 +6,7 @@ A.R.C.H.I.E. is in development and is not approved for personal-content use. Pha
 
 - Phases 1 through 8 have completed their planned work within the documented boundaries. Phase 7's confirmed exit is for design and governance, not persistent personal memory or a production release.
 - Phase 9 planned work is complete. P09-01 through P09-18 and P09-C01 through P09-C08 are complete within their documented boundaries. The phase completion record is `PHASE9_COMPLETION_EVIDENCE_AND_LESSONS.md`.
-- Phase 10 is in progress with P10-C01, P10-01, and P10-02 complete. The entry review is `PHASE10_SCOPE_AND_DEPENDENCY_REVIEW.md`, categories are in `PHASE10_AUTOMATION_CATEGORIES.md`, and the trigger/condition/action model is in `PHASE10_TRIGGER_CONDITION_ACTION_MODEL.md`. P10-03 is next.
+- Phase 10 is in progress with P10-C01 and P10-01 through P10-03 complete. The scheduled-workflow schema is in `PHASE10_SCHEDULED_WORKFLOW_SCHEMA.md`. P10-04 is next.
 - No external account connection or external action is enabled.
 
 ## Release gates that remain open
@@ -31,6 +31,10 @@ P10-01 defines informational, prepare-for-review, local low-impact, external rea
 ## Phase 10 P10-02 trigger, condition, and action model
 
 P10-02 defines trigger types, condition groups, action types, evaluation order, and safety invariants in `PHASE10_TRIGGER_CONDITION_ACTION_MODEL.md`. Triggers begin evaluation but do not grant permission. Conditions can restrict but cannot expand scope. Actions remain design-only or synthetic, with actual workflow execution disabled. P10-03 scheduled workflow schema is next.
+
+## Phase 10 P10-03 scheduled workflow schema
+
+P10-03 defines a provider-neutral schedule shape with explicit local date/time, IANA zone, structured recurrence, end condition, daylight-saving policies, and missed-occurrence handling. This is design only. No schedule store, scheduler, notification delivery, or workflow executor is enabled. P10-04 event-driven workflow schema is next.
 
 ## Phase 9 P09-18 external action outcome records
 
