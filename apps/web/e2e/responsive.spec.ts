@@ -139,6 +139,39 @@ test("automation dry-run preview shows sample evaluation without performing an a
   expect(providerRequests).toEqual([]);
 });
 
+test("consequential-action approval preview never sends the synthetic action", async ({ page }) => {
+  const providerRequests: string[] = [];
+  page.on("request", (request) => {
+    if (/google\.com|googleapis\.com/.test(request.url())) providerRequests.push(request.url());
+  });
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "Automation" }).click();
+  const preview = page.getByRole("region", { name: "Approval gate preview" });
+  await expect(preview.getByText("CONSEQUENTIAL ACTION · DISABLED")).toBeVisible();
+  await expect(preview).toContainText("Example Contact (synthetic)");
+  await expect(preview).toContainText("This is a synthetic approval example.");
+  await expect(preview).toContainText(
+    "Approval duration and standing authorization remain undecided",
+  );
+  await expect(preview.getByRole("status")).toContainText("awaiting a simulated approval choice");
+
+  await preview.getByRole("button", { name: "Simulate approval" }).click();
+  await expect(preview.getByRole("status")).toContainText("sample approval accepted");
+  await expect(preview.getByRole("status")).toContainText("No action was sent");
+  await preview.getByRole("button", { name: "Reset approval preview" }).click();
+  await preview.getByRole("button", { name: "Simulate denial" }).click();
+  await expect(preview.getByRole("status")).toContainText("sample approval denied");
+  await expect(preview.getByRole("status")).toContainText("No action was sent");
+
+  await page.reload();
+  await page.getByRole("button", { name: "Automation" }).click();
+  await expect(
+    page.getByRole("region", { name: "Approval gate preview" }).getByRole("status"),
+  ).toContainText("awaiting a simulated approval choice");
+  expect(providerRequests).toEqual([]);
+});
+
 test("skip link moves keyboard users to the main content", async ({ page }) => {
   await page.goto("/");
   await page.keyboard.press("Tab");

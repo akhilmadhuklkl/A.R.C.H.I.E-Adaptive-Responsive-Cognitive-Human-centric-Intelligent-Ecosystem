@@ -1943,6 +1943,127 @@ h1 em {
   line-height: 1.45;
 }
 
+.automation-approval-preview {
+  max-width: 880px;
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid rgba(226, 180, 111, 0.2);
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(34, 30, 23, 0.48), rgba(15, 22, 27, 0.84));
+}
+
+.automation-approval-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.automation-approval-heading h2 {
+  margin: 6px 0 0;
+  color: #e1e9e7;
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.automation-approval-status {
+  padding: 5px 8px;
+  border: 1px solid rgba(226, 180, 111, 0.22);
+  border-radius: 999px;
+  color: #d7bb8e;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+}
+
+.automation-approval-copy,
+.automation-approval-boundary {
+  max-width: 680px;
+  color: #9eafb2;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.automation-approval-copy {
+  margin: 9px 0 13px;
+}
+
+.automation-approval-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin: 0;
+}
+
+.automation-approval-details div {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid rgba(197, 216, 216, 0.08);
+  border-radius: 7px;
+  background: rgba(11, 18, 22, 0.48);
+}
+
+.automation-approval-details dt {
+  color: #879799;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.automation-approval-details dd {
+  margin: 6px 0 0;
+  color: #d0dad6;
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.automation-approval-boundary {
+  margin: 12px 0;
+  color: #bba77f;
+}
+
+.automation-approval-result {
+  padding: 9px 11px;
+  border-left: 2px solid rgba(226, 180, 111, 0.5);
+  border-radius: 0 6px 6px 0;
+  background: rgba(226, 180, 111, 0.06);
+  color: #d5c39f;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.automation-approval-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.automation-approval-button {
+  padding: 8px 11px;
+  border: 1px solid rgba(131, 223, 192, 0.22);
+  border-radius: 7px;
+  background: rgba(131, 223, 192, 0.08);
+  color: #c6ded5;
+  font-size: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.automation-approval-button-secondary {
+  border-color: rgba(197, 216, 216, 0.15);
+  background: rgba(197, 216, 216, 0.04);
+  color: #b1c0c0;
+}
+
+.automation-approval-button:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 3px;
+}
+
 .task-demo-card {
   max-width: 760px;
   padding: 18px;
@@ -2382,6 +2503,22 @@ h1 em {
 
   .automation-dry-run-details div {
     grid-template-columns: 82px minmax(0, 1fr);
+  }
+
+  .automation-approval-heading {
+    flex-direction: column;
+  }
+
+  .automation-approval-details {
+    grid-template-columns: 1fr;
+  }
+
+  .automation-approval-controls {
+    flex-direction: column;
+  }
+
+  .automation-approval-button {
+    width: 100%;
   }
 
   .automation-workflow-details div {

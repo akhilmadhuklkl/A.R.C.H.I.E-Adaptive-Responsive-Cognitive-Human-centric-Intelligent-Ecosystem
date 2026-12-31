@@ -1,11 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { workflowExamples } from "../src/automation-workflows";
+import { consequentialActionApprovalExample, workflowExamples } from "../src/automation-workflows";
 
 export default function AutomationPanel() {
   const [pausedPreviews, setPausedPreviews] = useState<Set<string>>(() => new Set());
   const [openDryRunId, setOpenDryRunId] = useState<string | null>(null);
+  const [approvalPreviewState, setApprovalPreviewState] = useState<
+    "pending" | "approved" | "denied"
+  >("pending");
 
   function togglePreviewPause(workflowId: string) {
     setPausedPreviews((current) => {
@@ -178,6 +181,74 @@ export default function AutomationPanel() {
           );
         })}
       </ul>
+
+      <section aria-labelledby="automation-approval-title" className="automation-approval-preview">
+        <div className="automation-approval-heading">
+          <div>
+            <span className="automation-dry-run-label">CONSEQUENTIAL ACTION · DISABLED</span>
+            <h2 id="automation-approval-title">Approval gate preview</h2>
+          </div>
+          <span className="automation-approval-status">SYNTHETIC</span>
+        </div>
+        <p className="automation-approval-copy">
+          This sample demonstrates an action-specific approval step. No provider is connected and no
+          external action can be sent from this preview.
+        </p>
+        <dl className="automation-approval-details">
+          <div>
+            <dt>Action</dt>
+            <dd>{consequentialActionApprovalExample.action}</dd>
+          </div>
+          <div>
+            <dt>Destination</dt>
+            <dd>{consequentialActionApprovalExample.destination}</dd>
+          </div>
+          <div>
+            <dt>Exact sample content</dt>
+            <dd>{consequentialActionApprovalExample.content}</dd>
+          </div>
+        </dl>
+        <p className="automation-approval-boundary">
+          A real approval would need to match the exact action, destination, and content shown.
+          Approval duration and standing authorization remain undecided in P10-C02.
+        </p>
+        <div aria-live="polite" className="automation-approval-result" role="status">
+          {approvalPreviewState === "pending" &&
+            "Preview status: awaiting a simulated approval choice."}
+          {approvalPreviewState === "approved" &&
+            "Preview status: sample approval accepted. No action was sent."}
+          {approvalPreviewState === "denied" &&
+            "Preview status: sample approval denied. No action was sent."}
+        </div>
+        <div className="automation-approval-controls">
+          {approvalPreviewState === "pending" ? (
+            <>
+              <button
+                className="automation-approval-button"
+                onClick={() => setApprovalPreviewState("approved")}
+                type="button"
+              >
+                Simulate approval
+              </button>
+              <button
+                className="automation-approval-button automation-approval-button-secondary"
+                onClick={() => setApprovalPreviewState("denied")}
+                type="button"
+              >
+                Simulate denial
+              </button>
+            </>
+          ) : (
+            <button
+              className="automation-approval-button automation-approval-button-secondary"
+              onClick={() => setApprovalPreviewState("pending")}
+              type="button"
+            >
+              Reset approval preview
+            </button>
+          )}
+        </div>
+      </section>
 
       <p className="automation-boundary-note">
         Workflow storage, approval controls, actual pause/resume behavior, and execution history

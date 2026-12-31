@@ -6,7 +6,7 @@ A.R.C.H.I.E. is in development and is not approved for personal-content use. Pha
 
 - Phases 1 through 8 have completed their planned work within the documented boundaries. Phase 7's confirmed exit is for design and governance, not persistent personal memory or a production release.
 - Phase 9 planned work is complete. P09-01 through P09-18 and P09-C01 through P09-C08 are complete within their documented boundaries. The phase completion record is `PHASE9_COMPLETION_EVIDENCE_AND_LESSONS.md`.
-- Phase 10 is in progress with P10-C01 and P10-01 through P10-08 complete within documented design and synthetic-preview boundaries. The P10-06 inventory, P10-07 simulated pause/resume, and P10-08 dry-run preview are documented in the corresponding Phase 10 records. P10-09 is next.
+- Phase 10 is in progress with P10-C01 and P10-01 through P10-09 complete within documented design and synthetic-preview boundaries. P10-09's simulated approval gate is documented in `PHASE10_CONSEQUENTIAL_APPROVAL_PREVIEW.md`. Real approval-policy choices remain open under P10-C02. P10-10 is next.
 - No external account connection or external action is enabled.
 
 ## Release gates that remain open
@@ -16,7 +16,7 @@ A.R.C.H.I.E. is in development and is not approved for personal-content use. Pha
 - Complete security, privacy, failure-handling, and recovery reviews for the final implementation.
 - Approve each external provider, permission scope, credential lifecycle, and data-handling path before connecting an account.
 - Keep external writes and other consequential actions behind clear user review and approval.
-- Install the bundled Playwright Chromium browser and run its configured projects before claiming that browser coverage. Chrome desktop and mobile currently pass 36 tests through the isolated E2E runner.
+- Install the bundled Playwright Chromium browser and run its configured projects before claiming that browser coverage. Chrome desktop and mobile currently pass 38 tests through the isolated E2E runner.
 
 These gates apply across phases and remain tracked as open work. Synthetic examples and preview screens do not satisfy them. Personal-content use remains NO-GO.
 
@@ -55,6 +55,10 @@ P10-07 adds local in-page demonstrations that toggle the two synthetic local exa
 ## Phase 10 P10-08 dry-run preview
 
 P10-08 adds an expandable, fixture-only dry-run preview to the two local synthetic examples. It shows a simulated trigger, an assumed sample condition, and a proposed result. It does not evaluate live data, execute a workflow, change state, or send a request. The deferred calendar example has no preview because there is no provider or sample event. Unit tests verify the dry-run definitions are restricted to the synthetic local examples, and browser tests verify preview contents and provider isolation. This is not a runtime evaluator and does not clear release gates. P10-09 is next.
+
+## Phase 10 P10-09 consequential-action approval preview
+
+P10-09 demonstrates an action-specific approval gate with an exact synthetic action, destination, and content. Local preview buttons simulate approval or denial and show that neither result sends the sample action. Reload resets the simulated choice. No provider or external effect is involved. P10-C02 still owns approval duration, standing authorization, and the allowed-action policy, so real approvals remain unavailable. Six unit tests and 38 browser tests pass. P10-10 is next.
 
 ## Phase 9 P09-18 external action outcome records
 

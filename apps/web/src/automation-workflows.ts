@@ -15,6 +15,12 @@ export type WorkflowExample = {
   };
 };
 
+export const consequentialActionApprovalExample = {
+  action: "Send one sample message",
+  destination: "Example Contact (synthetic)",
+  content: "This is a synthetic approval example.",
+} as const;
+
 export const workflowExamples: WorkflowExample[] = [
   {
     id: "morning-plan",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { workflowExamples } from "./automation-workflows";
+import { consequentialActionApprovalExample, workflowExamples } from "./automation-workflows";
 
 describe("automation inventory examples", () => {
   it("contains the three planned sample designs with unique identifiers", () => {
@@ -49,5 +49,19 @@ describe("automation inventory examples", () => {
       localExamples.every(({ dryRun }) => dryRun?.condition.startsWith("Assumed match: ")),
     ).toBe(true);
     expect(workflowExamples.find(({ id }) => id === "calendar-review")?.dryRun).toBeUndefined();
+  });
+
+  it("uses an explicitly synthetic action, destination, and content for approval preview", () => {
+    expect(consequentialActionApprovalExample).toEqual({
+      action: "Send one sample message",
+      destination: "Example Contact (synthetic)",
+      content: "This is a synthetic approval example.",
+    });
+  });
+
+  it("keeps the consequential-action example marked as synthetic and disabled", () => {
+    expect(consequentialActionApprovalExample.destination).toContain("synthetic");
+    expect(consequentialActionApprovalExample.action).toContain("sample");
+    expect(consequentialActionApprovalExample.content).toContain("synthetic");
   });
 });
